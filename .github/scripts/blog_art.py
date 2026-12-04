@@ -273,6 +273,36 @@ def what_understanding_means():
         + f'<g style="mix-blend-mode:multiply" opacity=".9"><path d="M262 420 304 494H220Z" fill="{G}"/><rect x="900" y="160" width="56" height="56" rx="2" fill="{R}" transform="rotate(12 928 188)"/></g>')
 
 
+def howto():
+    # 「色と形」の使い方：問いを出す → 描く → ことばで説明する → 見せ合う
+    cw, gap, x0, y0, ch = 230, 42, 85, 150, 330
+    cols = [O, G, R, P]
+    cards, arrows = [], []
+    heart = "M0 34 C-40 6 -44 -24 -24 -36 C-10 -44 -2 -36 0 -26 C2 -36 10 -44 24 -36 C44 -24 40 6 0 34Z"
+    inner = [
+        f'<g transform="translate(115 170) scale(2.1)"><path d="{heart}" fill="#fff" stroke="{INK}" stroke-width="2.4" stroke-dasharray="4 5" stroke-linejoin="round"/></g>'
+        f'<text x="115" y="300" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-weight="900" font-size="54" fill="{O}">?</text>',
+        f'<rect x="28" y="70" width="174" height="200" rx="10" fill="#fff" stroke="#E3CFB8" stroke-width="3"/>{shapes_set(112, 168, 0.72)}'
+        + pencil(70, 300, 170, -28, Y, 18),
+        f'<path d="M30 92 H200 Q214 92 214 106 V214 Q214 228 200 228 H96 L64 260 L70 228 H30 Q16 228 16 214 V106 Q16 92 30 92Z" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+        f'<g stroke="{R}" stroke-width="10" stroke-linecap="round"><path d="M48 132 H182"/><path d="M48 162 H160"/><path d="M48 192 H172"/></g>',
+        f'<rect x="20" y="78" width="88" height="88" rx="8" fill="#fff" stroke="#E3CFB8" stroke-width="3"/><circle cx="64" cy="122" r="28" fill="{O}"/>'
+        f'<rect x="122" y="78" width="88" height="88" rx="8" fill="#fff" stroke="#E3CFB8" stroke-width="3"/><circle cx="166" cy="122" r="28" fill="{P}"/>'
+        f'<path d="M100 196 Q115 182 130 196" stroke="{INK}" stroke-width="4" fill="none" stroke-linecap="round"/>'
+        + person(64, 318, 112, G) + person(166, 318, 112, R),
+    ]
+    for i in range(4):
+        x = x0 + i * (cw + gap)
+        cards.append(f'<g transform="translate({x} {y0})"><g filter="url(#sh)"><rect width="{cw}" height="{ch}" rx="22" fill="{PAPER}"/></g>'
+                     f'<svg width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" overflow="hidden">{inner[i]}</svg>'
+                     f'<circle cx="0" cy="0" r="30" fill="{cols[i]}" stroke="{CREAM}" stroke-width="5"/>'
+                     f'<text x="0" y="12" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-weight="900" font-size="32" fill="#fff">{i + 1}</text></g>')
+        if i < 3:
+            ax = x + cw + gap / 2
+            arrows.append(f'<path d="M{ax - 8} {y0 + ch / 2 - 14} L{ax + 6} {y0 + ch / 2} L{ax - 8} {y0 + ch / 2 + 14}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg("".join(cards) + "".join(arrows))
+
+
 SCENES = {
     "color-and-shape-learning": color_and_shape_learning,
     "idea-image-project": idea_image_project,
@@ -285,6 +315,7 @@ SCENES = {
     "five-keywords": five_keywords,
     "drawing-the-word-speech": drawing_the_word_speech,
     "what-understanding-means": what_understanding_means,
+    "howto": howto,
 }
 
 

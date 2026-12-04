@@ -566,3 +566,53 @@ html.js:not(.pc-view) .viewbar .vt-pc,html.js.pc-view .viewbar .vt-sp{display:in
   margin:0 calc(-1 * max(5vw,18px));padding:0 max(5vw,18px) 10px;scroll-padding:0 max(5vw,18px);scrollbar-width:thin}
  .works .work{scroll-snap-align:start}}
 html[lang=ja] :is(.work h3,.work h4,.work p){word-break:keep-all;overflow-wrap:anywhere}
+/* 「色と形」の使い方（/howto.html） */
+.hvids{display:grid;gap:26px;max-width:880px}
+.ytbox{margin:0}
+.yt{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#1d1915;box-shadow:0 26px 44px -36px rgba(40,25,10,.6)}
+.yt iframe{display:block;width:100%;height:100%;border:0}
+.ytbox figcaption{display:grid;gap:6px;margin-top:14px}
+.ytbox .tag{justify-self:start;background:var(--c1);color:#fff;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px}
+.ytbox b{font-family:var(--mincho);font-size:clamp(17px,1.9vw,20px);line-height:1.55}
+.ytbox figcaption>span:last-child{color:var(--muted);font-size:15px;line-height:1.85}
+.hvids+.btn-row{margin-top:24px}
+.hneed{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hneed li{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.hneed .ic{width:40px;height:40px;margin-bottom:6px}
+.hneed b{font-size:17px}.hneed span{color:var(--muted);font-size:14.5px;line-height:1.8}
+.hfig{margin:0 0 28px}.hfig img{width:100%;height:auto;border-radius:20px;display:block}
+.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.hstep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:20px;padding:22px 24px}
+.hnum{position:relative;width:58px;height:58px}
+.hnum .ic{width:58px;height:58px}
+.hnum span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 24px/1 var(--mincho);padding-top:4px}
+.hstep h3{font-size:clamp(19px,2vw,22px);margin:4px 0 6px}
+.hstep p{margin:0;color:var(--muted);line-height:1.9}
+.hex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.hex .work{margin:0}
+.hpoint{margin:20px 0 0;background:var(--sand);border-radius:16px;padding:16px 20px;line-height:1.9}
+.hpoint b{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;font-size:12.5px;padding:2px 12px;margin-right:10px}
+.hlv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.hlv li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;min-height:calc(150px + var(--i) * 28px)}
+.hlv .lvn{width:34px;height:34px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:auto}
+.hlv li:nth-child(2) .lvn{background:var(--c3)}.hlv li:nth-child(3) .lvn{background:var(--c2)}.hlv li:nth-child(4) .lvn{background:var(--c4)}.hlv li:nth-child(5) .lvn{background:var(--ink)}
+.hlv b{font-size:16px;line-height:1.5}.hlv span:last-child{font-size:13.5px;color:var(--muted);line-height:1.7}
+.hlv+.note{margin-top:16px}
+.band.dark{background:var(--dark,#2a221c);color:#fff}
+.band.dark .sec-head p{color:rgba(255,255,255,.78)}
+.band.dark .sec-head .en{color:#F7B98E}
+.hq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hq li{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px 20px 46px;overflow:hidden}
+.hq .q{display:block;font:700 44px/1 var(--mincho);color:var(--k);margin-bottom:8px}
+.hq p{margin:0;font-weight:700;line-height:1.7}
+.hq .lock{position:absolute;left:20px;bottom:14px;font-size:12.5px;color:rgba(255,255,255,.62)}
+.hq .lock::before{content:"";display:inline-block;width:9px;height:8px;border:2px solid currentColor;border-radius:2px;margin-right:6px;vertical-align:-1px;box-shadow:0 -5px 0 -2px transparent}
+.hcta{margin-top:30px;background:var(--c1);border-radius:24px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 30px;align-items:center}
+.hcta h3{font-size:clamp(20px,2.2vw,24px);margin:0 0 6px}
+.hcta p{margin:0;line-height:1.85;color:rgba(255,255,255,.92)}
+.btn.ghost{border-color:#fff;color:#fff;background:transparent}.btn.ghost:hover{background:#fff;color:var(--ink)}
+@media (max-width:900px){.hneed{grid-template-columns:repeat(2,minmax(0,1fr))}.hlv{grid-template-columns:1fr;align-items:stretch}.hlv li{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px}.hlv .lvn{margin:0}.hlv span:last-child{flex-basis:100%}.hq{grid-template-columns:repeat(2,minmax(0,1fr))}.hcta{grid-template-columns:1fr}}
+@media (max-width:560px){.hneed,.hq,.hex{grid-template-columns:1fr}.hstep{grid-template-columns:1fr;gap:10px;padding:18px}.hnum,.hnum .ic{width:48px;height:48px}}
+/* メニュー項目が6つになったので、PC幅で法人名が折り返さないように */
+.brand b{white-space:nowrap}
+@media (min-width:1321px) and (max-width:1500px){.head .wrap{gap:6px}.gnav a{padding:10px 8px;gap:6px;font-size:13.5px}}
