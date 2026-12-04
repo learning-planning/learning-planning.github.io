@@ -5,6 +5,8 @@ category: classroom
 book: book4
 description: A junior-high student drew the name of a 16th-century Japanese era. Black scratches on a red character, red dots joined by lines on a yellow one. Reading student work like a puzzle.
 keywords: Color and Shape, student work, Azuchi-Momoyama period, history lesson, formative assessment
+image: /assets/img/blog/azuchi-momoyama-riddle.png
+image_alt: Illustration: a Japanese castle silhouette and a magnifying glass examining a colorful drawing
 ---
 Here is a drawing a Japanese student made in a history lesson. The task: show your image of the **Azuchi-Momoyama period** (roughly 1568–1600, the age of warlords Oda Nobunaga and Toyotomi Hideyoshi) by drawing its name, 安土桃山.
 

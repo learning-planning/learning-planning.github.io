@@ -4,6 +4,8 @@ date: 2025-06-07
 category: basics
 description: Express your thoughts in color and shape, then share them. An introduction to our image project, open to people of every age.
 keywords: image project, creativity, color and shape, self-expression
+image: /assets/img/blog/idea-image-project.png
+image_alt: Illustration: sticky notes with shapes coming together into a light bulb made of colors and shapes
 ---
 Today we want to introduce a project we call *turning ideas into shapes*.
 

@@ -5,6 +5,8 @@ category: origin
 book: book4
 description: The very first Color & Shape lesson was a Japanese history class on the Meiji Restoration. One student who disliked history drew “Meiji” as a chocolate bar, and it changed how the lesson was taught.
 keywords: Color and Shape, Meiji Restoration, history lesson, junior high, student ideas, Japan
+image: /assets/img/blog/meiji-chocolate.png
+image_alt: Illustration: a chocolate bar next to a drawing of blocky, ridged lettering, with a “!?” bubble
 ---
 The first time Color & Shape was used in a classroom was in a Japanese junior-high history unit on the **Meiji Restoration**, the period from 1868 when Japan rebuilt its institutions and culture almost from the ground up.
 

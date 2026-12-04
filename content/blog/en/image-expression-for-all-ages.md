@@ -4,6 +4,8 @@ date: 2025-06-07
 category: basics
 description: Expressing feelings through color and shape makes the hard-to-say easier to share, across ages and backgrounds.
 keywords: visual expression, all ages, communication, color and shape
+image: /assets/img/blog/image-expression-for-all-ages.png
+image_alt: Illustration: three people of different ages, each standing below their own color-and-shape drawing
 ---
 Our project offers learning activities for people of every age, built around one idea: use color and shape to express what you think and feel.
 
