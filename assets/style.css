@@ -538,3 +538,33 @@ html[lang=en] .hp-rest a{font-size:15px}
 html.js:not(.pc-view) .viewbar .vt-pc,html.js.pc-view .viewbar .vt-sp{display:inline-flex}
 /* マウスで操作するパソコンでは「PC版を表示」は不要（スマホ・タブレットだけに表示） */
 @media (hover:hover) and (pointer:fine){html.js:not(.pc-view) .gnav .vt-pc,html.js:not(.pc-view) .viewbar .vt-pc{display:none}}
+
+/* ---------- student works（書籍に掲載した児童生徒の作品） ---------- */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2.2vw,26px)}
+.wgrid.n1{grid-template-columns:minmax(0,1fr)}
+.wgrid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.band:not(.white) .work{background:var(--paper)}
+.wimg{position:relative;display:block;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line)}
+.wimg img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;transition:transform .25s}
+.wimg:hover img{transform:scale(1.03)}
+.work figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.wmeta{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0}
+.wmeta li{font-size:12.5px;font-weight:700;line-height:1.5;padding:3px 11px;border-radius:999px;background:var(--sand);color:var(--ink)}
+.wmeta li:first-child{background:var(--k);color:#fff}
+.work :is(h3,h4){font-size:17.5px;line-height:1.55;margin:0}
+.work p{margin:0;font-size:14.5px;line-height:1.85;color:var(--muted)}
+.work p.src{margin-top:auto;padding-top:6px;font-size:12.5px}
+.works .btn-row{margin-top:clamp(24px,3vw,36px)}
+.wrow{grid-column:1/-1;margin-top:clamp(8px,2vw,20px)}
+.wrow-h{font-family:var(--mincho);font-weight:700;font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.wrow-h::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--k,var(--c1))}
+.point .wrow{margin-top:26px}
+.wrow .wimg{aspect-ratio:auto;padding:14px}
+.wrow .wimg img{position:static;display:block;width:auto;max-width:100%;height:auto;max-height:300px;margin:0 auto}
+@media (max-width:640px){.wgrid.n2{grid-template-columns:1fr}
+ /* スマホのトップでは、作品を横にスクロールして見る */
+ .works .wgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  margin:0 calc(-1 * max(5vw,18px));padding:0 max(5vw,18px) 10px;scroll-padding:0 max(5vw,18px);scrollbar-width:thin}
+ .works .work{scroll-snap-align:start}}
+html[lang=ja] :is(.work h3,.work h4,.work p){word-break:keep-all;overflow-wrap:anywhere}

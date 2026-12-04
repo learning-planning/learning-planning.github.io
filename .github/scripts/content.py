@@ -167,6 +167,146 @@ def book_by(key):
 LAZY = {True: "", False: ' loading="lazy"'}
 
 
+# ------------------------------------------------------------------ 児童生徒の作品（書籍に掲載したもの）
+# 画像は assets/img/works/ に置く。w・h は画像の実寸（px）。名前など個人がわかる部分は画像から消しておくこと。
+# spots: 表示する場所（複数可）
+#   home   … トップページ「子どもたちの『色と形』」
+#   intro  … トップページ「『色と形』とは」（英語版は How it works の下）
+#   kotoba / jidai / image … 「どうして、いまイメージなのか？」の3つの視点
+# ja / en: title（見出し）、desc（説明）、subject（教科）、grade（学校種・学年）、alt（画像の説明・読み上げ用）
+#          desc_kotoba など「desc_場所」があれば、その場所ではそちらの説明を使う
+# book: 出典（BOOKS の key）。日英で違うときは dict(ja=..., en=...)
+# color: 学年の札の色（社会＝紅、理科＝緑、英語＝紫）
+_SOC, _SCI, _ENG = "#8B0000", "#37790A", "#660AAA"
+_J2 = dict(ja="中学2年", en="Junior high, Year 2")
+WORKS = [
+    dict(key="azuchi", img="azuchi-momoyama.jpg", w=1000, h=672, color=_SOC, book=dict(ja="book2", en="book4"),
+         spots=["home", "jidai"],
+         ja=dict(grade=_J2["ja"], subject="社会（歴史）", title="「安土ももヤマ」に込めた、5文字の意味",
+                 desc="1文字ずつ色と字体を選んでいます。「土」の赤い丸と線は「みんながたのしそうに顔見知りなのを表したかった」。「もも」は日本の文化だからひらがな、「ヤマ」は海外から来たものを表すカタカナです。",
+                 desc_jidai="授業者は「生徒は授業で学んだ知識を作品に表すはず」と考えていました。ところが「土」の線は「みんながたのしそうに顔見知りなのを表したかった」。時代のとらえ方に、正解はひとつではありません。",
+                 alt="「安土ももヤマ」と書かれた作品。「安」は赤く縁取られ黒い線が重なり、「土」は黄色に赤い丸と線、「もも」はピンクと黄色、「ヤ」は茶と黄の縞、「マ」は青い波模様。"),
+         en=dict(grade=_J2["en"], subject="Social studies (history)", title="“Azuchi-Momoyama,” one character at a time",
+                 desc="She gave each character its own color and script. The red circles and lines on 土 show “everyone having fun and on familiar terms.” Momo is in hiragana because it is Japanese culture; yama is in katakana for things that came from abroad.",
+                 desc_jidai="Her teacher assumed students would draw the facts taught in class. Instead, the lines on 土 show “everyone having fun and on familiar terms.” There is no single right way to picture a historical era.",
+                 alt="The phrase Azuchi-Momoyama in mixed Japanese scripts: a red, scratched first character, a yellow one dotted with red circles and lines, pink and yellow momo, a striped ya and a blue wave-patterned ma.")),
+    dict(key="inochi", img="inochi.jpg", w=1000, h=750, color=_SCI, book=dict(ja="book2", en="book4"),
+         spots=["home", "kotoba"],
+         ja=dict(grade="小学5年", subject="理科", title="命をつつむ、4色の炎",
+                 desc="生き物や人の誕生を学んだ単元の終わりに描いた作品です。炎の色は年齢を表し、外側のおれんじが0〜20歳、内側へ進むほど年をとり、まんなかが90〜100歳。「いのちはすごくはかないからです」と書いています。",
+                 desc_kotoba="この子は説明をすべてひらがなで書きました。ことばはまだつたなくても、絵には「年齢ごとに色が変わる命の炎」という、人の一生についての深い見方が表れています。",
+                 alt="「命」という字を中心に、水色・赤・黄・オレンジの層が炎のように取り囲む作品。"),
+         en=dict(grade="Elementary, Grade 5", subject="Science", title="A four-color flame around life",
+                 desc="Drawn at the end of a unit on how living things are born and grow. Each layer is an age: orange on the outside is 0 to 20, the ages rise toward the center, 90 to 100. “When this flame burns out, the person dies.”",
+                 desc_kotoba="He wrote his whole explanation in simple hiragana, the way a much younger child would. His words were plain, but the picture holds a striking view of a human life.",
+                 alt="The character for life at the center, surrounded like a flame by layers of light blue, red, yellow and orange.")),
+    dict(key="speech-c", img="speech-c.jpg", w=632, h=262, color=_ENG, book="book4", spots=["home"],
+         ja=dict(grade="中学校", subject="英語", title="「speech」は、みんなが幸せになるもの",
+                 desc="「スピーチをすると、話す人も聞く人も幸せになれる。だから全部の色を入れたかった」。黒を選んだ友だちの作品と並べると、「なぜその色？」という本物の英語のやりとりが生まれました。",
+                 alt="「speech」の文字を赤・青・オレンジ・ピンク・緑・黄で塗り分け、上に虹がかかった作品。"),
+         en=dict(grade="Junior high", subject="English", title="“Speech” as joy for everyone",
+                 desc="“When you give a speech, both the speaker and the listeners can become happy, so I wanted every colour in there.” Set beside a classmate’s black speech, it sparked the class’s first real English exchange: Why did you choose that colour?",
+                 alt="The word speech in red, blue, orange, pink, green and yellow letters under a rainbow.")),
+    dict(key="speech-d", img="speech-d.jpg", w=611, h=192, color=_ENG, book="book4", spots=["home", "image"],
+         ja=dict(grade="中学校", subject="英語", title="色に、気持ちの英語をつける",
+                 desc="「赤は情熱、オレンジはふつう、緑はやさしい、青は悲しい、紫は難しい、黄色は太陽」。自分で決めた色の意味を英語で書き、その色で「speech」を塗りました。",
+                 desc_image="色を選んだあと、その色に英語で名前をつけました。「赤は情熱、青は悲しい、紫は難しい」。絵を説明したいという気持ちが、新しいことばを探す理由になりました。",
+                 alt="「speech」の各文字を赤・黄・青・ピンク・黄・緑の線で縁取った作品。"),
+         en=dict(grade="Junior high", subject="English", title="Giving every colour a feeling",
+                 desc="“Red is passion, orange is normal, green is kind, blue is sad, purple is difficult, yellow is sunshine.” He wrote his own colour meanings in English, then coloured the letters of speech with them.",
+                 desc_image="After choosing his colours, he named each one in English: red is passion, blue is sad, purple is difficult. Wanting to explain his picture gave him a real reason to reach for new words.",
+                 alt="The letters of speech outlined in red, yellow, blue, pink, yellow and green.")),
+    dict(key="kamakura-i-before", img="kamakura-i-before.jpg", w=1000, h=701, color=_SOC, book=dict(ja="book2", en="book4"), spots=["home"],
+         ja=dict(grade=_J2["ja"], subject="社会（歴史）", title="「鎌倉」――単元のはじめ（Iさん）",
+                 desc="武士の時代だから、かたいイメージの漢字に。紫は「はなやかではなく戦いばっかりやってた」と思う地味な色。弓と剣は中国と日本の対決、赤は「日本で戦い、いっぱい死んでそうだから」。",
+                 alt="紫の「鎌倉」の文字を赤いギザギザの線がはさみ、下に弓と矢、刀、赤い点が描かれた作品。"),
+         en=dict(grade=_J2["en"], subject="Social studies (history)", title="“Kamakura” at the start of the unit (I)",
+                 desc="Kanji for a “hard” age of samurai; sober purple because it was “not gorgeous, just battles.” The bow and sword show China and Japan in confrontation, and the red is because “many people died there.”",
+                 alt="The word Kamakura in purple between jagged red lines, with a bow and arrow, a sword and red spots below.")),
+    dict(key="kamakura-i-after", img="kamakura-i-after.jpg", w=1000, h=710, color=_SOC, book=dict(ja="book2", en="book4"), spots=["home"],
+         ja=dict(grade=_J2["ja"], subject="社会（歴史）", title="「鎌倉」――単元のおわり（Iさん）",
+                 desc="上下に分けたのは源家の力。3代目で暗殺されて弱くなるので、剣がささった「倉」は小さく。後ろの「鎌鎌」は、はじめは隠れていたのにだんだん強くなった北条氏です。右上は元との戦い。",
+                 alt="青と黄の「鎌」、剣が刺さった小さな「倉」、黄色い神さまのような人形、右上に元との戦いが描かれた作品。"),
+         en=dict(grade=_J2["en"], subject="Social studies (history)", title="“Kamakura” at the end of the unit (I)",
+                 desc="Split top and bottom for the Minamoto family’s power, weakened when the third shogun was assassinated, so the small 倉 is pierced by a sword. The repeated 鎌 behind it is the Hōjō clan, hidden at first, then strong. Top right: the Mongol invasions.",
+                 alt="A blue and yellow kama character, a small kura pierced by swords, a yellow god-like figure, and a battle scene at the top right.")),
+    dict(key="kamakura-k-before", img="kamakura-k-before.jpg", w=1000, h=717, color=_SOC, book=dict(ja="book2", en="book4"), spots=["home"],
+         ja=dict(grade=_J2["ja"], subject="社会（歴史）", title="「鎌倉」――単元のはじめ（Kさん）",
+                 desc="武士や幕府が中心の強いイメージだから「鎌」を大きく「ドカーン」と。「倉」が小さいのは、武士に働かされる農民。まわりの模様で、明るい感じと「ドヨーン」とした感じの両方を出しました。",
+                 alt="黄土色の大きな「鎌」と小さな「倉」。まわりに赤い線、「倉」の上に青い雨のような線が描かれた作品。"),
+         en=dict(grade=_J2["en"], subject="Social studies (history)", title="“Kamakura” at the start of the unit (K)",
+                 desc="A big, sturdy 鎌 for a strong age centered on the samurai and the shogunate. The small 倉 is the farmers made to work for them. The patterns around them show a bright feeling and a gloomy one at once.",
+                 alt="A large ochre kama and a small kura, with red strokes around them and blue rain-like lines over kura.")),
+    dict(key="kamakura-k-after", img="kamakura-k-after.jpg", w=1000, h=711, color=_SOC, book=dict(ja="book2", en="book4"), spots=["home"],
+         ja=dict(grade=_J2["ja"], subject="社会（歴史）", title="「鎌倉」――単元のおわり（Kさん）",
+                 desc="新しい政治や約束ができた時代なので、漢字と角字でガッチリと。かねへんは新しいことがたくさんできた黄色、「兼」は悪い事件や殺しもあったので黒に。「倉」は、税をおさめていた農民です。",
+                 alt="黄色のかねへん、赤い線の中に黒い「兼」、こげ茶の「倉」で描かれた「鎌倉」。"),
+         en=dict(grade=_J2["en"], subject="Social studies (history)", title="“Kamakura” at the end of the unit (K)",
+                 desc="Kanji mixed with blocky square-style letters, for an age of new politics and agreements. The gold radical is yellow for the many new things; the rest of 鎌 turns black for the violent events. The small 倉 is still the farmers, who paid taxes.",
+                 alt="Kamakura drawn with a yellow metal radical, a black character inside red hatching, and a dark brown kura.")),
+    dict(key="speech-a", img="speech-a.jpg", w=611, h=177, color=_ENG, book="book4", spots=["intro"],
+         ja=dict(grade="中学校", subject="英語", title="【色】黒は「緊張」の色",
+                 desc="「スピーチする友だちは、すごく明るく輝いて見える。でも黒も残した。黒は緊張の色だから」。外は輝いて、内側は緊張。色が、ことばにしにくい気持ちを先に表しています。",
+                 alt="「speech」の文字の上半分が黄色とオレンジ、下半分が黒く塗られた作品。"),
+         en=dict(grade="Junior high", subject="English", title="Color: black is the colour of nerves",
+                 desc="“When classmates give their speeches they look so bright. But I left some black, because black is the colour of being nervous.” Shining outside, nervous underneath: the color says it before the words do.",
+                 alt="The word speech colored yellow and orange on top and black underneath.")),
+    dict(key="speech-b", img="speech-b.jpg", w=760, h=308, color=_ENG, book="book4", spots=["intro"],
+         ja=dict(grade="中学校", subject="英語", title="【形】文字の中に、話す人と聞く人",
+                 desc="文字の中に話し手と聞き手を描き、いろいろな気持ちがまざっているので多くの色で塗りました。スピーチを「聞き手と一緒につくるもの」ととらえていることが、形から伝わります。",
+                 alt="「speech」の文字を青・ピンク・水色・赤・黄色で塗り、右上に太陽が描かれた作品。"),
+         en=dict(grade="Junior high", subject="English", title="Shape: a speaker and a listener inside the word",
+                 desc="She drew a speaker and a listener inside the letters and used many colors because a speech mixes so many feelings. The shapes show how she sees a speech: as something made together with the audience.",
+                 alt="The word speech in blue, pink, light blue, red and yellow letters, with a sun at the top right.")),
+]
+
+
+def works_for(spot):
+    return [w for w in WORKS if spot in w["spots"]]
+
+
+def _work(wk, lang, H, h="h3", cls="work", spot=None):
+    t = wk[lang]
+    j = H.jp if lang == "ja" else H.esc
+    bk = wk["book"] if isinstance(wk["book"], str) else wk["book"][lang]
+    b = book_by(bk)
+    desc = t.get(f"desc_{spot}", t["desc"]) if spot else t["desc"]
+    src = (f'出典：『{H.esc(b["short_ja"])}』' if lang == "ja"
+           else f'From <i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i>')
+    img = f'/assets/img/works/{wk["img"]}'
+    zoom = "拡大して見る" if lang == "ja" else "View larger"
+    return (f'<figure class="{cls}" style="--k:{wk.get("color", "var(--c1)")}">'
+            f'<a class="wimg" href="{img}" target="_blank" rel="noopener" aria-label="{zoom}：{H.esc(t["title"])}">'
+            f'<img src="{img}" alt="{H.esc(t["alt"])}" width="{wk["w"]}" height="{wk["h"]}" loading="lazy" decoding="async"></a>'
+            f'<figcaption><ul class="wmeta"><li>{H.esc(t["grade"])}</li><li>{H.esc(t["subject"])}</li></ul>'
+            f'<{h}>{j(t["title"])}</{h}><p>{j(desc)}</p><p class="src">{src}</p></figcaption></figure>')
+
+
+def _works_home(lang, H):
+    items = works_for("home")
+    if not items:
+        return ""
+    if lang == "ja":
+        head = ('<div class="sec-head"><span class="en">Student Works</span><h2 id="works-h">子どもたちの「色と形」</h2>'
+                f'<p>{H.jp("書籍に掲載した、小・中学生の作品の一部です。同じ問いでも、選ぶ色と形は一人ひとり違います。その違いから、対話が始まります。")}</p></div>')
+        more = '<div class="btn-row"><a class="btn" href="/publications.html">作品が載っている本</a></div>'
+    else:
+        head = ('<div class="sec-head"><span class="en">Student work</span><h2 id="works-h">What students draw</h2>'
+                '<p>A few of the elementary and junior-high works published in our books. Given the same question, every student picks different colors and shapes, and that is where the conversation starts.</p></div>')
+        more = '<div class="btn-row"><a class="btn" href="/en/publications.html">The books</a></div>'
+    return (f'<section class="band white works" aria-labelledby="works-h"><div class="wrap">{head}'
+            f'<div class="wgrid">{"".join(_work(w, lang, H) for w in items)}</div>{more}</div></section>')
+
+
+def _works_row(spot, lang, H, label_ja, label_en):
+    items = works_for(spot)
+    if not items:
+        return ""
+    label = H.jp(label_ja) if lang == "ja" else H.esc(label_en)
+    return (f'<div class="wrow"><p class="wrow-h">{label}</p>'
+            f'<div class="wgrid n{len(items)}">{"".join(_work(w, lang, H, "h4", spot=spot) for w in items)}</div></div>')
+
+
 def cover(b, lang, H, w=480, h=706, eager=False):
     alt = f'『{b["plain_ja"]}』の表紙' if lang == "ja" else f'Cover of {b["title_en"]}'
     return (f'<figure class="cover" style="--cb:{b["cb"]}"><span class="fb">{H.esc(b["short_ja"])}</span>'
@@ -505,6 +645,8 @@ def PAGES_JA(H):
 
 {_pickup("ja", H)}
 
+{_works_home("ja", H)}
+
 <section class="band white" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
 <div class="sec-head"><span class="en">From note</span><h2 id="note-h">noteの新着記事</h2><p>{j("理事・宮本浩紀のnoteから、新しい記事を自動でお届けします。")}</p></div>
 {_note_list(H)}
@@ -519,6 +661,7 @@ def PAGES_JA(H):
 <p class="note">開発：打越正貴・宮本浩紀（日本学術振興会 科学研究費による研究成果）</p>
 <div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a></div></div>
 <div class="intro-legend"><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
+{_works_row("intro", "ja", H, "英語の授業で「speech」を描いた、中学生の作品から", "")}
 </div></section>'''
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_JA, "url": SITE_URL + "/", "inLanguage": "ja"}
     ld_org = H.ld_org
@@ -533,9 +676,11 @@ def PAGES_JA(H):
             "学校では「主体的・対話的で深い学び」が、社会では多様性の理解が求められています。共通するのは、自分の考えを持ち、対話のなかで深めていく力。ことば一本ではすくえない場面が、いま広がっています。"),
            ("t", "var(--c3)", "Image", "イメージの力", ART_IMAGE, "人はことばより先に、イメージで考えています。",
             "心理学・認知科学は、思考の入り口にいつもイメージがあることを示してきました。それを「色と形」で取り出すと、ぼんやりしていた考えに輪郭が生まれます。私たちの研究でも、子どもから高齢の方まで、深い考えを語り始める姿が繰り返し確認されてきました。")]
+    spots = ["kotoba", "jidai", "image"]
     pts_html = "".join(f'<article class="point" style="--k:{v}"><div class="art">{art}</div><div><span class="en">{en}</span>'
-                       f'<h2><span class="mk {k}"></span>{j(t)}</h2><p class="lead2">{j(lead)}</p><p>{d}</p></div></article>'
-                       for k, v, en, t, art, lead, d in pts)
+                       f'<h2><span class="mk {k}"></span>{j(t)}</h2><p class="lead2">{j(lead)}</p><p>{d}</p>'
+                       f'{_works_row(spots[i], "ja", H, "子どもの作品から", "")}</div></article>'
+                       for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("ホーム", "/"), ("どうして、いまイメージなのか？", "/why-image.html")]
     body = H.phero("ja", "Why Image, Now", "どうして、いま<br>イメージなのか？",
                    j("ことばの前に、いつもイメージがある。") + "<br>" + j("私たちが「色と形」を手がかりに学びと対話をひらく、その理由を、3つの視点でお伝えします。"),
@@ -741,9 +886,12 @@ def PAGES_EN(H):
 
 {_pickup("en", H)}
 
+{_works_home("en", H)}
+
 <section class="band white" id="how"><div class="wrap">
 <div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
 <ol class="steps">{steps_html}</ol>
+{_works_row("intro", "en", H, "", "What it looks like: junior-high students draw the English word speech")}
 </div></section>
 
 <section class="band"><div class="wrap split">
@@ -771,9 +919,11 @@ def PAGES_EN(H):
             "Japanese schools now ask for proactive, interactive and deep learning; society asks us to understand diversity. Both need people who hold their own ideas and deepen them through dialogue. More and more, words alone are not enough."),
            ("t", "var(--c3)", "Image", "The power of images", ART_IMAGE, "We think in images before we think in words.",
             "Psychology and cognitive science show that images sit at the doorway of thought. When we draw them out in color and shape, a vague idea gains an outline. In our research, learners from young children to older adults begin to talk about their ideas in depth.")]
+    spots = ["kotoba", "jidai", "image"]
     pts_html = "".join(f'<article class="point" style="--k:{v}"><div class="art">{art}</div><div><span class="en">{en}</span>'
-                       f'<h2><span class="mk {k}"></span>{t}</h2><p class="lead2">{lead}</p><p>{d}</p></div></article>'
-                       for k, v, en, t, art, lead, d in pts)
+                       f'<h2><span class="mk {k}"></span>{t}</h2><p class="lead2">{lead}</p><p>{d}</p>'
+                       f'{_works_row(spots[i], "en", H, "", "From a student")}</div></article>'
+                       for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("Home", "/en/"), ("Why images", "/en/why-image.html")]
     body = H.phero("en", "Why images, now", "Why start with images?", "Images always come before words. Here are three reasons we open learning and dialogue with color and shape.", "c", "var(--c1)", "#EB5F0A", cr)
     body += f'''<section class="band"><div class="wrap">{pts_html}</div></section>

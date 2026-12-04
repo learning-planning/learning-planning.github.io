@@ -40,6 +40,7 @@ image: /assets/img/xxx.jpg   （写真がある場合。省略可）
 - お問い合わせフォーム: `content.py` の `FORM_URL` にGoogleフォームのURLを入れると、お問い合わせページに埋め込まれます。
 - 役員: `content.py` の `OFFICERS`。
 - 書籍: `content.py` の `BOOKS`。表紙画像は `assets/img/`。
+- 子どもの作品（トップの「子どもたちの『色と形』」「『色と形』とは」、どうして、いまイメージなのか？）: `content.py` の `WORKS`。画像は `assets/img/works/`。`spots` で載せる場所を選び、`desc_kotoba` などでその場所だけの説明に差し替えられます。
 
 ## 検索エンジン対策
 
