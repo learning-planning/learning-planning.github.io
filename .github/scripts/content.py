@@ -242,11 +242,11 @@ WORKS = [
          spots=["home", "kotoba"],
          ja=dict(grade="小学5年", subject="理科", title="命をつつむ、4色の炎",
                  desc="生き物や人の誕生を学んだ単元の終わりに描いた作品です。炎の色は年齢を表し、外側のおれんじが0〜20歳、内側へ進むほど年をとり、まんなかが90〜100歳。「いのちはすごくはかないからです」と書いています。",
-                 desc_kotoba="この子は説明をすべてひらがなで書きました。ことばはまだつたなくても、絵には「年齢ごとに色が変わる命の炎」という、人の一生についての深い見方が表れています。",
+                 desc_kotoba="説明には「いのちはすごくはかないからです」と書かれています。そのことばの奥にある「年齢ごとに色が変わる命の炎」という人の一生への深い見方を、色と形が見えるかたちにしています。ことばだけでは伝えきれない思いが、絵の中にあります。",
                  alt="「命」という字を中心に、水色・赤・黄・オレンジの層が炎のように取り囲む作品。"),
          en=dict(grade="Elementary, Grade 5", subject="Science", title="A four-color flame around life",
                  desc="Drawn at the end of a unit on how living things are born and grow. Each layer is an age: orange on the outside is 0 to 20, the ages rise toward the center, 90 to 100. “When this flame burns out, the person dies.”",
-                 desc_kotoba="He wrote his whole explanation in simple hiragana, the way a much younger child would. His words were plain, but the picture holds a striking view of a human life.",
+                 desc_kotoba="Behind his written explanation lies a striking view of a human life: a flame whose color changes with age. The colors and shapes make that view visible. Some thoughts are more than words alone can carry.",
                  alt="The character for life at the center, surrounded like a flame by layers of light blue, red, yellow and orange.")),
     dict(key="speech-c", img="speech-c.jpg", w=632, h=262, color=_ENG, book="book4", spots=["home"],
          ja=dict(grade="中学校", subject="英語", title="「speech」は、みんなが幸せになるもの",
@@ -576,7 +576,7 @@ def _pickup(lang, H):
         cards = [
             ("c", "#EB5F0A", "紹介", "2025年4月30日", "茨城大学 公式サイトの研究インタビュー",
              f'<p class="ttl">{j("カラフルな「安土桃山」の絵文字を描いて学びを深める！？―子どものイメージと言葉をつなぎ自然な対話を生み出す「色と形」実践の研究")}</p>'
-             f'<p>{j("茨城大学教育学部の打越正貴・宮本浩紀による「色と形」の研究が、大学の公式ニュースでインタビュー記事として紹介されました。生まれたきっかけや、社会、算数、理科、国語、音楽、道徳などでの実践、書くことや発表が苦手な子どもにも自然な対話が生まれる様子が語られています。")}</p>'
+             f'<p>{j("茨城大学教育学部の打越正貴・宮本浩紀による「色と形」の研究が、大学の公式ニュースでインタビュー記事として紹介されました。生まれたきっかけや、社会、算数、理科、国語、音楽、道徳などでの実践、書くことや発表へのハードルが下がり、子どもたちのあいだに自然な対話が生まれる様子が語られています。")}</p>'
              '<p class="src">茨城大学 ニュース（研究）</p>',
              f'<a class="pill" href="{U["ibaraki"]}"{x}>記事を読む ↗</a>'),
             ("h", "#660AAA", "受賞", "2023年3月", "ネクパブPODアワード2023 優秀賞",
@@ -605,14 +605,14 @@ def _pickup(lang, H):
                       for n, d, u, _, t in KYOIKU_SERIES)
         cards = [
             ("c", "#EB5F0A", "Interview", "April 30, 2025", "Featured by Ibaraki University",
-             '<p>Ibaraki University’s official news site interviewed Masaki Uchikoshi and Hiroki Miyamoto of the Faculty of Education about their research on Color &amp; Shape: how the method began, lessons in social studies, math, science, Japanese, music and moral education, and how it opens up natural dialogue, even for students who find writing or speaking difficult.</p>'
+             '<p>Ibaraki University’s official news site interviewed Masaki Uchikoshi and Hiroki Miyamoto of the Faculty of Education about their research on Color &amp; Shape: how the method began, lessons in social studies, math, science, Japanese, music and moral education, and how it lowers the hurdle of writing and speaking so that natural dialogue opens up among students.</p>'
              '<p class="src">Ibaraki University News (Research)</p>',
              f'<a class="pill" href="{U["ibaraki"]}"{x}>Read the interview (Japanese) ↗</a>'),
             ("h", "#660AAA", "Award", "March 2023", "NextPublishing POD Award 2023, Excellence Prize",
              '<p>Our Japanese handbook <i>Deeper Thinking, Real Dialogue</i> (eds. Masaki Uchikoshi &amp; Hiroki Miyamoto) won an Excellence Prize at Japan’s award for self-published print-on-demand books. Organizer: PUBFUN, Inc.</p>',
              f'<a class="pill" href="{U["award"]}"{x}>Official announcement (Japanese) ↗</a><a class="btn" href="/en/publications.html#book-1">About the book</a>'),
-            ("t", "#37790A", "Feature", "January 30, 2026", "Tokyo Shoseki: inside a special-needs classroom",
-             '<p>Tokyo Shoseki, a leading Japanese textbook publisher, followed a special-needs class using Color &amp; Shape to understand characters’ feelings. Uchikoshi and Miyamoto explain the key points of the lesson.</p>',
+            ("t", "#37790A", "Feature", "January 30, 2026", "Tokyo Shoseki: inside a special support class",
+             '<p>Tokyo Shoseki, a leading Japanese textbook publisher, followed a special support class using Color &amp; Shape to understand characters’ feelings. Uchikoshi and Miyamoto explain the key points of the lesson.</p>',
              f'<a class="pill" href="{U["tosho"]}"{x}>Read the feature (Japanese) ↗</a>'),
             ("c", "#EB5F0A", "Series", "2024–2025", "Five-part series for elementary teachers",
              '<p>Written by Uchikoshi and Miyamoto for <i>Minna no Kyōiku Gijutsu</i>, Shogakukan’s web magazine for elementary school teachers. All articles are in Japanese.</p>'
@@ -790,7 +790,7 @@ def PAGES_JA(H):
 <div class="intro-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
 <div><div class="sec-head"><span class="en">Color &amp; Shape</span><h2>「色と形」とは</h2></div>
 <p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
-<p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばの扱いが得意でない人も、自分の内面を表し、他者と分かち合うことができます。")}</p>
+<p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばにするのが難しいときでも、自分の内面を表し、他者と分かち合うことができます。")}</p>
 <p class="note">開発：打越正貴・宮本浩紀（日本学術振興会 科学研究費による研究成果）</p>
 <div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a></div></div>
 <div class="intro-legend"><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
@@ -831,7 +831,7 @@ def PAGES_JA(H):
 
     # ---------------- about
     sq = H.shape("s", "#8B0000")
-    vals = [("c", "#EB5F0A", "言語化の壁を越える", "ことばが苦手な人も、イメージを色と形で表現できます。"),
+    vals = [("c", "#EB5F0A", "言語化の壁を越える", "ことばにしにくい思いも、イメージとして色と形で表現できます。"),
             ("t", "#37790A", "自己理解を深める", "自分の内面を見つめ直し、自分らしさへの気づきが生まれます。"),
             ("h", "#660AAA", "他者との対話を生む", "互いのイメージを見せ合い、深いコミュニケーションが生まれます。")]
     vals_html = "".join(f'<div>{H.shape(k, c)}<h3>{j(t)}</h3><p>{j(d)}</p></div>' for k, c, t, d in vals)
@@ -844,7 +844,7 @@ def PAGES_JA(H):
 <h2>{sq}ストーリー</h2>
 <p class="quote">{j("一生懸命考えているのに、それをことばにできない。")}<br>{j("胸のなかにたしかな想いがあるのに、うまく伝えられない――。")}</p>
 <p>けれど、ことばにならないからといって、そこに考えや感情がないわけではない。むしろ、ことばになる前の“ぼんやりとしたイメージ”の中にこそ、その人らしさは宿っている。</p>
-<p>「色と形」は、そのイメージを色と形で描き、表現することで、頭の中の思考を見えるかたちにする学びの手法です。ことばの扱いが得意でない人も、自分の内面を表し、他者と分かち合うことができます。</p>
+<p>「色と形」は、そのイメージを色と形で描き、表現することで、頭の中の思考を見えるかたちにする学びの手法です。ことばにするのが難しいときでも、自分の内面を表し、他者と分かち合うことができます。</p>
 <p>けれど、研究の成果は、ともすれば論文や学会のなかにとどまりがちです。</p>
 <p class="quote">{j("「アカデミアの知」を、教育へ、福祉へ、企業へ。")}</p>
 <p>その願いから、私たちは一般社団法人ラーニング・プランニング研究所を設立しました。</p>
@@ -993,7 +993,7 @@ def PAGES_EN(H):
     out = []
     ld_org = H.ld_org
     steps = [("c", "#EB5F0A", "1", "Draw", "Learners draw the image in their head: a word, an idea, a feeling. Color carries feeling; shape carries knowledge and experience."),
-             ("t", "#37790A", "2", "Explain", "They put the drawing into words. Because the idea is already on paper, the words come more easily, even for quiet or struggling learners."),
+             ("t", "#37790A", "2", "Explain", "They put the drawing into words. Because the idea is already on paper, the words come more easily for every student in the room."),
              ("h", "#660AAA", "3", "Share", "Pictures are compared side by side. Overlaps and differences spark real questions: why did you choose that color?")]
     steps_html = "".join(f'<li>{H.shape(k, c, "ic")}<span class="num">Step {n}</span><h3>{t}</h3><p>{d}</p></li>' for k, c, n, t, d in steps)
     who = [("Teachers", "Any subject, any grade: history, language arts, science, music, ethics, English as a foreign language."),
@@ -1073,7 +1073,7 @@ def PAGES_EN(H):
 
     # ---------------- about
     sq = H.shape("s", "#8B0000")
-    vals = [("c", "#EB5F0A", "Get past the language barrier", "People who struggle with words can still express their images in color and shape."),
+    vals = [("c", "#EB5F0A", "Get past the language barrier", "When words are hard to find, anyone can still express their images in color and shape."),
             ("t", "#37790A", "Deepen self-understanding", "Looking again at what is inside leads to new insight into who we are."),
             ("h", "#660AAA", "Spark real dialogue", "Showing each other our images opens up deeper conversation.")]
     vals_html = "".join(f'<div>{H.shape(k, c)}<h3>{t}</h3><p>{d}</p></div>' for k, c, t, d in vals)
@@ -1085,7 +1085,7 @@ def PAGES_EN(H):
 <h2>{sq}Our story</h2>
 <p class="quote">You are thinking hard, but you cannot find the words. You know what you feel, but it will not come out.</p>
 <p>Not having the words does not mean there are no thoughts or feelings. If anything, a person’s individuality lives in the vague image that comes before words.</p>
-<p>Color &amp; Shape is a learning method that makes thinking visible by drawing that image in color and shape. Even people who find words hard can express what is inside and share it with others.</p>
+<p>Color &amp; Shape is a learning method that makes thinking visible by drawing that image in color and shape. Even when words are hard to find, anyone can express what is inside and share it with others.</p>
 <p>Too often, though, research stays inside papers and conferences. We want academic knowledge to reach schools, care settings and companies. That is why we founded the Learning Planning Institute, a general incorporated association based in Ibaraki, Japan.</p>
 <h2>{sq}Three values we hold</h2>
 <div class="values">{vals_html}</div>

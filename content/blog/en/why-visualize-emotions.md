@@ -14,7 +14,7 @@ Ask a child how school was and you may hear “fine” or “nothing.” Ask a c
 ## Two in three workers under strong stress
 In Japan’s 2024 Industrial Safety and Health Survey, 68.3% of workers said they had strong anxiety, worries or stress about their work or working life ([Ministry of Health, Labour and Welfare](https://www.mhlw.go.jp/toukei/list/r06-46-50b.html), in Japanese). That is more than two in three.
 
-Yet few of us can say what that stress actually is. In a busy week, a feeling often stays as a vague “this is hard.” Children face the same problem, with fewer words to work with.
+Yet few of us can say what that stress actually is. In a busy week, a feeling often stays as a vague “this is hard.” Children face the same problem: the feeling is there, but the right word does not always come.
 
 ## Naming a feeling calms it down a little
 Research suggests that putting a feeling into words does something on its own. In a UCLA study led by Matthew Lieberman, people who labeled the emotion in a photo of an angry or frightened face showed a weaker response in the amygdala, a brain region involved in fear and threat ([Lieberman et al., 2007](https://pubmed.ncbi.nlm.nih.gov/17576282/)).

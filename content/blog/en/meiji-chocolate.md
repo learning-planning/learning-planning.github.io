@@ -3,7 +3,7 @@ title: “Meiji”… as a chocolate bar? What one student taught us
 date: 2026-12-06
 category: origin
 book: book4
-description: The very first Color & Shape lesson was a Japanese history class on the Meiji Restoration. One student who disliked history drew “Meiji” as a chocolate bar, and it changed how the lesson was taught.
+description: The very first Color & Shape lesson was a Japanese history class on the Meiji Restoration. One student drew “Meiji” as a chocolate bar, and it changed how the lesson was taught.
 keywords: Color and Shape, Meiji Restoration, history lesson, junior high, student ideas, Japan
 image: https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=1200&h=630&fit=crop&auto=format&q=80
 image_alt: Photo of a chocolate bar on a white table
@@ -16,7 +16,7 @@ The task was deliberately open. Students were asked to draw the word *Meiji* (�
 ## The expected answers, and one that wasn't
 Students who liked history filled their lettering with ideas they remembered from elementary school: “rich country, strong army,” “civilization and enlightenment.”
 
-Then one boy, who disliked history (and, honestly, most school subjects), handed in something else. He drew the two characters of *Meiji* in blocky letters and gave every edge little ridges.
+Then one boy handed in something else. He drew the two characters of *Meiji* in blocky letters and gave every edge little ridges.
 
 *Wait… is that chocolate?*
 
