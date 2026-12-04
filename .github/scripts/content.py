@@ -426,8 +426,9 @@ def _note_panel(H, lang="ja"):
                 if ranked and it.get("likes") is not None else "")
         dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time>' if it.get("date") else ""
         slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
-                      f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"><span class="nr-img">{H.thumb_art(it["url"])}'
-                      f'{_img(it.get("image") or "", 640, 335, i == 0)}{rank}</span><span class="nr-txt"><span class="nr-meta">{like}{dt}</span>'
+                      f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"{"" if it.get("image") else " class=\"noimg\""}>'
+                      + (f'<span class="nr-img">{_img(it["image"], 640, 335, i == 0)}{rank}</span>' if it.get("image") else "")
+                      + f'{"" if it.get("image") else rank}<span class="nr-txt"><span class="nr-meta">{like}{dt}</span>'
                       f'<span class="nr-title"{ja_attr}>{H.jp(it["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
         lbl = (t["dot_rank"] if ranked else t["dot_new"]).format(i=i + 1)
         dots.append(f'<button type="button" aria-label="{lbl}"' + (' aria-current="true"' if i == 0 else "") + '><span></span></button>')
@@ -472,8 +473,8 @@ def _note_list(H, n=6):
     out = []
     for it in items:
         dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], "ja")}</time>' if it.get("date") else ""
-        out.append(f'<a class="bitem notei" href="{H.esc(it["url"])}" target="_blank" rel="noopener"><span class="bt">{H.thumb_art(it["url"])}'
-                   f'{_img(it.get("image") or "", 320, 168)}</span><span class="bx"><span class="m2"><span class="mk t" style="--k:var(--c3)"></span>note{dt}</span>'
+        img = f'<span class="bt">{_img(it["image"], 320, 168)}</span>' if it.get("image") else ""
+        out.append(f'<a class="bitem notei{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener">{img}<span class="bx"><span class="m2"><span class="mk t" style="--k:var(--c3)"></span>note{dt}</span>'
                    f'<h3>{H.jp(it["title"])}</h3></span></a>')
     return f'<div class="blist">{"".join(out)}</div>'
 
@@ -491,7 +492,7 @@ def PAGES_JA(H):
 <h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1></div>
 <p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法を、学校・企業・福祉の現場へ届けています。")}</p>
 {_qnav("ja", H)}
-<div class="hero-panel">{_note_panel(H)}{_blog_panel("ja", H)}</div>
+<div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
 </div></section>
 
 <section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">
@@ -727,7 +728,7 @@ def PAGES_EN(H):
 <h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1></div>
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students draw their thinking in color and shape first, then explain it in words. Ideas that were stuck become visible.</p>
 {_qnav("en", H)}
-<div class="hero-panel">{_note_panel(H, "en")}{_blog_panel("en", H)}</div>
+<div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}</div>
 </div></section>
 
 <section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">

@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content as C  # noqa: E402
+import hashlib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_site"
@@ -169,6 +170,10 @@ LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30.5 8.6A16.5 16.
         'stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="37.4" cy="13.6" r="4.6" '
         'fill="none" stroke="#EB5F0A" stroke-width="2.6"/></svg>')
 
+# CSS・JS の版（中身から作る）。中身が変わるとURLが変わり、スマホなどに古い版が残らない
+ASSET_V = {f: hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:10]
+           for f in ("style.css", "main.js")}
+
 SITEMAP = []  # (path, alt_path or None, lastmod)
 
 
@@ -226,7 +231,7 @@ def footer(lang):
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
 </div></footer>
-<script src="/assets/main.js" defer></script>'''
+<script src="/assets/main.js?v={ASSET_V["main.js"]}" defer></script>'''
 
 
 def ld_org(lang):
@@ -278,7 +283,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <link rel="alternate" type="application/rss+xml" title="{esc(L["rss"])}" href="{L["blog"]}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS[lang]}">
-<link rel="stylesheet" href="/assets/style.css?v={TODAY.isoformat()}">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V["style.css"]}">
 {extra}{ldh}
 </head>'''
 
