@@ -316,35 +316,49 @@ def _img(src, w, h, eager=False):
     return f'<img data-fb src="{src.replace(chr(34), "%22")}" alt="" width="{w}" height="{h}" {load} decoding="async">'
 
 
-def _note_panel(H):
-    """note の人気記事（スキの多い順 TOP5）を入れ替わりで見せるカルーセル。"""
+NOTE_TXT = {
+    "ja": dict(more="noteへ ↗", empty="理事・宮本浩紀のnoteで、「色と形」の授業や考え方を発信しています。", read_btn="noteを読む ↗",
+               head_rank=("note 人気記事", "スキの多い順 TOP5"), head_new=("note 新着記事", "最新{n}件"), go="noteで読む ↗",
+               rank="{i}<small>位</small>", likes="スキ {n}", dot_rank="{i}位の記事を表示", dot_new="{i}件目の記事を表示",
+               prev="前の記事", next="次の記事", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
+    "en": dict(more="note ↗", empty="Board member Hiroki Miyamoto writes about Color &amp; Shape and learning on note (in Japanese).", read_btn="Read on note ↗",
+               head_rank=("Popular on note", "Top 5 by likes · in Japanese"), head_new=("New on note", "Latest {n} · in Japanese"), go="Read on note ↗",
+               rank="<small>#</small>{i}", likes="{n} likes", dot_rank="Show the #{i} article", dot_new="Show article {i}",
+               prev="Previous article", next="Next article", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
+}
+
+
+def _note_panel(H, lang="ja"):
+    """note の人気記事（スキの多い順 TOP5）を入れ替わりで見せるカルーセル。記事は日本語なので、英語版では lang="ja" を付ける。"""
+    t = NOTE_TXT[lang]
     items = H.note_top
-    more = f'<a class="hp-more" href="{NOTE}" target="_blank" rel="noopener">noteへ ↗</a>'
+    more = f'<a class="hp-more" href="{NOTE}" target="_blank" rel="noopener">{t["more"]}</a>'
     if not items:
+        empty = H.jp(t["empty"]) if lang == "ja" else t["empty"]
         return (f'<section class="hp-box hp-note" aria-labelledby="hp-note-h"><div class="hp-head"><h2 id="hp-note-h">note</h2>{more}</div>'
-                f'<p class="hp-empty">{H.jp("理事・宮本浩紀のnoteで、「色と形」の授業や考え方を発信しています。")}</p>'
-                f'<a class="btn" href="{NOTE}" target="_blank" rel="noopener">noteを読む ↗</a></section>')
+                f'<p class="hp-empty">{empty}</p><a class="btn" href="{NOTE}" target="_blank" rel="noopener">{t["read_btn"]}</a></section>')
     ranked = H.note_top_ranked
     n = len(items)
+    ja_attr = ' lang="ja"' if lang != "ja" else ""
     slides, dots = [], []
     for i, it in enumerate(items):
-        rank = f'<b class="nr-rank" style="--k:{RANK_COLORS[i % 5]}">{i + 1}<small>位</small></b>' if ranked else ""
-        like = (f'<span class="nr-like" aria-label="スキ {it["likes"]}">{HEART}{it["likes"]}</span>'
+        rank = f'<b class="nr-rank" style="--k:{RANK_COLORS[i % 5]}">{t["rank"].format(i=i + 1)}</b>' if ranked else ""
+        like = (f'<span class="nr-like" aria-label="{t["likes"].format(n=it["likes"])}">{HEART}{it["likes"]}</span>'
                 if ranked and it.get("likes") is not None else "")
-        dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], "ja")}</time>' if it.get("date") else ""
-        slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="スライド" aria-label="{i + 1} / {n}">'
+        dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time>' if it.get("date") else ""
+        slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
                       f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"><span class="nr-img">{H.thumb_art(it["url"])}'
                       f'{_img(it.get("image") or "", 640, 335, i == 0)}{rank}</span><span class="nr-txt"><span class="nr-meta">{like}{dt}</span>'
-                      f'<span class="nr-title">{H.jp(it["title"])}</span><span class="nr-go">noteで読む ↗</span></span></a></article>')
-        lbl = f"{i + 1}位の記事を表示" if ranked else f"{i + 1}件目の記事を表示"
+                      f'<span class="nr-title"{ja_attr}>{H.jp(it["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
+        lbl = (t["dot_rank"] if ranked else t["dot_new"]).format(i=i + 1)
         dots.append(f'<button type="button" aria-label="{lbl}"' + (' aria-current="true"' if i == 0 else "") + '><span></span></button>')
-    head = ("note 人気記事", "スキの多い順 TOP5") if ranked else ("note 新着記事", f"最新{n}件")
+    head = t["head_rank"] if ranked else (t["head_new"][0], t["head_new"][1].format(n=n))
     ctrl = "" if n < 2 else (
-        f'<div class="nr-ctrl"><button type="button" class="nr-btn nr-prev" aria-label="前の記事">{ICON_PREV}</button>'
+        f'<div class="nr-ctrl"><button type="button" class="nr-btn nr-prev" aria-label="{t["prev"]}">{ICON_PREV}</button>'
         f'<div class="nr-dots">{"".join(dots)}</div>'
-        f'<button type="button" class="nr-btn nr-next" aria-label="次の記事">{ICON_NEXT}</button>'
-        f'<button type="button" class="nr-btn nr-pause" aria-label="自動切り替えを停止" data-pause="自動切り替えを停止" data-play="自動切り替えを再開">{ICON_PAUSE}{ICON_PLAY}</button></div>')
-    return (f'<section class="hp-box hp-note nr" data-rotator aria-roledescription="カルーセル" aria-labelledby="hp-note-h">'
+        f'<button type="button" class="nr-btn nr-next" aria-label="{t["next"]}">{ICON_NEXT}</button>'
+        f'<button type="button" class="nr-btn nr-pause" aria-label="{t["pause"]}" data-pause="{t["pause"]}" data-play="{t["play"]}">{ICON_PAUSE}{ICON_PLAY}</button></div>')
+    return (f'<section class="hp-box hp-note nr" data-rotator aria-roledescription="{t["carousel"]}" aria-labelledby="hp-note-h">'
             f'<div class="hp-head"><h2 id="hp-note-h"><span class="mk c" style="--k:var(--c3)"></span>{head[0]}</h2><span class="hp-sub">{head[1]}</span>{more}</div>'
             f'<div class="nr-track" aria-live="off">{"".join(slides)}</div>{ctrl}</section>')
 
@@ -632,11 +646,7 @@ def PAGES_EN(H):
 <h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1></div>
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students draw their thinking in color and shape first, then explain it in words. Ideas that were stuck become visible.</p>
 {_qnav("en", H)}
-<div class="hero-panel">{_blog_panel("en", H, extra=3)}
-<section class="hp-box hp-book" aria-labelledby="hp-book-h"><div class="hp-head"><h2 id="hp-book-h"><span class="mk h" style="--k:var(--c4)"></span>The English edition</h2><a class="hp-more" href="/en/publications.html">All books →</a></div>
-<div class="hp-bookrow"><a class="hp-cover" href="/en/publications.html#book-4">{cover(b4, "en", H, 366, 538)}</a>
-<div><h3>Color &amp; Shape: Making Images Visible to Find the Words</h3><p>Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto · 2026</p>
-<a class="pill" href="{b4["url"]}" target="_blank" rel="noopener">View on Amazon ↗</a></div></div></section></div>
+<div class="hero-panel">{_note_panel(H, "en")}{_blog_panel("en", H)}</div>
 </div></section>
 
 <section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">
@@ -656,6 +666,14 @@ def PAGES_EN(H):
 <div><div class="sec-head"><span class="en">Who it’s for</span><h2>Made for classrooms, useful everywhere</h2><p>Developed by Masaki Uchikoshi and Hiroki Miyamoto at Ibaraki University and validated through JSPS KAKENHI research, Color &amp; Shape needs no shared first language: the picture is the bridge.</p></div>
 <div class="split-art">{hero_art("words", "A profile of a head filled with colorful circles, triangles, squares and half-circles, linked to a speech bubble that says words")}</div></div>
 <div class="who">{who_html}</div>
+</div></section>
+
+<section class="band sand" style="--k:var(--c4)"><div class="wrap feature">
+<a href="/en/publications.html#book-4">{cover(b4, "en", H, 366, 538)}</a>
+<div><span class="en">The English edition</span><h2>Color &amp; Shape: Making Images Visible to Find the Words</h2>
+<p>{e(b4["desc_en"])}</p>
+<p class="by">Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto · Suigo Lesson Study Network, Japan · 2026 · ISBN {b4["isbn"]}</p>
+<div class="btn-row"><a class="pill" href="{b4["url"]}" target="_blank" rel="noopener">View on Amazon ↗</a><a class="btn" href="/en/publications.html">All books</a></div></div>
 </div></section>'''
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_EN, "url": SITE_URL + "/en/", "inLanguage": "en"}
     out.append(dict(path="/en/", alt="/", title="Learning Planning Institute | Color & Shape, an image-first learning method from Japan",
