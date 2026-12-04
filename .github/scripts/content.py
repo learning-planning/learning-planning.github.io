@@ -390,6 +390,105 @@ SEAL = ('<svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24
         '<path d="M17 33a7 7 0 0 1 14 0Z" fill="#660AAA"/></svg>')
 
 
+# ---- 「茨城大学発ベンチャー」称号の金のメダル（トップのバッジとお知らせ欄）
+GOLD_STOPS = [(0, "#8A6512"), (.2, "#E3C35E"), (.36, "#FFF1B8"), (.5, "#C9A227"), (.68, "#F4DE8E"), (.84, "#A67C1A"), (1, "#E2C46A")]
+
+
+def _gold_grad(gid, x1=0, y1=0, x2=120, y2=120):
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in GOLD_STOPS)
+    return f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{stops}</linearGradient>'
+
+
+def medal(uid, lang="ja", mini=False):
+    """金のロゼット（菊の花びらのような縁）。mini はトップのバッジ用（文字なし・リボンなし）。
+    お知らせ欄のものは紅白のリボンつきで、ときどき光が横切る（動きを減らす設定では止まる）。"""
+    import math
+    g, gr, cl = f"g{uid}", f"gr{uid}", f"cl{uid}"
+    cx, cy, R, n = 60, 58, 46, 28
+    petals = "".join(f'<circle cx="{cx + R * math.cos(2 * math.pi * i / n):.2f}" cy="{cy + R * math.sin(2 * math.pi * i / n):.2f}" r="6.4"/>'
+                     for i in range(n))
+    edge = f'<g fill="url(#{g})">{petals}<circle cx="{cx}" cy="{cy}" r="{R}"/></g>'
+    inner = (f'<circle cx="{cx}" cy="{cy}" r="38" fill="none" stroke="#7a5a10" stroke-width="1.2" opacity=".55"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="34" fill="url(#{gr})"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="34" fill="none" stroke="#FFF6D2" stroke-width="1" stroke-dasharray="1.6 2.4" opacity=".9"/>')
+    if mini:
+        face = ('<circle cx="51" cy="54" r="8" fill="#EB5F0A"/><path d="M63 40 74 59H52Z" fill="#37790A"/>'
+                '<rect x="47" y="61" width="11" height="11" fill="#8B0000" transform="rotate(-10 52 66)"/><path d="M60 74a9 9 0 0 1 18 0Z" fill="#660AAA"/>')
+        defs = f'<defs>{_gold_grad(g)}{_gold_grad(gr, 120, 0, 0, 120)}</defs>'
+        return f'<svg class="seal" viewBox="7 5 106 106" aria-hidden="true">{defs}{edge}{inner}{face}</svg>'
+    if lang == "ja":
+        face = ('<text x="60" y="46" text-anchor="middle" font-size="10.5" letter-spacing="1">茨城大学発</text>'
+                '<text x="60" y="64" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing=".5">ベンチャー</text>'
+                '<text x="60" y="80" text-anchor="middle" font-size="10" letter-spacing="2">2026</text>')
+    else:
+        face = ('<text x="60" y="47" text-anchor="middle" font-size="10.5" letter-spacing=".4">Ibaraki Univ.</text>'
+                '<text x="60" y="64" text-anchor="middle" font-size="15" font-weight="700" letter-spacing=".3">Venture</text>'
+                '<text x="60" y="80" text-anchor="middle" font-size="10" letter-spacing="2">2026</text>')
+    ribbons = ('<path d="M44 86 30 138 41 131 48 141 60 92Z" fill="#8B0000"/>'
+               '<path d="M44 86 30 138 41 131 48 141 60 92Z" fill="none" stroke="#E3C35E" stroke-width="1.4"/>'
+               '<path d="M76 86 90 138 79 131 72 141 60 92Z" fill="#FFFDF7"/>'
+               '<path d="M76 86 90 138 79 131 72 141 60 92Z" fill="none" stroke="#E3C35E" stroke-width="1.4"/>')
+    sheen = (f'<clipPath id="{cl}"><circle cx="{cx}" cy="{cy}" r="{R + 6}"/></clipPath>'
+             f'<linearGradient id="s{uid}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+             f'<stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    defs = f'<defs>{_gold_grad(g)}{_gold_grad(gr, 120, 0, 0, 120)}{sheen}</defs>'
+    shine = f'<g clip-path="url(#{cl})"><g transform="skewX(-18)"><rect class="sheen" x="-40" y="0" width="34" height="120" fill="url(#s{uid})"/></g></g>'
+    return (f'<svg class="medal" viewBox="0 0 120 144" aria-hidden="true">{defs}{ribbons}{edge}{inner}'
+            f'<g class="mface" fill="#5a3a06">{face}</g>{shine}</svg>')
+
+
+def gold_flecks(seed=2026, n=30):
+    """金箔を散らしたような背景（お知らせ欄）。左上と右下の角に寄せて散らし、文章の上には重ねない。
+    乱数の種を固定しているので、毎回同じ配置になる。"""
+    import math
+    import random
+    cols = ["#F4DE8E", "#E3C35E", "#C9A227", "#FFF1B8", "#B8901E"]
+
+    def cluster(sd, flip):
+        r = random.Random(sd)
+        out = []
+        for _ in range(n):
+            x, y = 600 * r.random() ** 2.2, 220 * r.random() ** 1.8  # 角（0,0）の近くほど多い
+            if flip:
+                x, y = 600 - x, 220 - y
+            s = r.uniform(2.5, 12) if r.random() < .85 else r.uniform(13, 24)
+            rot = r.uniform(0, 2 * math.pi)
+            pts = []
+            for k in range(4):
+                ang = rot + k * math.pi / 2 + r.uniform(-.5, .5)
+                d = s * r.uniform(.55, 1.0)
+                pts.append(f"{x + d * math.cos(ang):.1f},{y + d * math.sin(ang):.1f}")
+            out.append(f'<polygon points="{" ".join(pts)}" fill="{r.choice(cols)}" opacity="{r.uniform(.3, .9):.2f}"/>')
+        return "".join(out)
+    return (f'<svg class="flecks tl" viewBox="0 0 600 220" aria-hidden="true">{cluster(seed, False)}</svg>'
+            f'<svg class="flecks br" viewBox="0 0 600 220" aria-hidden="true">{cluster(seed + 1, True)}</svg>')
+
+
+def _award_news(lang, H):
+    """トップページの称号のお知らせ（紅地に金箔、金の額縁の写真、紅白リボンの金メダル）。"""
+    if lang == "ja":
+        j = H.jp
+        href, alt = f"/blog/{AWARD_SLUG}.html", "称号記を手にする代表理事 打越正貴と佐川泰弘学長"
+        date = "2026年11月16日 授与"
+        h2 = j("「茨城大学発ベンチャー」の称号をいただきました")
+        body = j("国立大学法人茨城大学から、当研究所に「茨城大学発ベンチャー」の称号が授与されました。茨城大学での教育と研究から生まれた「色と形」を、これからも学校・福祉・企業の現場へ届けてまいります。")
+        note, btn = "写真左：代表理事 打越正貴　右：佐川泰弘学長", "お知らせを読む"
+    else:
+        href, alt = f"/en/blog/{AWARD_SLUG}.html", "Representative Director Masaki Uchikoshi and Ibaraki University President Yasuhiro Sagawa holding the certificate"
+        date = "Awarded November 16, 2026"
+        h2 = "Recognized as an Ibaraki University Venture"
+        body = ("Ibaraki University has awarded our institute the title of Ibaraki University Venture. Color &amp; Shape grew out of teaching "
+                "and research at the university, and we are proud to carry it into classrooms, workplaces and care settings.")
+        note, btn = "Left: Representative Director Masaki Uchikoshi. Right: Ibaraki University President Yasuhiro Sagawa.", "Read the news"
+    return (f'<section class="band news honor" aria-labelledby="news-h">{gold_flecks()}<div class="wrap newsgrid">'
+            f'<a href="{href}" class="newsimg"><span class="frame"><img src="/assets/img/news/venture-2026-top.jpg" alt="{alt}" '
+            f'width="900" height="810" loading="lazy" decoding="async"></span>{medal("n", lang)}</a>'
+            f'<div class="newstext"><p class="honor-date">{date}</p><h2 id="news-h">{h2}</h2>'
+            f'<p>{body}</p><p class="note">{note}</p>'
+            f'<div class="btn-row"><a class="pill gold" href="{href}">{btn}</a></div></div>'
+            f'</div></section>')
+
+
 def banner(word, color, inner):
     return (f'<svg viewBox="0 0 480 340" role="img" aria-label="{word}"><rect width="480" height="340" fill="#FFF8F1"/>{inner}'
             f'<path d="M44 244H436M44 306H436" stroke="{color}" stroke-width="2"/>'
@@ -437,9 +536,9 @@ def _officers_rows(lang, H):
 
 def _award_badge(lang, H):
     if lang == "ja":
-        return (f'<a class="award" href="/blog/{AWARD_SLUG}.html">{SEAL}<span><b>茨城大学発ベンチャー</b>'
+        return (f'<a class="award" href="/blog/{AWARD_SLUG}.html">{medal("b", mini=True)}<span><b>茨城大学発ベンチャー</b>'
                 f'<small>国立大学法人茨城大学より称号授与（2026年11月16日）</small></span></a>')
-    return (f'<a class="award" href="/en/blog/{AWARD_SLUG}.html">{SEAL}<span><b>An Ibaraki University Venture</b>'
+    return (f'<a class="award" href="/en/blog/{AWARD_SLUG}.html">{medal("b", mini=True)}<span><b>An Ibaraki University Venture</b>'
             f'<small>Officially recognized by Ibaraki University, Nov 16, 2026</small></span></a>')
 
 
@@ -680,13 +779,7 @@ def PAGES_JA(H):
 <div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
 </div></section>
 
-<section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">
-<a href="/blog/{AWARD_SLUG}.html" class="newsimg"><img src="/assets/img/news/venture-2026-top.jpg" alt="称号記を手にする代表理事 打越正貴と佐川泰弘学長" width="900" height="810" loading="lazy" decoding="async"></a>
-<div><span class="en">News</span><h2 id="news-h">{j("「茨城大学発ベンチャー」の称号をいただきました")}</h2>
-<p>{j("2026年11月16日、国立大学法人茨城大学から、当研究所に「茨城大学発ベンチャー」の称号が授与されました。茨城大学での教育と研究から生まれた「色と形」を、これからも学校・福祉・企業の現場へ届けてまいります。")}</p>
-<p class="note">写真左：代表理事 打越正貴　右：佐川泰弘学長</p>
-<div class="btn-row"><a class="pill" href="/blog/{AWARD_SLUG}.html">お知らせを読む</a></div></div>
-</div></section>
+{_award_news("ja", H)}
 
 {_pickup("ja", H)}
 
@@ -921,13 +1014,7 @@ def PAGES_EN(H):
 <div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}</div>
 </div></section>
 
-<section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">
-<a href="/en/blog/{AWARD_SLUG}.html" class="newsimg"><img src="/assets/img/news/venture-2026-top.jpg" alt="Representative Director Masaki Uchikoshi and Ibaraki University President Yasuhiro Sagawa holding the certificate" width="900" height="810" loading="lazy" decoding="async"></a>
-<div><span class="en">News</span><h2 id="news-h">Recognized as an Ibaraki University Venture</h2>
-<p>On November 16, 2026, Ibaraki University awarded our institute the title of Ibaraki University Venture. Color &amp; Shape grew out of teaching and research at the university, and we are proud to carry it into classrooms, workplaces and care settings.</p>
-<p class="note">Left: Representative Director Masaki Uchikoshi. Right: Ibaraki University President Yasuhiro Sagawa.</p>
-<div class="btn-row"><a class="pill" href="/en/blog/{AWARD_SLUG}.html">Read the news</a></div></div>
-</div></section>
+{_award_news("en", H)}
 
 {_pickup("en", H)}
 

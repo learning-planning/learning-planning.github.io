@@ -266,11 +266,13 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(60,40,
 /* ---------- language switch, award ---------- */
 .lang{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap}
 .lang:hover{border-color:var(--ink)}
-.award{display:inline-flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:999px;background:#fff;border:1.5px solid #8B0000;text-decoration:none;margin:0 0 22px;line-height:1.35;box-shadow:0 10px 24px -18px rgba(139,0,0,.6);max-width:100%}
-.award .seal{width:44px;height:44px;flex:none}
-.award b{display:block;font-family:var(--mincho);font-size:16px;color:#8B0000}
-.award small{display:block;font-size:12.5px;color:var(--muted)}
-.award:hover{background:#fff5f2}
+.award{display:inline-flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:999px;border:2px solid transparent;text-decoration:none;margin:0 0 22px;line-height:1.35;max-width:100%;
+ background:linear-gradient(180deg,#fffdf5,#fff3d6) padding-box,linear-gradient(120deg,#8A6512,#E3C35E 22%,#FFF1B8 38%,#C9A227 52%,#F4DE8E 70%,#A67C1A 86%,#E2C46A) border-box;
+ box-shadow:0 12px 26px -16px rgba(150,105,10,.8),inset 0 1px 0 #fff;transition:box-shadow .2s}
+.award .seal{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 2px rgba(110,75,0,.35))}
+.award b{display:block;font-family:var(--mincho);font-size:16.5px;color:#7A0B0B;letter-spacing:.04em}
+.award small{display:block;font-size:12.5px;color:#76561c}
+.award:hover{box-shadow:0 16px 30px -14px rgba(150,105,10,.95),inset 0 1px 0 #fff}
 .award-mini{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .award-mini svg{width:12px;height:12px}
 
@@ -290,6 +292,7 @@ html[lang=en] .brand span{font-family:"Inter",sans-serif;letter-spacing:.02em;fo
 html[lang=en] .brand b{font-size:clamp(16px,1.8vw,20px);letter-spacing:-.01em}
 html[lang=en] .hero h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.02em}
 html[lang=en] .award b{font-family:"Fraunces",serif}
+html[lang=en] .medal .mface{font-family:"Fraunces",Georgia,serif}
 html[lang=en] .prose p{line-height:1.75}
 html[lang=en] .gnav a{font-size:15px}
 html[lang=en] .menu-btn{font-family:"Fraunces",serif}
@@ -363,11 +366,32 @@ html[lang=en] .prose blockquote{font-family:"Fraunces",serif;font-style:italic}
 a.badge{text-decoration:none;gap:6px}a.badge:hover{text-decoration:underline;text-underline-offset:3px;filter:brightness(1.12)}a.badge:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 
 /* ---------- news band ---------- */
-.newsgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
-.newsimg img{width:100%;border-radius:22px;box-shadow:0 24px 40px -28px rgba(40,25,10,.6)}
+.newsgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,84px);align-items:center}
+/* 称号のお知らせ：紅地に金箔散らし、金の額縁、紅白リボンの金メダル */
+.news.honor{position:relative;overflow:hidden;isolation:isolate;color:#FFF8F1;background:radial-gradient(120% 95% at 28% 42%,#9c1515 0%,#7A0B0B 48%,#560606 100%)}
+.news.honor .flecks{position:absolute;z-index:-1;pointer-events:none;width:min(500px,62%);height:auto}
+.news.honor .flecks.tl{top:0;left:0}.news.honor .flecks.br{bottom:0;right:0}
+.newsimg{position:relative;display:block;margin:0 clamp(22px,3.2vw,44px) 44px 0}
+.newsimg .frame{display:block;padding:9px;border-radius:6px;background:linear-gradient(135deg,#8A6512,#E3C35E 20%,#FFF1B8 36%,#C9A227 50%,#F4DE8E 68%,#A67C1A 84%,#E2C46A);
+ box-shadow:0 34px 54px -28px rgba(0,0,0,.8),0 0 0 1px rgba(255,241,184,.35)}
+.newsimg img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 0 0 3px #FFF8EA}
+.newsimg .medal{position:absolute;right:calc(-1 * clamp(22px,3.2vw,44px));bottom:-50px;width:clamp(104px,11vw,140px);height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));transition:transform .3s}
+.newsimg:hover .medal{transform:rotate(-4deg) scale(1.03)}
+.medal .mface{font-family:var(--mincho)}
+.medal .sheen{animation:sheen 7s ease-in-out 1.2s infinite}
+@keyframes sheen{0%{transform:translateX(0)}22%,100%{transform:translateX(175px)}}
+.news.honor .newstext{max-width:36em}
+.honor-date{margin:0 0 12px;font-family:var(--mincho);font-size:16px;letter-spacing:.14em;color:#F4DE8E;display:flex;align-items:center;gap:12px}
+.honor-date::before{content:"";flex:none;width:36px;height:6px;border-top:1px solid #E3C35E;border-bottom:1px solid #E3C35E}
+.news.honor h2{color:#FFF8F1;font-size:clamp(26px,3.2vw,40px);margin:0 0 18px;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+.news.honor p{color:rgba(255,248,241,.92)}
+.news.honor .note{color:#EBCBB4}
+.news.honor :focus-visible{outline-color:#F4DE8E}
+.pill.gold{border:0;color:#3B1D00;background:linear-gradient(120deg,#B8901E,#FFF1B8 38%,#E3C35E 58%,#C9A227);box-shadow:0 12px 24px -12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.7)}
+.pill.gold:hover{color:#3B1D00;background:linear-gradient(120deg,#C9A227,#FFF6CF 38%,#EBCD6C 58%,#D4AE33)}
 .newsgrid h2{font-size:clamp(24px,3vw,36px);margin:6px 0 14px}
-.newsgrid .en{color:#8B0000;font-size:19px}
-@media (max-width:760px){.newsgrid{grid-template-columns:1fr}}
+
+@media (max-width:760px){.newsgrid{grid-template-columns:1fr}.newsimg{margin:0 20px 40px 0}.newsimg .medal{right:-14px;bottom:-42px;width:98px}}
 .hero-img img{max-height:560px;object-fit:cover;object-position:50% 28%}
 
 /* ---------- home hero: copy + page buttons | note popular carousel + latest blog (above the fold) ---------- */
