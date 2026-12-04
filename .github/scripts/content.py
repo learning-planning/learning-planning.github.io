@@ -127,7 +127,8 @@ BOOKS = [
          title_en="Shikō ga fukamaru! Taiwa ga umareru!", gloss_en="Deeper Thinking, Real Dialogue: 14 Color & Shape Lessons",
          desc_en="The practical handbook: fourteen elementary and junior-high lessons across social studies, science, music, moral education and more, with 84 student works in full color. Japanese edition."),
     dict(key="book2", mid="book-2.jpg", cb="#ffffff", isbn="978-4-9913617-0-8", price_ja="本体1,980円",
-         url="https://www.amazon.co.jp/dp/B0CZJRGQSS", year=2024, date_ja="2024年3月31日", iso="2024-03-31",
+         # 買える版（ISBN-10 が商品番号）。旧リンク B0CZJRGQSS は Amazon で買えない版（12/4 ご指摘で差し替え）
+         url="https://www.amazon.co.jp/dp/4991361702", year=2024, date_ja="2024年3月31日", iso="2024-03-31",
          publisher_ja="株式会社PUBFUN", publisher_en="PUBFUN (Japanese)",
          short_ja="ことばをひきだす授業論 改訂版", title_ja="ことばをひきだす授業論［改訂版］",
          plain_ja="ことばをひきだす授業論［改訂版］ 「色と形」で子どものアタマとココロが見えてくる",
