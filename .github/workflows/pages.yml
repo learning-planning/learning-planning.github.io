@@ -1,0 +1,44 @@
+# サイトを公開するしくみです。
+# ・ファイルを更新したとき（push）
+# ・3時間おき（noteの新着記事をトップページに反映するため）
+# ・手動（Actions タブの「Run workflow」）
+# のいずれかで、noteの新着を取り込んでから GitHub Pages に公開します。
+name: サイトを公開（noteの新着を反映）
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: noteの新着記事を取り込む
+        run: python3 .github/scripts/update_note.py
+        continue-on-error: true
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
