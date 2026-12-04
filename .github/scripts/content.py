@@ -308,6 +308,14 @@ def PAGES_JA(H):
 <div class="hero-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
 </div></section>
 
+<section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">
+<a href="/blog/{AWARD_SLUG}.html" class="newsimg"><img src="/assets/img/news/venture-2026-top.jpg" alt="称号記を手にする代表理事 打越正貴と佐川泰弘学長" width="900" height="810" loading="lazy" decoding="async"></a>
+<div><span class="en">News</span><h2 id="news-h">{j("「茨城大学発ベンチャー」の称号をいただきました")}</h2>
+<p>{j("2026年11月16日、国立大学法人茨城大学から、当研究所に「茨城大学発ベンチャー」の称号が授与されました。茨城大学での教育と研究から生まれた「色と形」を、これからも学校・福祉・企業の現場へ届けてまいります。")}</p>
+<p class="note">写真左：代表理事 打越正貴　右：佐川泰弘学長</p>
+<div class="btn-row"><a class="pill" href="/blog/{AWARD_SLUG}.html">お知らせを読む</a></div></div>
+</div></section>
+
 <section class="band white" id="iro-katachi"><div class="wrap intro">
 <div><div class="sec-head"><span class="en">Color &amp; Shape</span><h2>「色と形」とは</h2></div>
 <p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
@@ -551,6 +559,14 @@ def PAGES_EN(H):
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students first draw their thinking in color and shape, then explain it in words. Ideas that were stuck become visible, and the words follow.</p>
 <div class="btn-row"><a class="pill" href="#how">See how it works</a><a class="btn" href="/en/publications.html">Get the English book</a></div></div>
 <div class="hero-art">{hero_art("words", "A profile of a head filled with colorful circles, triangles, squares and half-circles, linked to a speech bubble that says words")}</div>
+</div></section>
+
+<section class="band sand news" aria-labelledby="news-h"><div class="wrap newsgrid">
+<a href="/en/blog/{AWARD_SLUG}.html" class="newsimg"><img src="/assets/img/news/venture-2026-top.jpg" alt="Representative Director Masaki Uchikoshi and Ibaraki University President Yasuhiro Sagawa holding the certificate" width="900" height="810" loading="lazy" decoding="async"></a>
+<div><span class="en">News</span><h2 id="news-h">Recognized as an Ibaraki University Venture</h2>
+<p>On November 16, 2026, Ibaraki University awarded our institute the title of Ibaraki University Venture. Color &amp; Shape grew out of teaching and research at the university, and we are proud to carry it into classrooms, workplaces and care settings.</p>
+<p class="note">Left: Representative Director Masaki Uchikoshi. Right: Ibaraki University President Yasuhiro Sagawa.</p>
+<div class="btn-row"><a class="pill" href="/en/blog/{AWARD_SLUG}.html">Read the news</a></div></div>
 </div></section>
 
 <section class="band white" id="how"><div class="wrap">

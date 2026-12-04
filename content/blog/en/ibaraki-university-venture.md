@@ -3,6 +3,9 @@ title: We are now an officially recognized Ibaraki University Venture
 date: 2026-12-04
 category: news
 description: On November 16, 2026, Ibaraki University, a Japanese national university, awarded the Learning Planning Institute the title of Ibaraki University Venture.
+image: /assets/img/news/venture-2026-certificate.jpg
+image_alt: Representative Director Masaki Uchikoshi and Ibaraki University President Yasuhiro Sagawa holding the certificate
+image_caption: Left: Representative Director Masaki Uchikoshi. Right: Yasuhiro Sagawa, President of Ibaraki University.
 keywords: Ibaraki University Venture, Ibaraki University, university spin-off, Japan, Color and Shape
 ---
 On Monday, November 16, 2026, the Learning Planning Institute was awarded the title of **Ibaraki University Venture** by Ibaraki University, a national university in Ibaraki Prefecture, Japan. Thank you to everyone who has supported our work.
@@ -17,6 +20,9 @@ We founded the institute in April 2026 so that this research would not stay insi
 
 ## On the day
 Masaki Uchikoshi received the title from Ibaraki University President Yasuhiro Sagawa. Director Hiroki Miyamoto and Auditor Imaizumi (今泉友里) also attended, and we had the chance to talk about where Color & Shape came from and where it is going next.
+
+![Group photo at the award ceremony](/assets/img/news/venture-2026-group.jpg)
+Front row, from left: Auditor Imaizumi, Director Hiroki Miyamoto, Representative Director Masaki Uchikoshi, President Yasuhiro Sagawa.
 
 ## What comes next
 We will keep working to help learners “make what is in their heads visible,” in more classrooms, workplaces and care settings, in Japan and beyond. If you would like to bring Color & Shape to your school or team, [get in touch](/en/contact.html).
