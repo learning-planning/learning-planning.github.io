@@ -1,0 +1,579 @@
+#!/usr/bin/env python3
+"""一般社団法人ラーニング・プランニング研究所 公式サイトの生成スクリプト。
+
+GitHub Actions が公開のたびに実行し、_site/ に完成したサイトを書き出します。
+  - 日本語ページ（/）と英語ページ（/en/）
+  - ブログ（content/blog/ja, content/blog/en の .md ファイル）
+      * 日付が「今日（日本時間）」以前の記事だけを公開します。未来の日付の記事は、その日になると自動で公開されます。
+  - note の新着記事、RSSフィード、サイトマップ、robots.txt
+ページの文章は content.py、記事は content/blog/ にあります。
+手元で試すとき: python3 .github/scripts/build.py   （BUILD_DATE=2026-12-31 で日付を指定可）
+"""
+import html
+import json
+import math
+import os
+import re
+import shutil
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime, parsedate_to_datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content as C  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "_site"
+SITE = C.SITE_URL
+JST = timezone(timedelta(hours=9))
+TODAY = date.fromisoformat(os.environ["BUILD_DATE"]) if os.environ.get("BUILD_DATE") else datetime.now(JST).date()
+PER_PAGE = 30
+
+# ------------------------------------------------------------------ text helpers
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+HIRA = re.compile(r"[ぁ-ゟ]")
+KATA = re.compile(r"[゠-ヿｦ-ﾟ]")
+KANJI = re.compile(r"[一-鿿々〆]")
+OPEN = "「『（〈《【〔(“"
+CLOSE = "、。，．・：！？!?）」』】〕〉》”"
+NOSTART = "、。，．・：！？!?）」』】〕〉》”―—…‥ー々"
+PROTECT = ["一般社団法人", "ラーニング・プランニング研究所", "茨城大学発ベンチャー", "茨大発ベンチャー", "色と形",
+           "打越正貴", "宮本浩紀", "成井紀英", "今泉友里", "佐川泰弘", "見える化", "主体的・対話的で深い学び",
+           "国立大学法人", "茨城大学", "安土桃山", "代表理事", "授業づくり", "思い描く", "思い起こ"]
+
+
+def jp(s):
+    """日本語の文を、自然な位置（文節の切れ目）でだけ改行されるように <wbr> を入れて返す。"""
+    s = str(s)
+    marks = {}
+    for i, w in enumerate(PROTECT):
+        if w in s:
+            key = chr(0xE000 + i)
+            marks[key] = w
+            s = s.replace(w, key)
+    out = []
+    for i, ch in enumerate(s):
+        if i:
+            a = s[i - 1]
+            brk = False
+            if a in CLOSE and ch not in CLOSE:
+                brk = True
+            elif ch in OPEN and a not in OPEN:
+                brk = True
+            elif HIRA.match(a) and (KANJI.match(ch) or KATA.match(ch) or ch in marks or ch.isascii() and ch.isalnum()):
+                brk = True
+            elif KANJI.match(a) and KATA.match(ch):
+                brk = True
+            elif (a in marks) and (HIRA.match(ch) is None) and ch not in CLOSE:
+                brk = True
+            if brk:
+                out.append("\x00")
+            elif ch in NOSTART and a not in NOSTART:
+                out.append("\u2060")  # 行頭に来てはいけない記号の前では改行させない
+        out.append(ch)
+    s = "".join(out)
+    for k, w in marks.items():
+        s = s.replace(k, w)
+    return esc(s).replace("\x00", "<wbr>")
+
+
+def T(lang, s):
+    """見出しや短い文: 日本語は改行位置を整え、英語はそのまま。"""
+    return jp(s) if lang == "ja" else esc(s)
+
+
+def inline(s, lang):
+    s = esc(s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"' + (
+        ' target="_blank" rel="noopener"' if m.group(2).startswith("http") else "") + f">{m.group(1)}</a>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", s)
+    return s
+
+
+def md(text, lang):
+    """ブログ用の簡単な Markdown（見出し・段落・箇条書き・引用・画像・太字・リンク）を HTML にする。"""
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = [l.rstrip() for l in block.strip().split("\n")]
+        first = lines[0]
+        if first.startswith("### "):
+            out.append(f"<h3>{T(lang, first[4:])}</h3>")
+        elif first.startswith("## "):
+            out.append(f"<h2>{T(lang, first[3:])}</h2>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:], lang)}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out.append("<ol>" + "".join("<li>" + inline(re.sub(r"^\d+\. ", "", l), lang) + "</li>" for l in lines) + "</ol>")
+        elif all(l.startswith(">") for l in lines):
+            out.append("<blockquote>" + "<br>".join(inline(l.lstrip('> '), lang) for l in lines) + "</blockquote>")
+        elif re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first) and len(lines) <= 2:
+            m = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first)
+            cap = f"<figcaption>{inline(lines[1], lang)}</figcaption>" if len(lines) == 2 else ""
+            out.append(f'<figure class="pic"><img src="{esc(m.group(2))}" alt="{esc(m.group(1))}" loading="lazy" decoding="async">{cap}</figure>')
+        else:
+            out.append("<p>" + "<br>".join(inline(l, lang) for l in lines) + "</p>")
+    return "\n".join(out)
+
+
+def plain(text):
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+    t = re.sub(r"[#>*`-]", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+# ------------------------------------------------------------------ shapes
+SHAPES = {
+    "c": '<circle cx="50" cy="50" r="44"/>',
+    "s": '<rect x="13" y="13" width="74" height="74" rx="3" transform="rotate(-10 50 50)"/>',
+    "t": '<path d="M50 8 94 88H6Z"/>',
+    "h": '<path d="M6 76a44 44 0 0 1 88 0Z"/>',
+}
+
+
+def shape(kind, color, cls="", label=None):
+    a = f'role="img" aria-label="{esc(label)}"' if label else 'aria-hidden="true"'
+    return f'<svg class="{cls}" viewBox="0 0 100 100" {a} fill="{color}">{SHAPES[kind]}</svg>'
+
+
+PALETTE = ["#EB5F0A", "#8B0000", "#37790A", "#660AAA"]
+
+
+def thumb_art(seed):
+    """記事ごとに決まる「色と形」のサムネイル（画像ファイルなしで表示）。"""
+    h = sum(ord(c) * (i + 7) for i, c in enumerate(seed))
+    bgs = ["#F5E6D4", "#FFF1E6", "#EEF3E6", "#F1EAF6", "#F8E9E4"]
+    bg = bgs[h % len(bgs)]
+    c1, c2, c3 = PALETTE[h % 4], PALETTE[(h // 4 + 1) % 4], PALETTE[(h // 16 + 2) % 4]
+    x1, y1 = 34 + h % 22, 40 + (h // 7) % 16
+    x2 = 92 + (h // 3) % 26
+    return (f'<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="{bg}"/>'
+            f'<g style="mix-blend-mode:multiply"><circle cx="{x1}" cy="{y1}" r="26" fill="{c1}" opacity=".9"/>'
+            f'<path d="M{x2} 18 {x2 + 34} 82H{x2 - 34}Z" fill="{c2}" opacity=".88"/>'
+            f'<rect x="{50 + h % 20}" y="62" width="40" height="40" rx="2" transform="rotate({-14 + h % 28} {70 + h % 20} 82)" fill="{c3}" opacity=".88"/></g></svg>')
+
+
+# ------------------------------------------------------------------ layout
+FONTS = {
+    "ja": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Zen+Maru+Gothic:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700&display=swap",
+    "en": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap",
+}
+
+LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30.5 8.6A16.5 16.5 0 1 0 40.2 27" fill="none" '
+        'stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="37.4" cy="13.6" r="4.6" '
+        'fill="none" stroke="#EB5F0A" stroke-width="2.6"/></svg>')
+
+SITEMAP = []  # (path, alt_path or None, lastmod)
+
+
+def url(path):
+    return SITE + path
+
+
+def brand(lang):
+    if lang == "ja":
+        return f'{LOGO}<span>一般社団法人<b>ラーニング・プランニング研究所</b></span>'
+    return f'{LOGO}<span>Ibaraki, Japan<b>Learning Planning Institute</b></span>'
+
+
+def header(lang, cur, alt):
+    L = C.UI[lang]
+    items = [f'<li class="only-sp"><a href="{L["home"]}"' + (' aria-current="page"' if cur == L["home"] else "") +
+             f'><span class="mk c" style="--k:var(--ink)"></span>{L["home_label"]}</a></li>']
+    for href, full, short, k, col in L["nav"]:
+        ac = ' aria-current="page"' if (cur == href or (href.endswith("/blog/") and cur.startswith(href))) else ""
+        items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
+                     f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
+    items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk s" style="--k:var(--c1)"></span>{esc(L["contact_label"])}</a></li>')
+    switch = alt or L["other_home"]
+    items.append(f'<li class="only-sp"><a href="{switch}" hreflang="{L["other"]}" lang="{L["other"]}"><span class="mk h" style="--k:var(--muted)"></span>{L["switch_long"]}</a></li>')
+    return f'''<a class="skip" href="#main">{esc(L["skip"])}</a>
+<header class="head"><div class="wrap">
+<a class="brand" href="{L["home"]}" aria-label="{esc(L["org"])}">{brand(lang)}</a>
+<nav class="gnav" id="gnav" aria-label="{esc(L["menu_label"])}"><ul>{"".join(items)}</ul></nav>
+<a class="lang" href="{switch}" hreflang="{L["other"]}" lang="{L["other"]}">{L["switch_label"]}</a>
+<a class="pill cta" href="{L["contact"]}">{esc(L["contact_label"])}</a>
+<button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span class="o">+ Menu</span><span class="x">× Close</span></button>
+</div></header>'''
+
+
+def cta_band(lang):
+    L = C.UI[lang]
+    return f'''<section class="cta-band band" aria-labelledby="cta-h"><div class="wrap">
+<div><span class="en">{L["cta_en"]}</span><h2 id="cta-h">{T(lang, L["cta_h"])}</h2><p>{T(lang, L["cta_p"])}</p></div>
+<a class="pill light" href="{L["contact"]}">{esc(L["cta_btn"])}</a>
+</div></section>'''
+
+
+def footer(lang):
+    L = C.UI[lang]
+    links = "".join(f'<li><a href="{h}">{esc(f)}</a></li>' for h, f, *_ in L["nav"])
+    ext = "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{esc(t)} ↗</a></li>' for t, h in L["ext_links"])
+    return f'''<footer class="foot"><div class="wrap">
+<div class="grid">
+<div><a class="brand" href="{L["home"]}">{brand(lang)}</a>
+<p class="desc">{T(lang, L["foot_desc"])}</p>
+<p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
+<p class="desc">{esc(L["foot_addr"])}</p></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["blog"]}feed.xml">{esc(L["rss"])}</a></li><li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li><li><a href="{L["other_home"]}" lang="{L["other"]}">{L["switch_long"]}</a></li></ul></div>
+</div>
+<div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
+</div></footer>
+<script src="/assets/main.js" defer></script>'''
+
+
+def ld_org(lang):
+    L = C.UI[lang]
+    d = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org",
+         "name": C.ORG_JA, "alternateName": [C.ORG_EN, "ラーニング・プランニング研究所"],
+         "url": SITE + "/", "logo": SITE + "/assets/favicon.svg", "image": SITE + "/assets/og.png",
+         "description": L["org_desc"], "foundingDate": "2026-04-18",
+         "address": {"@type": "PostalAddress", "addressRegion": "茨城県" if lang == "ja" else "Ibaraki",
+                     "addressLocality": "潮来市" if lang == "ja" else "Itako", "addressCountry": "JP"},
+         "founder": [{"@type": "Person", "name": n} for n in ("打越正貴", "宮本浩紀")],
+         "member": [{"@type": "OrganizationRole", "roleName": r, "member": {"@type": "Person", "name": n}}
+                    for r, n, *_ in C.OFFICERS[lang]],
+         "award": L["award_ld"],
+         "sameAs": [C.YT, C.XURL]}
+    return d
+
+
+def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extra=""):
+    L = C.UI[lang]
+    canon = url(path)
+    alts = ""
+    if alt:
+        ja_p, en_p = (path, alt) if lang == "ja" else (alt, path)
+        alts = (f'<link rel="alternate" hreflang="ja" href="{url(ja_p)}"><link rel="alternate" hreflang="en" href="{url(en_p)}">'
+                f'<link rel="alternate" hreflang="x-default" href="{url(ja_p)}">')
+    img = image if image and image.startswith("http") else url(image or "/assets/og.png")
+    ldh = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+{alts}
+<meta property="og:type" content="{ogtype}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{esc(img)}">
+<meta property="og:site_name" content="{esc(L["org"])}">
+<meta property="og:locale" content="{"ja_JP" if lang == "ja" else "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@suigoujugyo">
+<meta name="theme-color" content="#FFF8F1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{esc(L["rss"])}" href="{L["blog"]}feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS[lang]}">
+<link rel="stylesheet" href="/assets/style.css?v={TODAY.isoformat()}">
+{extra}{ldh}
+</head>'''
+
+
+def write(path, text):
+    p = OUT / (path.lstrip("/") + ("index.html" if path.endswith("/") else ""))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+
+
+def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="website", image=None, cta=True,
+         lastmod=None, sitemap=True):
+    lds = list(ld)
+    if crumbs:
+        lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": url(u)} for i, (n, u) in enumerate(crumbs)]})
+    doc = (head(lang, path, title, desc, alt, ogtype, lds, image) + "\n<body>\n" + header(lang, path, alt) +
+           f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang) + "\n</body>\n</html>\n")
+    write(path, doc)
+    if sitemap:
+        SITEMAP.append((path, alt, (lastmod or TODAY).isoformat()))
+
+
+def crumb_nav(lang, crumbs):
+    parts = [f'<a href="{u}">{esc(n)}</a><span aria-hidden="true">›</span>' for n, u in crumbs[:-1]]
+    parts.append(f'<span aria-current="page">{esc(crumbs[-1][0])}</span>')
+    return f'<nav class="crumb" aria-label="{"パンくずリスト" if lang == "ja" else "Breadcrumb"}">{"".join(parts)}</nav>'
+
+
+def phero(lang, en, h1, lead, kind, color_var, color_hex, crumbs):
+    return f'''<section class="phero" style="--k:{color_var}"><div class="wrap">
+<div>{crumb_nav(lang, crumbs)}<span class="en">{en}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>
+{shape(kind, color_hex, "big")}
+</div></section>'''
+
+
+# ------------------------------------------------------------------ blog
+def load_posts(lang):
+    posts = []
+    for f in sorted((ROOT / "content" / "blog" / lang).glob("*.md")):
+        raw = f.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+        if not m:
+            continue
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        meta["slug"] = f.stem
+        meta["body"] = m.group(2)
+        meta["date"] = date.fromisoformat(meta["date"])
+        if meta["date"] > TODAY or meta.get("draft") == "true":
+            continue
+        meta.setdefault("category", "basics")
+        meta.setdefault("description", plain(meta["body"])[:110])
+        posts.append(meta)
+    posts.sort(key=lambda p: (p["date"], p.get("order", "0")), reverse=True)
+    return posts
+
+
+def fmt_date(d, lang):
+    return f"{d.year}年{d.month}月{d.day}日" if lang == "ja" else d.strftime("%B %-d, %Y")
+
+
+def post_path(lang, slug):
+    return ("/blog/" if lang == "ja" else "/en/blog/") + slug + ".html"
+
+
+def cat_of(lang, key):
+    return C.CATS[lang].get(key, C.CATS[lang]["basics"])
+
+
+def thumb(p, lang, big=False):
+    if p.get("image"):
+        return f'<img src="{esc(p["image"])}" alt="" loading="lazy" decoding="async">'
+    return thumb_art(p["slug"])
+
+
+def bitem(p, lang, h="h3"):
+    label, color, kind = cat_of(lang, p["category"])
+    return (f'<a class="bitem" href="{post_path(lang, p["slug"])}"><span class="bt">{thumb(p, lang)}</span>'
+            f'<span class="bx"><span class="m2"><span class="mk {kind}" style="--k:{color}"></span>{esc(label)}'
+            f'<time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time></span>'
+            f'<{h}>{T(lang, p["title"])}</{h}></span></a>')
+
+
+def reading_time(p, lang):
+    n = len(plain(p["body"]))
+    return f"{max(1, round(n / 500))}分で読めます" if lang == "ja" else f"{max(1, round(len(plain(p['body']).split()) / 220))} min read"
+
+
+def build_blog(lang, posts, alt_slugs):
+    L = C.UI[lang]
+    base = L["blog"]
+    cats_present = [k for k in C.CATS[lang] if any(p["category"] == k for p in posts)]
+
+    def cat_nav(cur):
+        chips = [f'<a href="{base}"' + (' aria-current="page"' if cur is None else "") + f'>{esc(L["all"])}</a>']
+        for k in cats_present:
+            label, color, kind = cat_of(lang, k)
+            chips.append(f'<a href="{base}category/{k}.html"' + (' aria-current="page"' if cur == k else "") +
+                         f'><span class="mk {kind}" style="--k:{color}"></span>{esc(label)}</a>')
+        return f'<nav class="cats" aria-label="{esc(L["cats_label"])}">{"".join(chips)}</nav>'
+
+    def listing(items):
+        return f'<div class="blist">{"".join(bitem(p, lang, "h2") for p in items)}</div>'
+
+    pages = max(1, math.ceil(len(posts) / PER_PAGE))
+    for n in range(1, pages + 1):
+        items = posts[(n - 1) * PER_PAGE: n * PER_PAGE]
+        path = base if n == 1 else f"{base}page/{n}.html"
+        alt_path = C.UI["en" if lang == "ja" else "ja"]["blog"] if n == 1 else None
+        crumbs = [(L["home_label"], L["home"]), (L["blog_label"], base)]
+        pager = ""
+        if pages > 1:
+            prev = (f'<a href="{base if n == 2 else f"{base}page/{n - 1}.html"}">← {esc(L["newer"])}</a>' if n > 1 else "<span></span>")
+            nxt = (f'<a href="{base}page/{n + 1}.html">{esc(L["older"])} →</a>' if n < pages else "<span></span>")
+            pager = f'<nav class="pagination">{prev}<span>{n} / {pages}</span>{nxt}</nav>'
+        body = phero(lang, "Blog", T(lang, L["blog_h1"]), T(lang, L["blog_lead"]), "c", "#9A6B3F", "#9A6B3F", crumbs)
+        body += f'<section class="band tight"><div class="wrap">{cat_nav(None)}{listing(items)}{pager}</div></section>'
+        title = L["blog_title"] if n == 1 else f'{L["blog_title"]}（{n}）' if lang == "ja" else f'{L["blog_title"]} (page {n})'
+        page(lang, path, title, L["blog_desc"], body, alt=alt_path, crumbs=crumbs,
+             ld=[{"@context": "https://schema.org", "@type": "Blog", "name": L["blog_title"], "url": url(base),
+                  "inLanguage": lang, "publisher": {"@id": SITE + "/#org"}}],
+             lastmod=posts[0]["date"] if posts else None)
+    for k in cats_present:
+        label, color, kind = cat_of(lang, k)
+        items = [p for p in posts if p["category"] == k]
+        path = f"{base}category/{k}.html"
+        crumbs = [(L["home_label"], L["home"]), (L["blog_label"], base), (label, path)]
+        body = phero(lang, "Blog", T(lang, label), T(lang, C.CAT_DESC[lang].get(k, L["blog_lead"])), kind, color, color, crumbs)
+        body += f'<section class="band tight"><div class="wrap">{cat_nav(k)}{listing(items)}</div></section>'
+        other = "en" if lang == "ja" else "ja"
+        page(lang, path, f'{label}｜{L["blog_title"]}' if lang == "ja" else f'{label} | {L["blog_title"]}',
+             C.CAT_DESC[lang].get(k, L["blog_desc"]), body, alt=f'{C.UI[other]["blog"]}category/{k}.html', crumbs=crumbs,
+             lastmod=items[0]["date"])
+
+    for i, p in enumerate(posts):
+        path = post_path(lang, p["slug"])
+        other = "en" if lang == "ja" else "ja"
+        alt = post_path(other, p["slug"]) if p["slug"] in alt_slugs else None
+        label, color, kind = cat_of(lang, p["category"])
+        crumbs = [(L["home_label"], L["home"]), (L["blog_label"], base), (p["title"], path)]
+        newer = posts[i - 1] if i > 0 else None
+        older = posts[i + 1] if i + 1 < len(posts) else None
+        pager = '<nav class="pager" aria-label="pager">'
+        if older:
+            pager += f'<a href="{post_path(lang, older["slug"])}"><small>← {esc(L["prev_post"])}</small>{T(lang, older["title"])}</a>'
+        if newer:
+            pager += f'<a class="nx" href="{post_path(lang, newer["slug"])}"><small>{esc(L["next_post"])} →</small>{T(lang, newer["title"])}</a>'
+        pager += "</nav>"
+        related = [q for q in posts if q is not p and q["category"] == p["category"]][:3]
+        if len(related) < 3:
+            related += [q for q in posts if q is not p and q not in related][: 3 - len(related)]
+        rel = f'<section class="related"><h2>{esc(L["related"])}</h2><div class="blist">{"".join(bitem(q, lang) for q in related)}</div></section>' if related else ""
+        bookbox = C.book_cta(lang, p.get("book"), H) if p.get("book") else ""
+        share_url = url(path)
+        share = (f'<div class="share"><span>{esc(L["share"])}</span>'
+                 f'<a href="https://x.com/intent/post?text={urllib.request.quote(p["title"])}&url={urllib.request.quote(share_url)}" target="_blank" rel="noopener">X</a>'
+                 f'<a href="https://www.facebook.com/sharer/sharer.php?u={urllib.request.quote(share_url)}" target="_blank" rel="noopener">Facebook</a>'
+                 f'<a href="https://social-plugins.line.me/lineit/share?url={urllib.request.quote(share_url)}" target="_blank" rel="noopener">LINE</a></div>')
+        hero_img = (f'<figure class="hero-img"><img src="{esc(p["image"])}" alt="{esc(p.get("image_alt", ""))}" decoding="async">'
+                    + (f'<figcaption>{T(lang, p["image_caption"])}</figcaption>' if p.get("image_caption") else "") + "</figure>") if p.get("image") else ""
+        body = f'''<article class="article"><div class="wrap narrow">
+{crumb_nav(lang, crumbs)}
+<p class="m2"><a class="catchip" href="{base}category/{p["category"]}.html"><span class="mk {kind}" style="--k:{color}"></span>{esc(label)}</a><time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time><span>{reading_time(p, lang)}</span></p>
+<h1>{T(lang, p["title"])}</h1>
+<p class="lead">{T(lang, p["description"])}</p>
+{hero_img}
+<div class="prose">{md(p["body"], lang)}</div>
+{bookbox}
+{share}
+{pager}
+{rel}
+<div class="btn-row"><a class="btn" href="{base}">{esc(L["back_blog"])}</a></div>
+</div></article>'''
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
+              "description": p["description"], "datePublished": p["date"].isoformat(),
+              "dateModified": p.get("updated", p["date"].isoformat()), "inLanguage": lang,
+              "mainEntityOfPage": url(path), "url": url(path),
+              "image": (p["image"] if p.get("image", "").startswith("http") else url(p.get("image") or "/assets/og.png")),
+              "author": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"]},
+              "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"],
+                            "logo": {"@type": "ImageObject", "url": SITE + "/assets/og.png"}},
+              "articleSection": label, "keywords": p.get("keywords", "")}
+        page(lang, path, f'{p["title"]}｜{L["org_short"]}' if lang == "ja" else f'{p["title"]} | {L["org_short"]}',
+             p["description"], body, alt=alt, crumbs=crumbs, ld=[ld], ogtype="article", image=p.get("image"),
+             lastmod=p["date"])
+
+    # RSS
+    items = []
+    for p in posts[:30]:
+        link = url(post_path(lang, p["slug"]))
+        dt = datetime(p["date"].year, p["date"].month, p["date"].day, 0, 5, tzinfo=JST)
+        items.append(f"<item><title>{esc(p['title'])}</title><link>{link}</link><guid>{link}</guid>"
+                     f"<pubDate>{format_datetime(dt)}</pubDate><description>{esc(p['description'])}</description></item>")
+    rss = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{esc(L["blog_title"])}</title>'
+           f'<link>{url(base)}</link><description>{esc(L["blog_desc"])}</description><language>{lang}</language>{"".join(items)}</channel></rss>\n')
+    (OUT / base.lstrip("/")).mkdir(parents=True, exist_ok=True)
+    (OUT / base.lstrip("/") / "feed.xml").write_text(rss, encoding="utf-8")
+
+
+# ------------------------------------------------------------------ note
+def note_cards():
+    try:
+        req = urllib.request.Request(C.NOTE + "/rss", headers={"User-Agent": "Mozilla/5.0 (site builder)"})
+        root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+    except Exception as e:
+        print("note RSS unavailable:", e)
+        return ""
+    ns = {"media": "http://search.yahoo.com/mrss/"}
+    cards = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        if not title or not link.startswith("https://note.com/"):
+            continue
+        thumb_url = (it.findtext("media:thumbnail", default="", namespaces=ns) or "").strip()
+        try:
+            d = parsedate_to_datetime(it.findtext("pubDate")).date()
+            dh = f'<time datetime="{d.isoformat()}">{fmt_date(d, "ja")}</time>'
+        except Exception:
+            dh = ""
+        img = f'<img data-fb src="{esc(thumb_url)}" alt="" width="800" height="419" loading="lazy" decoding="async">' if thumb_url.startswith("https://") else ""
+        cards.append(f'<a class="post" href="{esc(link)}" target="_blank" rel="noopener"><div class="thumb wide">'
+                     f'{shape("t", "#37790A", "fbart")}{img}</div><div class="body">{dh}<h3>{jp(title)}</h3>'
+                     f'<span class="more" style="--k:var(--c3)">noteで読む</span></div></a>')
+        if len(cards) == 3:
+            break
+    return f'<div class="posts">{"".join(cards)}</div>' if cards else ""
+
+
+# ------------------------------------------------------------------ helpers passed to content.py
+class H:
+    esc = staticmethod(esc)
+    jp = staticmethod(jp)
+    T = staticmethod(T)
+    md = staticmethod(md)
+    shape = staticmethod(shape)
+    phero = staticmethod(phero)
+    bitem = staticmethod(bitem)
+    url = staticmethod(url)
+    fmt_date = staticmethod(fmt_date)
+    ld_org = staticmethod(ld_org)
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    for f in (ROOT / "static").glob("*"):
+        shutil.copy(f, OUT / f.name)
+    (OUT / ".nojekyll").write_text("")
+
+    posts = {lang: load_posts(lang) for lang in ("ja", "en")}
+    slugs = {lang: {p["slug"] for p in posts[lang]} for lang in posts}
+    H.posts = posts
+    H.note = note_cards()
+
+    for lang in ("ja", "en"):
+        for spec in C.pages(lang, H):
+            page(lang, **spec)
+        build_blog(lang, posts[lang], slugs["en" if lang == "ja" else "ja"])
+
+    # 旧URL（ブログ移転前）からの転送
+    for old, slug in C.REDIRECTS.items():
+        target = post_path("ja", slug)
+        write(old, f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>移動しました</title>'
+                   f'<link rel="canonical" href="{url(target)}"><meta http-equiv="refresh" content="0; url={target}">'
+                   f'<meta name="robots" content="noindex"></head><body><p><a href="{target}">新しいページへ移動します</a></p></body></html>')
+
+    # 404
+    write("/404.html", head("ja", "/404.html", "ページが見つかりません / Page not found", "", None) +
+          '<body>' + header("ja", "/404.html", None) + '<main id="main">' +
+          phero("ja", "Not Found", "ページが見つかりません", "お探しのページは移動または削除された可能性があります。<br>The page you are looking for could not be found.",
+                "c", "var(--c1)", "#EB5F0A", [("ホーム", "/"), ("404", "/404.html")]) +
+          '<section class="band"><div class="wrap btn-row"><a class="pill" href="/">トップページへ</a><a class="btn" href="/en/">English home</a></div></section>'
+          '</main>' + footer("ja") + '</body></html>')
+
+    # sitemap & robots
+    rows = []
+    for path, alt, lm in SITEMAP:
+        x = ""
+        if alt:
+            ja_p, en_p = (path, alt) if not path.startswith("/en/") else (alt, path)
+            x = (f'<xhtml:link rel="alternate" hreflang="ja" href="{url(ja_p)}"/>'
+                 f'<xhtml:link rel="alternate" hreflang="en" href="{url(en_p)}"/>')
+        rows.append(f"<url><loc>{url(path)}</loc><lastmod>{lm}</lastmod>{x}</url>")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                     'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(rows) + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    print(f"built {len(SITEMAP)} pages; posts ja={len(posts['ja'])} en={len(posts['en'])}; today={TODAY}")
+
+
+if __name__ == "__main__":
+    main()

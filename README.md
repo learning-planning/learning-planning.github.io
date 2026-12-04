@@ -1,38 +1,46 @@
 # 一般社団法人ラーニング・プランニング研究所 公式サイト
 
-「色と形」の学びを紹介する、静的HTMLのウェブサイトです。GitHub Pages（無料）での公開を前提にしています。
+https://learning-planning.github.io/ （日本語）・ https://learning-planning.github.io/en/ （English）
 
-## ページ構成
+GitHub Actions がファイル更新のたび、また3時間おきにサイトを生成して公開します（`.github/workflows/pages.yml`）。
 
-| ファイル | ページ |
+## どこに何があるか
+
+| 場所 | 内容 |
 | --- | --- |
-| `index.html` | トップページ |
-| `why-image.html` | どうして、いまイメージなのか？ |
-| `about.html` | 本法人設立の主旨（法人概要を含む） |
-| `projects.html` | プロジェクト・社会貢献活動 |
-| `publications.html` | 出版情報 |
-| `blog.html` | ブログ一覧 |
-| `blog-*.html` | ブログ記事（1記事＝1ファイル） |
-| `policy.html` | サイトポリシー・プライバシーポリシー |
-| `404.html` | ページが見つからないときの表示 |
-| `assets/style.css` | デザイン（色・文字・レイアウト）すべて |
-| `assets/main.js` | スマートフォン用メニューなど |
-| `robots.txt` / `sitemap.xml` | 検索エンジン向けの案内 |
+| `.github/scripts/content.py` | 各ページの文章と設定（役員、書籍、お問い合わせフォームのURL、メニューなど）。日本語・英語の両方 |
+| `.github/scripts/build.py` | サイトを組み立てるしくみ（見出しの改行調整、ブログ、RSS、サイトマップ、noteの新着取り込み） |
+| `content/blog/ja/*.md`・`content/blog/en/*.md` | ブログ記事（同じファイル名が日本語版と英語版の組になります） |
+| `content/blog/PLAN.md` | 毎日のブログの話題リストと書き方のルール（公開されません） |
+| `assets/` | デザイン（style.css）、スクリプト、画像、SNS共有画像 |
+| `static/` | Google Search Console の確認ファイルなど、そのまま置くファイル |
 
-## 更新のしかた
+## ブログ記事の公開のしかた
 
-- 文章の修正：該当する `.html` ファイルを開き、文章を書き換えて保存（コミット）すると、数分でサイトに反映されます。
-- メニューやフッターはすべてのページに同じものが入っています。変更するときは全ページをそろえて直してください（Claude に頼めば一括で直します）。
-- ブログ記事の追加：既存の `blog-*.html` をコピーして新しいファイル名にし、本文を差し替え、`blog.html` と `index.html` の一覧にカードを1つ追加、`sitemap.xml` にURLを1行追加します。
-- 色：`assets/style.css` の先頭にある `--c1`（橙）`--c2`（紅）`--c3`（緑）`--c4`（紫）で全体の色が変わります。
+`content/blog/ja/` と `content/blog/en/` に、同じ名前の `.md` ファイルを置きます。先頭に次の情報を書きます。
 
-## 画像について
+```
+---
+title: 記事のタイトル
+date: 2026-12-20
+category: basics | origin | classroom | theory | books | news
+book: book1 | book2 | book4   （記事の最後に紹介する本。省略可）
+description: 検索結果に出る説明文
+keywords: キーワード, キーワード
+image: /assets/img/xxx.jpg   （写真がある場合。省略可）
+---
+本文（## 見出し、段落、- 箇条書き、> 引用、**太字**、[リンク](URL)）
+```
 
-書籍の表紙・動画サムネイル・ブログ画像は `assets/img/` に入っています（旧Wixサイトから取り込み済み。Wixを解約しても消えません）。SNSで共有されたときの画像は `assets/og.png` です。画像が読み込めない場合でも、デザインされた代替表示が出るようにしてあります。
+- `date` が未来の記事は、その日の0時台（日本時間）に自動で公開されます。
+- 毎週土曜に定期タスクが翌週分（7本）を作ります。
 
-## 検索エンジン対策で入れてあるもの
+## よくある変更
 
-- ページごとに異なるタイトルと説明文（meta description）
-- 構造化データ（法人情報・書籍・ブログ記事・パンくずリスト）
-- `sitemap.xml` と `robots.txt`（公開URLが決まったら作成・更新）
-- スマートフォン対応・高速表示（画像の遅延読み込み、軽量なHTML/CSS）
+- お問い合わせフォーム: `content.py` の `FORM_URL` にGoogleフォームのURLを入れると、お問い合わせページに埋め込まれます。
+- 役員: `content.py` の `OFFICERS`。
+- 書籍: `content.py` の `BOOKS`。表紙画像は `assets/img/`。
+
+## 検索エンジン対策
+
+ページごとのタイトルと説明文、日英の対応（hreflang）、構造化データ（法人・書籍・記事・パンくず）、サイトマップ（日英・最終更新日つき）、ブログのRSS、記事ごとの関連記事と書籍への内部リンク。

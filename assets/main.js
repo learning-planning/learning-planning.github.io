@@ -12,7 +12,7 @@
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     nav.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 1240) close(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1320) close(); });
   }
 
   // 画像が読み込めないときは、デザインされた代替表示（.fb）を見せる

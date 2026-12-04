@@ -1,0 +1,752 @@
+"""サイトの文章と設定（日本語・英語）。build.py から読み込まれます。
+
+よく変える項目:
+  FORM_URL   お問い合わせ（Googleフォーム）の回答用URL。空欄のときはメールアドレスを案内します。
+  OFFICERS   役員
+  BOOKS      書籍
+"""
+SITE_URL = "https://learning-planning.github.io"
+ORG_JA = "一般社団法人ラーニング・プランニング研究所"
+ORG_EN = "Learning Planning Institute"
+FORM_URL = ""  # 例: https://docs.google.com/forms/d/e/xxxxxxxx/viewform
+YT = "https://www.youtube.com/@image-visualize-project"
+XURL = "https://x.com/suigoujugyo"
+NOTE = "https://note.com/mild_rue1780"
+VIDEO = "https://www.youtube.com/watch?v=Pa7TzrirWRc"
+MAIL_HTML = 'learning.planning.institute<span aria-label="アットマーク">★</span>gmail.com'
+AWARD_SLUG = "ibaraki-university-venture"
+
+REDIRECTS = {
+    "/blog-color-and-shape-learning.html": "color-and-shape-learning",
+    "/blog-idea-image-project.html": "idea-image-project",
+    "/blog-image-expression-for-all-ages.html": "image-expression-for-all-ages",
+    "/blog.html": None,
+}
+REDIRECTS = {k: v for k, v in REDIRECTS.items() if v}
+
+OFFICERS = {
+    "ja": [("代表理事", "打越正貴"), ("理事", "宮本浩紀"), ("理事", "成井紀英"), ("監事", "今泉友里")],
+    "en": [("Representative Director", "Masaki Uchikoshi (打越正貴)"), ("Director", "Hiroki Miyamoto (宮本浩紀)"),
+           ("Director", "成井紀英"), ("Auditor", "Imaizumi (今泉友里)")],
+}
+
+# カテゴリ: key -> (表示名, 色, 形)
+CATS = {
+    "ja": {"basics": ("「色と形」の基本", "#EB5F0A", "c"), "origin": ("誕生ストーリー", "#8B0000", "s"),
+           "classroom": ("授業の実践", "#37790A", "t"), "theory": ("しくみと理論", "#660AAA", "h"),
+           "books": ("本の話", "#9A6B3F", "c"), "news": ("お知らせ", "#1d1915", "s")},
+    "en": {"basics": ("Color & Shape basics", "#EB5F0A", "c"), "origin": ("Origin story", "#8B0000", "s"),
+           "classroom": ("In the classroom", "#37790A", "t"), "theory": ("How it works", "#660AAA", "h"),
+           "books": ("Books", "#9A6B3F", "c"), "news": ("News", "#1d1915", "s")},
+}
+CAT_DESC = {
+    "ja": {"basics": "「色と形」とはどんな学び方なのか。はじめての方に向けて、基本の考え方を紹介します。",
+           "origin": "「色と形」は、ある中学校の社会科の教室から生まれました。誕生のいきさつをたどります。",
+           "classroom": "小学校・中学校の授業で、子どもたちが描いた作品と、そこから生まれた学びを紹介します。",
+           "theory": "なぜ、色と形で表すと考えが深まるのか。イメージとことばの関係を、理論から読み解きます。",
+           "books": "「色と形」シリーズの書籍について、読みどころや執筆の背景をお伝えします。",
+           "news": "研究所からのお知らせです。"},
+    "en": {"basics": "New to Color & Shape? Start here: the core idea, in plain words.",
+           "origin": "Color & Shape began in one Japanese junior-high history classroom. Here is how.",
+           "classroom": "Real student work from Japanese elementary and junior-high lessons, and what it taught us.",
+           "theory": "Why does drawing in color and shape help children find their words? The thinking behind the method.",
+           "books": "Notes on the Color & Shape books, including the English edition.",
+           "news": "News from the Learning Planning Institute."},
+}
+
+UI = {
+    "ja": dict(
+        home="/", home_label="ホーム", other="en", other_home="/en/", switch_label="EN", switch_long="English",
+        skip="本文へスキップ", org=ORG_JA, org_short="ラーニング・プランニング研究所", menu_label="メインメニュー",
+        nav=[("/why-image.html", "どうして、いまイメージなのか？", "なぜ、いまイメージか", "c", "var(--c1)"),
+             ("/about.html", "本法人設立の主旨", "設立の主旨", "s", "var(--c2)"),
+             ("/projects.html", "プロジェクト・社会貢献活動", "プロジェクト", "t", "var(--c3)"),
+             ("/publications.html", "出版情報", "出版情報", "h", "var(--c4)"),
+             ("/blog/", "ブログ", "ブログ", "c", "#9A6B3F")],
+        contact="/contact.html", contact_label="お問い合わせ", policy="/policy.html", policy_label="サイトポリシー・プライバシーポリシー",
+        blog="/blog/", blog_label="ブログ", blog_title="ブログ｜一般社団法人ラーニング・プランニング研究所",
+        blog_h1="ブログ", blog_lead="「色と形」の学びを、毎日すこしずつ。授業のエピソードや考え方、書籍の読みどころをお届けします。",
+        blog_desc="「色と形」を使った授業のエピソード、イメージとことばの関係、書籍の読みどころを毎日紹介するブログです。",
+        all="すべて", cats_label="カテゴリ", newer="新しい記事", older="以前の記事", prev_post="前の記事", next_post="次の記事",
+        related="あわせて読みたい", share="この記事をシェア", back_blog="ブログ一覧へ",
+        cta_en="Contact", cta_h="「色と形」について、お気軽にご相談ください",
+        cta_p="授業づくり、校内研修、ワークショップ、講演のご依頼など、どうぞお気軽にお声がけください。",
+        cta_btn="お問い合わせ", sitemap="サイトマップ", follow="お問い合わせ・SNS", rss="ブログのRSS",
+        ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
+        foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
+        foot_addr="代表理事 打越正貴｜茨城県潮来市｜2026年4月18日設立",
+        award_post="/blog/" + AWARD_SLUG + ".html", award_short="茨城大学発ベンチャー（2026年11月 称号授与）",
+        foot_tag="「色と形」の学び｜イメージでアタマの中が見える化プロジェクト",
+        org_desc="ことばになる前のイメージを「色と形」で描き、思考を見えるかたちにする学びの手法を、学校・企業・福祉の現場へ届ける一般社団法人。茨城大学発ベンチャー。",
+        award_ld="「茨城大学発ベンチャー」称号（国立大学法人茨城大学、2026年）",
+    ),
+    "en": dict(
+        home="/en/", home_label="Home", other="ja", other_home="/", switch_label="日本語", switch_long="日本語サイト",
+        skip="Skip to content", org=ORG_EN, org_short="Learning Planning Institute", menu_label="Main menu",
+        nav=[("/en/why-image.html", "Why images", "Why images", "c", "var(--c1)"),
+             ("/en/about.html", "About us", "About", "s", "var(--c2)"),
+             ("/en/projects.html", "Projects", "Projects", "t", "var(--c3)"),
+             ("/en/publications.html", "Books", "Books", "h", "var(--c4)"),
+             ("/en/blog/", "Blog", "Blog", "c", "#9A6B3F")],
+        contact="/en/contact.html", contact_label="Get in touch", policy="/en/policy.html", policy_label="Privacy & site policy",
+        blog="/en/blog/", blog_label="Blog", blog_title="Blog | Learning Planning Institute",
+        blog_h1="The Color & Shape blog", blog_lead="Short reads on helping learners show what is in their heads: classroom stories, the ideas behind the method, and notes from our books.",
+        blog_desc="Classroom stories and ideas from Color & Shape, an image-based learning method from Japan that helps students put their thinking into words.",
+        all="All posts", cats_label="Categories", newer="Newer", older="Older", prev_post="Previous", next_post="Next",
+        related="Keep reading", share="Share", back_blog="All posts",
+        cta_en="Get in touch", cta_h="Bring Color & Shape to your classroom",
+        cta_p="Teacher training, workshops, talks, or a question about the book — we would love to hear from you.",
+        cta_btn="Contact us", sitemap="Explore", follow="Connect", rss="Blog RSS feed",
+        ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
+        foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
+        foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
+        award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
+        foot_tag="Color & Shape — making images visible to find the words",
+        org_desc="A Japanese nonprofit general incorporated association that brings Color & Shape, a research-based, image-first learning method, to schools, companies and care settings. An Ibaraki University Venture.",
+        award_ld="Ibaraki University Venture title (Ibaraki University, 2026)",
+    ),
+}
+
+BOOKS = [
+    dict(key="book1", mid="book-1.jpg", cb="#F7DC3E", isbn="978-4-600-01106-2", price_ja="本体1,980円",
+         url="https://www.amazon.co.jp/dp/4600011066", year=2022, date_ja="2022年9月28日", iso="2022-09-28",
+         publisher_ja="NextPublishing Authors Press", publisher_en="NextPublishing Authors Press (Japanese)",
+         short_ja="思考が深まる！対話が生まれる！",
+         title_ja="思考が深まる！対話が生まれる！<br>イメージからことばをひきだす「色と形」の授業づくりアイデア",
+         plain_ja="思考が深まる！対話が生まれる！ イメージからことばをひきだす「色と形」の授業づくりアイデア",
+         sub_ja="小学校・中学校「主体的・対話的で深い学び」子どもの学びが見える14の実践",
+         by_ja="打越正貴・宮本浩紀 編著", catch_ja="「どの子も夢中になれる授業がしたい」",
+         badge_ja="ネクパブ・POD・アワード 優秀賞受賞", badge_en="NextPublishing POD Award, Excellence Prize",
+         desc_ja=["【色】で自分や登場人物の感情を、【形】で知識や経験を表します。",
+                  "表す・伝え合う・気づく・悩む――そんな学びを “楽しく・わかりやすく・手軽に” 実現します。小学校・中学校の14の実践と84の子どもの作品を、すべてカラーで紹介しています。"],
+         title_en="Shikō ga fukamaru! Taiwa ga umareru!", gloss_en="Deeper Thinking, Real Dialogue: 14 Color & Shape Lessons",
+         desc_en="The practical handbook: fourteen elementary and junior-high lessons across social studies, science, music, moral education and more, with 84 student works in full color. Japanese edition."),
+    dict(key="book2", mid="book-2.jpg", cb="#ffffff", isbn="978-4-9913617-0-8", price_ja="本体1,980円",
+         url="https://www.amazon.co.jp/dp/B0CZJRGQSS", year=2024, date_ja="2024年3月31日", iso="2024-03-31",
+         publisher_ja="株式会社PUBFUN", publisher_en="PUBFUN (Japanese)",
+         short_ja="ことばをひきだす授業論 改訂版", title_ja="ことばをひきだす授業論［改訂版］",
+         plain_ja="ことばをひきだす授業論［改訂版］ 「色と形」で子どものアタマとココロが見えてくる",
+         sub_ja="「色と形」で子どものアタマとココロが見えてくる", by_ja="打越正貴・宮本浩紀 著",
+         catch_ja="《いま注目の新アプローチ!!》《非認知・非言語能力を活用!!》", badge_ja="", badge_en="",
+         desc_ja=["言葉は、頭を整理し、考えをまとめるのに不可欠。それでも、子どもの頭の中を知るのは難しい。それを「色と形」が解決します。",
+                  "「色と形」が生まれたいきさつと、イメージがことばを引き出すしくみを、教室のエピソードとともに解き明かします。"],
+         title_en="Kotoba o hikidasu jugyōron (Revised)", gloss_en="Drawing Out Words: How Color & Shape Reveals Children's Minds and Hearts",
+         desc_en="The story of how Color & Shape was born, and the mechanism behind it: why images draw out words. The basis of the English edition. Japanese edition."),
+    dict(key="book3", mid="book-3.jpg", cb="#F2A3BC", isbn="", price_ja="本体2,200円",
+         url="https://www.amazon.co.jp/s?k=%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%A7%E5%BA%83%E3%81%8C%E3%82%8B%E5%AD%A6%E7%BF%92%E8%AB%96+%E6%89%93%E8%B6%8A%E6%AD%A3%E8%B2%B4",
+         year=2025, date_ja="2025年3月31日", iso="2025-03-31", publisher_ja="株式会社PUBFUN", publisher_en="PUBFUN (Japanese)",
+         short_ja="イメージで広がる学習論 改訂版", title_ja="イメージで広がる学習論 改訂版",
+         plain_ja="イメージで広がる学習論 改訂版 「色と形」で子どもの学びがつながる",
+         sub_ja="「色と形」で子どもの学びがつながる ―「色と形」シリーズ第3弾", by_ja="打越正貴・宮本浩紀 著",
+         catch_ja="《イメージが学びをつくる》", badge_ja="", badge_en="",
+         desc_ja=["授業で文章を書かせても、子どもの考えはわからない？",
+                  "言葉は、頭を整理し、考えをまとめるのに不可欠。でも、子どもが何を考えているのか知ることは難しい。その問題を「色と形」は解決します。言語学・教育学・哲学・心理学から迫ります。"],
+         title_en="Imēji de hirogaru gakushūron (Revised)", gloss_en="Learning That Grows Through Images",
+         desc_en="Third in the series: linguistics, education, philosophy and psychology on why images build learning. Japanese edition."),
+    dict(key="book4", mid="book-4.jpg", cb="#F1EADB", isbn="978-4-9913617-2-2", price_ja="本体2,200円",
+         url="https://www.amazon.co.jp/dp/4991361729", year=2026, date_ja="2026年5月31日", iso="2026-05-31",
+         publisher_ja="Suigo Lesson Study Network, Japan（水郷授業研究会）", publisher_en="Suigo Lesson Study Network, Japan",
+         short_ja="Color & Shape（英語版）", title_ja="Color &amp; Shape",
+         plain_ja="Color & Shape: Making Images Visible to Find the Words",
+         sub_ja="Making Images Visible to Find the Words", by_ja="Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto",
+         catch_ja="《ついに、英語版も刊行!!》", badge_ja="", badge_en="",
+         desc_ja=["本書は、『イメージで広がる学習論』の第2弾を英語版として増補改訂したものです。「色と形」メソッドのみならず、日本の学校教育制度がわかるような補足説明を行っています。",
+                  "巻頭には、中学校の英語の授業で「speech」という単語を色で描いた実践を収めています。"],
+         title_en="Color & Shape: Making Images Visible to Find the Words", gloss_en="The English edition",
+         desc_en="Children draw what is in their heads, in color and shape, and the words follow. A student-centered method for any subject and any grade, with notes on the Japanese school system for international readers. Opens with an English-class report: junior-high students coloring the word speech."),
+]
+
+
+def book_by(key):
+    return next(b for b in BOOKS if b["key"] == key)
+
+
+LAZY = {True: "", False: ' loading="lazy"'}
+
+
+def cover(b, lang, H, w=480, h=706, eager=False):
+    alt = f'『{b["plain_ja"]}』の表紙' if lang == "ja" else f'Cover of {b["title_en"]}'
+    return (f'<figure class="cover" style="--cb:{b["cb"]}"><span class="fb">{H.esc(b["short_ja"])}</span>'
+            f'<img data-fb src="/assets/img/{b["mid"]}" alt="{H.esc(alt)}" width="{w}" height="{h}"'
+            f'{LAZY[eager]} decoding="async"></figure>')
+
+
+def book_cta(lang, key, H):
+    b = book_by(key)
+    n = BOOKS.index(b) + 1
+    if lang == "ja":
+        title, lab, more, buy = b["plain_ja"], "この記事の話題をくわしく", "本の詳細", "Amazonで見る"
+        sub = b["catch_ja"]
+        link = f"/publications.html#book-{n}"
+    else:
+        title, lab, more, buy = (b["title_en"] + (f' — {b["gloss_en"]}' if key != "book4" else "")), "Go deeper in the book", "About the book", "View on Amazon"
+        sub = b["desc_en"]
+        link = f"/en/publications.html#book-{n}"
+    return (f'<aside class="bookcta">{cover(b, lang, H, 240, 353)}<div><span class="en">{lab}</span>'
+            f'<p class="bt-title">{H.T(lang, title)}</p><p class="bt-sub">{H.T(lang, sub)}</p>'
+            f'<div class="btn-row"><a class="pill" href="{b["url"]}" target="_blank" rel="noopener">{buy} ↗</a>'
+            f'<a class="btn" href="{link}">{more}</a></div></div></aside>')
+
+
+# ------------------------------------------------------------------ page art
+HEAD_PATH = ("M112 446C112 386 84 352 74 300C58 220 84 128 164 92C236 60 326 76 366 138C386 168 390 194 387 220"
+             "L414 270C418 278 412 284 402 285L396 288C400 300 398 310 394 316C398 324 396 334 386 338"
+             "C384 360 366 370 336 368C316 368 306 380 306 400L306 446")
+
+
+def head_shapes(anim=True):
+    f = (lambda c: f' class="fl {c}"') if anim else (lambda c: "")
+    return (f'<g{f("")}><circle cx="178" cy="178" r="50" fill="#EB5F0A" opacity=".93"/></g>'
+            f'<g{f("d2")}><path d="M258 104 322 222H194Z" fill="#37790A" opacity=".9"/></g>'
+            f'<g{f("d3")}><rect x="118" y="218" width="68" height="68" rx="3" transform="rotate(-14 152 252)" fill="#8B0000" opacity=".9"/></g>'
+            f'<g{f("d2")}><path d="M212 292a52 52 0 0 1 104 0Z" fill="#660AAA" opacity=".9"/></g>'
+            '<circle cx="302" cy="158" r="9" fill="none" stroke="#1d1915" stroke-width="2.6"/>'
+            '<circle cx="240" cy="248" r="5" fill="#1d1915"/><circle cx="122" cy="150" r="4" fill="#1d1915"/>')
+
+
+def hero_art(word, label):
+    return f'''<svg viewBox="0 0 520 470" role="img" aria-label="{label}">
+<circle cx="246" cy="250" r="206" fill="#F4E0C8"/>
+<g style="mix-blend-mode:multiply">{head_shapes()}</g>
+<path d="{HEAD_PATH}" fill="none" stroke="#1d1915" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M314 118C344 70 384 52 414 62" fill="none" stroke="#EB5F0A" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 11"/>
+<g transform="translate(408 28)"><path d="M27 0H75A27 27 0 0 1 75 54H40L22 70 26 53A27 27 0 0 1 27 0Z" fill="#fff" stroke="#1d1915" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="51" y="35" text-anchor="middle" font-family="Zen Old Mincho,Fraunces,Georgia,serif" font-size="{21 if word == "ことば" else 20}" font-weight="700" fill="#1d1915">{word}</text></g>
+</svg>'''
+
+
+UNDERLINE = ('<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C40 4 72 18 106 10S168 5 197 12" '
+             'fill="none" stroke="#EB5F0A" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>')
+
+SEAL = ('<svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#8B0000" stroke-width="2"/>'
+        '<circle cx="24" cy="24" r="16.5" fill="none" stroke="#8B0000" stroke-width="1" stroke-dasharray="2 2.6"/>'
+        '<circle cx="19" cy="21" r="6" fill="#EB5F0A"/><path d="M27 14 34 27H20Z" fill="#37790A" opacity=".9"/>'
+        '<path d="M17 33a7 7 0 0 1 14 0Z" fill="#660AAA"/></svg>')
+
+
+def banner(word, color, inner):
+    return (f'<svg viewBox="0 0 480 340" role="img" aria-label="{word}"><rect width="480" height="340" fill="#FFF8F1"/>{inner}'
+            f'<path d="M44 244H436M44 306H436" stroke="{color}" stroke-width="2"/>'
+            f'<text x="240" y="288" text-anchor="middle" font-family="Bodoni Moda,Fraunces,Didot,Georgia,serif" font-size="38" letter-spacing="16" fill="{color}">{word}</text></svg>')
+
+
+ART_KOTOBA = banner("KOTOBA", "#EB5F0A",
+    '<circle cx="146" cy="96" r="48" fill="#EB5F0A" opacity=".85"/><path d="M342 34 396 136H288Z" fill="#37790A" opacity=".85"/>'
+    '<rect x="306" y="120" width="58" height="58" transform="rotate(12 335 149)" fill="#8B0000" opacity=".85"/>'
+    '<path d="M92 196a40 40 0 0 1 80 0Z" fill="#660AAA" opacity=".8"/>'
+    '<path d="M205 46H275A55 55 0 0 1 275 156H238L208 188 214 156H205A55 55 0 0 1 205 46Z" fill="#fff" stroke="#1d1915" stroke-width="2.6" stroke-linejoin="round"/>'
+    '<circle cx="210" cy="101" r="5.5" fill="#1d1915"/><circle cx="240" cy="101" r="5.5" fill="#1d1915"/><circle cx="270" cy="101" r="5.5" fill="#1d1915"/>')
+_grid = "".join(f'<rect x="{62 + 40 * i}" y="{48 + 40 * j}" width="30" height="30" rx="2" fill="#cdbdab"/>' for i in range(3) for j in range(3))
+
+
+def art_jidai(a, b):
+    return banner("JIDAI", "#8B0000", _grid +
+        '<path d="M196 104H270M256 92 270 104 256 116" fill="none" stroke="#1d1915" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="330" cy="76" r="30" fill="#EB5F0A"/><path d="M402 42 442 116H362Z" fill="#37790A"/>'
+        '<rect x="300" y="118" width="50" height="50" transform="rotate(-12 325 143)" fill="#8B0000"/>'
+        '<path d="M372 172a36 36 0 0 1 72 0Z" fill="#660AAA"/><circle cx="440" cy="148" r="7" fill="none" stroke="#1d1915" stroke-width="2.4"/>'
+        f'<text x="122" y="214" text-anchor="middle" font-family="Zen Maru Gothic,Inter,sans-serif" font-size="15" fill="#5b4d43">{a}</text>'
+        f'<text x="372" y="214" text-anchor="middle" font-family="Zen Maru Gothic,Inter,sans-serif" font-size="15" fill="#5b4d43">{b}</text>')
+
+
+ART_IMAGE = banner("IMAGE", "#37790A",
+    f'<circle cx="240" cy="118" r="98" fill="#F4E0C8"/><g transform="translate(148 24) scale(.42)">'
+    f'<g style="mix-blend-mode:multiply">{head_shapes(False)}</g><path d="{HEAD_PATH}" fill="none" stroke="#1d1915" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>'
+    '<g stroke="#37790A" stroke-width="3" stroke-linecap="round"><path d="M352 54 372 40M362 92H386M352 128 372 142"/></g>')
+
+PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>'
+
+
+# ------------------------------------------------------------------ pages
+def pages(lang, H):
+    return PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
+
+
+def _officers_rows(lang, H):
+    return "<br>".join(f"{H.esc(r)}　{H.esc(n)}" if lang == "ja" else f"{H.esc(r)}: {H.esc(n)}" for r, n in OFFICERS[lang])
+
+
+def _award_badge(lang, H):
+    if lang == "ja":
+        return (f'<a class="award" href="/blog/{AWARD_SLUG}.html">{SEAL}<span><b>茨城大学発ベンチャー</b>'
+                f'<small>国立大学法人茨城大学より称号授与（2026年11月16日）</small></span></a>')
+    return (f'<a class="award" href="/en/blog/{AWARD_SLUG}.html">{SEAL}<span><b>An Ibaraki University Venture</b>'
+            f'<small>Officially recognized by Ibaraki University, Nov 16, 2026</small></span></a>')
+
+
+def _latest(lang, H, n=6):
+    items = H.posts[lang][:n]
+    return f'<div class="blist">{"".join(H.bitem(p, lang) for p in items)}</div>' if items else ""
+
+
+def PAGES_JA(H):
+    j = H.jp
+    out = []
+    # ---------------- index
+    cards = [
+        ("/why-image.html", "c", "var(--c1)", "#EB5F0A", "Why Image, Now", "どうして、いまイメージなのか？",
+         "ことばだけではすくえない、豊かな想い。3つの視点から、「色と形」が必要とされる理由をお伝えします。"),
+        ("/about.html", "s", "var(--c2)", "#8B0000", "Our Mission", "本法人設立の主旨",
+         "研究と現場を歩んできた私たちは、なぜこの法人を立ち上げたのか。設立の想いと使命をお話しします。"),
+        ("/projects.html", "t", "var(--c3)", "#37790A", "Project &amp; Social Contribution", "プロジェクト・社会貢献活動",
+         "学校・企業・福祉施設でのワークショップや支援活動を通じて、「色と形」の輪を広げています。"),
+        ("/publications.html", "h", "var(--c4)", "#660AAA", "Publications", "出版情報",
+         "「色と形」シリーズをはじめ、研究成果をまとめた著書を紹介。ネクパブ・POD・アワード優秀賞受賞。"),
+    ]
+    card_html = "".join(f'<a class="card" href="{f}" style="--k:{v}">{H.shape(k, hx, "ic")}<span class="en">{en}</span>'
+                        f'<h3>{j(t)}</h3><p>{j(d)}</p><span class="more">詳しく見る</span></a>' for f, k, v, hx, en, t, d in cards)
+    books_row = "".join(f'<a href="/publications.html#book-{i + 1}">{cover(b, "ja", H, 366, 538)}<span class="t">{j(b["short_ja"])}</span></a>' for i, b in enumerate(BOOKS))
+    legend = [("c", "var(--c1)", "表す", "自分の思いや考えが表せた"), ("t", "var(--c3)", "伝え合う", "思いや考えを伝え合えた"),
+              ("s", "var(--c2)", "気づく", "新たな気づきが生まれた"), ("h", "var(--c4)", "悩む", "なぜ？　どういうこと？")]
+    legend_html = "".join(f'<div><b><span class="mk {k}" style="--k:{v}"></span>{t}</b><p>{j(d)}</p></div>' for k, v, t, d in legend)
+    note_html = H.note or f'<p><a class="btn" href="{NOTE}" target="_blank" rel="noopener">noteを読む ↗</a></p>'
+    body = f'''<section class="hero"><div class="wrap">
+<div>{_award_badge("ja", H)}<p class="kicker en">— Visualize Thoughts, Connect Minds</p>
+<h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1>
+<p class="lead">{j("頭の中にある“ぼんやりとしたイメージ”を、色と形で描いて伝える――。ことばにしにくい考えや感情が見えてくると、人と人とが、もっと深くわかり合えます。科研費研究で実証されたこの手法を、学校・企業・福祉の現場へ広く届けています。")}</p>
+<div class="btn-row"><a class="pill" href="#iro-katachi">「色と形」とは</a><a class="btn" href="/about.html">設立の主旨を読む</a></div></div>
+<div class="hero-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
+</div></section>
+
+<section class="band white" id="iro-katachi"><div class="wrap intro">
+<div><div class="sec-head"><span class="en">Color &amp; Shape</span><h2>「色と形」とは</h2></div>
+<p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
+<p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばの扱いが得意でない人も、自分の内面を表し、他者と分かち合うことができます。")}</p>
+<p class="note">開発：打越正貴・宮本浩紀（日本学術振興会 科学研究費による研究成果）</p></div>
+<div><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
+</div></section>
+
+<section class="band" aria-labelledby="about-h"><div class="wrap">
+<div class="sec-head center"><span class="en">About Us</span><h2 id="about-h">私たちについて</h2></div>
+<div class="cards">{card_html}</div>
+</div></section>
+
+<section class="band sand" aria-labelledby="pub-h" style="--k:var(--c4)"><div class="wrap">
+<div class="sec-head"><span class="en">Publications</span><h2 id="pub-h">{j("「色と形」シリーズの本")}</h2><p>{j("授業実践から理論、そして英語版まで。研究と実践の成果を書籍にまとめています。")}</p></div>
+<div class="books">{books_row}</div>
+<div class="btn-row"><a class="btn" href="/publications.html">出版情報をすべて見る</a></div>
+</div></section>
+
+<section class="band" aria-labelledby="blog-h" style="--k:#9A6B3F"><div class="wrap">
+<div class="sec-head"><span class="en">Blog</span><h2 id="blog-h">ブログ</h2><p>{j("「色と形」の学びを、毎日すこしずつお届けしています。")}</p></div>
+{_latest("ja", H)}
+<div class="btn-row"><a class="btn" href="/blog/">ブログ一覧へ</a></div>
+</div></section>
+
+<section class="band white" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
+<div class="sec-head"><span class="en">From note</span><h2 id="note-h">noteで発信しています</h2><p>{j("理事・宮本浩紀のnoteから、新着記事を自動でお届けします。")}</p></div>
+{note_html}
+<div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">noteをもっと読む ↗</a></div>
+</div></section>'''
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_JA, "url": SITE_URL + "/", "inLanguage": "ja"}
+    ld_org = H.ld_org
+    out.append(dict(path="/", title=f"{ORG_JA}｜「色と形」でアタマの中を見える化", alt="/en/",
+                    desc="一般社団法人ラーニング・プランニング研究所（茨城大学発ベンチャー）の公式サイト。ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちにする学びの手法を、学校・企業・福祉の現場へ届けています。",
+                    body=body, ld=[ld_org("ja"), site_ld]))
+
+    # ---------------- why
+    pts = [("c", "var(--c1)", "Kotoba", "ことばの限界", ART_KOTOBA, "「うまく言えない」――その奥には、いつも豊かな世界があります。",
+            "子どもの「べつに」「楽しかった」、新入社員の戸惑い、高齢の方の口ごもり。心の中に何もないわけではありません。ことばより先に、ぼんやりとしたイメージが、たしかにそこにあります。"),
+           ("s", "var(--c2)", "Jidai", "時代の変化", art_jidai("正解を言う", "自分を語る"), "「正解を言える力」から、「自分を語る力」へ。",
+            "学校では「主体的・対話的で深い学び」が、社会では多様性の理解が求められています。共通するのは、自分の考えを持ち、対話のなかで深めていく力。ことば一本ではすくえない場面が、いま広がっています。"),
+           ("t", "var(--c3)", "Image", "イメージの力", ART_IMAGE, "人はことばより先に、イメージで考えています。",
+            "心理学・認知科学は、思考の入り口にいつもイメージがあることを示してきました。それを「色と形」で取り出すと、ぼんやりしていた考えに輪郭が生まれます。私たちの研究でも、子どもから高齢の方まで、深い考えを語り始める姿が繰り返し確認されてきました。")]
+    pts_html = "".join(f'<article class="point" style="--k:{v}"><div class="art">{art}</div><div><span class="en">{en}</span>'
+                       f'<h2><span class="mk {k}"></span>{j(t)}</h2><p class="lead2">{j(lead)}</p><p>{d}</p></div></article>'
+                       for k, v, en, t, art, lead, d in pts)
+    cr = [("ホーム", "/"), ("どうして、いまイメージなのか？", "/why-image.html")]
+    body = H.phero("ja", "Why Image, Now", "どうして、いま<br>イメージなのか？",
+                   j("ことばの前に、いつもイメージがある。") + "<br>" + j("私たちが「色と形」を手がかりに学びと対話をひらく、その理由を、3つの視点でお伝えします。"),
+                   "c", "var(--c1)", "#EB5F0A", cr)
+    body += f'''<section class="band"><div class="wrap">{pts_html}</div></section>
+<section class="band white"><div class="wrap"><div class="videos">
+<div><a class="vid" href="{VIDEO}" target="_blank" rel="noopener" style="--vb:#EB5F0A" aria-label="YouTubeで「色と形」の紹介動画を見る"><span class="fb">「色と形」紹介動画<small>YouTubeで見る</small></span>
+<img data-fb src="/assets/img/movie-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">{PLAY}</a>
+<p class="vcap">{j("ことばとイメージの関係を、動画でも紹介しています。")}</p></div>
+<div class="card" style="--k:var(--c2);justify-content:center"><span class="en">Next</span><h3>{j("この想いから、法人が生まれました")}</h3><p>{j("研究の成果を、教育・福祉・企業の現場へ。設立の主旨と、大切にしている3つの価値をご紹介します。")}</p><a class="more" href="/about.html">本法人設立の主旨へ</a></div>
+</div></div></section>'''
+    out.append(dict(path="/why-image.html", alt="/en/why-image.html", title=f"どうして、いまイメージなのか？｜{ORG_JA}",
+                    desc="「ことばの限界」「時代の変化」「イメージの力」の3つの視点から、ことばになる前のイメージを「色と形」で表すことが、いま学びと対話に必要とされる理由をお伝えします。",
+                    body=body, crumbs=cr, ld=[ld_org("ja")]))
+
+    # ---------------- about
+    sq = H.shape("s", "#8B0000")
+    vals = [("c", "#EB5F0A", "言語化の壁を越える", "ことばが苦手な人も、イメージを色と形で表現できます。"),
+            ("t", "#37790A", "自己理解を深める", "自分の内面を見つめ直し、自分らしさへの気づきが生まれます。"),
+            ("h", "#660AAA", "他者との対話を生む", "互いのイメージを見せ合い、深いコミュニケーションが生まれます。")]
+    vals_html = "".join(f'<div>{H.shape(k, c)}<h3>{j(t)}</h3><p>{j(d)}</p></div>' for k, c, t, d in vals)
+    biz = [("s", "#8B0000", "学校教育の支援"), ("c", "#EB5F0A", "ワークショップの運営"), ("t", "#37790A", "認定資格講座")]
+    biz_html = "".join(f'<div>{H.shape(k, c)}<h3>{j(t)}</h3></div>' for k, c, t in biz)
+    cr = [("ホーム", "/"), ("本法人設立の主旨", "/about.html")]
+    body = H.phero("ja", "Our Mission", "本法人設立の主旨", j("「アカデミアの知」を、教育へ、福祉へ、企業へ。") + "<br>" + j("研究と現場を歩んできた私たちが、この法人を立ち上げた理由をお話しします。"),
+                   "s", "var(--c2)", "#8B0000", cr)
+    body += f'''<section class="band"><div class="wrap"><div class="prose">
+<h2>{sq}ストーリー</h2>
+<p class="quote">{j("一生懸命考えているのに、それをことばにできない。")}<br>{j("胸のなかにたしかな想いがあるのに、うまく伝えられない――。")}</p>
+<p>けれど、ことばにならないからといって、そこに考えや感情がないわけではない。むしろ、ことばになる前の“ぼんやりとしたイメージ”の中にこそ、その人らしさは宿っている。</p>
+<p>「色と形」は、そのイメージを色と形で描き、表現することで、頭の中の思考を見えるかたちにする学びの手法です。ことばの扱いが得意でない人も、自分の内面を表し、他者と分かち合うことができます。</p>
+<p>けれど、研究の成果は、ともすれば論文や学会のなかにとどまりがちです。</p>
+<p class="quote">{j("「アカデミアの知」を、教育へ、福祉へ、企業へ。")}</p>
+<p>その願いから、私たちは一般社団法人ラーニング・プランニング研究所を設立しました。</p>
+<h2>{sq}{j("大切にする3つの価値")}</h2>
+<div class="values">{vals_html}</div>
+<h2>{sq}{j("社会的背景 ― なぜ今、“思いを表すこと”が必要なのか")}</h2>
+<p>自分の考えや気持ちをことばにすることは、子どもも大人も、決してやさしいことではありません。ことばにできないだけで、豊かな想いはたしかにそこにあります。</p>
+<p>その想いをすくい上げ、見えるかたちにする手立てが、いま広く求められています。私たちは「色と形」を通じて、その担い手でありたいと考えています。</p>
+<h2>{sq}{j("組織の性格 ― 研究成果を社会へ")}</h2>
+<p>本法人は、日本学術振興会 科学研究費による研究成果を社会に還元する組織です。学術研究で実証された知見を基盤に、次の3つの事業を通じて貢献します。</p>
+<div class="values">{biz_html}</div>
+<p style="margin-top:1.2em">確かなエビデンスに裏付けられた実践を、現場の一人ひとりにお届けします。2026年11月には、国立大学法人茨城大学から「茨城大学発ベンチャー」の称号を授与されました。</p>
+<h2>{sq}{j("結びのメッセージ")}</h2>
+<p class="quote">{j("ことばにならない想いが、色と形を通じて見えてくる。")}</p>
+<p>その瞬間に立ち会うたびに、私たちはこの活動の意味を確信します。一人ひとりの「わかった」「伝わった」を、これからもともに。どうぞお気軽にお声がけください。</p>
+<h2 id="overview">{sq}法人概要</h2>
+<table class="tbl"><tbody>
+<tr><th scope="row">名称</th><td>一般社団法人 ラーニング・プランニング研究所</td></tr>
+<tr><th scope="row">役員</th><td>{_officers_rows("ja", H)}</td></tr>
+<tr><th scope="row">所在地</th><td>茨城県潮来市</td></tr>
+<tr><th scope="row">設立</th><td>2026年4月18日</td></tr>
+<tr><th scope="row">称号</th><td>茨城大学発ベンチャー（国立大学法人茨城大学、2026年11月16日授与）<br><a href="/blog/{AWARD_SLUG}.html">お知らせを読む</a></td></tr>
+<tr><th scope="row">「色と形」の開発</th><td>打越正貴・宮本浩紀</td></tr>
+<tr><th scope="row">事業内容</th><td>学校教育の支援／ワークショップの運営／認定資格講座</td></tr>
+<tr><th scope="row">研究の基盤</th><td>日本学術振興会 科学研究費（科研費）による研究成果</td></tr>
+<tr><th scope="row">お問い合わせ</th><td><a href="/contact.html">お問い合わせページ</a></td></tr>
+<tr><th scope="row">メール</th><td>{MAIL_HTML}<br><span class="note">迷惑メール対策のため「@」を「★」にしています。送信の際は「★」を「@」に置き換えてください。</span></td></tr>
+<tr><th scope="row">SNS・発信</th><td><a href="{YT}" target="_blank" rel="noopener">YouTube ↗</a>　<a href="{XURL}" target="_blank" rel="noopener">X（旧Twitter） ↗</a>　<a href="{NOTE}" target="_blank" rel="noopener">note（理事 宮本浩紀） ↗</a></td></tr>
+</tbody></table>
+</div></div></section>'''
+    out.append(dict(path="/about.html", alt="/en/about.html", title=f"本法人設立の主旨・法人概要｜{ORG_JA}",
+                    desc="一般社団法人ラーニング・プランニング研究所の設立の主旨と法人概要。代表理事 打越正貴。茨城県潮来市、2026年4月設立。茨城大学発ベンチャー。「色と形」の研究成果（科研費）を学校教育の支援・ワークショップ・認定資格講座で社会へ還元します。",
+                    body=body, crumbs=cr, ld=[ld_org("ja")]))
+
+    # ---------------- projects
+    def rec(title, k, v, rows):
+        dl = "".join(f'<dt>{s}</dt><dd>{"".join(f"<span class=chip>{x}</span>" for x in items)}</dd>' for s, items in rows)
+        return f'<div class="rec" style="--k:{v}"><h3><span class="mk {k}"></span>{title}</h3><dl>{dl}</dl></div>'
+    elem = [("国語", ["かさこじぞう", "ごんぎつね"]), ("算数", ["比例・反比例"]), ("理科", ["生命の誕生"]),
+            ("社会", ["工業", "江戸時代"]), ("道徳", ["たん生日", "たまちゃん、大すき"]), ("音楽", ["ミッキーマウスマーチ", "ほか"])]
+    jhs = [("国語", ["百科事典少女"]), ("社会", ["鎌倉", "安土桃山"]), ("道徳", ["百万石の実り"]), ("特別活動", ["キャリア教育"])]
+    cr = [("ホーム", "/"), ("プロジェクト・社会貢献活動", "/projects.html")]
+    body = H.phero("ja", "Project &amp; Social Contribution", "プロジェクト・<br>社会貢献活動",
+                   j("学校・企業・福祉施設でのワークショップや支援活動を通じて、「色と形」の輪を広げています。"), "t", "var(--c3)", "#37790A", cr)
+    body += f'''<section class="band"><div class="wrap">
+<div class="sec-head" style="--k:var(--c3)"><span class="en">Image Visualize Project</span><h2>{j("イメージでアタマの中が見える化プロジェクト")}</h2><p>「色と形」with 水郷授業研究会</p></div>
+<div class="proj">
+<div style="--k:var(--c3)"><span class="en">Project</span><h3>{j("プロジェクト ― 小・中学校の授業での活用")}</h3><p>{j("小・中学校の先生方に協力いただき、各教科の授業で「色と形」を活用した学習を行っています。")}</p></div>
+<div style="--k:var(--c2)"><span class="en">Social Contribution</span><h3>{j("社会貢献活動 ― 小・中学校の学校改革のアドバイス")}</h3><p>{j("研究と実践で得られた知見をもとに、小・中学校の学校改革に向けたアドバイスを行っています。")}</p></div>
+</div>
+<div class="sec-head" style="--k:var(--c3)"><span class="en">Track Record</span><h2>これまでの活用実績</h2></div>
+{rec("小学校", "c", "var(--c1)", elem)}
+{rec("中学校", "t", "var(--c3)", jhs)}
+<p class="note">※以上は、その一例です。</p>
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="sec-head" style="--k:var(--c1)"><span class="en">Movie</span><h2>{j("動画で見る「色と形」")}</h2></div>
+<div class="videos">
+<div><a class="vid" href="{VIDEO}" target="_blank" rel="noopener" style="--vb:#EB5F0A" aria-label="YouTubeで動画を見る"><span class="fb">「心情メーター」の一歩先へ<small>YouTubeで見る</small></span>
+<img data-fb src="/assets/img/movie-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">{PLAY}</a>
+<p class="vcap">{j("「心情メーター」の一歩先へ ― 子どもの“こだわり”が見える思考ツール")}</p></div>
+<div><a class="vid" href="{YT}" target="_blank" rel="noopener" style="--vb:#37790A"><span class="fb">{j("イメージでアタマの中が見える化プロジェクト")}<small>YouTube チャンネルを見る</small></span>{PLAY}</a>
+<p class="vcap">{j("授業での活用例などを、YouTubeチャンネルで公開しています。")}</p></div>
+</div></div></section>'''
+    out.append(dict(path="/projects.html", alt="/en/projects.html", title=f"プロジェクト・社会貢献活動｜{ORG_JA}",
+                    desc="「イメージでアタマの中が見える化プロジェクト」の活動紹介。小・中学校の国語・算数・理科・社会・道徳・音楽などの授業での「色と形」の活用実績と、学校改革へのアドバイスなどの社会貢献活動。",
+                    body=body, crumbs=cr, ld=[ld_org("ja")]))
+
+    # ---------------- publications
+    def book_html(i, b):
+        desc = "".join(f"<p>{j(d)}</p>" for d in b["desc_ja"])
+        badge = f'<span class="badge">{b["badge_ja"]}</span><br>' if b["badge_ja"] else ""
+        isbn = f'<dt>ISBN</dt><dd>{b["isbn"]}</dd>' if b["isbn"] else ""
+        lang_attr = ' lang="en"' if b["key"] == "book4" else ""
+        return f'''<article class="book" id="book-{i}">{cover(b, "ja", H, eager=(i == 1))}
+<div>{badge}<p class="catch">{j(b["catch_ja"])}</p><h2{lang_attr}>{b["title_ja"]}</h2><p class="sub"{lang_attr}>{j(b["sub_ja"]) if not lang_attr else b["sub_ja"]}</p><p class="by"{lang_attr}>{b["by_ja"]}</p>
+<div class="desc">{desc}</div>
+<dl class="meta"><dt>出版社</dt><dd>{b["publisher_ja"]}</dd><dt>出版日</dt><dd>{b["date_ja"]}</dd>{isbn}<dt>価格</dt><dd>{b["price_ja"]}</dd></dl>
+<div class="btn-row"><a class="pill" href="{b["url"]}" target="_blank" rel="noopener">Amazonで見る ↗</a></div></div></article>'''
+    items = []
+    for i, b in enumerate(BOOKS):
+        d = {"@type": "Book", "name": b["plain_ja"], "author": [{"@type": "Person", "name": n} for n in ("打越正貴", "宮本浩紀")],
+             "publisher": {"@type": "Organization", "name": b["publisher_ja"]}, "datePublished": b["iso"],
+             "image": SITE_URL + "/assets/img/" + b["mid"], "inLanguage": "en" if b["key"] == "book4" else "ja", "url": b["url"]}
+        if b["isbn"]:
+            d["isbn"] = b["isbn"].replace("-", "")
+        items.append({"@type": "ListItem", "position": i + 1, "item": d})
+    cr = [("ホーム", "/"), ("出版情報", "/publications.html")]
+    body = H.phero("ja", "Publications", "出版情報", j("「色と形」シリーズの授業実践書から理論編、英語版まで。表紙をクリックすると販売ページへ移動します。"),
+                   "h", "var(--c4)", "#660AAA", cr)
+    body += f'<section class="band"><div class="wrap">{"".join(book_html(i + 1, b) for i, b in enumerate(BOOKS))}</div></section>'
+    out.append(dict(path="/publications.html", alt="/en/publications.html", title=f"出版情報｜「色と形」シリーズの書籍｜{ORG_JA}",
+                    desc="打越正貴・宮本浩紀による「色と形」シリーズの書籍。『思考が深まる！対話が生まれる！』『ことばをひきだす授業論［改訂版］』『イメージで広がる学習論 改訂版』、英語版『Color & Shape』。",
+                    body=body, crumbs=cr, ld=[ld_org("ja"), {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": items}]))
+
+    # ---------------- contact
+    cr = [("ホーム", "/"), ("お問い合わせ", "/contact.html")]
+    form = (f'<div class="formwrap"><iframe src="{FORM_URL}?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe></div>'
+            f'<p class="note"><a href="{FORM_URL}" target="_blank" rel="noopener">フォームを新しいタブで開く ↗</a></p>') if FORM_URL else ""
+    body = H.phero("ja", "Contact", "お問い合わせ", j("授業づくり、校内研修、ワークショップ、講演、書籍についてなど、どうぞお気軽にご相談ください。"), "s", "var(--c1)", "#EB5F0A", cr)
+    body += f'''<section class="band"><div class="wrap contact">
+<div class="prose">
+<h2>{j("こんなご相談をお受けしています")}</h2>
+<ul><li>「色と形」を使った授業づくり・校内研修</li><li>学校・企業・福祉施設でのワークショップ</li><li>講演・研修講師のご依頼</li><li>書籍（「色と形」シリーズ、英語版『Color &amp; Shape』）について</li><li>取材・共同研究のご相談</li></ul>
+{form}
+<h2>メールでのお問い合わせ</h2>
+<p class="mailbox">{MAIL_HTML}</p>
+<p class="note">迷惑メール対策のため「@」を「★」にしています。送信の際は「★」を「@」に置き換えてください。お名前・ご所属・ご用件をお書き添えください。</p>
+</div></div></section>'''
+    out.append(dict(path="/contact.html", alt="/en/contact.html", title=f"お問い合わせ｜{ORG_JA}",
+                    desc="一般社団法人ラーニング・プランニング研究所へのお問い合わせ。「色と形」を使った授業づくり・校内研修・ワークショップ・講演・書籍についてのご相談を受け付けています。",
+                    body=body, crumbs=cr, cta=False))
+
+    # ---------------- policy
+    cr = [("ホーム", "/"), ("サイトポリシー", "/policy.html")]
+    body = H.phero("ja", "Site Policy", "サイトポリシー", j("本サイトのご利用にあたっての考え方と、個人情報の取り扱いについてご案内します。"), "s", "var(--ink)", "#5b4d43", cr)
+    body += f'''<section class="band"><div class="wrap"><div class="prose">
+<h2>個人情報の取り扱い（プライバシーポリシー）</h2>
+<p>{ORG_JA}（以下「本法人」）は、お問い合わせ等を通じてお預かりする個人情報を、個人情報の保護に関する法律その他の関係法令を遵守して、適切に取り扱います。</p>
+<h3>1. 取得する情報と利用目的</h3>
+<p>お問い合わせフォームやメールでお知らせいただいたお名前・ご所属・メールアドレス・お問い合わせ内容などは、お問い合わせへの回答、ご依頼いただいた研修・ワークショップ等の連絡調整のためにのみ利用します。</p>
+<h3>2. お問い合わせフォームについて</h3>
+<p>お問い合わせフォームには、Google LLC が提供する Google フォームを利用しています。入力された情報は同社のサービス上に保存されます。</p>
+<h3>3. 第三者への提供</h3>
+<p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
+<h3>4. 開示・訂正・削除のご依頼</h3>
+<p>ご本人から個人情報の開示・訂正・削除等のご依頼があった場合は、ご本人であることを確認のうえ、速やかに対応します。<a href="/contact.html">お問い合わせページ</a>よりご連絡ください。</p>
+<h2>著作権について</h2>
+<p>本サイトに掲載している文章・画像・図などの著作権は、本法人または正当な権利を有する第三者に帰属します。私的利用など法令で認められた範囲を超えて、無断で転載・複製することはご遠慮ください。授業や研修での活用をご希望の場合は、お問い合わせください。</p>
+<h2>リンクについて</h2>
+<p>本サイトへのリンクは、原則として自由です。ただし、本サイトの内容を誤解させるような方法でのリンクはお断りします。</p>
+<h2>免責事項</h2>
+<p>本サイトの情報の正確性には十分注意していますが、その内容を保証するものではありません。本サイトの利用によって生じたいかなる損害についても、本法人は責任を負いかねます。掲載内容は予告なく変更することがあります。</p>
+<p class="note">制定：2026年12月</p>
+</div></div></section>'''
+    out.append(dict(path="/policy.html", alt="/en/policy.html", title=f"サイトポリシー・プライバシーポリシー｜{ORG_JA}",
+                    desc=f"{ORG_JA}のサイトポリシー（個人情報の取り扱い、著作権、リンク、免責事項）です。", body=body, crumbs=cr))
+    return out
+
+
+def PAGES_EN(H):
+    e = H.esc
+    out = []
+    ld_org = H.ld_org
+    steps = [("c", "#EB5F0A", "1", "Draw", "Learners draw the image in their head: a word, an idea, a feeling. Color carries feeling; shape carries knowledge and experience."),
+             ("t", "#37790A", "2", "Explain", "They put the drawing into words. Because the idea is already on paper, the words come more easily, even for quiet or struggling learners."),
+             ("h", "#660AAA", "3", "Share", "Pictures are compared side by side. Overlaps and differences spark real questions: why did you choose that color?")]
+    steps_html = "".join(f'<li>{H.shape(k, c, "ic")}<span class="num">Step {n}</span><h3>{t}</h3><p>{d}</p></li>' for k, c, n, t, d in steps)
+    who = [("Teachers", "Any subject, any grade: history, language arts, science, music, ethics, English as a foreign language."),
+           ("Schools", "In-school training and lesson-study support to build student-centered, dialogue-rich classrooms."),
+           ("Companies", "Workshops that help teams surface ideas and feelings that are hard to put into words."),
+           ("Care settings", "A gentle way for older adults and people who find words difficult to express themselves.")]
+    who_html = "".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in who)
+    b4 = book_by("book4")
+    cards = [("/en/why-image.html", "c", "var(--c1)", "#EB5F0A", "Why images", "Why start with images?", "Words come after images. Three reasons Color & Shape matters now."),
+             ("/en/about.html", "s", "var(--c2)", "#8B0000", "About us", "Our mission", "Taking research out of journals and into classrooms, workplaces and care settings."),
+             ("/en/projects.html", "t", "var(--c3)", "#37790A", "Projects", "In schools", "Lessons with Japanese elementary and junior-high teachers, and support for school reform."),
+             ("/en/publications.html", "h", "var(--c4)", "#660AAA", "Books", "Read the books", "The English edition, Color & Shape, plus the Japanese series it grew from.")]
+    card_html = "".join(f'<a class="card" href="{f}" style="--k:{v}">{H.shape(k, hx, "ic")}<span class="en">{en}</span>'
+                        f'<h3>{t}</h3><p>{d}</p><span class="more">Learn more</span></a>' for f, k, v, hx, en, t, d in cards)
+    body = f'''<section class="hero"><div class="wrap">
+<div>{_award_badge("en", H)}<p class="kicker en">Visualize thoughts, connect minds</p>
+<h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1>
+<p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students first draw their thinking in color and shape, then explain it in words. Ideas that were stuck become visible, and the words follow.</p>
+<div class="btn-row"><a class="pill" href="#how">See how it works</a><a class="btn" href="/en/publications.html">Get the English book</a></div></div>
+<div class="hero-art">{hero_art("words", "A profile of a head filled with colorful circles, triangles, squares and half-circles, linked to a speech bubble that says words")}</div>
+</div></section>
+
+<section class="band white" id="how"><div class="wrap">
+<div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
+<ol class="steps">{steps_html}</ol>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div class="sec-head"><span class="en">Who it’s for</span><h2>Made for classrooms, useful everywhere</h2><p>Developed by Masaki Uchikoshi and Hiroki Miyamoto at Ibaraki University and validated through JSPS KAKENHI research, Color &amp; Shape needs no shared first language: the picture is the bridge.</p></div>
+<div class="who">{who_html}</div>
+</div></section>
+
+<section class="band sand" style="--k:var(--c4)"><div class="wrap feature">
+<a href="/en/publications.html#book-4">{cover(b4, "en", H, 366, 538)}</a>
+<div><span class="en">The English edition</span><h2>Color &amp; Shape: Making Images Visible to Find the Words</h2>
+<p>{e(b4["desc_en"])}</p>
+<p class="by">Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto · Suigo Lesson Study Network, Japan · 2026 · ISBN {b4["isbn"]}</p>
+<div class="btn-row"><a class="pill" href="{b4["url"]}" target="_blank" rel="noopener">View on Amazon ↗</a><a class="btn" href="/en/publications.html">All books</a></div></div>
+</div></section>
+
+<section class="band" aria-labelledby="about-h"><div class="wrap">
+<div class="sec-head center"><span class="en">Explore</span><h2 id="about-h">Get to know us</h2></div>
+<div class="cards">{card_html}</div>
+</div></section>
+
+<section class="band white" style="--k:#9A6B3F"><div class="wrap">
+<div class="sec-head"><span class="en">Blog</span><h2>Latest from the blog</h2><p>A short read every day: classroom stories and the ideas behind the method.</p></div>
+{_latest("en", H)}
+<div class="btn-row"><a class="btn" href="/en/blog/">All posts</a></div>
+</div></section>'''
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_EN, "url": SITE_URL + "/en/", "inLanguage": "en"}
+    out.append(dict(path="/en/", alt="/", title="Learning Planning Institute | Color & Shape, an image-first learning method from Japan",
+                    desc="Color & Shape helps students draw what is in their heads, then put it into words. A research-based learning method from Japan for any subject and any grade. An Ibaraki University Venture.",
+                    body=body, ld=[ld_org("en"), site_ld]))
+
+    # ---------------- why
+    pts = [("c", "var(--c1)", "Kotoba · words", "The limits of words", ART_KOTOBA, "Behind “I can’t really say” there is always a rich world.",
+            "A child’s “it was fine,” a new employee’s hesitation, an older person’s pause. None of these means there is nothing inside. Before words, there is already an image, vague but real."),
+           ("s", "var(--c2)", "Jidai · the times", "A changing world", art_jidai("giving the answer", "voicing my view"), "From giving the right answer to voicing your own view.",
+            "Japanese schools now ask for proactive, interactive and deep learning; society asks us to understand diversity. Both need people who hold their own ideas and deepen them through dialogue. More and more, words alone are not enough."),
+           ("t", "var(--c3)", "Image", "The power of images", ART_IMAGE, "We think in images before we think in words.",
+            "Psychology and cognitive science show that images sit at the doorway of thought. When we draw them out in color and shape, a vague idea gains an outline. In our research, learners from young children to older adults begin to talk about their ideas in depth.")]
+    pts_html = "".join(f'<article class="point" style="--k:{v}"><div class="art">{art}</div><div><span class="en">{en}</span>'
+                       f'<h2><span class="mk {k}"></span>{t}</h2><p class="lead2">{lead}</p><p>{d}</p></div></article>'
+                       for k, v, en, t, art, lead, d in pts)
+    cr = [("Home", "/en/"), ("Why images", "/en/why-image.html")]
+    body = H.phero("en", "Why images, now", "Why start with images?", "Images always come before words. Here are three reasons we open learning and dialogue with color and shape.", "c", "var(--c1)", "#EB5F0A", cr)
+    body += f'''<section class="band"><div class="wrap">{pts_html}</div></section>
+<section class="band white"><div class="wrap"><div class="videos">
+<div><a class="vid" href="{VIDEO}" target="_blank" rel="noopener" style="--vb:#EB5F0A" aria-label="Watch the introduction video on YouTube (Japanese)"><span class="fb">Color &amp; Shape video<small>Watch on YouTube (Japanese)</small></span>
+<img data-fb src="/assets/img/movie-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">{PLAY}</a>
+<p class="vcap">A short introduction from a Japanese classroom (in Japanese).</p></div>
+<div class="card" style="--k:var(--c2);justify-content:center"><span class="en">Next</span><h3>Why we founded the institute</h3><p>Taking research to schools, workplaces and care settings, and the three values we hold.</p><a class="more" href="/en/about.html">Read our mission</a></div>
+</div></div></section>'''
+    out.append(dict(path="/en/why-image.html", alt="/why-image.html", title="Why start with images? | Learning Planning Institute",
+                    desc="The limits of words, a changing world, and the power of images: three reasons to let learners draw their thinking in color and shape before they put it into words.",
+                    body=body, crumbs=cr, ld=[ld_org("en")]))
+
+    # ---------------- about
+    sq = H.shape("s", "#8B0000")
+    vals = [("c", "#EB5F0A", "Get past the language barrier", "People who struggle with words can still express their images in color and shape."),
+            ("t", "#37790A", "Deepen self-understanding", "Looking again at what is inside leads to new insight into who we are."),
+            ("h", "#660AAA", "Spark real dialogue", "Showing each other our images opens up deeper conversation.")]
+    vals_html = "".join(f'<div>{H.shape(k, c)}<h3>{t}</h3><p>{d}</p></div>' for k, c, t, d in vals)
+    biz = [("s", "#8B0000", "Support for schools"), ("c", "#EB5F0A", "Workshops"), ("t", "#37790A", "Certification courses")]
+    biz_html = "".join(f'<div>{H.shape(k, c)}<h3>{t}</h3></div>' for k, c, t in biz)
+    cr = [("Home", "/en/"), ("About us", "/en/about.html")]
+    body = H.phero("en", "Our mission", "About the institute", "Research belongs in classrooms, care settings and workplaces, not only in journals. This is why we started.", "s", "var(--c2)", "#8B0000", cr)
+    body += f'''<section class="band"><div class="wrap"><div class="prose">
+<h2>{sq}Our story</h2>
+<p class="quote">You are thinking hard, but you cannot find the words. You know what you feel, but it will not come out.</p>
+<p>Not having the words does not mean there are no thoughts or feelings. If anything, a person’s individuality lives in the vague image that comes before words.</p>
+<p>Color &amp; Shape is a learning method that makes thinking visible by drawing that image in color and shape. Even people who find words hard can express what is inside and share it with others.</p>
+<p>Too often, though, research stays inside papers and conferences. We want academic knowledge to reach schools, care settings and companies. That is why we founded the Learning Planning Institute, a general incorporated association based in Ibaraki, Japan.</p>
+<h2>{sq}Three values we hold</h2>
+<div class="values">{vals_html}</div>
+<h2>{sq}Why now</h2>
+<p>Putting thoughts and feelings into words is hard for children and adults alike. There is still a great deal inside; it just has not found its words yet. Ways to draw those feelings out and make them visible are needed everywhere, and we want Color &amp; Shape to be one of them.</p>
+<h2>{sq}From research to practice</h2>
+<p>The institute exists to give back the results of research funded by JSPS KAKENHI (Grants-in-Aid for Scientific Research). Building on that evidence, we work in three areas:</p>
+<div class="values">{biz_html}</div>
+<p style="margin-top:1.2em">In November 2026, Ibaraki University awarded us the title of <a href="/en/blog/{AWARD_SLUG}.html">Ibaraki University Venture</a>.</p>
+<h2 id="overview">{sq}At a glance</h2>
+<table class="tbl"><tbody>
+<tr><th scope="row">Name</th><td>Learning Planning Institute (一般社団法人ラーニング・プランニング研究所), a general incorporated association</td></tr>
+<tr><th scope="row">Officers</th><td>{_officers_rows("en", H)}</td></tr>
+<tr><th scope="row">Location</th><td>Itako, Ibaraki Prefecture, Japan</td></tr>
+<tr><th scope="row">Founded</th><td>April 18, 2026</td></tr>
+<tr><th scope="row">Recognition</th><td>Ibaraki University Venture (awarded by Ibaraki University, November 16, 2026)</td></tr>
+<tr><th scope="row">Method</th><td>Color &amp; Shape (iro to katachi), developed by Masaki Uchikoshi and Hiroki Miyamoto</td></tr>
+<tr><th scope="row">Activities</th><td>Support for schools · Workshops · Certification courses</td></tr>
+<tr><th scope="row">Research base</th><td>JSPS KAKENHI-funded research</td></tr>
+<tr><th scope="row">Contact</th><td><a href="/en/contact.html">Contact page</a> · {MAIL_HTML} <span class="note">(replace ★ with @)</span></td></tr>
+</tbody></table>
+</div></div></section>'''
+    out.append(dict(path="/en/about.html", alt="/about.html", title="About us | Learning Planning Institute",
+                    desc="Learning Planning Institute is a general incorporated association in Itako, Ibaraki, Japan, founded in 2026 to bring the research-based Color & Shape learning method to schools, workplaces and care settings. An Ibaraki University Venture.",
+                    body=body, crumbs=cr, ld=[ld_org("en")]))
+
+    # ---------------- projects
+    def rec(title, k, v, rows):
+        dl = "".join(f'<dt>{s}</dt><dd>{"".join(f"<span class=chip>{x}</span>" for x in items)}</dd>' for s, items in rows)
+        return f'<div class="rec" style="--k:{v}"><h3><span class="mk {k}"></span>{title}</h3><dl>{dl}</dl></div>'
+    elem = [("Language arts", ["Kasajizo (folk tale)", "Gongitsune (Gon, the Little Fox)"]), ("Math", ["Proportion and inverse proportion"]),
+            ("Science", ["The birth of life"]), ("Social studies", ["Industry", "The Edo period"]),
+            ("Moral education", ["Birthdays", "Tama-chan, I love you"]), ("Music", ["Mickey Mouse March", "and more"])]
+    jhs = [("Language arts", ["Hyakka jiten shōjo (a short story)"]), ("Social studies", ["The Kamakura period", "The Azuchi-Momoyama period"]),
+           ("Moral education", ["Hyakumangoku no minori"]), ("Special activities", ["Career education"])]
+    cr = [("Home", "/en/"), ("Projects", "/en/projects.html")]
+    body = H.phero("en", "Projects", "Color &amp; Shape in Japanese schools", "We work with teachers in elementary and junior-high schools, and run workshops for schools, companies and care facilities.", "t", "var(--c3)", "#37790A", cr)
+    body += f'''<section class="band"><div class="wrap">
+<div class="sec-head" style="--k:var(--c3)"><span class="en">Image Visualize Project</span><h2>Making what’s in our heads visible</h2><p>With the Suigo Lesson Study Network (水郷授業研究会), a teacher group in Ibaraki.</p></div>
+<div class="proj">
+<div style="--k:var(--c3)"><span class="en">Project</span><h3>Lessons in elementary and junior-high schools</h3><p>Partner teachers use Color &amp; Shape across subjects, from history to music.</p></div>
+<div style="--k:var(--c2)"><span class="en">Social contribution</span><h3>Advice for school reform</h3><p>We share what research and practice have taught us with schools working to put students at the center.</p></div>
+</div>
+<div class="sec-head" style="--k:var(--c3)"><span class="en">Track record</span><h2>Where it has been used</h2><p>A sample of lessons taught with Color &amp; Shape. Titles are Japanese textbook units.</p></div>
+{rec("Elementary school", "c", "var(--c1)", elem)}
+{rec("Junior high school", "t", "var(--c3)", jhs)}
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="sec-head" style="--k:var(--c1)"><span class="en">Video</span><h2>See it in action</h2></div>
+<div class="videos">
+<div><a class="vid" href="{VIDEO}" target="_blank" rel="noopener" style="--vb:#EB5F0A" aria-label="Watch on YouTube (Japanese)"><span class="fb">Beyond the feelings meter<small>Watch on YouTube (Japanese)</small></span>
+<img data-fb src="/assets/img/movie-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">{PLAY}</a>
+<p class="vcap">Beyond the “feelings meter”: a thinking tool that reveals what children care about (Japanese).</p></div>
+<div><a class="vid" href="{YT}" target="_blank" rel="noopener" style="--vb:#37790A"><span class="fb">Our YouTube channel<small>Classroom examples (Japanese)</small></span>{PLAY}</a>
+<p class="vcap">More classroom examples on our YouTube channel.</p></div>
+</div></div></section>'''
+    out.append(dict(path="/en/projects.html", alt="/projects.html", title="Projects: Color & Shape in Japanese schools | Learning Planning Institute",
+                    desc="How Japanese elementary and junior-high teachers use Color & Shape in language arts, math, science, social studies, moral education and music, plus our support for school reform.",
+                    body=body, crumbs=cr, ld=[ld_org("en")]))
+
+    # ---------------- books
+    order = [3, 0, 1, 2]
+
+    def book_html(idx):
+        b = BOOKS[idx]
+        n = idx + 1
+        is_en = b["key"] == "book4"
+        badge = f'<span class="badge">{b["badge_en"]}</span><br>' if b["badge_en"] else ""
+        label = '<span class="badge alt">English edition</span><br>' if is_en else '<span class="badge soft">Japanese edition</span><br>'
+        isbn = f'<dt>ISBN</dt><dd>{b["isbn"]}</dd>' if b["isbn"] else ""
+        title = b["title_en"] if is_en else f'{b["gloss_en"]}'
+        sub = "" if is_en else f'<p class="sub"><i>{e(b["title_en"])}</i> · <span lang="ja">{b["short_ja"]}</span></p>'
+        return f'''<article class="book" id="book-{n}">{cover(b, "en", H, eager=is_en)}
+<div>{label}{badge}<h2>{e(title)}</h2>{sub}<p class="by">Masaki Uchikoshi &amp; Hiroki Miyamoto</p>
+<div class="desc"><p>{e(b["desc_en"])}</p></div>
+<dl class="meta"><dt>Publisher</dt><dd>{e(b["publisher_en"])}</dd><dt>Published</dt><dd>{b["year"]}</dd>{isbn}</dl>
+<div class="btn-row"><a class="pill" href="{b["url"]}" target="_blank" rel="noopener">View on Amazon ↗</a></div></div></article>'''
+    cr = [("Home", "/en/"), ("Books", "/en/publications.html")]
+    body = H.phero("en", "Books", "Books", "Start with the English edition, Color &amp; Shape. The Japanese series it grew from is listed below for reference.", "h", "var(--c4)", "#660AAA", cr)
+    body += f'<section class="band"><div class="wrap">{"".join(book_html(i) for i in order)}</div></section>'
+    out.append(dict(path="/en/publications.html", alt="/publications.html", title="Books: Color & Shape (English edition) | Learning Planning Institute",
+                    desc="Color & Shape: Making Images Visible to Find the Words, edited by Masaki Uchikoshi and Hiroki Miyamoto (2026, ISBN 978-4-9913617-2-2), plus the Japanese Color & Shape series.",
+                    body=body, crumbs=cr, ld=[ld_org("en")]))
+
+    # ---------------- contact
+    cr = [("Home", "/en/"), ("Contact", "/en/contact.html")]
+    form = (f'<div class="formwrap"><iframe src="{FORM_URL}?embedded=true" title="Contact form" loading="lazy">Loading…</iframe></div>'
+            f'<p class="note"><a href="{FORM_URL}" target="_blank" rel="noopener">Open the form in a new tab ↗</a></p>') if FORM_URL else ""
+    body = H.phero("en", "Get in touch", "Contact us", "Questions about the method, training, workshops, talks or the book? We reply in English or Japanese.", "s", "var(--c1)", "#EB5F0A", cr)
+    body += f'''<section class="band"><div class="wrap contact"><div class="prose">
+<h2>How we can help</h2>
+<ul><li>Teacher training and lesson design with Color &amp; Shape</li><li>Workshops for schools, companies and care settings</li><li>Talks and lectures (online or in person)</li><li>Questions about <i>Color &amp; Shape</i> and our Japanese books</li><li>Media and research collaboration</li></ul>
+{form}
+<h2>Email</h2>
+<p class="mailbox">{MAIL_HTML}</p>
+<p class="note">To reduce spam we write “★” instead of “@”. Please replace it before sending, and tell us your name, organization and what you would like to discuss. We are based in Japan (JST, UTC+9).</p>
+</div></div></section>'''
+    out.append(dict(path="/en/contact.html", alt="/contact.html", title="Contact | Learning Planning Institute",
+                    desc="Contact the Learning Planning Institute about Color & Shape teacher training, workshops, talks, or the English edition of the book.",
+                    body=body, crumbs=cr, cta=False))
+
+    # ---------------- policy
+    cr = [("Home", "/en/"), ("Privacy & site policy", "/en/policy.html")]
+    body = H.phero("en", "Policy", "Privacy &amp; site policy", "How we handle personal information, and the terms for using this website.", "s", "var(--ink)", "#5b4d43", cr)
+    body += '''<section class="band"><div class="wrap"><div class="prose">
+<h2>Privacy</h2>
+<p>The Learning Planning Institute (“we”) handles personal information in line with Japan’s Act on the Protection of Personal Information and related laws.</p>
+<h3>What we collect and why</h3>
+<p>Information you send through our contact form or by email (such as your name, organization, email address and message) is used only to reply to you and to arrange any training or workshop you ask about.</p>
+<h3>Contact form</h3>
+<p>Our contact form uses Google Forms, provided by Google LLC. Your answers are stored on Google’s service.</p>
+<h3>Sharing</h3>
+<p>We do not share personal information with third parties without your consent, except where required by law.</p>
+<h3>Access, correction and deletion</h3>
+<p>To ask us to show, correct or delete your information, please <a href="/en/contact.html">contact us</a>. We will confirm your identity and respond promptly.</p>
+<h2>Copyright</h2>
+<p>Text, images and figures on this site belong to the Learning Planning Institute or to their rightful owners. Please do not copy or republish them beyond what the law allows. If you would like to use them for teaching or training, just ask.</p>
+<h2>Links</h2>
+<p>You are welcome to link to this site, as long as the link does not misrepresent our content.</p>
+<h2>Disclaimer</h2>
+<p>We take care to keep information accurate but cannot guarantee it. We are not liable for any loss arising from use of this site. Content may change without notice.</p>
+<p class="note">Last updated: December 2026. If the English and Japanese versions differ, the Japanese version prevails.</p>
+</div></div></section>'''
+    out.append(dict(path="/en/policy.html", alt="/policy.html", title="Privacy & site policy | Learning Planning Institute",
+                    desc="Privacy policy and site terms of the Learning Planning Institute.", body=body, crumbs=cr))
+    return out
