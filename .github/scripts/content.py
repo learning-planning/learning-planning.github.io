@@ -285,6 +285,85 @@ def _badge(text, url, label):
             f'{text}<span class="ext" aria-hidden="true"></span></a><br>')
 
 
+# ---- トップページ「ピックアップ」：受賞・掲載・連載・論文。リンク先は第三者（主催者・掲載元）のページ
+KYOIKU_SERIES = [  # 小学館「みんなの教育技術」【連載】「色と形」で子どものアタマとココロが見えてくる！！
+    ("#01", "2024.8.1", "https://kyoiku.sho.jp/327081/", "言葉って万能じゃない！ あらゆる子どもに相互理解のさらなるチャンスを。",
+     "Words aren’t everything: making children’s thinking visible"),
+    ("#02", "2024.8.9", "https://kyoiku.sho.jp/319708/", "夏休み明け、教室に入るのをためらっている子にどう向き合う？",
+     "After summer break: helping hesitant children share their worries"),
+    ("#03", "2024.8.23", "https://kyoiku.sho.jp/319837/", "どうしても似てしまう道徳科の発表。",
+     "Moral education: seeing the differences in children’s views"),
+    ("#04", "2025.6.26", "https://kyoiku.sho.jp/388962/", "小学二年生国語「かさこじぞう」学び合い実践",
+     "Grade 2 language arts: Kasa Jizō"),
+    ("#05", "2025.7.1", "https://kyoiku.sho.jp/389176/", "国語「ごんぎつね」で気持ちの変化を学ぶための、「色と形」を使った実践",
+     "Language arts: Gon, the Little Fox"),
+]
+PICKUP_URL = dict(
+    award="https://pubfun.jp/pressrelease/20230328/",
+    tosho="https://ten.tokyo-shoseki.co.jp/detail/119925/",
+    rmap="https://researchmap.jp/airu",
+    sokyoken="https://www.sokyoken.or.jp/business/kenkyusyou/",
+)
+
+
+def _pickup(lang, H):
+    U, x = PICKUP_URL, ' target="_blank" rel="noopener"'
+    if lang == "ja":
+        j = H.jp
+        ser = "".join(f'<li><a href="{u}"{x}><span class="no">{n}</span><span>{j(t)}</span><time>{d}</time></a></li>'
+                      for n, d, u, t, _ in KYOIKU_SERIES)
+        cards = [
+            ("h", "#660AAA", "受賞", "2023年3月", "ネクパブPODアワード2023 優秀賞",
+             f'<p>{j("『思考が深まる！対話が生まれる！』（打越正貴・宮本浩紀 編著）が、Amazon POD（紙の本）の個人出版大賞で優秀賞に選ばれました。")}</p>'
+             '<p class="src">主催：株式会社PUBFUN</p>',
+             f'<a class="pill" href="{U["award"]}"{x}>主催者の発表を見る ↗</a><a class="btn" href="/publications.html#book-1">本の紹介</a>'),
+            ("t", "#37790A", "掲載", "2026年1月30日", "東京書籍「東書Eネット」特集",
+             f'<p class="ttl">{j("特別支援学級の授業に密着！「色と形」で心情理解を深める")}</p>'
+             f'<p>{j("特別支援学級での「色と形」の授業を取材した特集記事です。開発者として打越正貴・宮本浩紀が、授業のポイントと活用の広げ方を解説しています。")}</p>',
+             f'<a class="pill" href="{U["tosho"]}"{x}>記事を読む ↗</a>'),
+            ("c", "#EB5F0A", "連載", "2024年8月〜2025年7月", "小学館「みんなの教育技術」連載（全5回）",
+             f'<p class="ttl">{j("「色と形」で子どものアタマとココロが見えてくる！！")}</p>'
+             f'<p>{j("小学校の先生向けウェブマガジンで、打越正貴・宮本浩紀が執筆。道徳や国語の授業、新学期の学級づくりでの活用例を紹介しています。")}</p>'
+             f'<ol class="pk-list">{ser}</ol>', ""),
+            ("s", "#8B0000", "論文", "2025年2月", "道徳科の授業実践論文",
+             f'<p class="ttl">{j("思考内容の可視化・言語化・共有化を促す指導方法（教具）の開発 ―児童が頭の中のイメージを「色と形」で表す道徳科の授業実践―")}</p>'
+             f'<p>{j("成井紀英（代表、潮来市立津知小学校）・打越正貴・宮本浩紀による実践論文です。")}</p>'
+             f'<p class="src">{j("道徳と特別活動の教育研究賞 敢闘賞（主催：一般財団法人 総合初等教育研究所）")}</p>',
+             f'<a class="pill" href="{U["rmap"]}"{x}>研究業績（researchmap） ↗</a><a class="btn" href="{U["sokyoken"]}"{x}>研究賞について ↗</a>'),
+        ]
+        head = ('<div class="sec-head"><span class="en">Pick up</span><h2 id="pk-h">ピックアップ</h2>'
+                f'<p>{j("受賞、メディアへの掲載、研究論文。「色と形」のこれまでの歩みをご紹介します。")}</p></div>')
+    else:
+        e = H.esc
+        ser = "".join(f'<li><a href="{u}"{x}><span class="no">{n}</span><span>{e(t)}</span><time>{d}</time></a></li>'
+                      for n, d, u, _, t in KYOIKU_SERIES)
+        cards = [
+            ("h", "#660AAA", "Award", "March 2023", "NextPublishing POD Award 2023, Excellence Prize",
+             '<p>Our Japanese handbook <i>Deeper Thinking, Real Dialogue</i> (eds. Masaki Uchikoshi &amp; Hiroki Miyamoto) won an Excellence Prize at Japan’s award for self-published print-on-demand books. Organizer: PUBFUN, Inc.</p>',
+             f'<a class="pill" href="{U["award"]}"{x}>Official announcement (Japanese) ↗</a><a class="btn" href="/en/publications.html#book-1">About the book</a>'),
+            ("t", "#37790A", "Feature", "January 30, 2026", "Tokyo Shoseki: inside a special-needs classroom",
+             '<p>Tokyo Shoseki, a leading Japanese textbook publisher, followed a special-needs class using Color &amp; Shape to understand characters’ feelings. Uchikoshi and Miyamoto explain the key points of the lesson.</p>',
+             f'<a class="pill" href="{U["tosho"]}"{x}>Read the feature (Japanese) ↗</a>'),
+            ("c", "#EB5F0A", "Series", "2024–2025", "Five-part series for elementary teachers",
+             '<p>Written by Uchikoshi and Miyamoto for <i>Minna no Kyōiku Gijutsu</i>, Shogakukan’s web magazine for elementary school teachers. All articles are in Japanese.</p>'
+             f'<ol class="pk-list">{ser}</ol>', ""),
+            ("s", "#8B0000", "Paper", "February 2025", "Practice paper on moral education",
+             '<p>A paper on Color &amp; Shape in moral education lessons, led by a teacher at an elementary school in Itako, Ibaraki, with Uchikoshi and Miyamoto. It received a commendation (Kantō-shō) in the Research Award for Moral Education and Special Activities.</p>',
+             f'<a class="pill" href="{U["rmap"]}"{x}>Research record (researchmap) ↗</a>'),
+        ]
+        head = ('<div class="sec-head"><span class="en">Highlights</span><h2 id="pk-h">Awards, features and papers</h2>'
+                '<p>Where Color &amp; Shape has been recognized and written about in Japan.</p></div>')
+    cards_html = "".join(
+        f'<article class="pk" style="--k:{v}"><div class="pk-top">{H.shape(k, v, "ic")}'
+        f'<span class="tag">{tag}</span><span class="date">{date}</span></div><h3>{h}</h3>{body}'
+        + (f'<div class="btn-row">{links}</div>' if links else "") + '</article>'
+        for k, v, tag, date, h, body, links in cards)
+    return f'''<section class="band white pickup" aria-labelledby="pk-h"><div class="wrap">
+{head}
+<div class="pk-grid">{cards_html}</div>
+</div></section>'''
+
+
 def _latest(lang, H, n=6):
     items = H.posts[lang][:n]
     return f'<div class="blist">{"".join(H.bitem(p, lang) for p in items)}</div>' if items else ""
@@ -422,6 +501,8 @@ def PAGES_JA(H):
 <p class="note">写真左：代表理事 打越正貴　右：佐川泰弘学長</p>
 <div class="btn-row"><a class="pill" href="/blog/{AWARD_SLUG}.html">お知らせを読む</a></div></div>
 </div></section>
+
+{_pickup("ja", H)}
 
 <section class="band white" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
 <div class="sec-head"><span class="en">From note</span><h2 id="note-h">noteの新着記事</h2><p>{j("理事・宮本浩紀のnoteから、新しい記事を自動でお届けします。")}</p></div>
@@ -656,6 +737,8 @@ def PAGES_EN(H):
 <p class="note">Left: Representative Director Masaki Uchikoshi. Right: Ibaraki University President Yasuhiro Sagawa.</p>
 <div class="btn-row"><a class="pill" href="/en/blog/{AWARD_SLUG}.html">Read the news</a></div></div>
 </div></section>
+
+{_pickup("en", H)}
 
 <section class="band white" id="how"><div class="wrap">
 <div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
