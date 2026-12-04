@@ -21,4 +21,45 @@
     if (img.complete && img.naturalWidth === 0) fail(img);
     else img.addEventListener('error', () => fail(img), { once: true });
   });
+
+  // note 人気記事のカルーセル（6.5秒ごとに入れ替え。マウスを乗せる・フォーカス中は一時停止。動きを減らす設定では自動で切り替えない）
+  document.querySelectorAll('[data-rotator]').forEach(root => {
+    const slides = [...root.querySelectorAll('.nr-slide')];
+    const dots = [...root.querySelectorAll('.nr-dots button')];
+    const track = root.querySelector('.nr-track');
+    const pause = root.querySelector('.nr-pause');
+    if (slides.length < 2 || !pause) return;
+    let cur = 0;
+    const go = (i, byUser) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
+      dots.forEach((d, k) => k === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      if (byUser) track.setAttribute('aria-live', 'polite');
+    };
+    const play = on => {
+      root.classList.toggle('playing', on);
+      pause.setAttribute('aria-label', on ? pause.dataset.pause : pause.dataset.play);
+      if (on) track.setAttribute('aria-live', 'off');
+    };
+    dots.forEach((d, k) => {
+      d.addEventListener('click', () => go(k, true));
+      d.querySelector('span').addEventListener('animationend', () => { if (k === cur && root.classList.contains('playing')) go(cur + 1); });
+    });
+    root.querySelector('.nr-prev').addEventListener('click', () => go(cur - 1, true));
+    root.querySelector('.nr-next').addEventListener('click', () => go(cur + 1, true));
+    pause.addEventListener('click', () => play(!root.classList.contains('playing')));
+    root.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { go(cur - 1, true); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(cur + 1, true); e.preventDefault(); }
+    });
+    let x0 = null;
+    track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true);
+      x0 = null;
+    }, { passive: true });
+    play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  });
 }

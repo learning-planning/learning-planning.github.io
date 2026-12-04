@@ -483,33 +483,63 @@ def build_blog(lang, posts, alt_slugs):
 
 
 # ------------------------------------------------------------------ note
-def note_cards():
+def note_rss():
+    """note の新着記事（RSS）。取得できなければ空のリスト。"""
     try:
         req = urllib.request.Request(C.NOTE + "/rss", headers={"User-Agent": "Mozilla/5.0 (site builder)"})
         root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
     except Exception as e:
         print("note RSS unavailable:", e)
-        return ""
+        return []
     ns = {"media": "http://search.yahoo.com/mrss/"}
-    cards = []
+    items = []
     for it in root.iter("item"):
         title = (it.findtext("title") or "").strip()
         link = (it.findtext("link") or "").strip()
         if not title or not link.startswith("https://note.com/"):
             continue
-        thumb_url = (it.findtext("media:thumbnail", default="", namespaces=ns) or "").strip()
+        d = None
         try:
-            d = parsedate_to_datetime(it.findtext("pubDate")).date()
-            dh = f'<time datetime="{d.isoformat()}">{fmt_date(d, "ja")}</time>'
+            d = parsedate_to_datetime(it.findtext("pubDate")).astimezone(JST).date()
         except Exception:
-            dh = ""
-        img = f'<img data-fb src="{esc(thumb_url)}" alt="" width="800" height="419" loading="lazy" decoding="async">' if thumb_url.startswith("https://") else ""
-        cards.append(f'<a class="post" href="{esc(link)}" target="_blank" rel="noopener"><div class="thumb wide">'
-                     f'{shape("t", "#37790A", "fbart")}{img}</div><div class="body">{dh}<h3>{jp(title)}</h3>'
-                     f'<span class="more" style="--k:var(--c3)">noteで読む</span></div></a>')
-        if len(cards) == 3:
-            break
-    return f'<div class="posts">{"".join(cards)}</div>' if cards else ""
+            pass
+        items.append({"title": title, "url": link, "likes": None, "date": d,
+                      "image": (it.findtext("media:thumbnail", default="", namespaces=ns) or "").strip()})
+    print(f"note RSS: {len(items)} notes")
+    return items
+
+
+def note_top(n=5):
+    """note の記事を「スキ」の多い順に n 本（note の公開API）。取れなければ RSS の新着 n 本で代用し、ranked=False を返す。"""
+    user = C.NOTE.rstrip("/").rsplit("/", 1)[-1]
+    items = []
+    try:
+        for page_no in range(1, 21):
+            req = urllib.request.Request(f"https://note.com/api/v2/creators/{user}/contents?kind=note&page={page_no}",
+                                         headers={"User-Agent": "Mozilla/5.0 (site builder for the account owner)", "Accept": "application/json"})
+            data = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8")).get("data") or {}
+            for c in data.get("contents") or []:
+                if c.get("status") not in (None, "published"):
+                    continue
+                key = c.get("key", "")
+                d = None
+                try:
+                    d = datetime.fromisoformat(c.get("publishAt") or "").astimezone(JST).date()
+                except Exception:
+                    pass
+                items.append({"title": (c.get("name") or "").strip(),
+                              "url": c.get("noteUrl") or f"https://note.com/{user}/n/{key}",
+                              "image": c.get("eyecatch") or "", "likes": int(c.get("likeCount") or 0), "date": d})
+            if data.get("isLastPage", True):
+                break
+        items = [i for i in items if i["title"] and i["url"].startswith("https://note.com/")]
+        items.sort(key=lambda i: (i["likes"], i["date"] or date.min), reverse=True)
+        print(f"note API: {len(items)} notes; top likes = {[i['likes'] for i in items[:n]]}")
+        if items:
+            return items[:n], True
+    except Exception as e:
+        print("note API unavailable:", e)
+    return H.note_new[:n], False
 
 
 # ------------------------------------------------------------------ helpers passed to content.py
@@ -524,6 +554,10 @@ class H:
     url = staticmethod(url)
     fmt_date = staticmethod(fmt_date)
     ld_org = staticmethod(ld_org)
+    thumb_art = staticmethod(thumb_art)
+    thumb = staticmethod(thumb)
+    cat_of = staticmethod(cat_of)
+    post_path = staticmethod(post_path)
 
 
 def main():
@@ -538,7 +572,9 @@ def main():
     posts = {lang: load_posts(lang) for lang in ("ja", "en")}
     slugs = {lang: {p["slug"] for p in posts[lang]} for lang in posts}
     H.posts = posts
-    H.note = note_cards()
+    H.today = TODAY
+    H.note_new = note_rss()
+    H.note_top, H.note_top_ranked = note_top()
 
     for lang in ("ja", "en"):
         for spec in C.pages(lang, H):
