@@ -39,7 +39,7 @@
      `image_caption: 写真：<撮影者名> / Unsplash`（英語版は `Photo: <撮影者名> / Unsplash`）
   - 写真はサイトに取り込まず、Unsplash の画像URLをそのまま使う（この作業環境からは画像をダウンロードできないため。Unsplash License の範囲で利用可）。
   - 「茨城大学発ベンチャー」称号の記事の写真（assets/img/news/）は変えない。
-- 子どもの作品（実物）を本文に載せるときは、`content.py` の `WORKS` に登録済みの画像だけを使い、`![説明](/assets/img/works/〜.jpg)` と書く。画像は自動で出典の本（出版情報ページ）へリンクされる。WORKS にない作品の画像は載せない。
+- 子どもの作品（実物）を本文に載せるときは、`content.py` の `WORKS` に登録済みの画像だけを使い、`![説明](/assets/img/works/〜.jpg)` と書く。画像は自動で出典の本の Amazon（買える版）へリンクされる。WORKS にない作品の画像は載せない。
 - 書いたら `python3 .github/scripts/build.py` が通ることを確かめてから push する。
 
 ## 話題リスト（上から順に使う。使ったら [x] にする）

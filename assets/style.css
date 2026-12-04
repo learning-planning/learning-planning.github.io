@@ -636,3 +636,4 @@ details.stores summary::-webkit-details-marker{display:none}
 details.stores summary::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 details.stores[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 details.stores .stores-list{margin-top:6px;gap:2px 12px}
+.work p.src a.srcbook .via{display:inline-block;margin-left:.45em;font-weight:700;color:var(--k);text-decoration:none;white-space:nowrap}

@@ -329,24 +329,32 @@ def work_by_img(src):
     return next((w for w in WORKS if w["img"] == name), None)
 
 
+def work_buy(wk, lang):
+    """作品の出典の本の、そのページの言語で一番目に出す Amazon の URL（日本語ページは日本、英語ページで英語版は Amazon.com）。"""
+    return amazon_links(work_book(wk, lang), lang, short=True)[0]
+
+
 def _work(wk, lang, H, h="h3", cls="work", spot=None):
     t = wk[lang]
     j = H.jp if lang == "ja" else H.esc
     b = work_book(wk, lang)
     desc = t.get(f"desc_{spot}", t["desc"]) if spot else t["desc"]
-    # 方針：子どもの作品の画像と出典の書名は、どちらも出典の本（出版情報ページのその本 #book-番号）へリンクする。
-    #       書名の横には Amazon への外部リンク。どのページに作品を載せるときも、この _work() を使う。
-    page = book_page(b, lang)
+    # 方針（12/4 ご依頼）：子どもの作品の画像と出典の書名は、どちらも出典の本の Amazon（買える版）へリンクする。
+    #   英語版の本は、日本語ページでは Amazon.co.jp、英語ページでは Amazon.com が先。もう一方とほかの国は横・下に。
+    #   どのページに作品を載せるときも、この _work() を使う。
+    links = amazon_links(b, lang, short=True)
+    (first_label, first_url), rest = links[0], links[1:]
+    title = (f'『{H.esc(b["short_ja"])}』' if lang == "ja"
+             else f'<i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i>')
     name = H.esc(b["short_ja"] if lang == "ja" else b["title_en"])
-    buy = "".join(f'<a class="buy" href="{u}" target="_blank" rel="noopener" aria-label="{t}：{name}">{t} ↗</a>'
-                  for t, u in amazon_links(b, lang, short=True))
-    src = (f'出典：<a href="{page}">『{H.esc(b["short_ja"])}』</a>{buy}' if lang == "ja"
-           else f'From <a href="{page}"><i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i></a>{buy}')
+    go = f'{first_label}で見る：『{name}』' if lang == "ja" else f'View on {first_label}: {name}'
+    ext = ' target="_blank" rel="noopener"'
+    more = "".join(f'<a class="buy" href="{u}"{ext} aria-label="{lb}：{name}">{lb} ↗</a>' for lb, u in rest)
+    src = (f'{"出典：" if lang == "ja" else "From "}<a class="srcbook" href="{first_url}"{ext} aria-label="{H.esc(go)}">{title}'
+           f'<span class="via">{first_label} ↗</span></a>{more}')
     img = f'/assets/img/works/{wk["img"]}'
-    go = (f'出典の本を見る：『{b["short_ja"]}』' if lang == "ja"
-          else f'See the source book: {b["title_en"] if b["key"] == "book4" else b["gloss_en"]}')
     return (f'<figure class="{cls}" style="--k:{wk.get("color", "var(--c1)")}">'
-            f'<a class="wimg" href="{page}" aria-label="{H.esc(go)}">'
+            f'<a class="wimg" href="{first_url}"{ext} aria-label="{H.esc(go)}">'
             f'<img src="{img}" alt="{H.esc(t["alt"])}" width="{wk["w"]}" height="{wk["h"]}" loading="lazy" decoding="async"></a>'
             f'<figcaption><ul class="wmeta"><li>{H.esc(t["grade"])}</li><li>{H.esc(t["subject"])}</li></ul>'
             f'<{h}>{j(t["title"])}</{h}><p>{j(desc)}</p><p class="src">{src}</p>{amazon_more_html(b, lang, compact=True)}</figcaption></figure>')
