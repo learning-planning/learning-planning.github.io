@@ -100,7 +100,9 @@ def inline(s, lang):
 def md(text, lang):
     """ブログ用の簡単な Markdown（見出し・段落・箇条書き・引用・画像・太字・リンク）を HTML にする。"""
     out = []
-    for block in re.split(r"\n\s*\n", text.strip()):
+    # 見出しの次の行に空行がなくても、その段落を落とさないよう、見出しの後ろに空行を補う
+    text = re.sub(r"^(#{2,3} [^\n]*)\n(?=[^\n])", r"\1\n\n", text.strip(), flags=re.M)
+    for block in re.split(r"\n\s*\n", text):
         lines = [l.rstrip() for l in block.strip().split("\n")]
         first = lines[0]
         if first.startswith("### "):
