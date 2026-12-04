@@ -273,8 +273,12 @@ def _work(wk, lang, H, h="h3", cls="work", spot=None):
     bk = wk["book"] if isinstance(wk["book"], str) else wk["book"][lang]
     b = book_by(bk)
     desc = t.get(f"desc_{spot}", t["desc"]) if spot else t["desc"]
-    src = (f'出典：『{H.esc(b["short_ja"])}』' if lang == "ja"
-           else f'From <i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i>')
+    # 出典の書名 → 出版情報ページのその本（#book-番号）、横に Amazon への外部リンク
+    page = ("/publications.html" if lang == "ja" else "/en/publications.html") + f"#book-{BOOKS.index(b) + 1}"
+    buy = (f'<a class="buy" href="{b["url"]}" target="_blank" rel="noopener" '
+           f'aria-label="{"Amazonで見る" if lang == "ja" else "View on Amazon"}：{H.esc(b["short_ja"] if lang == "ja" else b["title_en"])}">Amazon ↗</a>')
+    src = (f'出典：<a href="{page}">『{H.esc(b["short_ja"])}』</a>{buy}' if lang == "ja"
+           else f'From <a href="{page}"><i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i></a>{buy}')
     img = f'/assets/img/works/{wk["img"]}'
     zoom = "拡大して見る" if lang == "ja" else "View larger"
     return (f'<figure class="{cls}" style="--k:{wk.get("color", "var(--c1)")}">'

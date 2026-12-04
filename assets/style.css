@@ -553,6 +553,10 @@ html.js:not(.pc-view) .viewbar .vt-pc,html.js.pc-view .viewbar .vt-sp{display:in
 .work :is(h3,h4){font-size:17.5px;line-height:1.55;margin:0}
 .work p{margin:0;font-size:14.5px;line-height:1.85;color:var(--muted)}
 .work p.src{margin-top:auto;padding-top:6px;font-size:12.5px}
+.work p.src a{color:inherit;text-decoration:underline;text-decoration-color:var(--tan);text-underline-offset:3px}
+.work p.src a:hover{color:var(--ink);text-decoration-color:currentColor}
+.work p.src a.buy{display:inline-block;margin-left:.7em;padding:1px 0;font-weight:700;color:var(--k);text-decoration:none;white-space:nowrap}
+.work p.src a.buy:hover{text-decoration:underline}
 .works .btn-row{margin-top:clamp(24px,3vw,36px)}
 .wrow{grid-column:1/-1;margin-top:clamp(8px,2vw,20px)}
 .wrow-h{font-family:var(--mincho);font-weight:700;font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
