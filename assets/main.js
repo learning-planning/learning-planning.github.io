@@ -22,32 +22,47 @@
     else img.addEventListener('error', () => fail(img), { once: true });
   });
 
-  // note 人気記事のカルーセル（6.5秒ごとに入れ替え。マウスを乗せる・フォーカス中は一時停止。動きを減らす設定では自動で切り替えない）
+  // note 人気記事のカルーセル（6.5秒ごとに入れ替え）
+  // 一時停止は「一時停止ボタン」「マウスを乗せている間」「キーボードで操作している間」だけ。
+  // タップや記事を開いて戻ってきたあとに止まったままにならないよう、:hover や :focus では止めない。
   document.querySelectorAll('[data-rotator]').forEach(root => {
     const slides = [...root.querySelectorAll('.nr-slide')];
     const dots = [...root.querySelectorAll('.nr-dots button')];
     const track = root.querySelector('.nr-track');
     const pause = root.querySelector('.nr-pause');
     if (slides.length < 2 || !pause) return;
-    let cur = 0;
+    const DUR = 6500, STEP = 100;
+    let cur = 0, t = 0, playing = true, mouse = false, kbd = false;
+    const bar = () => dots.forEach((d, k) => d.style.setProperty('--p', k !== cur ? 0 : (playing ? Math.min(t / DUR, 1) : 1)));
     const go = (i, byUser) => {
       cur = (i + slides.length) % slides.length;
+      t = 0;
       slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
       dots.forEach((d, k) => k === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
       if (byUser) track.setAttribute('aria-live', 'polite');
+      bar();
     };
     const play = on => {
+      playing = on;
       root.classList.toggle('playing', on);
       pause.setAttribute('aria-label', on ? pause.dataset.pause : pause.dataset.play);
       if (on) track.setAttribute('aria-live', 'off');
+      bar();
     };
-    dots.forEach((d, k) => {
-      d.addEventListener('click', () => go(k, true));
-      d.querySelector('span').addEventListener('animationend', () => { if (k === cur && root.classList.contains('playing')) go(cur + 1); });
-    });
+    setInterval(() => {
+      if (!playing || mouse || kbd || document.hidden) return;
+      t += STEP;
+      if (t >= DUR) go(cur + 1); else bar();
+    }, STEP);
+    root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mouse = true; });
+    root.addEventListener('pointerleave', () => { mouse = false; });
+    root.addEventListener('focusin', e => { try { kbd = e.target.matches(':focus-visible'); } catch (err) { kbd = false; } });
+    root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) kbd = false; });
+    window.addEventListener('pageshow', () => { mouse = false; kbd = false; });
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k, true)));
     root.querySelector('.nr-prev').addEventListener('click', () => go(cur - 1, true));
     root.querySelector('.nr-next').addEventListener('click', () => go(cur + 1, true));
-    pause.addEventListener('click', () => play(!root.classList.contains('playing')));
+    pause.addEventListener('click', () => play(!playing));
     root.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { go(cur - 1, true); e.preventDefault(); }
       if (e.key === 'ArrowRight') { go(cur + 1, true); e.preventDefault(); }
@@ -60,7 +75,7 @@
       if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true);
       x0 = null;
     }, { passive: true });
-    play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    play(true);
   });
 
   // 「PC版を表示」「スマホ版を表示」：選んだ表示を覚えておき（次のページでも有効）、ページを開き直す

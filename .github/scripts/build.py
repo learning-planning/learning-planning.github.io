@@ -536,8 +536,24 @@ def note_rss():
     return items
 
 
+def note_key(u):
+    """note 記事URLから記事キー（/n/ の後ろ）を取り出す。"""
+    m = re.search(r"/n/([0-9a-z]+)", u or "")
+    return m.group(1) if m else ""
+
+
+def note_titles_en():
+    """英語版トップに出す note 記事タイトルの英訳（content/note-titles-en.json）。"""
+    try:
+        d = json.loads((ROOT / "content" / "note-titles-en.json").read_text(encoding="utf-8"))
+        return {k: v for k, v in d.items() if not k.startswith("_") and v}
+    except Exception as e:
+        print("note-titles-en.json unreadable:", e)
+        return {}
+
+
 def note_top(n=5):
-    """note の記事を「スキ」の多い順に n 本（note の公開API）。取れなければ RSS の新着 n 本で代用し、ranked=False を返す。"""
+    """note の記事を「スキ」の多い順に並べて返す（note の公開API）。取れなければ RSS の新着順で代用し、ranked=False を返す。"""
     user = C.NOTE.rstrip("/").rsplit("/", 1)[-1]
     items = []
     try:
@@ -563,10 +579,10 @@ def note_top(n=5):
         items.sort(key=lambda i: (i["likes"], i["date"] or date.min), reverse=True)
         print(f"note API: {len(items)} notes; top likes = {[i['likes'] for i in items[:n]]}")
         if items:
-            return items[:n], True
+            return items, True
     except Exception as e:
         print("note API unavailable:", e)
-    return H.note_new[:n], False
+    return H.note_new, False
 
 
 # ------------------------------------------------------------------ helpers passed to content.py
@@ -585,6 +601,7 @@ class H:
     thumb = staticmethod(thumb)
     cat_of = staticmethod(cat_of)
     post_path = staticmethod(post_path)
+    note_key = staticmethod(note_key)
 
 
 def main():
@@ -601,7 +618,12 @@ def main():
     H.posts = posts
     H.today = TODAY
     H.note_new = note_rss()
-    H.note_top, H.note_top_ranked = note_top()
+    H.note_ranked, H.note_top_ranked = note_top()
+    H.note_top = H.note_ranked[:5]
+    H.note_en = note_titles_en()
+    missing = [i for i in H.note_ranked + H.note_new if note_key(i["url"]) not in H.note_en]
+    for i in {note_key(i["url"]): i for i in missing}.values():
+        print(f"note: no English title yet for {note_key(i['url'])}\t{i['title']}")
 
     for lang in ("ja", "en"):
         for spec in C.pages(lang, H):

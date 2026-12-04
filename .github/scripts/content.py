@@ -541,7 +541,7 @@ NOTE_TXT = {
                rank="{i}<small>位</small>", likes="スキ {n}", dot_rank="{i}位の記事を表示", dot_new="{i}件目の記事を表示",
                prev="前の記事", next="次の記事", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
     "en": dict(more="note ↗", empty="Board member Hiroki Miyamoto writes about Color &amp; Shape and learning on note (in Japanese).", read_btn="Read on note ↗",
-               head_rank=("Popular on note", "Top 5 by likes · in Japanese"), head_new=("New on note", "Latest {n} · in Japanese"), go="Read on note ↗",
+               head_rank=("Popular on note", "Top 5 by likes"), head_new=("New on note", "Latest {n}"), go="Read on note (in Japanese) ↗",
                rank="<small>#</small>{i}", likes="{n} likes", dot_rank="Show the #{i} article", dot_new="Show article {i}",
                prev="Previous article", next="Next article", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
 }
@@ -550,7 +550,10 @@ NOTE_TXT = {
 def _note_panel(H, lang="ja"):
     """note の人気記事（スキの多い順 TOP5）を入れ替わりで見せるカルーセル。記事は日本語なので、英語版では lang="ja" を付ける。"""
     t = NOTE_TXT[lang]
-    items = H.note_top
+    if lang == "ja":
+        items = H.note_top
+    else:  # 英語版：英訳のある記事だけ、英語のタイトルで（content/note-titles-en.json）
+        items = [dict(it, title=H.note_en[H.note_key(it["url"])]) for it in H.note_ranked if H.note_key(it["url"]) in H.note_en][:5]
     more = f'<a class="hp-more" href="{NOTE}" target="_blank" rel="noopener">{t["more"]}</a>'
     if not items:
         empty = H.jp(t["empty"]) if lang == "ja" else t["empty"]
@@ -558,7 +561,6 @@ def _note_panel(H, lang="ja"):
                 f'<p class="hp-empty">{empty}</p><a class="btn" href="{NOTE}" target="_blank" rel="noopener">{t["read_btn"]}</a></section>')
     ranked = H.note_top_ranked
     n = len(items)
-    ja_attr = ' lang="ja"' if lang != "ja" else ""
     slides, dots = [], []
     for i, it in enumerate(items):
         rank = f'<b class="nr-rank" style="--k:{RANK_COLORS[i % 5]}">{t["rank"].format(i=i + 1)}</b>' if ranked else ""
@@ -569,7 +571,7 @@ def _note_panel(H, lang="ja"):
                       f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"{"" if it.get("image") else " class=\"noimg\""}>'
                       + (f'<span class="nr-img">{_img(it["image"], 640, 335, i == 0)}{rank}</span>' if it.get("image") else "")
                       + f'{"" if it.get("image") else rank}<span class="nr-txt"><span class="nr-meta">{like}{dt}</span>'
-                      f'<span class="nr-title"{ja_attr}>{H.jp(it["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
+                      f'<span class="nr-title">{H.jp(it["title"]) if lang == "ja" else H.esc(it["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
         lbl = (t["dot_rank"] if ranked else t["dot_new"]).format(i=i + 1)
         dots.append(f'<button type="button" aria-label="{lbl}"' + (' aria-current="true"' if i == 0 else "") + '><span></span></button>')
     head = t["head_rank"] if ranked else (t["head_new"][0], t["head_new"][1].format(n=n))
