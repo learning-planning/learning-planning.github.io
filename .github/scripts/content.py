@@ -116,7 +116,10 @@ BOOKS = [
          plain_ja="思考が深まる！対話が生まれる！ イメージからことばをひきだす「色と形」の授業づくりアイデア",
          sub_ja="小学校・中学校「主体的・対話的で深い学び」子どもの学びが見える14の実践",
          by_ja="打越正貴・宮本浩紀 編著", catch_ja="「どの子も夢中になれる授業がしたい」",
-         badge_ja="ネクパブ・POD・アワード 優秀賞受賞", badge_en="NextPublishing POD Award, Excellence Prize",
+         badge_ja="ネクパブPODアワード2023 優秀賞受賞", badge_en="NextPublishing POD Award 2023, Excellence Prize",
+         # 受賞の出典：主催 株式会社PUBFUN の結果発表（2023年3月28日）
+         badge_url="https://pubfun.jp/pressrelease/20230328/",
+         award_ld="ネクパブPODアワード2023 優秀賞（主催：株式会社PUBFUN）",
          desc_ja=["【色】で自分や登場人物の感情を、【形】で知識や経験を表します。",
                   "表す・伝え合う・気づく・悩む――そんな学びを “楽しく・わかりやすく・手軽に” 実現します。小学校・中学校の14の実践と84の子どもの作品を、すべてカラーで紹介しています。"],
          title_en="Shikō ga fukamaru! Taiwa ga umareru!", gloss_en="Deeper Thinking, Real Dialogue: 14 Color & Shape Lessons",
@@ -274,6 +277,14 @@ def _award_badge(lang, H):
             f'<small>Officially recognized by Ibaraki University, Nov 16, 2026</small></span></a>')
 
 
+def _badge(text, url, label):
+    """書籍の受賞バッジ。出典URLがあれば、主催者の発表ページへのリンクにする。"""
+    if not url:
+        return f'<span class="badge">{text}</span><br>'
+    return (f'<a class="badge" href="{url}" target="_blank" rel="noopener" title="{label}" aria-label="{text} — {label}">'
+            f'{text}<span class="ext" aria-hidden="true"></span></a><br>')
+
+
 def _latest(lang, H, n=6):
     items = H.posts[lang][:n]
     return f'<div class="blist">{"".join(H.bitem(p, lang) for p in items)}</div>' if items else ""
@@ -291,7 +302,7 @@ def PAGES_JA(H):
         ("/projects.html", "t", "var(--c3)", "#37790A", "Project &amp; Social Contribution", "プロジェクト・社会貢献活動",
          "学校・企業・福祉施設でのワークショップや支援活動を通じて、「色と形」の輪を広げています。"),
         ("/publications.html", "h", "var(--c4)", "#660AAA", "Publications", "出版情報",
-         "「色と形」シリーズをはじめ、研究成果をまとめた著書を紹介。ネクパブ・POD・アワード優秀賞受賞。"),
+         "「色と形」シリーズをはじめ、研究成果をまとめた著書を紹介。ネクパブPODアワード2023 優秀賞受賞。"),
     ]
     card_html = "".join(f'<a class="card" href="{f}" style="--k:{v}">{H.shape(k, hx, "ic")}<span class="en">{en}</span>'
                         f'<h3>{j(t)}</h3><p>{j(d)}</p><span class="more">詳しく見る</span></a>' for f, k, v, hx, en, t, d in cards)
@@ -464,7 +475,7 @@ def PAGES_JA(H):
     # ---------------- publications
     def book_html(i, b):
         desc = "".join(f"<p>{j(d)}</p>" for d in b["desc_ja"])
-        badge = f'<span class="badge">{b["badge_ja"]}</span><br>' if b["badge_ja"] else ""
+        badge = _badge(b["badge_ja"], b.get("badge_url"), "主催者（株式会社PUBFUN）の受賞発表を開く") if b["badge_ja"] else ""
         isbn = f'<dt>ISBN</dt><dd>{b["isbn"]}</dd>' if b["isbn"] else ""
         lang_attr = ' lang="en"' if b["key"] == "book4" else ""
         return f'''<article class="book" id="book-{i}">{cover(b, "ja", H, eager=(i == 1))}
@@ -479,6 +490,8 @@ def PAGES_JA(H):
              "image": SITE_URL + "/assets/img/" + b["mid"], "inLanguage": "en" if b["key"] == "book4" else "ja", "url": b["url"]}
         if b["isbn"]:
             d["isbn"] = b["isbn"].replace("-", "")
+        if b.get("award_ld"):
+            d["award"] = b["award_ld"]
         items.append({"@type": "ListItem", "position": i + 1, "item": d})
     cr = [("ホーム", "/"), ("出版情報", "/publications.html")]
     body = H.phero("ja", "Publications", "出版情報", j("「色と形」シリーズの授業実践書から理論編、英語版まで。表紙をクリックすると販売ページへ移動します。"),
@@ -707,7 +720,7 @@ def PAGES_EN(H):
         b = BOOKS[idx]
         n = idx + 1
         is_en = b["key"] == "book4"
-        badge = f'<span class="badge">{b["badge_en"]}</span><br>' if b["badge_en"] else ""
+        badge = _badge(b["badge_en"], b.get("badge_url"), "Open the official announcement by the organizer, PUBFUN (in Japanese)") if b["badge_en"] else ""
         label = '<span class="badge alt">English edition</span><br>' if is_en else '<span class="badge soft">Japanese edition</span><br>'
         isbn = f'<dt>ISBN</dt><dd>{b["isbn"]}</dd>' if b["isbn"] else ""
         title = b["title_en"] if is_en else f'{b["gloss_en"]}'
