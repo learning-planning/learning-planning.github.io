@@ -789,7 +789,7 @@ def PAGES_JA(H):
 {_works_home("ja", H)}
 
 <section class="band white" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
-<div class="sec-head"><span class="en">From note</span><h2 id="note-h">noteの新着記事</h2><p>{j("理事・宮本浩紀のnoteから、新しい記事を自動でお届けします。")}</p></div>
+<div class="sec-head"><span class="en">From note</span><h2 id="note-h">noteの新着記事</h2><p>{j("理事・宮本浩紀がnoteで発信している、最新の記事をご紹介します。")}</p></div>
 {_note_list(H)}
 {note_more}
 </div></section>
