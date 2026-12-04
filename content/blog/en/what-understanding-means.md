@@ -5,8 +5,9 @@ category: theory
 book: book4
 description: Knowing a word is not the same as understanding it. Understanding the world and understanding yourself turn out to be the same act, which matters more than ever with generative AI.
 keywords: understanding, meaning, learning, generative AI, language and self, Color and Shape
-image: /assets/img/blog/what-understanding-means.png
-image_alt: Illustration: two puzzle pieces, the self and words, clicking together
+image: https://images.unsplash.com/photo-1776057441344-38e0587ad1e6?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of hands fitting colorful puzzle pieces together
+image_caption: Photo: Alan Aprilio / Unsplash
 ---
 From the first moment we hear a word, we take it in within the limits of what we already understand. That does not stop when we grow up and can use the word the way the dictionary says.
 

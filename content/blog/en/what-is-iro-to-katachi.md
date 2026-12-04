@@ -5,8 +5,9 @@ category: basics
 book: book4
 description: Students first draw the vague image in their heads in color and shape, then explain it in words. Two simple moves that change a lesson. An introduction to the Color & Shape method.
 keywords: Color and Shape, visual thinking, student-centered learning, lesson design, Japan
-image: /assets/img/blog/what-is-iro-to-katachi.png
-image_alt: Illustration: a head filled with soft colors and clear shapes, a speech bubble and a cup of colored pencils
+image: https://images.unsplash.com/photo-1770975765382-38dda265ae89?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of colorful curved paper shapes in pink, yellow and orange
+image_caption: Photo: Saifee Art / Unsplash
 ---
 “Color? Shape? Is this an art lesson?” It is a fair first reaction. It is not.
 

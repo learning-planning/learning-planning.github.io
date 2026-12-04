@@ -4,8 +4,9 @@ date: 2025-06-07
 category: basics
 description: Color and shape are powerful ways to express feelings and ideas. Bringing them into learning helps people understand more deeply. Here is the thinking behind our project.
 keywords: color and shape, visual thinking, learning activities, image-based learning
-image: /assets/img/blog/color-and-shape-learning.png
-image_alt: Illustration: a circle, triangle, square and half-circle drawn on paper, with colored pencils
+image: https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of colored pencils lined up on a white surface
+image_caption: Photo: Jess Bailey / Unsplash
 ---
 Teachers are always looking for new ways in. One that is drawing attention is learning through **color and shape**. Colors and shapes are remarkably good at carrying feelings and thoughts, and bringing them into lessons can help learners understand ideas more deeply.
 

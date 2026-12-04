@@ -5,8 +5,9 @@ category: theory
 book: book4
 description: Image, words, knowledge, experience, and color and shape. The Color & Shape learning model pictures learning like layers of the Earth: bedrock, sea, land and air.
 keywords: Color and Shape, learning model, image and language, knowledge, experience, learning theory
-image: /assets/img/blog/five-keywords.png
-image_alt: Illustration: a cross-section of the earth (sky, sea, land and bedrock) with five shape markers
+image: https://images.unsplash.com/photo-1761847246648-565baaa9b030?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of a dark rock face with layered striations
+image_caption: Photo: Nick Night / Unsplash
 ---
 After years of teaching with Color & Shape, four things became clear.
 

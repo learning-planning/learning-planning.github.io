@@ -5,8 +5,9 @@ category: theory
 book: book2
 description: イメージ、ことば、知識、経験、そして色と形。「色と形」の学習モデルは、地球の断面にたとえられます。岩盤・海・陸地・空気が表すものとは。
 keywords: 色と形, 学習モデル, イメージ, 言葉, 知識, 経験, 授業理論
-image: /assets/img/blog/five-keywords.png
-image_alt: 空・海・陸地・岩盤の層でできた“地球の断面”と、5つの形のしるしのイラスト
+image: https://images.unsplash.com/photo-1761847246648-565baaa9b030?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 層状の縞模様が重なった、暗い色の岩肌の写真
+image_caption: 写真：Nick Night / Unsplash
 ---
 「色と形」を使った授業を重ねるうちに、授業者には四つのことが見えてきました。
 

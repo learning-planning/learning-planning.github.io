@@ -5,8 +5,9 @@ category: classroom
 book: book1
 description: 社会科の授業で、ある生徒が「安土桃山」の四文字に込めたものとは？　赤い「安」に刻まれた黒い傷、黄色い「土」を結ぶ赤い点。子どもの作品を“読む”楽しさを紹介します。
 keywords: 色と形, 安土桃山時代, 社会科, 子どもの作品, 授業実践, 見取り
-image: /assets/img/blog/azuchi-momoyama-riddle.png
-image_alt: 天守のシルエットと、色と形の作品をのぞく虫めがねのイラスト
+image: https://images.unsplash.com/photo-1769776399336-37f4d5030f6b?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: ピンクの背景に置かれた虫めがねの写真
+image_caption: 写真：Sasun Bughdaryan / Unsplash
 ---
 ある生徒が、社会科の授業で「安土桃山時代」のイメージを表した作品があります。まず、全体をぱっと眺めてみると――。
 

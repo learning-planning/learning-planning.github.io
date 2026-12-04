@@ -5,8 +5,9 @@ category: origin
 book: book2
 description: 「色と形」を初めて使った中学2年の社会科「明治維新」の授業。社会科が苦手な男子生徒が描いた「明治」は、なんとチョコレートでした。そこから見えてきたものとは。
 keywords: 色と形, 明治維新, 社会科, 中学校, 授業実践, 生徒の発想
-image: /assets/img/blog/meiji-chocolate.png
-image_alt: 板チョコと、凸凹のある角ばった文字の作品、「!?」の吹き出しのイラスト
+image: https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 白いテーブルの上の板チョコの写真
+image_caption: 写真：Tetiana Bykovets / Unsplash
 ---
 「色と形」が初めて教室で使われたのは、中学校2年生の社会科、「明治維新」の単元でした。
 

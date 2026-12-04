@@ -5,8 +5,9 @@ category: origin
 book: book4
 description: Teachers adopt a new method to solve a problem. Once it works, the problem is forgotten and the method becomes a routine. Why the Color & Shape book starts with its origin story.
 keywords: lesson design, teaching methods, routinization, teacher reflection, Color and Shape
-image: /assets/img/blog/lessons-become-routine.png
-image_alt: Illustration: rows of identical lesson sheets, with one colorful card popping out
+image: https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of an empty classroom with rows of desks and a chalkboard
+image_caption: Photo: Ivan Aleksic / Unsplash
 ---
 *How do I get this child to engage? How do I lift the heavy mood in this room?*
 

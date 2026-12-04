@@ -4,8 +4,9 @@ date: 2025-06-07
 category: basics
 description: 色や形を通じて思いを表すと、言葉だけでは表しにくい気持ちやアイデアを具体化しやすくなります。年齢や背景を問わず使えるイメージ表現の力について。
 keywords: イメージ表現, 色と形, 自己表現, コミュニケーション
-image: /assets/img/blog/image-expression-for-all-ages.png
-image_alt: 年齢のちがう3人が、それぞれの色と形の作品の前に立つイラスト
+image: https://images.unsplash.com/photo-1561559679-ee3af236f671?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: たくさんの色がそろったパステル絵の具の写真
+image_caption: 写真：Maureen Sgro / Unsplash
 ---
 「イメージでアタマの中が見える化プロジェクト」は、幅広い年齢層に向けた学習活動を提供するウェブサイトです。このプロジェクトでは、色や形を活用して考えや感情を表現する方法が紹介されており、その表現方法は幅広い年齢の人々に適しています。
 

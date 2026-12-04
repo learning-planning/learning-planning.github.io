@@ -5,8 +5,9 @@ category: origin
 book: book2
 description: 新しい学習方法は、悩みを解消するために求めるもの。なのに効果が出ると、元の悩みを忘れてしまう。「色と形」の誕生のきっかけから話を始める理由を紹介します。
 keywords: 授業づくり, 学習方法, 授業改善, 色と形, 教師の悩み, 社会科
-image: /assets/img/blog/lessons-become-routine.png
-image_alt: 同じ形の授業プリントが並ぶ中から、色と形の一枚が飛び出すイラスト
+image: https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 机と黒板が並ぶ、誰もいない教室の写真
+image_caption: 写真：Ivan Aleksic / Unsplash
 ---
 「この子が学びに向かうには、どうしたらいいのだろう？」
 「この教室の、何となくどんよりした雰囲気を変えるには？」

@@ -5,8 +5,9 @@ category: theory
 book: book1
 description: アイデアを出すには、まず手を動かせ。ビジネスでは当たり前のこの考え方も、学校の授業では、まだ「頭の中で考える」が基本です。ぼんやりした思いに輪郭を与える「色と形」の役割を紹介します。
 keywords: 色と形, 思考ツール, KJ法, 手で考える, 授業づくり, 振り返り
-image: /assets/img/blog/think-with-your-hands.png
-image_alt: ぼんやりしたイメージが、えんぴつを動かすうちにくっきりした形になっていくイラスト
+image: https://images.unsplash.com/photo-1795625221980-1825693851e0?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 白紙の茶色い紙の上で、シャープペンシルを持つ手の写真
+image_caption: 写真：sheshank tantia / Unsplash
 ---
 大切な人にメッセージを書くとき、一度で書き上げられる人は、あまりいないのではないでしょうか。書いては消し、また書いては消す。そうしているうちに、「本当に伝えたかったのは、これだ」という言葉に、ようやくたどり着きます。
 

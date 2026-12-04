@@ -5,8 +5,9 @@ category: classroom
 book: book4
 description: Before speaking a single line of English, Japanese junior-high students colored the word “speech.” What their pictures revealed, and why it lowered the barrier to speaking.
 keywords: EFL, English speaking, speech unit, affective filter, Color and Shape, junior high, Japan
-image: /assets/img/blog/drawing-the-word-speech.png
-image_alt: Illustration: a speaker and a listener with a rainbow speech bubble and an orange-and-black bubble
+image: https://images.unsplash.com/photo-1485579149621-3123dd979885?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of a vintage silver microphone against a soft purple background
+image_caption: Photo: Matt Botsford / Unsplash
 ---
 Color & Shape was born in a history classroom. Can it work in a language lesson? The English edition opens with a report from a Japanese junior-high English teacher who tried exactly that.
 

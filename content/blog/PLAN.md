@@ -27,10 +27,17 @@
   ---
   ```
 - 本文で使える記法: `## 見出し`、段落、`- 箇条書き`、`1. 番号付き`、`> 引用`、`**太字**`、`[リンク](URL)`。
-- 画像（必須）: 記事ごとにオリジナルのイラストを1枚作る。`.github/scripts/blog_art.py` の SCENES に、その記事の中身を象徴する場面（関数）を足し、`python3 .github/scripts/blog_art.py <slug>` で `assets/img/blog/<slug>.png`（1200×630）を作る。front matter に `image: /assets/img/blog/<slug>.png` と `image_alt:`（日本語版は日本語、英語版は英語で、何が描かれているか）を入れる。日英で同じ画像を使う。
-  - 描き方の決まりは blog_art.py の先頭に書いてある（サイトの4色、円・三角・四角・半円、文字はなるべく入れない、大事なものは横180〜1020に置く）。
-  - ネットの写真・イラスト、他人の作品、ロゴ、実在の子どもの作品の再現は使わない。
-  - できあがった画像は必ず目で見て確かめる（向きの逆さ、はみ出し、重なりの崩れがないか）。
+- 画像（必須）: 記事の内容に合う「イメージ写真」を Unsplash の無料写真から1枚選ぶ（2026年12月〜、ご本人の希望）。
+  1. `https://unsplash.com/s/photos/<英語のキーワード>` を WebFetch で開き、候補を見る。「Unsplash+」の表示があるもの（画像が plus.unsplash.com のもの）は有料なので使わない。
+  2. 候補の写真ページ（unsplash.com/photos/...）を WebFetch で開き、「Free to use under the Unsplash License」と書かれていることを必ず確かめる。撮影者名もここで確認する。
+  3. 人の顔が写っているもの、ロゴや商品名が目立つもの、子どもが写っているものは選ばない（手だけ・物・風景はよい）。
+  4. 直前の数本と、色合いや被写体が似ないものにする。
+  5. front matter に次の3行を入れる（日英とも同じ写真。alt と caption はそれぞれの言語で）:
+     `image: https://images.unsplash.com/photo-...?w=1200&h=630&fit=crop&auto=format&q=80`
+     `image_alt: （写真に何が写っているか）`
+     `image_caption: 写真：<撮影者名> / Unsplash`（英語版は `Photo: <撮影者名> / Unsplash`）
+  - 写真はサイトに取り込まず、Unsplash の画像URLをそのまま使う（この作業環境からは画像をダウンロードできないため。Unsplash License の範囲で利用可）。
+  - 「茨城大学発ベンチャー」称号の記事の写真（assets/img/news/）は変えない。
 - 子どもの作品（実物）を本文に載せるときは、`content.py` の `WORKS` に登録済みの画像だけを使い、`![説明](/assets/img/works/〜.jpg)` と書く。画像は自動で出典の本（出版情報ページ）へリンクされる。WORKS にない作品の画像は載せない。
 - 書いたら `python3 .github/scripts/build.py` が通ることを確かめてから push する。
 

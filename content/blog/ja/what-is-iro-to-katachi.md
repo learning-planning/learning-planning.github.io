@@ -5,8 +5,9 @@ category: basics
 book: book1
 description: 頭の中のぼんやりしたイメージを、まず色と形で描き、それをことばで説明する。たった2つの活動で、授業がガラリと変わる学習方法「色と形」の基本を紹介します。
 keywords: 色と形, 学習方法, 主体的・対話的で深い学び, 授業づくり, イメージ
-image: /assets/img/blog/what-is-iro-to-katachi.png
-image_alt: 横顔の中に色（気持ち）と形（知識や経験）が浮かび、ことばの吹き出しへつながるイラスト
+image: https://images.unsplash.com/photo-1770975765382-38dda265ae89?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: ピンク・黄・オレンジなど色とりどりの曲線の紙の形を組み合わせた写真
+image_caption: 写真：Saifee Art / Unsplash
 ---
 「色？」「形？」――そう聞いても、どんな学習なのか思い浮かばないかもしれません。美術の授業の話かな、と思われた方もいるでしょう。
 

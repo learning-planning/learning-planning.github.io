@@ -4,8 +4,9 @@ date: 2025-06-07
 category: basics
 description: 色や形を使って自分の思いや考えを表し、ほかの人と共有する。幅広い年齢の人が参加できる「アイデアを形にするイメージプロジェクト」を紹介します。
 keywords: 色と形, イメージ, 表現力, 創造性
-image: /assets/img/blog/idea-image-project.png
-image_alt: いろいろな人のアイデアのメモが集まって、色と形でできた電球になるイラスト
+image: https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 電球をモチーフにしたアートの写真
+image_caption: 写真：AbsolutVision / Unsplash
 ---
 今日は、新しいプロジェクトについてお話したいと思います。それは、「アイデアを形にするイメージプロジェクト」と呼ばれる活動です。
 

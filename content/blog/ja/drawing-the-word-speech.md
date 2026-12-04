@@ -5,8 +5,9 @@ category: classroom
 book: book4
 description: スピーチの単元の始めに、中学生が「speech」という単語に色を塗った。オレンジと黒、虹色、話し手と聞き手。英語版『Color & Shape』に収めた中学校英語の実践を紹介します。
 keywords: 色と形, 英語の授業, スピーチ, 中学校英語, 情意フィルター, Color and Shape
-image: /assets/img/blog/drawing-the-word-speech.png
-image_alt: 話し手と聞き手、虹色の吹き出しとオレンジと黒の吹き出しのイラスト
+image: https://images.unsplash.com/photo-1485579149621-3123dd979885?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: やわらかな紫の背景に立つ、銀色のビンテージマイクの写真
+image_caption: 写真：Matt Botsford / Unsplash
 ---
 「色と形」は、社会科の授業から生まれました。では、英語の授業でも使えるのでしょうか。英語版『Color & Shape』の巻頭には、それを確かめた中学校の英語の先生の報告が収められています。
 

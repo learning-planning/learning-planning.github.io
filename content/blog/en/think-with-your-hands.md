@@ -5,8 +5,9 @@ category: theory
 book: book4
 description: In business, you move your hands to find ideas. Schools still ask students to think in their heads first. How Color & Shape makes room for half-formed thoughts.
 keywords: Color and Shape, thinking tools, KJ method, visible thinking, half-formed ideas, lesson design, Japan
-image: /assets/img/blog/think-with-your-hands.png
-image_alt: Illustration: a blurry cloud of color turning into clear shapes as a pencil draws
+image: https://images.unsplash.com/photo-1795625221980-1825693851e0?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of a hand holding a mechanical pencil over a blank sheet of brown paper
+image_caption: Photo: sheshank tantia / Unsplash
 ---
 Think about the last time you wrote an important message to someone you care about. Few of us get it right the first time. We write, delete and write again, and only then find the words we meant all along.
 

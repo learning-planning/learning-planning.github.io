@@ -5,8 +5,9 @@ category: theory
 book: book2
 description: 言葉を知っていても、本当にはわかっていないことがある。ものを理解することは、自分を理解すること。生成AIの時代にこそ大切にしたい「わかる」の意味を考えます。
 keywords: わかる, 理解, 学ぶ意味, 生成AI, 言葉と自分, 色と形, 授業理論
-image: /assets/img/blog/what-understanding-means.png
-image_alt: 「自分」と「ことば」のパズルのピースがつながるイラスト
+image: https://images.unsplash.com/photo-1776057441344-38e0587ad1e6?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 色とりどりのパズルのピースを手でつなぎ合わせている写真
+image_caption: 写真：Alan Aprilio / Unsplash
 ---
 人が使う言葉は、それを初めて耳にした時点で、すでにその人の「わかる」範囲でとらえられています。大人になり、辞書どおりの意味で言葉を使えるようになってからも、このことは変わりません。
 
