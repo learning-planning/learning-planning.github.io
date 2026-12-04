@@ -469,6 +469,7 @@ PICKUP_URL = dict(
     tosho="https://ten.tokyo-shoseki.co.jp/detail/119925/",
     rmap="https://researchmap.jp/airu",
     sokyoken="https://www.sokyoken.or.jp/business/kenkyusyou/",
+    ibaraki="https://www.ibaraki.ac.jp/news/n/2025/04/30014133.html",
 )
 
 
@@ -479,6 +480,11 @@ def _pickup(lang, H):
         ser = "".join(f'<li><a href="{u}"{x}><span class="no">{n}</span><span>{j(t)}</span><time>{d}</time></a></li>'
                       for n, d, u, t, _ in KYOIKU_SERIES)
         cards = [
+            ("c", "#EB5F0A", "紹介", "2025年4月30日", "茨城大学 公式サイトの研究インタビュー",
+             f'<p class="ttl">{j("カラフルな「安土桃山」の絵文字を描いて学びを深める！？―子どものイメージと言葉をつなぎ自然な対話を生み出す「色と形」実践の研究")}</p>'
+             f'<p>{j("茨城大学教育学部の打越正貴・宮本浩紀による「色と形」の研究が、大学の公式ニュースでインタビュー記事として紹介されました。生まれたきっかけや、社会、算数、理科、国語、音楽、道徳などでの実践、書くことや発表が苦手な子どもにも自然な対話が生まれる様子が語られています。")}</p>'
+             '<p class="src">茨城大学 ニュース（研究）</p>',
+             f'<a class="pill" href="{U["ibaraki"]}"{x}>記事を読む ↗</a>'),
             ("h", "#660AAA", "受賞", "2023年3月", "ネクパブPODアワード2023 優秀賞",
              f'<p>{j("『思考が深まる！対話が生まれる！』（打越正貴・宮本浩紀 編著）が、Amazon POD（紙の本）の個人出版大賞で優秀賞に選ばれました。")}</p>'
              '<p class="src">主催：株式会社PUBFUN</p>',
@@ -498,12 +504,16 @@ def _pickup(lang, H):
              f'<a class="pill" href="{U["rmap"]}"{x}>研究業績（researchmap） ↗</a><a class="btn" href="{U["sokyoken"]}"{x}>研究賞について ↗</a>'),
         ]
         head = ('<div class="sec-head"><span class="en">Pick up</span><h2 id="pk-h">ピックアップ</h2>'
-                f'<p>{j("受賞、メディアへの掲載、研究論文。「色と形」のこれまでの歩みをご紹介します。")}</p></div>')
+                f'<p>{j("大学やメディアでの紹介、受賞、研究論文。「色と形」のこれまでの歩みをご紹介します。")}</p></div>')
     else:
         e = H.esc
         ser = "".join(f'<li><a href="{u}"{x}><span class="no">{n}</span><span>{e(t)}</span><time>{d}</time></a></li>'
                       for n, d, u, _, t in KYOIKU_SERIES)
         cards = [
+            ("c", "#EB5F0A", "Interview", "April 30, 2025", "Featured by Ibaraki University",
+             '<p>Ibaraki University’s official news site interviewed Masaki Uchikoshi and Hiroki Miyamoto of the Faculty of Education about their research on Color &amp; Shape: how the method began, lessons in social studies, math, science, Japanese, music and moral education, and how it opens up natural dialogue, even for students who find writing or speaking difficult.</p>'
+             '<p class="src">Ibaraki University News (Research)</p>',
+             f'<a class="pill" href="{U["ibaraki"]}"{x}>Read the interview (Japanese) ↗</a>'),
             ("h", "#660AAA", "Award", "March 2023", "NextPublishing POD Award 2023, Excellence Prize",
              '<p>Our Japanese handbook <i>Deeper Thinking, Real Dialogue</i> (eds. Masaki Uchikoshi &amp; Hiroki Miyamoto) won an Excellence Prize at Japan’s award for self-published print-on-demand books. Organizer: PUBFUN, Inc.</p>',
              f'<a class="pill" href="{U["award"]}"{x}>Official announcement (Japanese) ↗</a><a class="btn" href="/en/publications.html#book-1">About the book</a>'),
@@ -517,13 +527,13 @@ def _pickup(lang, H):
              '<p>A paper on Color &amp; Shape in moral education lessons, led by a teacher at an elementary school in Itako, Ibaraki, with Uchikoshi and Miyamoto. It received a commendation (Kantō-shō) in the Research Award for Moral Education and Special Activities.</p>',
              f'<a class="pill" href="{U["rmap"]}"{x}>Research record (researchmap) ↗</a>'),
         ]
-        head = ('<div class="sec-head"><span class="en">Highlights</span><h2 id="pk-h">Awards, features and papers</h2>'
+        head = ('<div class="sec-head"><span class="en">Highlights</span><h2 id="pk-h">Features, awards and papers</h2>'
                 '<p>Where Color &amp; Shape has been recognized and written about in Japan.</p></div>')
     cards_html = "".join(
-        f'<article class="pk" style="--k:{v}"><div class="pk-top">{H.shape(k, v, "ic")}'
+        f'<article class="pk{" wide" if n == 0 else ""}" style="--k:{v}"><div class="pk-top">{H.shape(k, v, "ic")}'
         f'<span class="tag">{tag}</span><span class="date">{date}</span></div><h3>{h}</h3>{body}'
         + (f'<div class="btn-row">{links}</div>' if links else "") + '</article>'
-        for k, v, tag, date, h, body, links in cards)
+        for n, (k, v, tag, date, h, body, links) in enumerate(cards))
     return f'''<section class="band white pickup" aria-labelledby="pk-h"><div class="wrap">
 {head}
 <div class="pk-grid">{cards_html}</div>
@@ -632,18 +642,25 @@ def _blog_panel(lang, H, extra=2):
             + (f'<ul class="hp-rest">{rest}</ul>' if rest else "") + '</section>')
 
 
-def _note_list(H, n=6):
-    """トップページ下部：note の新着（上の人気記事と重ならないもの）。"""
-    shown = {i["url"] for i in H.note_top}
-    items = [i for i in H.note_new if i["url"] not in shown][:n]
+def _note_list(H, n=6, lang="ja"):
+    """トップページ下部：note の新着（上の人気記事と重ならないもの）。英語版は英訳のある記事を英語のタイトルで。"""
+    if lang == "ja":
+        shown = {i["url"] for i in H.note_top}
+        items = [i for i in H.note_new if i["url"] not in shown][:n]
+    else:
+        en_top = [i for i in H.note_ranked if H.note_key(i["url"]) in H.note_en][:5]
+        shown = {i["url"] for i in en_top}
+        items = [dict(i, title=H.note_en[H.note_key(i["url"])]) for i in H.note_new
+                 if i["url"] not in shown and H.note_key(i["url"]) in H.note_en][:n]
     if not items:
         return ""
     out = []
     for it in items:
-        dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], "ja")}</time>' if it.get("date") else ""
+        dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time>' if it.get("date") else ""
         img = f'<span class="bt">{_img(it["image"], 320, 168)}</span>' if it.get("image") else ""
+        title = H.jp(it["title"]) if lang == "ja" else H.esc(it["title"])
         out.append(f'<a class="bitem notei{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener">{img}<span class="bx"><span class="m2"><span class="mk t" style="--k:var(--c3)"></span>note{dt}</span>'
-                   f'<h3>{H.jp(it["title"])}</h3></span></a>')
+                   f'<h3>{title}</h3></span></a>')
     return f'<div class="blist">{"".join(out)}</div>'
 
 
@@ -915,6 +932,12 @@ def PAGES_EN(H):
 {_pickup("en", H)}
 
 {_works_home("en", H)}
+
+<section class="band" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
+<div class="sec-head"><span class="en">From note</span><h2 id="note-h">New on note</h2><p>Recent posts by board member Hiroki Miyamoto on note, a Japanese blogging platform. Titles are shown in English; the articles are in Japanese.</p></div>
+{_note_list(H, lang="en")}
+<div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">More on note (Japanese) ↗</a></div>
+</div></section>
 
 <section class="band white" id="how"><div class="wrap">
 <div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
