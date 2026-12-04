@@ -118,7 +118,11 @@ def md(text, lang):
         elif re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first) and len(lines) <= 2:
             m = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first)
             cap = f"<figcaption>{inline(lines[1], lang)}</figcaption>" if len(lines) == 2 else ""
-            out.append(f'<figure class="pic"><img src="{esc(m.group(2))}" alt="{esc(m.group(1))}" loading="lazy" decoding="async">{cap}</figure>')
+            img = f'<img src="{esc(m.group(2))}" alt="{esc(m.group(1))}" loading="lazy" decoding="async">'
+            wk = C.work_by_img(m.group(2)) if "/assets/img/works/" in m.group(2) else None
+            if wk:  # 子どもの作品の画像は、出典の本（出版情報ページのその本）へリンクする
+                img = f'<a href="{C.book_page(C.work_book(wk, lang), lang)}">{img}</a>'
+            out.append(f'<figure class="pic">{img}{cap}</figure>')
         else:
             out.append("<p>" + "<br>".join(inline(l, lang) for l in lines) + "</p>")
     return "\n".join(out)

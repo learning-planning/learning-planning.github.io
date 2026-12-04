@@ -267,22 +267,39 @@ def works_for(spot):
     return [w for w in WORKS if spot in w["spots"]]
 
 
+def work_book(wk, lang):
+    """作品の出典の本（BOOKS の dict）。日英で出典が違う作品にも対応。"""
+    return book_by(wk["book"] if isinstance(wk["book"], str) else wk["book"][lang])
+
+
+def book_page(b, lang):
+    """出版情報ページの、その本の紹介の位置（#book-番号）。"""
+    return ("/publications.html" if lang == "ja" else "/en/publications.html") + f"#book-{BOOKS.index(b) + 1}"
+
+
+def work_by_img(src):
+    """画像のパス（/assets/img/works/〜）から WORKS の作品を探す。ブログ本文の画像にも使う。"""
+    name = src.split("?")[0].rsplit("/", 1)[-1]
+    return next((w for w in WORKS if w["img"] == name), None)
+
+
 def _work(wk, lang, H, h="h3", cls="work", spot=None):
     t = wk[lang]
     j = H.jp if lang == "ja" else H.esc
-    bk = wk["book"] if isinstance(wk["book"], str) else wk["book"][lang]
-    b = book_by(bk)
+    b = work_book(wk, lang)
     desc = t.get(f"desc_{spot}", t["desc"]) if spot else t["desc"]
-    # 出典の書名 → 出版情報ページのその本（#book-番号）、横に Amazon への外部リンク
-    page = ("/publications.html" if lang == "ja" else "/en/publications.html") + f"#book-{BOOKS.index(b) + 1}"
+    # 方針：子どもの作品の画像と出典の書名は、どちらも出典の本（出版情報ページのその本 #book-番号）へリンクする。
+    #       書名の横には Amazon への外部リンク。どのページに作品を載せるときも、この _work() を使う。
+    page = book_page(b, lang)
     buy = (f'<a class="buy" href="{b["url"]}" target="_blank" rel="noopener" '
            f'aria-label="{"Amazonで見る" if lang == "ja" else "View on Amazon"}：{H.esc(b["short_ja"] if lang == "ja" else b["title_en"])}">Amazon ↗</a>')
     src = (f'出典：<a href="{page}">『{H.esc(b["short_ja"])}』</a>{buy}' if lang == "ja"
            else f'From <a href="{page}"><i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i></a>{buy}')
     img = f'/assets/img/works/{wk["img"]}'
-    zoom = "拡大して見る" if lang == "ja" else "View larger"
+    go = (f'出典の本を見る：『{b["short_ja"]}』' if lang == "ja"
+          else f'See the source book: {b["title_en"] if b["key"] == "book4" else b["gloss_en"]}')
     return (f'<figure class="{cls}" style="--k:{wk.get("color", "var(--c1)")}">'
-            f'<a class="wimg" href="{img}" target="_blank" rel="noopener" aria-label="{zoom}：{H.esc(t["title"])}">'
+            f'<a class="wimg" href="{page}" aria-label="{H.esc(go)}">'
             f'<img src="{img}" alt="{H.esc(t["alt"])}" width="{wk["w"]}" height="{wk["h"]}" loading="lazy" decoding="async"></a>'
             f'<figcaption><ul class="wmeta"><li>{H.esc(t["grade"])}</li><li>{H.esc(t["subject"])}</li></ul>'
             f'<{h}>{j(t["title"])}</{h}><p>{j(desc)}</p><p class="src">{src}</p></figcaption></figure>')
