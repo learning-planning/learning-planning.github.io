@@ -645,3 +645,16 @@ html[lang=ja] :is(.work h3,.work h4,.work p){word-break:keep-all;overflow-wrap:a
 /* メニュー項目が6つになったので、PC幅で法人名が折り返さないように */
 .brand b{white-space:nowrap}
 @media (min-width:1321px) and (max-width:1500px){.head .wrap{gap:6px}.gnav a{padding:10px 8px;gap:6px;font-size:13.5px}}
+
+/* ---------- ほかの国の Amazon（英語版の本） ---------- */
+.stores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.stores-h{font-weight:700;color:var(--ink)}
+.stores-list{display:flex;flex-wrap:wrap;gap:4px 14px}
+.stores a{color:inherit;text-decoration:underline;text-decoration-color:var(--tan);text-underline-offset:3px;white-space:nowrap;padding:2px 0}
+.stores a:hover{color:var(--ink);text-decoration-color:currentColor}
+details.stores{display:block;margin:6px 0 0;font-size:12.5px}
+details.stores summary{cursor:pointer;font-weight:700;color:var(--k);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+details.stores summary::-webkit-details-marker{display:none}
+details.stores summary::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+details.stores[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+details.stores .stores-list{margin-top:6px;gap:2px 12px}
