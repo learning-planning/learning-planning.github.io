@@ -62,4 +62,20 @@
     }, { passive: true });
     play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
   });
+
+  // 「PC版を表示」「スマホ版を表示」：選んだ表示を覚えておき（次のページでも有効）、ページを開き直す
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-view]');
+    if (!a) return;
+    e.preventDefault();
+    const pc = a.dataset.view === 'pc';
+    try {
+      if (pc) localStorage.setItem('lpi-view', 'pc'); else localStorage.removeItem('lpi-view');
+      // reload() だと拡大率が引き継がれるため、同じページを新しく開き直す
+      location.replace(location.pathname + location.search);
+    } catch (err) {
+      document.documentElement.classList.toggle('pc-view', pc);
+      document.querySelector('meta[name="viewport"]').setAttribute('content', pc ? 'width=1280' : 'width=device-width, initial-scale=1');
+    }
+  });
 }

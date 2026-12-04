@@ -187,6 +187,14 @@ def brand(lang):
     return f'{LOGO}<span>Ibaraki, Japan<b>Learning Planning Institute</b></span>'
 
 
+ICON_GLOBE = ('<svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+              '<path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>')
+ICON_PC = ('<svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+           '<path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
+ICON_SP = ('<svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+           '<path d="M10.8 17.6h2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+
 def header(lang, cur, alt):
     L = C.UI[lang]
     items = [f'<li class="only-sp"><a href="{L["home"]}"' + (' aria-current="page"' if cur == L["home"] else "") +
@@ -197,7 +205,9 @@ def header(lang, cur, alt):
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk s" style="--k:var(--c1)"></span>{esc(L["contact_label"])}</a></li>')
     switch = alt or L["other_home"]
-    items.append(f'<li class="only-sp"><a href="{switch}" hreflang="{L["other"]}" lang="{L["other"]}"><span class="mk h" style="--k:var(--muted)"></span>{L["switch_long"]}</a></li>')
+    items.append(f'<li class="only-sp"><a href="{switch}" hreflang="{L["other"]}">{ICON_GLOBE}{L["switch_long"]}</a></li>')
+    items.append(f'<li class="only-sp vt vt-pc"><a href="#" role="button" data-view="pc">{ICON_PC}{esc(L["view_pc"])}</a></li>')
+    items.append(f'<li class="only-sp vt vt-sp"><a href="#" role="button" data-view="sp">{ICON_SP}{esc(L["view_sp"])}</a></li>')
     return f'''<a class="skip" href="#main">{esc(L["skip"])}</a>
 <header class="head"><div class="wrap">
 <a class="brand" href="{L["home"]}" aria-label="{esc(L["org"])}">{brand(lang)}</a>
@@ -216,8 +226,9 @@ def cta_band(lang):
 </div></section>'''
 
 
-def footer(lang):
+def footer(lang, alt=None):
     L = C.UI[lang]
+    switch = alt or L["other_home"]
     links = "".join(f'<li><a href="{h}">{esc(f)}</a></li>' for h, f, *_ in L["nav"])
     ext = "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{esc(t)} ↗</a></li>' for t, h in L["ext_links"])
     return f'''<footer class="foot"><div class="wrap">
@@ -227,9 +238,11 @@ def footer(lang):
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc">{esc(L["foot_addr"])}</p></div>
 <div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
-<div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["blog"]}feed.xml">{esc(L["rss"])}</a></li><li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li><li><a href="{L["other_home"]}" lang="{L["other"]}">{L["switch_long"]}</a></li></ul></div>
+<div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["blog"]}feed.xml">{esc(L["rss"])}</a></li><li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
+<nav class="viewbar" aria-label="{esc(L["view_label"])}"><a href="{switch}" hreflang="{L["other"]}">{ICON_GLOBE}{L["switch_long"]}</a>
+<a class="vt vt-pc" href="#" role="button" data-view="pc">{ICON_PC}{esc(L["view_pc"])}</a><a class="vt vt-sp" href="#" role="button" data-view="sp">{ICON_SP}{esc(L["view_sp"])}</a></nav>
 </div></footer>
 <script src="/assets/main.js?v={ASSET_V["main.js"]}" defer></script>'''
 
@@ -250,6 +263,12 @@ def ld_org(lang):
     return d
 
 
+# 「PC版を表示」を選んだ人には、描画の前に画面幅を1280pxに広げる（スマホで PC と同じレイアウト）
+EARLY_JS = ('<script>try{document.documentElement.classList.add("js");if(localStorage.getItem("lpi-view")==="pc"){'
+            'document.documentElement.classList.add("pc-view");'
+            'document.querySelector(\'meta[name="viewport"]\').setAttribute("content","width=1280")}}catch(e){}</script>')
+
+
 def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extra=""):
     L = C.UI[lang]
     canon = url(path)
@@ -265,6 +284,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{EARLY_JS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
@@ -301,7 +321,7 @@ def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="we
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": url(u)} for i, (n, u) in enumerate(crumbs)]})
     doc = (head(lang, path, title, desc, alt, ogtype, lds, image) + "\n<body>\n" + header(lang, path, alt) +
-           f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang) + "\n</body>\n</html>\n")
+           f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang, alt) + "\n</body>\n</html>\n")
     write(path, doc)
     if sitemap:
         SITEMAP.append((path, alt, (lastmod or TODAY).isoformat()))

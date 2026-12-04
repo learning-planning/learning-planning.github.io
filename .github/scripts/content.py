@@ -56,7 +56,7 @@ CAT_DESC = {
 
 UI = {
     "ja": dict(
-        home="/", home_label="ホーム", other="en", other_home="/en/", switch_label="EN", switch_long="English",
+        home="/", home_label="ホーム", other="en", other_home="/en/", switch_label="EN", switch_long="English（英語版）", view_pc="PC版を表示", view_sp="スマホ版を表示", view_label="表示の切り替え",
         skip="本文へスキップ", org=ORG_JA, org_short="ラーニング・プランニング研究所", menu_label="メインメニュー",
         nav=[("/why-image.html", "どうして、いまイメージなのか？", "なぜ、いまイメージか", "c", "var(--c1)"),
              ("/about.html", "本法人設立の主旨", "設立の主旨", "s", "var(--c2)"),
@@ -81,7 +81,7 @@ UI = {
         award_ld="「茨城大学発ベンチャー」称号（国立大学法人茨城大学、2026年）",
     ),
     "en": dict(
-        home="/en/", home_label="Home", other="ja", other_home="/", switch_label="日本語", switch_long="日本語サイト",
+        home="/en/", home_label="Home", other="ja", other_home="/", switch_label="日本語", switch_long="日本語版（Japanese）", view_pc="Desktop version", view_sp="Mobile version", view_label="Language and display",
         skip="Skip to content", org=ORG_EN, org_short="Learning Planning Institute", menu_label="Main menu",
         nav=[("/en/why-image.html", "Why images", "Why images", "c", "var(--c1)"),
              ("/en/about.html", "About us", "About", "s", "var(--c2)"),

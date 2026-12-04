@@ -523,3 +523,18 @@ html[lang=en] .hp-rest a{font-size:15px}
 .hp-note .nr-slide a.noimg{grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
 .nr-slide a.noimg .nr-rank{position:static;box-shadow:none}
 .bitem.notei.noimg{grid-template-columns:1fr}
+
+/* ---------- language / PC版 switch (menu + bottom of every page) ---------- */
+.vi{width:18px;height:18px;flex:none}
+.gnav .vt{display:none}
+@media (max-width:1320px){
+ .gnav a .vi{width:18px;height:18px;color:var(--muted)}
+ html.js:not(.pc-view) .gnav .vt-pc,html.js.pc-view .gnav .vt-sp{display:block}
+}
+.viewbar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+.viewbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#f3e9dd;text-decoration:none;font-size:14px;font-weight:700}
+.viewbar a:hover{background:#fff;color:var(--dark);text-decoration:none}
+.viewbar .vt{display:none}
+html.js:not(.pc-view) .viewbar .vt-pc,html.js.pc-view .viewbar .vt-sp{display:inline-flex}
+/* マウスで操作するパソコンでは「PC版を表示」は不要（スマホ・タブレットだけに表示） */
+@media (hover:hover) and (pointer:fine){html.js:not(.pc-view) .gnav .vt-pc,html.js:not(.pc-view) .viewbar .vt-pc{display:none}}
