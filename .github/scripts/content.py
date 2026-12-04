@@ -149,7 +149,7 @@ BOOKS = [
          title_en="Imēji de hirogaru gakushūron (Revised)", gloss_en="Learning That Grows Through Images",
          desc_en="Third in the series: linguistics, education, philosophy and psychology on why images build learning. Japanese edition."),
     dict(key="book4", mid="book-4.jpg", cb="#F1EADB", isbn="978-4-9913617-2-2", price_ja="本体2,200円",
-         url="https://www.amazon.co.jp/dp/4991361729", year=2026, date_ja="2026年5月31日", iso="2026-05-31",
+         url="https://www.amazon.co.jp/dp/4991361729", url_intl="https://www.amazon.com/dp/4991361729", year=2026, date_ja="2026年5月31日", iso="2026-05-31",
          publisher_ja="Suigo Lesson Study Network, Japan（水郷授業研究会）", publisher_en="Suigo Lesson Study Network, Japan",
          short_ja="Color & Shape（英語版）", title_ja="Color &amp; Shape",
          plain_ja="Color & Shape: Making Images Visible to Find the Words",
@@ -164,6 +164,25 @@ BOOKS = [
 
 def book_by(key):
     return next(b for b in BOOKS if b["key"] == key)
+
+
+def amazon_links(b, lang, short=False):
+    """本の Amazon リンク [(表示名, URL)]。英語版（book4）は海外の Amazon.com（url_intl）も。
+    方針：英語版の本へのリンクは、どのページでも日本と海外の両方を出す。英語ページでは海外を先に。"""
+    jp, intl = b["url"], b.get("url_intl")
+    if not intl:
+        return [("Amazon" if short else ("Amazonで見る" if lang == "ja" else "View on Amazon"), jp)]
+    if short:
+        return [("Amazon.co.jp", jp), ("Amazon.com", intl)] if lang == "ja" else [("Amazon.com", intl), ("Amazon.co.jp", jp)]
+    if lang == "ja":
+        return [("Amazon（日本）で見る", jp), ("Amazon.com（海外）で見る", intl)]
+    return [("View on Amazon.com", intl), ("Amazon Japan", jp)]
+
+
+def amazon_buttons(b, lang):
+    """1つ目は塗りのボタン、2つ目以降は線のボタン。"""
+    return "".join(f'<a class="{"pill" if i == 0 else "btn"}" href="{u}" target="_blank" rel="noopener">{t} ↗</a>'
+                   for i, (t, u) in enumerate(amazon_links(b, lang)))
 
 
 LAZY = {True: "", False: ' loading="lazy"'}
@@ -291,8 +310,9 @@ def _work(wk, lang, H, h="h3", cls="work", spot=None):
     # 方針：子どもの作品の画像と出典の書名は、どちらも出典の本（出版情報ページのその本 #book-番号）へリンクする。
     #       書名の横には Amazon への外部リンク。どのページに作品を載せるときも、この _work() を使う。
     page = book_page(b, lang)
-    buy = (f'<a class="buy" href="{b["url"]}" target="_blank" rel="noopener" '
-           f'aria-label="{"Amazonで見る" if lang == "ja" else "View on Amazon"}：{H.esc(b["short_ja"] if lang == "ja" else b["title_en"])}">Amazon ↗</a>')
+    name = H.esc(b["short_ja"] if lang == "ja" else b["title_en"])
+    buy = "".join(f'<a class="buy" href="{u}" target="_blank" rel="noopener" aria-label="{t}：{name}">{t} ↗</a>'
+                  for t, u in amazon_links(b, lang, short=True))
     src = (f'出典：<a href="{page}">『{H.esc(b["short_ja"])}』</a>{buy}' if lang == "ja"
            else f'From <a href="{page}"><i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i></a>{buy}')
     img = f'/assets/img/works/{wk["img"]}'
@@ -350,7 +370,7 @@ def book_cta(lang, key, H):
         link = f"/en/publications.html#book-{n}"
     return (f'<aside class="bookcta">{cover(b, lang, H, 240, 353)}<div><span class="en">{lab}</span>'
             f'<p class="bt-title">{H.T(lang, title)}</p><p class="bt-sub">{H.T(lang, sub)}</p>'
-            f'<div class="btn-row"><a class="pill" href="{b["url"]}" target="_blank" rel="noopener">{buy} ↗</a>'
+            f'<div class="btn-row">{amazon_buttons(b, lang)}'
             f'<a class="btn" href="{link}">{more}</a></div></div></aside>')
 
 
@@ -928,12 +948,13 @@ def PAGES_JA(H):
 <div>{badge}<p class="catch">{j(b["catch_ja"])}</p><h2{lang_attr}>{b["title_ja"]}</h2><p class="sub"{lang_attr}>{j(b["sub_ja"]) if not lang_attr else b["sub_ja"]}</p><p class="by"{lang_attr}>{b["by_ja"]}</p>
 <div class="desc">{desc}</div>
 <dl class="meta"><dt>出版社</dt><dd>{b["publisher_ja"]}</dd><dt>出版日</dt><dd>{b["date_ja"]}</dd>{isbn}<dt>価格</dt><dd>{b["price_ja"]}</dd></dl>
-<div class="btn-row"><a class="pill" href="{b["url"]}" target="_blank" rel="noopener">Amazonで見る ↗</a></div></div></article>'''
+<div class="btn-row">{amazon_buttons(b, "ja")}</div></div></article>'''
     items = []
     for i, b in enumerate(BOOKS):
         d = {"@type": "Book", "name": b["plain_ja"], "author": [{"@type": "Person", "name": n} for n in ("打越正貴", "宮本浩紀")],
              "publisher": {"@type": "Organization", "name": b["publisher_ja"]}, "datePublished": b["iso"],
-             "image": SITE_URL + "/assets/img/" + b["mid"], "inLanguage": "en" if b["key"] == "book4" else "ja", "url": b["url"]}
+             "image": SITE_URL + "/assets/img/" + b["mid"], "inLanguage": "en" if b["key"] == "book4" else "ja", "url": b["url"],
+             **({"sameAs": [b["url_intl"]]} if b.get("url_intl") else {})}
         if b["isbn"]:
             d["isbn"] = b["isbn"].replace("-", "")
         if b.get("award_ld"):
@@ -1043,7 +1064,7 @@ def PAGES_EN(H):
 <div><span class="en">The English edition</span><h2>Color &amp; Shape: Making Images Visible to Find the Words</h2>
 <p>{e(b4["desc_en"])}</p>
 <p class="by">Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto · Suigo Lesson Study Network, Japan · 2026 · ISBN {b4["isbn"]}</p>
-<div class="btn-row"><a class="pill" href="{b4["url"]}" target="_blank" rel="noopener">View on Amazon ↗</a><a class="btn" href="/en/publications.html">All books</a></div></div>
+<div class="btn-row">{amazon_buttons(b4, "en")}<a class="btn" href="/en/publications.html">All books</a></div></div>
 </div></section>'''
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_EN, "url": SITE_URL + "/en/", "inLanguage": "en"}
     out.append(dict(path="/en/", alt="/", title="Learning Planning Institute | Color & Shape, an image-first learning method from Japan",
@@ -1166,7 +1187,7 @@ def PAGES_EN(H):
 <div>{label}{badge}<h2>{e(title)}</h2>{sub}<p class="by">Masaki Uchikoshi &amp; Hiroki Miyamoto</p>
 <div class="desc"><p>{e(b["desc_en"])}</p></div>
 <dl class="meta"><dt>Publisher</dt><dd>{e(b["publisher_en"])}</dd><dt>Published</dt><dd>{b["year"]}</dd>{isbn}</dl>
-<div class="btn-row"><a class="pill" href="{b["url"]}" target="_blank" rel="noopener">View on Amazon ↗</a></div></div></article>'''
+<div class="btn-row">{amazon_buttons(b, "en")}</div></div></article>'''
     cr = [("Home", "/en/"), ("Books", "/en/publications.html")]
     body = H.phero("en", "Books", "Books", "Start with the English edition, Color &amp; Shape. The Japanese series it grew from is listed below for reference.", "h", "var(--c4)", "#660AAA", cr)
     body += f'<section class="band"><div class="wrap">{"".join(book_html(i) for i in order)}</div></section>'
