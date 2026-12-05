@@ -855,3 +855,12 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
 .ph-shape svg{width:100%;height:100%;display:block}
 @keyframes phshape{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media (max-width:700px){.ph-logo{width:96px;order:-1}}
+/* トップのページ案内（PC・タブレット）：9つの枠を同じ大きさの3列×3行に。文字は2行まで折り返してよい（2026年12月5日、ご依頼） */
+@media (min-width:621px){
+ .qnav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+ .qnav li{display:flex;min-width:0}
+ .qnav a{flex:1;min-width:0}
+ .qnav .t{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+ .qnav .qh{white-space:nowrap}
+}
+@media (min-width:861px) and (max-width:1180px){.qnav .arr{display:none}.qnav a{padding:6px 10px 6px 12px}}
