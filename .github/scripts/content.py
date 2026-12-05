@@ -78,7 +78,8 @@ MEMBERS = [
                  "論文に「視点を設定した授業研究中心の校内研修の成果と課題 ― 教員アンケート結果の経時的変化の分析を通して ―」（今泉友里・打越正貴・宮本浩紀、茨城大学教育学部紀要（教育科学）73号、2024年）など。"],
          bio_en=["She researches teacher education, professional graduate schools for teachers, and professional development schools (PDS), and works on lesson study and in-school training that link schools and universities.",
                  "Lead author of a 2024 paper on lesson-study-centered in-school training (with Masaki Uchikoshi and Hiroki Miyamoto)."],
-         links=[], knows=["教師教育", "授業研究", "校内研修", "教職大学院"], org=dict(IBADAI)),
+         links=[("researchmap", "researchmap", "https://researchmap.jp/7000024280")],
+         knows=["教師教育", "授業研究", "校内研修", "教職大学院"], org=dict(IBADAI)),
 ]
 
 # カテゴリ: key -> (表示名, 色, 形)
