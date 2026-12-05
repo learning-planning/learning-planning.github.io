@@ -210,7 +210,7 @@ LOGO = f'<img class="logo" src="{LOGO_DIR}mark.svg" width="48" height="48" alt="
 
 
 def logo_mark(cls, sizes=None, eager=False):
-    """ロゴマーク（トップの見出しの横・各ページの見出し・ブログ記事の最後で使う）。"""
+    """ロゴマーク（各ページの見出し・ブログ記事の最後で使う）。"""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img class="{cls}" src="{LOGO_DIR}mark.svg" width="100" height="100" alt="" {load} decoding="async">'
 
