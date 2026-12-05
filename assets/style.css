@@ -695,3 +695,36 @@ html[lang=ja] body{line-break:strict}
 .faq-item .a p{margin:0}
 .faq-item .a p+p{margin-top:.7em}
 @media (max-width:600px){.faq-item .a{padding-left:0}}
+
+/* ---------- どうして、いまイメージなのか？：研究・世界の実践・世代別・出典（2026年12月5日） ---------- */
+.xrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.xr,.xw,.xa{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;scroll-margin-top:96px}
+.band.white .xr,.band.white .xmyth{background:var(--bg)}
+.xr h3,.xw h3{margin:6px 0 10px;font-size:clamp(18px,2vw,21px);line-height:1.5}
+.xr p,.xw p,.xa li{margin:0 0 .7em;font-size:15.5px;line-height:1.9}
+.xtag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.xtag span{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--k);color:#fff;font-size:12.5px;letter-spacing:.04em}
+.xsrc{margin:auto 0 0 !important;padding-top:12px;border-top:1px dashed var(--line);font-size:13px !important;line-height:1.7 !important;color:var(--muted)}
+.xsrc b{margin-right:8px;color:var(--ink)}
+.xsrc a{color:var(--muted);overflow-wrap:anywhere}
+.xsrc a:hover{color:var(--ink)}
+.xmyth{margin-top:18px;border-radius:20px;border:1.5px dashed var(--tan);padding:clamp(20px,2.6vw,30px);background:var(--paper)}
+.xmyth h3{margin:0 0 8px;font-size:clamp(17px,1.8vw,19px)}
+.xmyth p{margin:0 0 .7em;font-size:15.5px;line-height:1.9}
+.xwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.xorg{margin:0 0 4px !important;font-size:13px !important;font-weight:700;color:var(--k) !important;line-height:1.6 !important}
+.xstat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0 6px !important}
+.xstat b{font-family:var(--en);font-size:clamp(30px,3.6vw,40px);line-height:1.1;color:var(--k);letter-spacing:-.01em}
+.xstat span{font-size:13px;color:var(--muted);line-height:1.6;font-weight:700}
+.xagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.xa h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:clamp(19px,2.1vw,22px)}
+.xa h3 .ic{width:18px;height:18px;flex:none}
+.xa ul{margin:8px 0 0;padding-left:1.2em}
+.xa li::marker{color:var(--k)}
+.xclose{margin:clamp(26px,3.4vw,40px) auto 0;max-width:40em;text-align:center;font-weight:700;font-size:clamp(16px,1.8vw,18.5px);line-height:1.9}
+.xrefs{margin:0;padding-left:1.6em;font-size:13.5px;line-height:1.8;color:var(--muted);display:grid;gap:8px;max-width:960px}
+.xrefs a{color:var(--muted);overflow-wrap:anywhere;word-break:break-all}
+.xrefs a:hover{color:var(--ink)}
+html[lang=en] .xr p,html[lang=en] .xw p,html[lang=en] .xa li,html[lang=en] .xmyth p{line-height:1.7}
+/* 行頭に来てはいけない記号（、。・ー など）と直前の1文字を折り返さない（build.py の jp()、2026年12月5日） */
+.nw{white-space:nowrap}

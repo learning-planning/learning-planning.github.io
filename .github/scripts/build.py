@@ -72,16 +72,44 @@ def jp(s):
                 brk = True
             elif (a in marks) and (HIRA.match(ch) is None) and ch not in CLOSE:
                 brk = True
+            if brk and ch in NOSTART:
+                brk = False  # 「・」「ー」はカタカナの範囲にも入るため、漢字のあとでも改行位置を作らない（2026年12月5日修正）
             if brk:
                 out.append("\x00")
-            # 以前はここで、行頭に来てはいけない記号（、。ー など）の前に見えない文字 U+2060 を入れていたが、
-            # 検索エンジンや AI が読む文字にまで混ざる（「イメ」と「ージ」の間に入る）ため 2026年12月5日にやめた。
-            # 同じ禁則は style.css の html[lang=ja] body{line-break:strict} でブラウザが行う。
+            elif ch in NOSTART and a not in NOSTART:
+                # 行頭に来てはいけない記号（、。・ー など）は、直前の1文字と一緒に <span class="nw">（折り返さない）で包む。
+                # 以前は見えない文字 U+2060 を入れていたが、検索エンジンや AI が読む文字に混ざる（「イメ」と「ージ」の間に入る）ため
+                # 2026年12月5日にやめた。CSS の line-break:strict だけでは、見出しの word-break:auto-phrase で「・」が行頭に来ることがあった。
+                out.insert(len(out) - 1, "\x01")
+                out.append(ch)
+                out.append("\x02")
+                continue
         out.append(ch)
     s = "".join(out)
     for k, w in marks.items():
         s = s.replace(k, w)
-    return esc(s).replace("\x00", "<wbr>")
+    return esc(s).replace("\x00", "<wbr>").replace("\x01", '<span class="nw">').replace("\x02", "</span>")
+
+
+LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
+
+
+def rich(s, lang):
+    """文中のリンク [[表示する文字|URL]] を含む1段落を HTML に（日本語は jp() で改行位置を整える）。
+    http で始まる URL は新しいタブで開き「↗」を付ける。よくある質問（faq.py）や why.py で使う。"""
+    links = []
+
+    def keep(m):
+        links.append((m.group(1), m.group(2)))
+        return chr(0xE100 + len(links) - 1)
+    body = LINK.sub(keep, str(s))
+    body = jp(body) if lang == "ja" else esc(body)
+    for i, (label, href) in enumerate(links):
+        lab = jp(label) if lang == "ja" else esc(label)
+        ext = href.startswith("http")
+        a = f'<a href="{esc(href)}"' + (' target="_blank" rel="noopener"' if ext else "") + f'>{lab}{" ↗" if ext else ""}</a>'
+        body = body.replace(chr(0xE100 + i), a)
+    return body
 
 
 def T(lang, s):
@@ -608,6 +636,7 @@ def note_top(n=5):
 class H:
     esc = staticmethod(esc)
     jp = staticmethod(jp)
+    rich = staticmethod(rich)
     T = staticmethod(T)
     md = staticmethod(md)
     shape = staticmethod(shape)

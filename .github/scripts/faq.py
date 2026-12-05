@@ -118,15 +118,8 @@ def _groups(lang, C):
 
 
 def _html(text, lang, H):
-    """答えの1段落を HTML に。日本語は改行位置を整え、[[文字|URL]] をリンクにする。"""
-    body = H.jp(text) if lang == "ja" else H.esc(text)
-
-    def a(m):
-        label, href = m.group(1), m.group(2).replace("<wbr>", "")
-        if href.startswith("http"):
-            return f'<a href="{href}" target="_blank" rel="noopener">{label} ↗</a>'
-        return f'<a href="{href}">{label}</a>'
-    return LINK.sub(a, body)
+    """答えの1段落を HTML に。日本語は改行位置を整え、[[文字|URL]] をリンクにする（build.py の rich()）。"""
+    return H.rich(text, lang)
 
 
 def _plain(text):
