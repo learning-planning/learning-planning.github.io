@@ -74,8 +74,9 @@ def jp(s):
                 brk = True
             if brk:
                 out.append("\x00")
-            elif ch in NOSTART and a not in NOSTART:
-                out.append("\u2060")  # 行頭に来てはいけない記号の前では改行させない
+            # 以前はここで、行頭に来てはいけない記号（、。ー など）の前に見えない文字 U+2060 を入れていたが、
+            # 検索エンジンや AI が読む文字にまで混ざる（「イメ」と「ージ」の間に入る）ため 2026年12月5日にやめた。
+            # 同じ禁則は style.css の html[lang=ja] body{line-break:strict} でブラウザが行う。
         out.append(ch)
     s = "".join(out)
     for k, w in marks.items():
@@ -217,6 +218,8 @@ def header(lang, cur, alt):
         ac = ' aria-current="page"' if (cur == href or (href.endswith("/blog/") and cur.startswith(href))) else ""
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
+    items.append(f'<li class="only-sp"><a href="{L["faq"]}"' + (' aria-current="page"' if cur == L["faq"] else "") +
+                 f'><span class="mk c" style="--k:var(--c4)"></span>{esc(L["faq_label"])}</a></li>')
     items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk s" style="--k:var(--c1)"></span>{esc(L["contact_label"])}</a></li>')
     items.append(f'<li class="only-sp gsub"><p>{esc(L["menu_more"])}</p><div>{menu_more_links(lang)}</div></li>')
     switch = alt or L["other_home"]
@@ -252,7 +255,7 @@ def footer(lang, alt=None):
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
-<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
 <div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>

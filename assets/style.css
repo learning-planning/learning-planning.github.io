@@ -673,3 +673,25 @@ html[lang=ja] .member .aff{word-break:keep-all;overflow-wrap:anywhere}
  .gnav a{padding:10px 6px;gap:5px;font-size:13px}
  .head .cta{padding:0 20px}
 }
+/* 日本語の禁則（、。ー・小さいかな などを行頭に置かない）はブラウザに任せる。
+   以前は文中に見えない文字 U+2060 を入れていたが、検索エンジンや AI が読む文字に混ざるためやめた（2026年12月5日） */
+html[lang=ja] body{line-break:strict}
+
+/* ---------- よくある質問（/faq.html・/en/faq.html、2026年12月5日） ---------- */
+.btn-row.center{justify-content:center}
+.faq-toc-band{padding-top:0;padding-bottom:clamp(20px,3vw,32px)}
+.faq-toc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.faq-toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink)}
+.faq-toc a:hover{border-color:var(--ink)}
+.faq-toc .ic{width:11px;height:11px;flex:none}
+.faq-group .sec-head{margin-bottom:clamp(18px,2.6vw,30px)}
+.faq-group .sec-head .en .ic{width:16px;height:16px}
+.faq-list{display:grid;gap:14px;max-width:880px}
+.faq-item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px) clamp(18px,2.8vw,32px);scroll-margin-top:96px}
+.band.white .faq-item{background:var(--bg)}
+.faq-item h3{display:flex;gap:12px;align-items:baseline;margin:0;font-size:clamp(17px,1.9vw,19.5px);line-height:1.6}
+.faq-item h3::before{content:"Q";flex:none;font-family:var(--en);font-style:italic;font-weight:700;font-size:1.3em;line-height:1;color:var(--k,var(--c1))}
+.faq-item .a{margin-top:10px;padding-left:calc(1.3em + 12px)}
+.faq-item .a p{margin:0}
+.faq-item .a p+p{margin-top:.7em}
+@media (max-width:600px){.faq-item .a{padding-left:0}}

@@ -129,7 +129,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
         foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
         foot_addr="茨城県潮来市｜2026年4月18日設立",
-        members="/members.html", members_label="役員紹介",
+        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問",
         foot_team="役員：代表理事 打越正貴／理事 宮本浩紀・成井紀英／監事 今泉友里",
         award_post="/blog/" + AWARD_SLUG + ".html", award_short="茨城大学発ベンチャー（2026年11月 称号授与）",
         foot_tag="「色と形」の学び｜イメージでアタマの中が見える化プロジェクト",
@@ -158,7 +158,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
-        members="/en/members.html", members_label="Our team",
+        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ",
         foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, 成井紀英, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
@@ -587,8 +587,10 @@ PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/><
 def pages(lang, H):
     import sys
     import howto  # 「色と形」の使い方ページ（.github/scripts/howto.py）
+    import faq  # よくある質問ページ（.github/scripts/faq.py、2026年12月5日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
-    return base + howto.pages(lang, H, sys.modules[__name__])
+    me = sys.modules[__name__]
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):
@@ -647,7 +649,7 @@ def _members_page(lang, H):
                        j("「色と形」の研究と授業実践を重ねてきた4人が、法人の運営にあたっています。"), "c", "var(--c1)", "#EB5F0A", cr)
         foot = (f'<p class="note members-note">{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、思考を見えるかたちにする学びの手法です。")}'
                 f'<br><a href="/#iro-katachi">「色と形」とは</a>　<a href="/howto.html">「色と形」の使い方</a>　'
-                f'<a href="/publications.html">出版情報</a>　<a href="/about.html">本法人設立の主旨・法人概要</a></p>')
+                f'<a href="/publications.html">出版情報</a>　<a href="/about.html">本法人設立の主旨・法人概要</a>　<a href="/faq.html">よくある質問</a></p>')
         title = f"役員紹介（{names}）｜{ORG_JA}"
         desc = ("一般社団法人ラーニング・プランニング研究所の役員紹介。代表理事 打越正貴（茨城大学 特命研究員）、"
                 "理事 宮本浩紀（茨城大学 教育方法開発コース）、理事 成井紀英（茨城県教育庁 鹿行教育事務所）、監事 今泉友里（茨城大学 講師）。"
@@ -660,7 +662,7 @@ def _members_page(lang, H):
                        "c", "var(--c1)", "#EB5F0A", cr)
         foot = ('<p class="note members-note">Color &amp; Shape is a learning method in which learners draw the image in their head in color and shape, '
                 'then put it into words.<br><a href="/en/#how">How it works</a>　<a href="/en/howto.html">How to try it</a>　'
-                '<a href="/en/publications.html">Books</a>　<a href="/en/about.html">About us</a></p>')
+                '<a href="/en/publications.html">Books</a>　<a href="/en/about.html">About us</a>　<a href="/en/faq.html">FAQ</a></p>')
         title = "Our team: Masaki Uchikoshi, Hiroki Miyamoto and the board | Learning Planning Institute"
         desc = ("The board of the Learning Planning Institute: Representative Director Masaki Uchikoshi (Ibaraki University), "
                 "Director Hiroki Miyamoto (Ibaraki University), Director 成井紀英 (Ibaraki Prefectural Board of Education) and Auditor Yuri Imaizumi (Ibaraki University). "
@@ -934,7 +936,7 @@ def PAGES_JA(H):
 <p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
 <p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばにするのが難しいときでも、自分の内面を表し、他者と分かち合うことができます。")}</p>
 <p class="note">開発：<a href="/members.html#uchikoshi">打越正貴</a>・<a href="/members.html#miyamoto">宮本浩紀</a>（茨城大学／日本学術振興会 科学研究費による研究成果）</p>
-<div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a></div></div>
+<div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a><a class="btn" href="/faq.html">よくある質問</a></div></div>
 <div class="intro-legend"><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
 {_works_row("intro", "ja", H, "英語の授業で「speech」を描いた、中学生の作品から", "")}
 </div></section>'''
@@ -1172,6 +1174,7 @@ def PAGES_EN(H):
 <div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
 <ol class="steps">{steps_html}</ol>
 {_works_row("intro", "en", H, "", "What it looks like: junior-high students draw the English word speech")}
+<div class="btn-row center"><a class="btn" href="/en/howto.html">How to try it</a><a class="btn" href="/en/faq.html">FAQ</a></div>
 </div></section>
 
 <section class="band"><div class="wrap split">
