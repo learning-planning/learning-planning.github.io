@@ -771,16 +771,10 @@ html[lang=en] .hero-title{grid-template-columns:minmax(0,1fr) auto}
 html[lang=en] .hero-mark{width:clamp(84px,min(11vw,22vh),176px)}
 @keyframes logoin{from{opacity:0;transform:rotate(-120deg) scale(.6)}to{opacity:1;transform:none}}
 @media (max-width:620px){.hero-mark{max-width:96px;align-self:start;margin-top:8px}html[lang=en] .hero-mark{width:clamp(72px,22vw,92px)}}
-/* page headers: mark with the page's own shape in the centre */
-.ph-logo{position:relative;width:clamp(130px,20vw,250px);aspect-ratio:1;flex:none}
-.ph-logo .ph-mark{width:100%;height:100%;display:block;animation:logoin 1.1s cubic-bezier(.2,.75,.2,1) both}
-.ph-shape{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%)}
-.ph-shape svg{width:100%;height:100%;display:block}
-@media (max-width:700px){.ph-logo{width:96px;order:-1}}
 /* footer: full logo */
 .foot-logo{display:inline-flex;flex-direction:column;gap:10px;text-decoration:none}
 .foot-logo:hover{text-decoration:none}
-.foot-logo img{width:clamp(220px,24vw,300px);height:auto;display:block}
+.foot-logo img{width:clamp(220px,24vw,290px);height:auto;display:block}
 .foot-logo span{font-family:var(--mincho);font-size:12px;letter-spacing:.08em;color:#c9b8a5;line-height:1.4}
 .foot-logo b{display:block;font-size:17px;color:#f3e9dd;letter-spacing:.04em}
 html[lang=en] .foot-logo span{font-family:"Inter",sans-serif;letter-spacing:.02em}

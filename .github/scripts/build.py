@@ -204,16 +204,15 @@ FONTS = {
     "en": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap",
 }
 
-# 研究所のロゴ（2026年12月5日〜）。画像は assets/img/logo/（元画像から背景を透明にして切り出したもの）
+# 研究所のロゴ（2026年12月5日〜）。.github/scripts/make_logo.py で基本図形から描いたオリジナル（SVG）
 LOGO_DIR = "/assets/img/logo/"
-LOGO = f'<img class="logo" src="{LOGO_DIR}mark-128.webp" width="48" height="48" alt="" decoding="async">'
+LOGO = f'<img class="logo" src="{LOGO_DIR}mark.svg" width="48" height="48" alt="" decoding="async">'
 
 
-def logo_mark(cls, sizes, eager=False):
-    """ロゴマーク（大きく見せる場所用）。sizes は表示幅の目安。"""
+def logo_mark(cls, sizes=None, eager=False):
+    """ロゴマーク（トップの見出しの横・ブログ記事の最後で使う）。"""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="{cls}" src="{LOGO_DIR}mark.webp" srcset="{LOGO_DIR}mark-256.webp 256w, {LOGO_DIR}mark.webp 457w" '
-            f'sizes="{sizes}" width="457" height="457" alt="" {load} decoding="async">')
+    return f'<img class="{cls}" src="{LOGO_DIR}mark.svg" width="100" height="100" alt="" {load} decoding="async">'
 
 
 # CSS・JS の版（中身から作る）。中身が変わるとURLが変わり、スマホなどに古い版が残らない
@@ -291,8 +290,8 @@ def footer(lang, alt=None):
     ext = "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{esc(t)} ↗</a></li>' for t, h in L["ext_links"])
     return f'''<footer class="foot"><div class="wrap">
 <div class="grid">
-<div><a class="foot-logo" href="{L["home"]}"><img src="{LOGO_DIR}logo-full-light.webp" width="380" height="160" alt="Learning Planning" loading="lazy" decoding="async">
-<span>{"一般社団法人" if lang == "ja" else "Ibaraki, Japan"}<b>{esc(L["org"].replace("一般社団法人", ""))}</b></span></a>
+<div><a class="foot-logo" href="{L["home"]}"><img src="{LOGO_DIR}logo-full-light.svg" width="261" height="100" alt="Learning Planning Institute" loading="lazy" decoding="async">
+{('<span>一般社団法人<b>' + esc(L["org"].replace("一般社団法人", "")) + '</b></span>') if lang == "ja" else '<span>Ibaraki, Japan</span>'}</a>
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
@@ -366,6 +365,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@suigoujugyo">
 <meta name="theme-color" content="#FFF8F1">
+<link rel="icon" href="{LOGO_DIR}favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="{LOGO_DIR}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{LOGO_DIR}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="{LOGO_DIR}icon-192.png" sizes="192x192" type="image/png">
@@ -407,7 +407,7 @@ def crumb_nav(lang, crumbs):
 def phero(lang, en, h1, lead, kind, color_var, color_hex, crumbs):
     return f'''<section class="phero" style="--k:{color_var}"><div class="wrap">
 <div>{crumb_nav(lang, crumbs)}<span class="en">{en}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>
-<div class="ph-logo">{logo_mark("ph-mark", "(max-width:700px) 96px, 250px", True)}<span class="ph-shape">{shape(kind, color_hex)}</span></div>
+{shape(kind, color_hex, "big")}
 </div></section>'''
 
 

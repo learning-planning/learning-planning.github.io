@@ -15,9 +15,10 @@
 - 外部の記事や本のタイトル・引用はそのまま載せてよいが、紹介文（サイト側の地の文）では上のルールに従う。
 
 ## 研究所のロゴ（2026年12月5日〜）
-- 画像は `assets/img/logo/`：`mark.*`（マークのみ、背景透明）、`logo-full.*`（マーク＋「Learning Planning」）、`logo-full-light.*`（暗い背景用、文字が明るい）、`favicon-*`・`icon-*`・`apple-touch-icon.png`（アイコン）。ご本人から受け取った画像から背景を透明にして切り出したもの。描き直したり色を変えたりしない。
-- 載せている場所：全ページのヘッダー（`build.py` の `LOGO`）、トップの見出しの横（`logo_mark("hero-mark", …)`）、各ページの見出し（`phero()` が自動でロゴを置き、中央にそのページの形を入れる）、ブログ記事の最後（`publisher_box()`）、フッター（`logo-full-light`）、ブラウザのタブ・ホーム画面のアイコン、SNS共有画像（`assets/og.png`・`assets/og-en.png`）、検索エンジン向けの組織情報（`icon-512.png`）。
-- 新しいページを作るときは `phero()` を使えばロゴが入る。独自の見出しを作る場合も `logo_mark()` でロゴを置く（日英とも）。
+- **ロゴは `.github/scripts/make_logo.py` が基本図形（円・三角・四角・半円と色相環の弧）から描いたオリジナル。** ほかの画像・素材・AI画像生成サービスの出力は使っていない。文字「Learning Planning / INSTITUTE」は Poppins（SIL Open Font License 1.1、ロゴへの使用可）を輪郭（パス）に変換して埋め込み。最初に受け取った Genspark 製のロゴ画像は、12/5 ご依頼で差し替え済み。今後も使わない。
+- 画像は `assets/img/logo/`：`mark.svg`（マーク）、`mark-simple.svg`（16・32px のアイコン用の簡略版）、`logo-full.svg`／`logo-full-light.svg`（文字入り、暗い背景用）、PNG（アイコン・共有画像用）。直すときは make_logo.py を変えて実行し直す（手で画像を編集しない）。
+- 載せている場所：全ページのヘッダー（`build.py` の `LOGO`）、トップの見出しの横（`logo_mark("hero-mark", …)`）、ブログ記事の最後（`publisher_box()`）、フッター（`logo-full-light.svg`）、ブラウザのタブ・ホーム画面のアイコン、SNS共有画像（`assets/og.png`・`assets/og-en.png`）、検索エンジン向けの組織情報（`icon-512.png`）。
+- **各ページの見出し（`phero()`）にはロゴを入れない**（12/5 ご依頼で外した。見出しの横はそのページの形）。
 
 ## 子どもの作品（児童生徒が描いた「色と形」）
 - 画像は `assets/img/works/` に置き、`.github/scripts/content.py` の `WORKS` に必ず登録する。`book`（出典の本）は必須。名前など個人がわかる部分は画像から消す。
