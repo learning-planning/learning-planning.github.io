@@ -797,7 +797,14 @@ def _qnav(lang, H):
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
     items.append((L["faq"], L["faq_label"], "c", "var(--c4)", False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
     items.append((L["contact"], L["contact_label"], "s", "#fff", True))
-    lis = "".join(f'<li{" class=\"go\"" if go else ""}><a href="{href}"><span class="mk {k}" style="--k:{col}"></span><span class="t">{H.jp(t) if lang == "ja" else H.esc(t)}</span>'
+    # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
+    split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}
+
+    def label(href, t):
+        if href in split:
+            return "<wbr>".join(f'<span class="qh">{H.esc(x)}</span>' for x in split[href])
+        return H.jp(t) if lang == "ja" else H.esc(t)
+    lis = "".join(f'<li{" class=\"go\"" if go else ""}><a href="{href}"><span class="mk {k}" style="--k:{col}"></span><span class="t">{label(href, t)}</span>'
                   f'<span class="arr" aria-hidden="true">→</span></a></li>' for href, t, k, col, go in items)
     label = "ページ案内" if lang == "ja" else "Explore the site"
     return f'<nav class="qnav" aria-label="{label}"><ul>{lis}</ul></nav>'
