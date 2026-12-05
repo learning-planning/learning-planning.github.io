@@ -590,7 +590,8 @@ def pages(lang, H):
     import faq  # よくある質問ページ（.github/scripts/faq.py、2026年12月5日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
-    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me)
+    import why  # 「どうして、いまイメージなのか？」のくわしいページ（研究・世界の実践・子ども／大人／高齢の方）
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):
@@ -968,26 +969,26 @@ def PAGES_JA(H):
                        f'{_works_row(spots[i], "ja", H, "子どもの作品から", "")}</div></article>'
                        for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("ホーム", "/"), ("どうして、いまイメージなのか？", "/why-image.html")]
-    import why  # 研究・世界の実践・世代別の説明と出典（.github/scripts/why.py、2026年12月5日追加）
-    wx = why.build("ja", H)
+    import why  # 研究・世界の実践・世代別のページ（.github/scripts/why.py。12/5 に入口と3ページに分けた）
     body = H.phero("ja", "Why Image, Now", "どうして、いま<br>イメージなのか？",
-                   j("ことばの前に、いつもイメージがある。") + "<br>" + j("3つの視点と、研究・世界の実践から、いまイメージが必要とされる理由をお伝えします。"),
+                   j("ことばの前に、いつもイメージがある。") + "<br>" + j("その理由を3つの視点でお伝えします。研究、世界の実践、子ども・大人・高齢の方それぞれの理由は、くわしいページでご紹介しています。"),
                    "c", "var(--c1)", "#EB5F0A", cr)
-    body += wx["toc"]
+    body += why.hub_chips("ja", H)
     body += f'''<section class="band" id="points"><div class="wrap">{pts_html}</div></section>
-{wx["html"]}
+{why.hub_section("ja", H)}
 <section class="band white"><div class="wrap"><div class="videos">
 <div><a class="vid" href="{VIDEO}" target="_blank" rel="noopener" style="--vb:#EB5F0A" aria-label="YouTubeで「色と形」の紹介動画を見る"><span class="fb">「色と形」紹介動画<small>YouTubeで見る</small></span>
 <img data-fb src="/assets/img/movie-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">{PLAY}</a>
 <p class="vcap">{j("ことばとイメージの関係を、動画でも紹介しています。")}</p></div>
 <div class="card" style="--k:var(--c2);justify-content:center"><span class="en">Next</span><h3>{j("この想いから、法人が生まれました")}</h3><p>{j("研究の成果を、教育・福祉・企業の現場へ。設立の主旨と、大切にしている3つの価値をご紹介します。")}</p><a class="more" href="/about.html">本法人設立の主旨へ</a></div>
 </div></div></section>'''
-    wdesc = ("描くと記憶に残る「描画効果」、ことばとイメージの二重符号化理論、ハーバード大学やイェール大学の色を使った学び、WHOの報告など、"
-             "研究と世界の実践から、子ども・大人・高齢の方にいまイメージが必要な理由を、出典つきでわかりやすく解説します。")
-    out.append(dict(path="/why-image.html", alt="/en/why-image.html", title=f"どうして、いまイメージなのか？｜研究と世界の実践から｜{ORG_JA}",
+    wdesc = ("「ことばの限界」「時代の変化」「イメージの力」の3つの視点から、ことばになる前のイメージを「色と形」で表すことが、いま必要とされる理由をお伝えします。"
+             "研究（描画効果など）、世界の実践（ハーバード大学・イェール大学・WHO）、子ども・大人・高齢の方それぞれの理由も、出典つきのページで紹介しています。")
+    out.append(dict(path="/why-image.html", alt="/en/why-image.html", title=f"どうして、いまイメージなのか？｜{ORG_JA}",
                     desc=wdesc, body=body, crumbs=cr,
                     ld=[ld_org("ja"), {"@context": "https://schema.org", "@type": "WebPage", "name": "どうして、いまイメージなのか？",
-                                       "url": SITE_URL + "/why-image.html", "inLanguage": "ja", "description": wdesc, "citation": wx["citations"]}]))
+                                       "url": SITE_URL + "/why-image.html", "inLanguage": "ja", "description": wdesc,
+                                       "hasPart": [{"@type": "WebPage", "url": SITE_URL + u} for u in ("/why-image-research.html", "/why-image-world.html", "/why-image-everyone.html")]}]))
 
     # ---------------- about
     sq = H.shape("s", "#8B0000")
@@ -1224,23 +1225,23 @@ def PAGES_EN(H):
                        for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("Home", "/en/"), ("Why images", "/en/why-image.html")]
     import why
-    wx = why.build("en", H)
-    body = H.phero("en", "Why images, now", "Why start with images?", "Images always come before words. Three reasons, the research behind them, and practices from around the world.", "c", "var(--c1)", "#EB5F0A", cr)
-    body += wx["toc"]
+    body = H.phero("en", "Why images, now", "Why start with images?", "Images always come before words. Here are three reasons; the research, practices from around the world, and why images matter at every age each have their own page.", "c", "var(--c1)", "#EB5F0A", cr)
+    body += why.hub_chips("en", H)
     body += f'''<section class="band" id="points"><div class="wrap">{pts_html}</div></section>
-{wx["html"]}
+{why.hub_section("en", H)}
 <section class="band white"><div class="wrap"><div class="videos">
 <div><a class="vid" href="{VIDEO}" target="_blank" rel="noopener" style="--vb:#EB5F0A" aria-label="Watch the introduction video on YouTube (Japanese)"><span class="fb">Color &amp; Shape video<small>Watch on YouTube (Japanese)</small></span>
 <img data-fb src="/assets/img/movie-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">{PLAY}</a>
 <p class="vcap">A short introduction from a Japanese classroom (in Japanese).</p></div>
 <div class="card" style="--k:var(--c2);justify-content:center"><span class="en">Next</span><h3>Why we founded the institute</h3><p>Taking research to schools, workplaces and care settings, and the three values we hold.</p><a class="more" href="/en/about.html">Read our mission</a></div>
 </div></div></section>'''
-    wdesc = ("Why images matter now, for children, working adults and older adults: the drawing effect, dual coding theory, Harvard’s Project Zero, "
-             "Yale’s Mood Meter and WHO’s review of the arts and health, explained in plain language with sources.")
-    out.append(dict(path="/en/why-image.html", alt="/why-image.html", title="Why start with images? Research and practice from around the world | Learning Planning Institute",
+    wdesc = ("The limits of words, a changing world and the power of images: three reasons to let learners draw their thinking in color and shape first. "
+             "With pages on the research, practices from around the world (Harvard, Yale, WHO) and why images matter for children, adults and older adults.")
+    out.append(dict(path="/en/why-image.html", alt="/why-image.html", title="Why start with images? | Learning Planning Institute",
                     desc=wdesc, body=body, crumbs=cr,
                     ld=[ld_org("en"), {"@context": "https://schema.org", "@type": "WebPage", "name": "Why start with images?",
-                                       "url": SITE_URL + "/en/why-image.html", "inLanguage": "en", "description": wdesc, "citation": wx["citations"]}]))
+                                       "url": SITE_URL + "/en/why-image.html", "inLanguage": "en", "description": wdesc,
+                                       "hasPart": [{"@type": "WebPage", "url": SITE_URL + u} for u in ("/en/why-image-research.html", "/en/why-image-world.html", "/en/why-image-everyone.html")]}]))
 
     # ---------------- about
     sq = H.shape("s", "#8B0000")

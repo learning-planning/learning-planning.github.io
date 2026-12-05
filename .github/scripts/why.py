@@ -6,7 +6,7 @@ content.py の why ページから読み込まれます（2026年12月5日、ご
 - 数字は出典にある値だけを使う。新しい調査が出たら REFS と本文の数字をあわせて更新する。
   （例：厚生労働省 労働安全衛生調査は毎年8〜9月ごろ、総務省の高齢者統計は毎年9月の敬老の日ごろに更新）
 - 人の能力を低く見る表現を使わない（CLAUDE.md の「ことば選び」）。
-- 本文中のリンクは [[表示する文字|URL]]（研究カードへの参照は [[研究1|#r1]]）。build.py の rich() が <a> にする。
+- 本文中のリンクは [[表示する文字|URL]]（研究カードへの参照は [[研究1|@r1]]）。build.py の rich() が <a> にする。
 """
 
 # 出典。short は本文の「出典：」に出す短い表記、cite は出典一覧に出す正式な表記。
@@ -135,16 +135,16 @@ def _content(lang):
                 ("c", "#EB5F0A", "子ども", "2017年", "学習指導要領で「主体的・対話的で深い学び」へ", [
                     "学校では、正解を答えるだけでなく、自分の考えを持ち、対話のなかで広げ深める学び（主体的・対話的で深い学び）が求められています。",
                     "ことばになる前の考えも、色と形なら授業に出せます。目の前に描いたものがあるから、「なぜ？」と問い合い、対話が始まります。",
-                    "描くことは、覚えることや理解することを助けます（[[研究1|#r1]]・[[3|#r3]]）。気持ちを色で表す経験は、気持ちに名前をつける力の土台にもなります（[[研究4|#r4]]）。"],
+                    "描くことは、覚えることや理解することを助けます（[[研究1|@r1]]・[[3|@r3]]）。気持ちを色で表す経験は、気持ちに名前をつける力の土台にもなります（[[研究4|@r4]]）。"],
                  ["mext"]),
                 ("s", "#8B0000", "働く大人", "67.5%", "仕事に強い不安・悩み・ストレスがある労働者（厚生労働省、令和7年）", [
                     "働く人の3人に2人が、仕事に強い不安や悩み、ストレスを感じています。孤独を感じることがある人も、4割近くにのぼります（内閣府、令和7年）。",
-                    "気持ちをことばにすると心が落ち着くことがわかっていますが（[[研究4|#r4]]）、すぐにことばにするのは大人でもむずかしいもの。色と形なら、まず外に出せます。",
+                    "気持ちをことばにすると心が落ち着くことがわかっていますが（[[研究4|@r4]]）、すぐにことばにするのは大人でもむずかしいもの。色と形なら、まず外に出せます。",
                     "会議や研修で互いのイメージを見せ合うと、立場や専門、母語の違いを越えて話しやすくなります。ハーバード大学の研究者も、ことばを使わずに考えを重ねる方法は、ことばへのためらいを越える助けになると述べています。"],
                  ["mhlw2025", "cao2025", "pz_images"]),
                 ("t", "#37790A", "高齢の方", "29.6%", "65歳以上の人の割合。過去最高（総務省、2026年9月）", [
                     "日本は人口の約3割が65歳以上で、その割合は比較された39か国の中で最も高くなっています。",
-                    "描いて覚えると、高齢の方ほど記憶を助ける効果が大きいことが、研究で確かめられています。絵の上手・下手は関係ありません（[[研究5|#r5]]）。",
+                    "描いて覚えると、高齢の方ほど記憶を助ける効果が大きいことが、研究で確かめられています。絵の上手・下手は関係ありません（[[研究5|@r5]]）。",
                     "思い出やいまの気持ちを色と形で表すと、語るきっかけが生まれ、家族や世代を越えた対話にもつながります。私たちの研究でも、高齢の方が深い考えを語り始める姿が見られてきました。WHOも、芸術活動が高齢期を含む一生の健康を支えると報告しています。"],
                  ["stat2026", "who2019"]),
             ],
@@ -209,16 +209,16 @@ def _content(lang):
             ("c", "#EB5F0A", "Children", "2017", "Japan’s national curriculum calls for proactive, interactive and deep learning", [
                 "Schools now ask students not only to give the right answer but to form their own views and deepen them through dialogue.",
                 "Ideas that have not yet become words can still join the lesson as colors and shapes. With a drawing in front of them, students start asking each other “why?”",
-                "Drawing helps memory and understanding ([[Research 1|#r1]] and [[3|#r3]]), and showing feelings in color lays the groundwork for naming them ([[Research 4|#r4]])."],
+                "Drawing helps memory and understanding ([[Research 1|@r1]] and [[3|@r3]]), and showing feelings in color lays the groundwork for naming them ([[Research 4|@r4]])."],
              ["mext"]),
             ("s", "#8B0000", "Working adults", "67.5%", "of workers in Japan feel strong anxiety, worry or stress about their work (MHLW, 2025)", [
                 "Two in three workers report strong stress about their work, and close to four in ten people say they feel lonely at least sometimes (Cabinet Office, 2025).",
-                "Putting feelings into words helps calm them ([[Research 4|#r4]]), but the right words are hard to find on the spot, even for adults. Color and shape get them out first.",
+                "Putting feelings into words helps calm them ([[Research 4|@r4]]), but the right words are hard to find on the spot, even for adults. Color and shape get them out first.",
                 "In meetings and training, showing each other images makes it easier to talk across roles, specialties and first languages. Harvard researchers note that building on ideas without words can help people past their hesitation about language."],
              ["mhlw2025", "cao2025", "pz_images"]),
             ("t", "#37790A", "Older adults", "29.6%", "of Japan’s population is 65 or older, a record high (Statistics Bureau, September 2026)", [
                 "About three in ten people in Japan are 65 or older, the highest share among the 39 countries compared.",
-                "Drawing helps older adults remember even more than it helps younger adults, regardless of drawing skill ([[Research 5|#r5]]).",
+                "Drawing helps older adults remember even more than it helps younger adults, regardless of drawing skill ([[Research 5|@r5]]).",
                 "Showing memories and feelings in color and shape gives people something to talk about, opening conversations with family and across generations. In our own research, older adults, too, begin to talk about their thinking in depth. WHO also reports that the arts support health across the whole of life, including later life."],
              ["stat2026", "who2019"]),
         ],
@@ -229,61 +229,162 @@ def _content(lang):
     )
 
 
+# 分けたページ。kind -> 日英の情報
+def _meta(lang):
+    base = "" if lang == "ja" else "/en"
+    if lang == "ja":
+        return dict(
+            hub=("/why-image.html", "どうして、いまイメージなのか？"),
+            research=dict(path="/why-image-research.html", en="Research", h1="研究が示す、イメージの力", shape="t", var="var(--c3)", hex="#37790A",
+                          lead="「描いてから、ことばにする」。この順番には、心理学・脳科学・教育学の裏づけがあります。代表的な研究を、かみくだいてご紹介します。",
+                          card="描くと覚えている「描画効果」、ことばとイメージの二重符号化理論、気持ちに名前をつける効果など、5つの研究をかみくだいて紹介します。",
+                          stat="5つの研究",
+                          title="研究が示す、イメージの力｜描画効果・二重符号化理論・感情のラベリング",
+                          desc="描くと記憶に残る「描画効果」、ことばとイメージの二重符号化理論、描いて学ぶ理科教育、気持ちに名前をつける感情のラベリング、高齢の方と描画の研究を、出典つきでわかりやすく解説します。"),
+            world=dict(path="/why-image-world.html", en="Around the world", h1="世界で広がる、色や形を使った学び", shape="s", var="var(--c2)", hex="#8B0000",
+                       lead="色や形、イメージで考えや気持ちを表す方法は、海外の大学や学校、国際機関でも取り入れられています。",
+                       card="ハーバード大学のProject Zero、イェール大学のムードメーター、WHOの報告など、色や形で考えや気持ちを表す世界の実践を紹介します。",
+                       stat="4つの実践",
+                       title="世界で広がる、色や形を使った学び｜ハーバード大学・イェール大学・WHO",
+                       desc="ハーバード大学 Project Zero の「Color, Symbol, Image」、イェール大学の「ムードメーター」、Zones of Regulation、WHOの芸術と健康の報告など、色や形で考えや気持ちを表す世界の実践を、出典つきで紹介します。"),
+            everyone=dict(path="/why-image-everyone.html", en="For everyone", h1="子どもにも、大人にも、高齢の方にも", shape="h", var="var(--c4)", hex="#660AAA",
+                          lead="イメージは、子どもの学びのためだけのものではありません。年齢や立場によって、いまイメージが必要とされる理由は少しずつ違います。",
+                          card="子ども・働く大人・高齢の方、それぞれに、いまイメージが必要とされる理由を、統計と研究から説明します。",
+                          stat="3つの世代",
+                          title="子どもにも、大人にも、高齢の方にも｜いまイメージが必要な理由",
+                          desc="学校で求められる「主体的・対話的で深い学び」、働く人のストレス、高齢化と記憶――子ども・働く大人・高齢の方それぞれに、いまイメージ（色と形）が必要な理由を、統計と研究から説明します。"),
+            more_en="Read more", more_h="もっと詳しく", more_lead="研究、世界の実践、子ども・大人・高齢の方それぞれの理由を、出典つきでご紹介しています。",
+            other_h="ほかのページも読む", back="「どうして、いまイメージなのか？」にもどる", read="読む",
+        )
+    return dict(
+        hub=("/en/why-image.html", "Why images"),
+        research=dict(path=base + "/why-image-research.html", en="Research", h1="What research says about images", shape="t", var="var(--c3)", hex="#37790A",
+                      lead="Draw first, then put it into words. That order is backed by psychology, neuroscience and education research. Here are some of the key studies, in plain language.",
+                      card="The drawing effect, dual coding theory, naming feelings and more: five studies explained in plain language.",
+                      stat="5 studies",
+                      title="What research says about images: the drawing effect, dual coding and affect labeling | Learning Planning Institute",
+                      desc="The drawing effect, dual coding theory, drawing to learn in science, affect labeling and drawing in older adults: the research behind starting with images, explained with sources."),
+        world=dict(path=base + "/why-image-world.html", en="Around the world", h1="Learning with color and shape around the world", shape="s", var="var(--c2)", hex="#8B0000",
+                   lead="Universities, schools and international bodies use color, shape and images to help people express ideas and feelings.",
+                   card="Harvard’s Project Zero, Yale’s Mood Meter, WHO’s review of the arts and health, and more.",
+                   stat="4 examples",
+                   title="Learning with color and shape around the world: Harvard, Yale, WHO | Learning Planning Institute",
+                   desc="Harvard Project Zero’s Color, Symbol, Image, Yale’s Mood Meter, The Zones of Regulation and WHO’s review of the arts and health: how color and shape help people express ideas and feelings."),
+        everyone=dict(path=base + "/why-image-everyone.html", en="For everyone", h1="For children, adults and older adults", shape="h", var="var(--c4)", hex="#660AAA",
+                      lead="Images are not only for children’s learning. Why they matter now differs a little by age and situation.",
+                      card="Why images matter now for children, working adults and older adults, with statistics and research.",
+                      stat="3 generations",
+                      title="Why images matter for children, adults and older adults | Learning Planning Institute",
+                      desc="Deeper learning in school, stress at work, an aging society and memory: why images (Color & Shape) matter now for children, working adults and older adults, with sources."),
+        more_en="Read more", more_h="Go deeper", more_lead="The research, practices from around the world, and why images matter at every age, with sources.",
+        other_h="Keep reading", back="Back to “Why images”", read="Read",
+    )
+
+
 def _src(keys, lang, label, H):
     links = "　".join(f'<a href="{REFS[k]["url"]}" target="_blank" rel="noopener">{H.esc(REFS[k]["short_" + lang])} ↗</a>' for k in keys)
     return f'<p class="xsrc"><b>{label}</b>{links}</p>'
 
 
-def _text(s, lang, H, study=None):
-    """本文の1段落。日本語は改行位置を整え、[[研究1|#r1]] のようなリンクを <a> にする（build.py の rich()）。"""
-    return H.rich(s, lang)
+def _text(s, lang, H):
+    """本文の1段落。日本語は改行位置を整え、[[研究1|@r1]] のようなリンクを <a> にする（build.py の rich()）。"""
+    return H.rich(s.replace("|@r", "|" + _meta(lang)["research"]["path"] + "#r"), lang)
 
 
-def build(lang, H):
-    """ページに差し込む部品を返す：toc（目次）、html（研究・世界・世代別・出典の各セクション）、ld（構造化データ）。"""
+def hub_cards(lang, H, exclude=None):
+    """入口のページと各ページの下に出す、3つのページへの案内カード。"""
+    m = _meta(lang)
+    j = H.jp if lang == "ja" else H.esc
+    cards = []
+    for kind in ("research", "world", "everyone"):
+        if kind == exclude:
+            continue
+        x = m[kind]
+        cards.append(f'<a class="xhub" href="{x["path"]}" style="--k:{x["hex"]}"><span class="xhub-top">{H.shape(x["shape"], x["hex"], "ic")}'
+                     f'<span class="en">{x["en"]}</span><b class="xhub-stat">{H.esc(x["stat"])}</b></span>'
+                     f'<h3>{j(x["h1"])}</h3><p>{j(x["card"])}</p><span class="more">{m["read"]}</span></a>')
+    return f'<div class="xhubgrid">{"".join(cards)}</div>'
+
+
+def hub_section(lang, H):
+    """入口のページ（/why-image.html）の「もっと詳しく」。"""
+    m = _meta(lang)
+    j = H.jp if lang == "ja" else H.esc
+    return (f'<section class="band sand" id="more" aria-labelledby="more-h"><div class="wrap">'
+            f'<div class="sec-head" style="--k:var(--c3)"><span class="en">{m["more_en"]}</span><h2 id="more-h">{j(m["more_h"])}</h2><p>{j(m["more_lead"])}</p></div>'
+            f'{hub_cards(lang, H)}</div></section>')
+
+
+def hub_chips(lang, H):
+    """入口のページの上部：3つのページへのボタン。"""
+    m = _meta(lang)
+    j = H.jp if lang == "ja" else H.esc
+    lis = "".join(f'<li><a href="{m[k]["path"]}">{H.shape(m[k]["shape"], m[k]["hex"], "ic")}{j(m[k]["h1"])}</a></li>' for k in ("research", "world", "everyone"))
+    label = "くわしいページ" if lang == "ja" else "Go deeper"
+    return f'<nav class="band tight faq-toc-band" aria-label="{label}"><div class="wrap"><ul class="faq-toc">{lis}</ul></div></nav>'
+
+
+def _body(kind, lang, H):
+    """各ページの本文（カード）と、使った出典のキー。"""
     c = _content(lang)
     j = H.jp if lang == "ja" else H.esc
-    t = lambda s: _text(s, lang, H, c["study"])
-    toc = "".join(f'<li><a href="#{a}">{H.shape(k, col, "ic")}{j(lbl)}</a></li>'
-                  for (a, lbl), (k, col) in zip(c["toc"], [("c", "#EB5F0A"), ("t", "#37790A"), ("s", "#8B0000"), ("h", "#660AAA"), ("c", "#9A6B3F")]))
-    cols = ["#EB5F0A", "#37790A", "#8B0000", "#660AAA", "#EB5F0A"]
-    cards = "".join(
-        f'<article class="xr" id="r{i + 1}" style="--k:{cols[i]}"><p class="xtag"><span>{c["study"]} {i + 1}</span>{j(tag)}</p>'
-        f'<h3>{j(h)}</h3>{"".join(f"<p>{t(p)}</p>" for p in paras)}{_src(keys, lang, c["src"], H)}</article>'
-        for i, (tag, h, paras, keys) in enumerate(c["research"]))
-    myth = (f'<aside class="xmyth"><h3>{j(c["myth_h"])}</h3><p>{t(c["myth"])}</p>{_src(c["myth_ref"], lang, c["src"], H)}</aside>')
-    wcols = ["#8B0000", "#37790A", "#EB5F0A", "#660AAA"]
-    world = "".join(
-        f'<article class="xw" style="--k:{wcols[i]}"><p class="xorg">{j(org)}</p><p class="xstat"><b>{H.esc(num)}</b><span>{j(unit)}</span></p>'
-        f'<h3>{j(h)}</h3><p>{t(p)}</p>{_src(keys, lang, c["src"], H)}</article>'
-        for i, (org, num, unit, h, p, keys) in enumerate(c["world"]))
+    t = lambda s: _text(s, lang, H)
+    used = []
+    use = lambda keys: (used.extend(k for k in keys if k not in used), keys)[1]
+    if kind == "research":
+        cols = ["#EB5F0A", "#37790A", "#8B0000", "#660AAA", "#EB5F0A"]
+        cards = "".join(
+            f'<article class="xr" id="r{i + 1}" style="--k:{cols[i]}"><p class="xtag"><span>{c["study"]} {i + 1}</span>{j(tag)}</p>'
+            f'<h2 class="xh">{j(h)}</h2>{"".join(f"<p>{t(p)}</p>" for p in paras)}{_src(use(keys), lang, c["src"], H)}</article>'
+            for i, (tag, h, paras, keys) in enumerate(c["research"]))
+        myth = f'<aside class="xmyth"><h2 class="xh">{j(c["myth_h"])}</h2><p>{t(c["myth"])}</p>{_src(use(c["myth_ref"]), lang, c["src"], H)}</aside>'
+        return f'<div class="xrgrid">{cards}</div>{myth}', used
+    if kind == "world":
+        wcols = ["#8B0000", "#37790A", "#EB5F0A", "#660AAA"]
+        world = "".join(
+            f'<article class="xw" style="--k:{wcols[i]}"><p class="xorg">{j(org)}</p><p class="xstat"><b>{H.esc(num)}</b><span>{j(unit)}</span></p>'
+            f'<h2 class="xh">{j(h)}</h2><p>{t(p)}</p>{_src(use(keys), lang, c["src"], H)}</article>'
+            for i, (org, num, unit, h, p, keys) in enumerate(c["world"]))
+        return f'<div class="xwgrid">{world}</div>', used
     every = "".join(
-        f'<article class="xa" style="--k:{col}"><h3>{H.shape(k, col, "ic")}{j(who)}</h3>'
+        f'<article class="xa" style="--k:{col}"><h2 class="xh">{H.shape(k, col, "ic")}{j(who)}</h2>'
         f'<p class="xstat"><b>{H.esc(num)}</b><span>{j(unit)}</span></p>'
-        f'<ul>{"".join(f"<li>{t(b)}</li>" for b in bullets)}</ul>{_src(keys, lang, c["src"], H)}</article>'
+        f'<ul>{"".join(f"<li>{t(b)}</li>" for b in bullets)}</ul>{_src(use(keys), lang, c["src"], H)}</article>'
         for k, col, who, num, unit, bullets, keys in c["everyone"])
-    btns = "".join(f'<a class="btn" href="{h}">{H.esc(lbl)}</a>' for h, lbl in c["close_btns"])
-    refs = "".join(f'<li id="ref-{k}">{H.esc(REFS[k]["cite"])} <a href="{REFS[k]["url"]}" target="_blank" rel="noopener">{H.esc(REFS[k]["url"])}</a></li>'
-                   for k in ORDER)
-    html = f'''<section class="band white" id="research" aria-labelledby="research-h"><div class="wrap">
-<div class="sec-head" style="--k:var(--c3)"><span class="en">{c["r_en"]}</span><h2 id="research-h">{j(c["r_h"])}</h2><p>{j(c["r_lead"])}</p></div>
-<div class="xrgrid">{cards}</div>
-{myth}
-</div></section>
-<section class="band sand" id="world" aria-labelledby="world-h"><div class="wrap">
-<div class="sec-head" style="--k:var(--c2)"><span class="en">{c["w_en"]}</span><h2 id="world-h">{j(c["w_h"])}</h2><p>{j(c["w_lead"])}</p></div>
-<div class="xwgrid">{world}</div>
-</div></section>
-<section class="band" id="everyone" aria-labelledby="everyone-h"><div class="wrap">
-<div class="sec-head" style="--k:var(--c4)"><span class="en">{c["e_en"]}</span><h2 id="everyone-h">{j(c["e_h"])}</h2><p>{j(c["e_lead"])}</p></div>
-<div class="xagrid">{every}</div>
+    return f'<div class="xagrid">{every}</div>', used
+
+
+def pages(lang, H, C):
+    """分けた3ページ（研究・世界の実践・子ども／大人／高齢の方）。content.py の pages() から呼ばれる。"""
+    c, m = _content(lang), _meta(lang)
+    j = H.jp if lang == "ja" else H.esc
+    home = ("ホーム", "/") if lang == "ja" else ("Home", "/en/")
+    other = "en" if lang == "ja" else "ja"
+    out = []
+    for kind in ("research", "world", "everyone"):
+        x = m[kind]
+        cr = [home, (m["hub"][1], m["hub"][0]), (x["h1"], x["path"])]
+        main, used = _body(kind, lang, H)
+        btns = "".join(f'<a class="btn" href="{h}">{H.esc(lbl)}</a>' for h, lbl in c["close_btns"])
+        refs = "".join(f'<li>{H.esc(REFS[k]["cite"])} <a href="{REFS[k]["url"]}" target="_blank" rel="noopener">{H.esc(REFS[k]["url"])}</a></li>' for k in used)
+        body = H.phero(lang, x["en"], j(x["h1"]), j(x["lead"]), x["shape"], x["var"], x["hex"], cr)
+        body += f'''<section class="band white"><div class="wrap">{main}
 <p class="xclose">{j(c["close"])}</p>
 <div class="btn-row center">{btns}</div>
 </div></section>
-<section class="band white" id="refs" aria-labelledby="refs-h"><div class="wrap">
+<section class="band" id="refs" aria-labelledby="refs-h"><div class="wrap">
 <div class="sec-head" style="--k:var(--c1)"><span class="en">References</span><h2 id="refs-h">{j(c["refs_h"])}</h2><p>{j(c["refs_lead"])}</p></div>
 <ol class="xrefs">{refs}</ol>
+</div></section>
+<section class="band sand" aria-labelledby="other-h"><div class="wrap">
+<div class="sec-head" style="--k:var(--c2)"><span class="en">{m["more_en"]}</span><h2 id="other-h">{j(m["other_h"])}</h2></div>
+{hub_cards(lang, H, exclude=kind)}
+<p class="xback"><a class="more" href="{m["hub"][0]}">{j(m["back"])}</a></p>
 </div></section>'''
-    toc_html = f'<nav class="band tight faq-toc-band" aria-label="{"このページの目次" if lang == "ja" else "On this page"}"><div class="wrap"><ul class="faq-toc">{toc}</ul></div></nav>'
-    ld = {"@type": "CreativeWork", "citation": [{"@type": "CreativeWork", "name": REFS[k]["cite"], "url": REFS[k]["url"]} for k in ORDER]}
-    return dict(toc=toc_html, html=html, citations=ld["citation"])
+        title = f'{x["title"]}｜{C.ORG_JA}' if lang == "ja" else x["title"]
+        ld = {"@context": "https://schema.org", "@type": "WebPage", "name": x["h1"], "url": C.SITE_URL + x["path"], "inLanguage": lang,
+              "description": x["desc"], "isPartOf": {"@type": "WebPage", "url": C.SITE_URL + m["hub"][0]},
+              "citation": [{"@type": "CreativeWork", "name": REFS[k]["cite"], "url": REFS[k]["url"]} for k in used]}
+        alt = _meta(other)[kind]["path"]
+        out.append(dict(path=x["path"], alt=alt, title=title, desc=x["desc"], body=body, crumbs=cr, ld=[H.ld_org(lang), ld]))
+    return out

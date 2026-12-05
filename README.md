@@ -11,7 +11,7 @@ GitHub Actions がファイル更新のたび、また3時間おきにサイト�
 | `.github/scripts/content.py` | 各ページの文章と設定（役員、書籍、お問い合わせフォームのURL、メニューなど）。日本語・英語の両方 |
 | `content/note-titles-en.json` | 英語版トップの note カルーセル用の記事タイトル英訳（英訳のない記事は英語版に出ない。週次タスクが追加） |
 | `.github/scripts/build.py` | サイトを組み立てるしくみ（見出しの改行調整、ブログ、RSS、サイトマップ、noteの取り込み：トップ上部に「スキ」の多い順TOP5、下部に新着） |
-| `.github/scripts/why.py` | 「どうして、いまイメージなのか？」の研究・世界の実践・子ども／大人／高齢の方・出典（REFS）。統計の数字は新しい調査が出たら更新する |
+| `.github/scripts/why.py` | 「どうして、いまイメージなのか？」のくわしい3ページ（/why-image-research.html 研究・/why-image-world.html 世界の実践・/why-image-everyone.html 子ども／大人／高齢の方、英語版も）と、入口ページの案内カード・出典（REFS）。統計の数字は新しい調査が出たら更新する |
 | `.github/scripts/faq.py` | よくある質問ページ（/faq.html・/en/faq.html）。質問と答えと構造化データ（FAQPage）。役員の所属や肩書きを変えたら、content.py の MEMBERS とあわせてここも直す |
 | `content/blog/ja/*.md`・`content/blog/en/*.md` | ブログ記事（同じファイル名が日本語版と英語版の組になります） |
 | `content/blog/PLAN.md` | 毎日のブログの話題リストと書き方のルール（公開されません） |

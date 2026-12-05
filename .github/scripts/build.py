@@ -88,7 +88,10 @@ def jp(s):
     s = "".join(out)
     for k, w in marks.items():
         s = s.replace(k, w)
-    return esc(s).replace("\x00", "<wbr>").replace("\x01", '<span class="nw">').replace("\x02", "</span>")
+    out = esc(s).replace("\x00", "<wbr>").replace("\x01", '<span class="nw">').replace("\x02", "</span>")
+    # <span class="nw"> を入れたときは全体を1つの <span> で包む。ボタンなど display:flex の中で、
+    # 文の切れ端がばらばらの要素として並び、すき間が空くのを防ぐ（2026年12月5日）
+    return f'<span class="jt">{out}</span>' if "\x01" in s else out
 
 
 LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
@@ -243,7 +246,8 @@ def header(lang, cur, alt):
     items = [f'<li class="only-sp"><a href="{L["home"]}"' + (' aria-current="page"' if cur == L["home"] else "") +
              f'><span class="mk c" style="--k:var(--ink)"></span>{L["home_label"]}</a></li>']
     for href, full, short, k, col in L["nav"]:
-        ac = ' aria-current="page"' if (cur == href or (href.endswith("/blog/") and cur.startswith(href))) else ""
+        ac = ' aria-current="page"' if (cur == href or (href.endswith("/blog/") and cur.startswith(href))
+                                         or (href.endswith("/why-image.html") and cur.startswith(href[:-5] + "-"))) else ""
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["faq"]}"' + (' aria-current="page"' if cur == L["faq"] else "") +

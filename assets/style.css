@@ -742,3 +742,19 @@ html[lang=en] .xr p,html[lang=en] .xw p,html[lang=en] .xa li,html[lang=en] .xmyt
  html[lang=ja] .qnav a{font-size:min(12.5px,calc((100cqi - 30px) / 5.2))}
  .qnav .qh{white-space:nowrap}
 }}
+/* 「どうして、いまイメージなのか？」を入口と3ページに分けた（2026年12月5日）：案内カードと見出しの大きさ */
+.xh{margin:6px 0 10px;font-size:clamp(18px,2vw,21px);line-height:1.5}
+.xa .xh{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:clamp(19px,2.1vw,22px)}
+.xa .xh .ic{width:18px;height:18px;flex:none}
+.xmyth .xh{margin:0 0 8px;font-size:clamp(17px,1.8vw,19px)}
+.xhubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.xhub{display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.6vw,30px);border-radius:20px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.xhub:hover{border-color:var(--k);transform:translateY(-2px)}
+.xhub-top{display:flex;align-items:center;gap:10px}
+.xhub-top .ic{width:18px;height:18px;flex:none}
+.xhub-top .en{color:var(--k);font-size:16px}
+.xhub-stat{margin-left:auto;font-size:13px;color:var(--muted)}
+.xhub h3{margin:4px 0 0;font-size:clamp(19px,2.1vw,22px);line-height:1.5}
+.xhub p{margin:0;color:var(--muted);font-size:15px;line-height:1.85}
+.xhub .more{margin-top:auto;padding-top:6px;font-weight:700;color:var(--k)}
+.xback{margin:24px 0 0;text-align:center}
