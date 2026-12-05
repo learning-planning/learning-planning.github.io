@@ -5,7 +5,7 @@
   OFFICERS   役員
   BOOKS      書籍
 """
-import why  # 「どうして、いまイメージなのか？」のくわしいページと、トップページの「気持ちが、学びの真ん中へ。」（why.py）
+import why  # 「どうして、いまイメージなのか？」のくわしいページと、トップページの Why now 欄（why.py）
 
 SITE_URL = "https://learning-planning.github.io"
 ORG_JA = "一般社団法人ラーニング・プランニング研究所"

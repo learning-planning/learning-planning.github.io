@@ -4,7 +4,7 @@ content.py の why ページから読み込まれます（2026年12月5日、ご
 - /why-image-research.html  研究が示す、イメージの力（＋「色と形」の開発者・打越正貴／宮本浩紀の論文。茨城大学リポジトリへリンク）
 - /why-image-world.html     世界で広がる、色や形を使った学び
 - /why-image-everyone.html  子どもにも、大人にも、高齢の方にも
-トップページの「気持ちが、学びの真ん中へ。」（home_section）もここで作る。
+トップページの Why now 欄「気持ちを分かち合う。それが、生きる力になる。」（home_section）もここで作る。
 
 方針：
 - 論文をそのまま貼らず、何がわかったのかを日本語でかみくだいて書き、出典（論文・公的資料）へリンクする。
@@ -290,17 +290,20 @@ def _content(lang):
                     ]),
                 close="気持ちやイメージは、目に見えないからこそ、見えるかたちにする手立てが必要です。「色と形」は、ことばにしにくい内面を色と形で外に出し、ことばにし、分かち合うための方法です。",
             ),
-            # ---- トップページの「気持ちが、学びの真ん中へ。」（12/5。最初の版は見出しとカードの文章が長かったため、同日ご依頼で短く。くわしくはリンク先で）
+            # ---- トップページの Why now 欄（12/5）。最初は学習指導要領が中心の長い欄だったが、同日ご依頼で
+            #      ①短く ②学校・学習指導要領は控えめにし、「人が生きること」と「色と形」のつながりを中心に。
+            #      タイルは「子ども・大人・高齢の方」などのくわしいページへ。学校の話は下の一行だけ。
             home=dict(
-                en="Why now", h="気持ちが、学びの真ん中へ。",
-                lead="2026年10月の次期学習指導要領「審議まとめ」は、表に出にくい気持ちや感性を、学びを方向づけるものと位置づけました。",
+                en="Why now", h=("気持ちを分かち合う。", "それが、生きる力になる。"),
+                lead="AIが文章を整えてくれる時代になっても、何を感じ、どう生きたいかは、自分の内側にしかありません。ことばになる前の気持ちに気づき、色と形で見えるかたちにして、だれかと分かち合う。それが、いまを生きる力になります。",
                 tiles=[
-                    ("mext", "#EB5F0A", "文部科学省", "2026", "次期学習指導要領が「情意・感性」を重視"),
-                    ("history", "#37790A", "これまで", "2008→2017", "ことばの力から、ことばの前の内面へ"),
-                    ("world", "#8B0000", "世界", "5,000校以上", "気持ちを色で学ぶ、イェール大学のRULER"),
-                    ("future", "#660AAA", "これから", "1,000社以上", "AIの時代に、創造性と共感がより大切に"),
+                    ("/why-image-everyone.html#adults", "#8B0000", "心の健康", "67.5%", "仕事に強いストレスを感じる、働く人"),
+                    ("/why-image-everyone.html#adults", "#EB5F0A", "つながり", "4割近く", "孤独を感じることがある人"),
+                    ("/why-image-everyone.html#older", "#37790A", "長く生きる社会", "29.6%", "65歳以上の人。描くことは記憶も助ける"),
+                    ("/why-image-feelings.html#future", "#660AAA", "AIの時代", "1,000社以上", "の雇用主が、創造性と共感をより重視"),
                 ],
-                btn="くわしく読む",
+                school=("学校でも：次期学習指導要領の審議まとめ（2026年10月）が、気持ちや感性を重視", "/why-image-feelings.html"),
+                btn="どうして、いまイメージなのか？",
             ),
             close="「色と形」は、こうした研究や世界の実践と同じ方向を向きながら、日本の教室で生まれ、磨かれてきた方法です。",
             close_btns=[("/howto.html", "「色と形」の使い方"), ("/faq.html", "よくある質問")],
@@ -480,15 +483,16 @@ def _content(lang):
             close="Feelings and images are invisible, which is exactly why we need ways to make them visible. Color & Shape helps people bring what is inside out in color and shape, put it into words and share it.",
         ),
         home=dict(
-            en="Why now", h="Feelings move to the heart of learning.",
-            lead="Japan’s draft framework for its next national curriculum (October 2026) places feelings and sensibility, the inner side that rarely shows, at the root of learning.",
+            en="Why now", h=("Sharing what we feel", "helps us live well."),
+            lead="AI can polish our words, but what we feel and how we want to live are still ours to find. Noticing feelings before they become words, giving them color and shape, and sharing them with someone: that is a strength for living today.",
             tiles=[
-                ("mext", "#EB5F0A", "Japan’s Ministry of Education", "2026", "The next curriculum puts feelings and sensibility first"),
-                ("history", "#37790A", "Until now", "2008→2017", "From putting ideas into words to what lies beneath"),
-                ("world", "#8B0000", "Around the world", "5,000+", "schools use Yale’s color-coded Mood Meter"),
-                ("future", "#660AAA", "Looking ahead", "1,000+", "employers expect creativity and empathy to matter more"),
+                ("/en/why-image-everyone.html#adults", "#8B0000", "Mental health", "67.5%", "of workers in Japan feel strong stress at work"),
+                ("/en/why-image-everyone.html#adults", "#EB5F0A", "Connection", "Nearly 40%", "of people in Japan feel lonely at least sometimes"),
+                ("/en/why-image-everyone.html#older", "#37790A", "Longer lives", "29.6%", "of Japan is 65 or older, and drawing helps memory"),
+                ("/en/why-image-feelings.html#future", "#660AAA", "The age of AI", "1,000+", "employers expect creativity and empathy to matter more"),
             ],
-            btn="Read more",
+            school=("In schools, too: Japan’s next curriculum puts feelings and sensibility at its core (October 2026)", "/en/why-image-feelings.html"),
+            btn="Why start with images?",
         ),
         close="Color & Shape points in the same direction as this research and these practices around the world. It was born and refined in Japanese classrooms.",
         close_btns=[("/en/howto.html", "How to try it"), ("/en/faq.html", "FAQ")],
@@ -561,7 +565,8 @@ def _meta(lang):
     )
 
 
-KINDS = ("feelings", "research", "world", "everyone")  # 分けたページ（12/5 に「feelings」＝次期学習指導要領・世界・これからを追加）
+KINDS = ("feelings", "research", "world", "everyone")
+EVERY_ID = {"c": "children", "s": "adults", "t": "older"}  # 「子ども・大人・高齢の方」のカードの id（トップのタイルからリンク）  # 分けたページ（12/5 に「feelings」＝次期学習指導要領・世界・これからを追加）
 
 
 def _src(keys, lang, label, H):
@@ -610,21 +615,23 @@ def hub_chips(lang, H):
 
 
 def home_section(lang, H):
-    """トップページの上のほう（ヒーローのすぐ下）に置く「気持ちが、学びの真ん中へ。」（12/5 ご依頼）。
-    見出し・一文・4つの数字のタイルだけのコンパクトな欄。タイルは /why-image-feelings.html の各章（#mext など）へリンクし、出典もそちらに載せる。"""
+    """トップページの上のほう（ヒーローのすぐ下）に置く Why now 欄（12/5 ご依頼）。
+    見出し・一文・4つの数字のタイル・学校についての一行だけのコンパクトな欄。人が生きることと「色と形」のつながりが中心。
+    タイルは「子ども・大人・高齢の方」などのくわしいページへリンクし、出典もそちらに載せる。ボタンは入口ページ（/why-image.html）へ。"""
     c, m = _content(lang), _meta(lang)
     h = c["home"]
     j = H.jp if lang == "ja" else H.esc
-    path = m["feelings"]["path"]
     tiles = "".join(
-        f'<li><a href="{path}#{anc}" style="--k:{col}"><span class="nl">{j(label)}</span><b>{H.esc(num)}</b>'
+        f'<li><a href="{href}" style="--k:{col}"><span class="nl">{j(label)}</span><b>{H.esc(num)}</b>'
         f'<span class="nt">{j(text)}</span><span class="arr" aria-hidden="true">→</span></a></li>'
-        for anc, col, label, num, text in h["tiles"])
+        for href, col, label, num, text in h["tiles"])
+    btn = f'<a class="btn" href="{m["hub"][0]}">{j(h["btn"])}</a>'
+    school = f'<p class="nowschool"><a href="{h["school"][1]}">{j(h["school"][0])}<span aria-hidden="true"> →</span></a></p>'
     return (f'<section class="band white now" aria-labelledby="now-h"><div class="wrap nowwrap">'
-            f'<div class="sec-head nowhead" style="--k:var(--c1)"><span class="en">{h["en"]}</span><h2 id="now-h">{j(h["h"])}</h2><p>{j(h["lead"])}</p>'
-            f'<div class="btn-row"><a class="btn" href="{path}">{j(h["btn"])}</a></div></div>'
-            f'<ul class="nowtiles">{tiles}</ul>'
-            f'<div class="btn-row nowmore"><a class="btn" href="{path}">{j(h["btn"])}</a></div>'  # スマホ・タブレットではタイルの下にボタン
+            f'<div class="sec-head nowhead" style="--k:var(--c1)"><span class="en">{h["en"]}</span><h2 id="now-h">{"<br>".join(j(x) for x in h["h"])}</h2><p>{j(h["lead"])}</p>'
+            f'<div class="btn-row">{btn}</div></div>'
+            f'<div class="nowside"><ul class="nowtiles">{tiles}</ul>{school}</div>'
+            f'<div class="btn-row nowmore">{btn}</div>'  # スマホ・タブレットではタイルの下にボタン
             f'</div></section>')
 
 
@@ -711,7 +718,7 @@ def _body(kind, lang, H):
               f'<div class="xagrid">{fcards}</div></div>')
         return s1 + s2 + s3 + s4, used
     every = "".join(
-        f'<article class="xa" style="--k:{col}"><h2 class="xh">{H.shape(k, col, "ic")}{j(who)}</h2>'
+        f'<article class="xa" id="{EVERY_ID[k]}" style="--k:{col}"><h2 class="xh">{H.shape(k, col, "ic")}{j(who)}</h2>'
         f'<p class="xstat"><b>{H.esc(num)}</b><span>{j(unit)}</span></p>'
         f'<ul>{"".join(f"<li>{t(b)}</li>" for b in bullets)}</ul>{_src(use(keys), lang, c["src"], H)}</article>'
         for k, col, who, num, unit, bullets, keys in c["everyone"])
