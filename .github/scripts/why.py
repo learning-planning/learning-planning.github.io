@@ -1,10 +1,10 @@
 """「どうして、いまイメージなのか？」ページ（/why-image.html・/en/why-image.html）の、くわしいページ4つと出典。
 content.py の why ページから読み込まれます（2026年12月5日、ご依頼により追加）。
-- /why-image-feelings.html  いま、気持ちとイメージが大切にされる理由（次期学習指導要領の審議まとめ・これまでの日本・世界・これから）
+- /why-image-feelings.html  気持ちが、学びの真ん中へ（次期学習指導要領の審議まとめ・これまでの日本・世界・これから）
 - /why-image-research.html  研究が示す、イメージの力（＋「色と形」の開発者・打越正貴／宮本浩紀の論文。茨城大学リポジトリへリンク）
 - /why-image-world.html     世界で広がる、色や形を使った学び
 - /why-image-everyone.html  子どもにも、大人にも、高齢の方にも
-トップページの「いま、気持ちとイメージが大切にされています」（home_section）もここで作る。
+トップページの「気持ちが、学びの真ん中へ。」（home_section）もここで作る。
 
 方針：
 - 論文をそのまま貼らず、何がわかったのかを日本語でかみくだいて書き、出典（論文・公的資料）へリンクする。
@@ -215,7 +215,7 @@ def _content(lang):
                        ("打越正貴の論文一覧（KAKEN）", "https://nrid.nii.ac.jp/ja/nrid/1000010764970"),
                        ("宮本浩紀の研究業績（researchmap）", "https://researchmap.jp/airu")],
             ),
-            # ---- 「いま、気持ちとイメージが大切にされる理由」（/why-image-feelings.html）
+            # ---- 「気持ちが、学びの真ん中へ」（/why-image-feelings.html）
             feel=dict(
                 toc=[("mext", "文部科学省の審議まとめ"), ("history", "これまでの日本の教育"), ("world", "世界の動き"), ("future", "これからの社会")],
                 mext=dict(
@@ -290,25 +290,17 @@ def _content(lang):
                     ]),
                 close="気持ちやイメージは、目に見えないからこそ、見えるかたちにする手立てが必要です。「色と形」は、ことばにしにくい内面を色と形で外に出し、ことばにし、分かち合うための方法です。",
             ),
-            # ---- トップページの「いま、気持ちとイメージが大切にされています」
+            # ---- トップページの「気持ちが、学びの真ん中へ。」（12/5。最初の版は見出しとカードの文章が長かったため、同日ご依頼で短く。くわしくはリンク先で）
             home=dict(
-                en="Why now", h="いま、気持ちとイメージが大切にされています",
-                lead="2026年10月に公表された次期学習指導要領の「審議まとめ」は、表に出にくい内面「情意・感性」を、学びを方向づけるものとして位置づけました。日本の教育の流れ、世界の動き、これからの社会から、その意味をご紹介します。",
-                cards=[
-                    ("#EB5F0A", "文部科学省・中央教育審議会", "2026", "次期学習指導要領の審議まとめ",
-                     "表に出にくい気持ちや感性を、学びの中心に",
-                     "「学びに向かう力、人間性等」を4つに整理し、その一つ「学びを方向付ける人間性」を情意・感性の側面としました。心理的安全性やウェルビーイングも重視されています。", ["mext2026"]),
-                    ("#37790A", "これまでの日本の教育", "2008→2017", "言語活動の充実から、対話的で深い学びへ",
-                     "ことばの力から、ことばの前にある内面へ",
-                     "考えをことばで表す「言語活動の充実」、対話で深める「主体的・対話的で深い学び」。その土台にある気持ちや感性に、いま光が当たっています。", ["mext_gengo", "mext"]),
-                    ("#8B0000", "世界の動き", "5,000校以上", "気持ちを色で見分けるイェール大学のRULER",
-                     "気持ちを学び、見えるかたちにする学校",
-                     "OECDは10歳と15歳の社会情動的スキルを国際調査（群馬県も参加）。ハーバード大学は考えを色や形で表す手法を広めています。", ["yale_ruler", "oecd_sses"]),
-                    ("#660AAA", "これからの社会", "1,000社以上", "世界の雇用主が答えた調査（世界経済フォーラム、2025年）",
-                     "AIの時代こそ、人の気持ちと創造性",
-                     "技術の力とともに、創造的に考える力、立ち直る力、共感がますます大切に。気持ちを見えるかたちにし、ことばにする力は、子どもにも大人にも欠かせません。", ["wef2025"]),
+                en="Why now", h="気持ちが、学びの真ん中へ。",
+                lead="2026年10月の次期学習指導要領「審議まとめ」は、表に出にくい気持ちや感性を、学びを方向づけるものと位置づけました。",
+                tiles=[
+                    ("mext", "#EB5F0A", "文部科学省", "2026", "次期学習指導要領が「情意・感性」を重視"),
+                    ("history", "#37790A", "これまで", "2008→2017", "ことばの力から、ことばの前の内面へ"),
+                    ("world", "#8B0000", "世界", "5,000校以上", "気持ちを色で学ぶ、イェール大学のRULER"),
+                    ("future", "#660AAA", "これから", "1,000社以上", "AIの時代に、創造性と共感がより大切に"),
                 ],
-                btn="くわしく読む", btn2="どうして、いまイメージなのか？",
+                btn="くわしく読む",
             ),
             close="「色と形」は、こうした研究や世界の実践と同じ方向を向きながら、日本の教室で生まれ、磨かれてきた方法です。",
             close_btns=[("/howto.html", "「色と形」の使い方"), ("/faq.html", "よくある質問")],
@@ -488,23 +480,15 @@ def _content(lang):
             close="Feelings and images are invisible, which is exactly why we need ways to make them visible. Color & Shape helps people bring what is inside out in color and shape, put it into words and share it.",
         ),
         home=dict(
-            en="Why now", h="Why feelings and images matter now",
-            lead="In October 2026, Japan’s Central Council for Education set out the direction for the next national curriculum. It places feelings and sensibility, the inner side of learning that rarely shows, at the heart of what schools nurture. Here is what that means, and why the rest of the world is moving the same way.",
-            cards=[
-                ("#EB5F0A", "Japan’s Ministry of Education (MEXT)", "2026", "Summary toward the next national curriculum",
-                 "Feelings and sensibility at the center",
-                 "The summary sorts the motivation to learn into four elements. One, the “humanity that gives learning its direction,” covers feelings and sensibility. Psychological safety and well-being also feature.", ["mext2026"]),
-                ("#37790A", "Japanese schools so far", "2008→2017", "From language activities to dialogue-rich learning",
-                 "From words to what lies beneath them",
-                 "Japan’s curriculum first stressed putting ideas into words, then deepening them through dialogue. Now attention turns to the feelings and sensibility underneath.", ["mext_gengo", "mext"]),
-                ("#8B0000", "Around the world", "5,000+", "schools use Yale’s RULER and its color-coded Mood Meter",
-                 "Schools that teach and show feelings",
-                 "The OECD surveys the social and emotional skills of 10- and 15-year-olds worldwide, and Harvard’s Project Zero helps learners show ideas in color, symbol and image.", ["yale_ruler", "oecd_sses"]),
-                ("#660AAA", "Looking ahead", "1,000+", "employers surveyed by the World Economic Forum (2025)",
-                 "In the age of AI, human feelings and creativity",
-                 "Alongside technology skills, employers expect creative thinking, resilience and empathy to matter more. Making feelings visible and putting them into words is a skill for children and adults alike.", ["wef2025"]),
+            en="Why now", h="Feelings move to the heart of learning.",
+            lead="Japan’s draft framework for its next national curriculum (October 2026) places feelings and sensibility, the inner side that rarely shows, at the root of learning.",
+            tiles=[
+                ("mext", "#EB5F0A", "Japan’s Ministry of Education", "2026", "The next curriculum puts feelings and sensibility first"),
+                ("history", "#37790A", "Until now", "2008→2017", "From putting ideas into words to what lies beneath"),
+                ("world", "#8B0000", "Around the world", "5,000+", "schools use Yale’s color-coded Mood Meter"),
+                ("future", "#660AAA", "Looking ahead", "1,000+", "employers expect creativity and empathy to matter more"),
             ],
-            btn="Read more", btn2="Why start with images?",
+            btn="Read more",
         ),
         close="Color & Shape points in the same direction as this research and these practices around the world. It was born and refined in Japanese classrooms.",
         close_btns=[("/en/howto.html", "How to try it"), ("/en/faq.html", "FAQ")],
@@ -519,11 +503,11 @@ def _meta(lang):
     if lang == "ja":
         return dict(
             hub=("/why-image.html", "どうして、いまイメージなのか？"),
-            feelings=dict(path="/why-image-feelings.html", en="Why now", h1="いま、気持ちとイメージが大切にされる理由", shape="c", var="var(--c1)", hex="#EB5F0A",
+            feelings=dict(path="/why-image-feelings.html", en="Why now", h1="気持ちが、学びの真ん中へ", shape="c", var="var(--c1)", hex="#EB5F0A",
                           lead="2026年10月、次期学習指導要領に向けた「審議まとめ」が公表されました。そこには、ことばになりにくい内面――気持ちや感性――を大切にする方向がはっきり示されています。これまでの日本の教育、世界の動き、これからの社会から、その意味を考えます。",
                           card="次期学習指導要領の「審議まとめ」が重視する「情意・感性」、これまでの日本の教育、世界の動き、AI時代の社会から、気持ちを見える化しことばにする意味を考えます。",
                           stat="文部科学省 2026",
-                          title="いま、気持ちとイメージが大切にされる理由｜次期学習指導要領の審議まとめと世界の動き",
+                          title="気持ちが、学びの真ん中へ｜次期学習指導要領の審議まとめと世界の動き",
                           desc="2026年10月の中央教育審議会「次期学習指導要領等に向けた審議まとめ」は、表に出にくい内面の「情意・感性」を、学びを方向づけるものとして位置づけました。言語活動の充実から主体的・対話的で深い学びへと続いた日本の教育の流れ、OECDやイェール大学など世界の動き、AI時代に求められる力から、気持ちやイメージを見える化し、ことばにする意味を出典つきで解説します。"),
             research=dict(path="/why-image-research.html", en="Research", h1="研究が示す、イメージの力", shape="t", var="var(--c3)", hex="#37790A",
                           lead="「描いてから、ことばにする」。この順番には、心理学・脳科学・教育学の裏づけがあります。代表的な研究を、かみくだいてご紹介します。",
@@ -548,11 +532,11 @@ def _meta(lang):
         )
     return dict(
         hub=("/en/why-image.html", "Why images"),
-        feelings=dict(path=base + "/why-image-feelings.html", en="Why now", h1="Why feelings and images matter now", shape="c", var="var(--c1)", hex="#EB5F0A",
+        feelings=dict(path=base + "/why-image-feelings.html", en="Why now", h1="Feelings move to the heart of learning", shape="c", var="var(--c1)", hex="#EB5F0A",
                       lead="In October 2026, Japan’s Central Council for Education set out the direction for the next national curriculum, and it puts feelings and sensibility, the inner side of learning, at the center. Here is what it says, how Japan got here, what is happening around the world, and why it matters for the future.",
                       card="Japan’s next curriculum, twenty years of Japanese education, schools around the world and the future of work: why making feelings visible matters now.",
                       stat="MEXT 2026",
-                      title="Why feelings and images matter now: Japan’s next curriculum and the world | Learning Planning Institute",
+                      title="Feelings move to the heart of learning: Japan’s next curriculum and the world | Learning Planning Institute",
                       desc="Japan’s October 2026 summary toward the next national curriculum places feelings and sensibility, the inner side of learning, at its heart. How Japanese education got here, what the OECD, Yale and Harvard are doing, and why making feelings visible and putting them into words matters in the age of AI, with sources."),
         research=dict(path=base + "/why-image-research.html", en="Research", h1="What research says about images", shape="t", var="var(--c3)", hex="#37790A",
                       lead="Draw first, then put it into words. That order is backed by psychology, neuroscience and education research. Here are some of the key studies, in plain language.",
@@ -626,20 +610,21 @@ def hub_chips(lang, H):
 
 
 def home_section(lang, H):
-    """トップページの上のほう（ヒーローのすぐ下）に置く「いま、気持ちとイメージが大切にされています」（12/5 ご依頼）。
-    くわしい内容と出典は /why-image-feelings.html。"""
+    """トップページの上のほう（ヒーローのすぐ下）に置く「気持ちが、学びの真ん中へ。」（12/5 ご依頼）。
+    見出し・一文・4つの数字のタイルだけのコンパクトな欄。タイルは /why-image-feelings.html の各章（#mext など）へリンクし、出典もそちらに載せる。"""
     c, m = _content(lang), _meta(lang)
     h = c["home"]
     j = H.jp if lang == "ja" else H.esc
-    cards = "".join(
-        f'<article class="nowc" style="--k:{col}"><p class="xorg">{j(org)}</p><p class="xstat"><b>{H.esc(num)}</b><span>{j(unit)}</span></p>'
-        f'<h3 class="xh">{j(hh)}</h3><p>{j(p)}</p>{_src(keys, lang, c["src"], H)}</article>'
-        for col, org, num, unit, hh, p, keys in h["cards"])
-    return (f'<section class="band white now" aria-labelledby="now-h"><div class="wrap">'
-            f'<div class="sec-head" style="--k:var(--c1)"><span class="en">{h["en"]}</span><h2 id="now-h">{j(h["h"])}</h2><p>{j(h["lead"])}</p></div>'
-            f'<div class="nowgrid">{cards}</div>'
-            f'<div class="btn-row center"><a class="btn" href="{m["feelings"]["path"]}">{j(h["btn"])}</a>'
-            f'<a class="pill" href="{m["hub"][0]}">{j(h["btn2"])}</a></div>'
+    path = m["feelings"]["path"]
+    tiles = "".join(
+        f'<li><a href="{path}#{anc}" style="--k:{col}"><span class="nl">{j(label)}</span><b>{H.esc(num)}</b>'
+        f'<span class="nt">{j(text)}</span><span class="arr" aria-hidden="true">→</span></a></li>'
+        for anc, col, label, num, text in h["tiles"])
+    return (f'<section class="band white now" aria-labelledby="now-h"><div class="wrap nowwrap">'
+            f'<div class="sec-head nowhead" style="--k:var(--c1)"><span class="en">{h["en"]}</span><h2 id="now-h">{j(h["h"])}</h2><p>{j(h["lead"])}</p>'
+            f'<div class="btn-row"><a class="btn" href="{path}">{j(h["btn"])}</a></div></div>'
+            f'<ul class="nowtiles">{tiles}</ul>'
+            f'<div class="btn-row nowmore"><a class="btn" href="{path}">{j(h["btn"])}</a></div>'  # スマホ・タブレットではタイルの下にボタン
             f'</div></section>')
 
 
