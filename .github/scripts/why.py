@@ -292,17 +292,16 @@ def _content(lang):
             ),
             # ---- トップページの Why now 欄（12/5）。最初は学習指導要領が中心の長い欄だったが、同日ご依頼で
             #      ①短く ②学校・学習指導要領は控えめにし、「人が生きること」と「色と形」のつながりを中心に。
-            #      タイルは「子ども・大人・高齢の方」などのくわしいページへ。学校の話は下の一行だけ。
+            #      タイルは4つとも別々のくわしいページ（の章）へ。12/5 同日「つながり（孤独）」のタイルを「学校教育」に替え、下の一行は削除。
             home=dict(
                 en="Why now", h=("気持ちを分かち合う。", "それが、生きる力になる。"),
                 lead="AIが文章を整えてくれる時代になっても、何を感じ、どう生きたいかは、自分の内側にしかありません。ことばになる前の気持ちに気づき、色と形で見えるかたちにして、だれかと分かち合う。それが、いまを生きる力になります。",
                 tiles=[
                     ("/why-image-everyone.html#adults", "#8B0000", "心の健康", "67.5%", "仕事に強いストレスを感じる、働く人"),
-                    ("/why-image-everyone.html#adults", "#EB5F0A", "つながり", "4割近く", "孤独を感じることがある人"),
+                    ("/why-image-feelings.html#mext", "#EB5F0A", "学校教育", "2026", "次の学習指導要領が、気持ちと感性を重視"),
                     ("/why-image-everyone.html#older", "#37790A", "長く生きる社会", "29.6%", "65歳以上の人。描くことは記憶も助ける"),
                     ("/why-image-feelings.html#future", "#660AAA", "AIの時代", "1,000社以上", "の雇用主が、創造性と共感をより重視"),
                 ],
-                school=("学校でも：次期学習指導要領の審議まとめ（2026年10月）が、気持ちや感性を重視", "/why-image-feelings.html"),
                 btn="どうして、いまイメージなのか？",
             ),
             close="「色と形」は、こうした研究や世界の実践と同じ方向を向きながら、日本の教室で生まれ、磨かれてきた方法です。",
@@ -487,11 +486,10 @@ def _content(lang):
             lead="AI can polish our words, but what we feel and how we want to live are still ours to find. Noticing feelings before they become words, giving them color and shape, and sharing them with someone: that is a strength for living today.",
             tiles=[
                 ("/en/why-image-everyone.html#adults", "#8B0000", "Mental health", "67.5%", "of workers in Japan feel strong stress at work"),
-                ("/en/why-image-everyone.html#adults", "#EB5F0A", "Connection", "Nearly 40%", "of people in Japan feel lonely at least sometimes"),
+                ("/en/why-image-feelings.html#mext", "#EB5F0A", "School", "2026", "Japan’s next curriculum puts feelings and sensibility first"),
                 ("/en/why-image-everyone.html#older", "#37790A", "Longer lives", "29.6%", "of Japan is 65 or older, and drawing helps memory"),
                 ("/en/why-image-feelings.html#future", "#660AAA", "The age of AI", "1,000+", "employers expect creativity and empathy to matter more"),
             ],
-            school=("In schools, too: Japan’s next curriculum puts feelings and sensibility at its core (October 2026)", "/en/why-image-feelings.html"),
             btn="Why start with images?",
         ),
         close="Color & Shape points in the same direction as this research and these practices around the world. It was born and refined in Japanese classrooms.",
@@ -616,7 +614,7 @@ def hub_chips(lang, H):
 
 def home_section(lang, H):
     """トップページの上のほう（ヒーローのすぐ下）に置く Why now 欄（12/5 ご依頼）。
-    見出し・一文・4つの数字のタイル・学校についての一行だけのコンパクトな欄。人が生きることと「色と形」のつながりが中心。
+    見出し・一文・4つの数字のタイルだけのコンパクトな欄。人が生きることと「色と形」のつながりが中心。
     タイルは「子ども・大人・高齢の方」などのくわしいページへリンクし、出典もそちらに載せる。ボタンは入口ページ（/why-image.html）へ。"""
     c, m = _content(lang), _meta(lang)
     h = c["home"]
@@ -626,11 +624,10 @@ def home_section(lang, H):
         f'<span class="nt">{j(text)}</span><span class="arr" aria-hidden="true">→</span></a></li>'
         for href, col, label, num, text in h["tiles"])
     btn = f'<a class="btn" href="{m["hub"][0]}">{j(h["btn"])}</a>'
-    school = f'<p class="nowschool"><a href="{h["school"][1]}">{j(h["school"][0])}<span aria-hidden="true"> →</span></a></p>'
     return (f'<section class="band white now" aria-labelledby="now-h"><div class="wrap nowwrap">'
             f'<div class="sec-head nowhead" style="--k:var(--c1)"><span class="en">{h["en"]}</span><h2 id="now-h">{"<br>".join(j(x) for x in h["h"])}</h2><p>{j(h["lead"])}</p>'
             f'<div class="btn-row">{btn}</div></div>'
-            f'<div class="nowside"><ul class="nowtiles">{tiles}</ul>{school}</div>'
+            f'<div class="nowside"><ul class="nowtiles">{tiles}</ul></div>'
             f'<div class="btn-row nowmore">{btn}</div>'  # スマホ・タブレットではタイルの下にボタン
             f'</div></section>')
 

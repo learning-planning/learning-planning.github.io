@@ -853,6 +853,3 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
 @media (max-width:900px){.nowwrap{grid-template-columns:1fr}.nowhead .btn-row{display:none}.nowmore{display:flex !important}}
 @media (max-width:640px){.nowtiles{gap:10px}.nowtiles a{padding:12px 26px 12px 13px;border-radius:14px}.nowtiles b{font-size:clamp(19px,5.6vw,26px)}.nowtiles .nt{font-size:13px;line-height:1.55}.nowtiles .arr{right:10px;bottom:9px}}
 .nowside{min-width:0}
-.nowschool{margin:12px 0 0;font-size:13.5px;line-height:1.7}
-.nowschool a{color:var(--muted);font-weight:700;text-underline-offset:3px}
-.nowschool a:hover{color:var(--ink)}
