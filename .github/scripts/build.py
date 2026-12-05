@@ -210,7 +210,7 @@ LOGO = f'<img class="logo" src="{LOGO_DIR}mark.svg" width="48" height="48" alt="
 
 
 def logo_mark(cls, sizes=None, eager=False):
-    """ロゴマーク（トップの見出しの横・ブログ記事の最後で使う）。"""
+    """ロゴマーク（トップの見出しの横・各ページの見出し・ブログ記事の最後で使う）。"""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img class="{cls}" src="{LOGO_DIR}mark.svg" width="100" height="100" alt="" {load} decoding="async">'
 
@@ -405,9 +405,11 @@ def crumb_nav(lang, crumbs):
 
 
 def phero(lang, en, h1, lead, kind, color_var, color_hex, crumbs):
+    """各ページの見出し。右（スマホでは一番上）に、研究所のロゴがくるっと回って現れ、ロゴの中央にそのページの形が入る。
+    （12/5 に一度外したが、同日ご依頼で戻した。動きを減らす設定の端末では回らない）"""
     return f'''<section class="phero" style="--k:{color_var}"><div class="wrap">
 <div>{crumb_nav(lang, crumbs)}<span class="en">{en}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>
-{shape(kind, color_hex, "big")}
+<div class="ph-logo">{logo_mark("ph-mark", eager=True)}<span class="ph-shape">{shape(kind, color_hex)}</span></div>
 </div></section>'''
 
 
