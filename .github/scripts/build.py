@@ -258,8 +258,8 @@ def header(lang, cur, alt):
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["faq"]}"' + (' aria-current="page"' if cur == L["faq"] else "") +
-                 f'><span class="mk c" style="--k:var(--c4)"></span>{esc(L["faq_label"])}</a></li>')
-    items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk s" style="--k:var(--c1)"></span>{esc(L["contact_label"])}</a></li>')
+                 f'><span class="mk {C.FAQ_MARK[0]}" style="--k:{C.FAQ_MARK[1]}"></span>{esc(L["faq_label"])}</a></li>')
+    items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk {C.CONTACT_MARK[0]}" style="--k:{C.CONTACT_MARK[1]}"></span>{esc(L["contact_label"])}</a></li>')
     items.append(f'<li class="only-sp gsub"><p>{esc(L["menu_more"])}</p><div>{menu_more_links(lang)}</div></li>')
     switch = alt or L["other_home"]
     items.append(f'<li class="only-sp"><a href="{switch}" hreflang="{L["other"]}">{ICON_GLOBE}{L["switch_long"]}</a></li>')
@@ -404,9 +404,17 @@ def crumb_nav(lang, crumbs):
     return f'<nav class="crumb" aria-label="{"パンくずリスト" if lang == "ja" else "Breadcrumb"}">{"".join(parts)}</nav>'
 
 
+VAR_HEX = {"var(--c1)": "#EB5F0A", "var(--c2)": "#8B0000", "var(--c3)": "#37790A", "var(--c4)": "#660AAA"}
+
+
 def phero(lang, en, h1, lead, kind, color_var, color_hex, crumbs):
     """各ページの見出し。右（スマホでは一番上）に、研究所のロゴがくるっと回って現れ、ロゴの中央にそのページの形が入る。
-    （12/5 に一度外したが、同日ご依頼で戻した。動きを減らす設定の端末では回らない）"""
+    （12/5 に一度外したが、同日ご依頼で戻した。動きを減らす設定の端末では回らない）
+    メニューにあるページは、メニューと同じ形・色にそろえる（content.py の menu_mark。12/5 ご依頼：役員紹介・よくある質問がずれていた）。"""
+    mk = C.menu_mark(lang, crumbs[-1][1]) if crumbs else None
+    if mk:
+        kind, color_var = mk
+        color_hex = VAR_HEX.get(color_var, color_var)
     return f'''<section class="phero" style="--k:{color_var}"><div class="wrap">
 <div>{crumb_nav(lang, crumbs)}<span class="en">{en}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>
 <div class="ph-logo">{logo_mark("ph-mark", eager=True)}<span class="ph-shape">{shape(kind, color_hex)}</span></div>

@@ -793,11 +793,26 @@ ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d=
 RANK_COLORS = ["#EB5F0A", "#8B0000", "#37790A", "#660AAA", "#5b4d43"]
 
 
+# メニューの形と色（ページの見出しのロゴの中央にも同じものを出す。12/5 ご依頼で、ずれをなくすため1か所にまとめた）
+# 上の7つは UI の nav、残りはここ。ヘッダーのメニュー（build.py の header）・トップのページ案内（_qnav）・各ページの見出し（build.py の phero）が使う
+FAQ_MARK = ("c", "var(--c4)")      # よくある質問：紫の円
+CONTACT_MARK = ("s", "var(--c1)")  # お問い合わせ：オレンジの四角（トップのページ案内は黒いボタンなので白で表示）
+
+
+def menu_mark(lang, path):
+    """メニューにあるページなら、そのページの (形, 色) を返す。メニューにないページは None。"""
+    L = UI[lang]
+    for href, _full, _short, k, col in L["nav"]:
+        if href == path:
+            return k, col
+    return {L["faq"]: FAQ_MARK, L["contact"]: CONTACT_MARK}.get(path)
+
+
 def _qnav(lang, H):
     """トップページ上部のページ案内ボタン（右上メニューと同じ行き先）。"""
     L = UI[lang]
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
-    items.append((L["faq"], L["faq_label"], "c", "var(--c4)", False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
+    items.append((L["faq"], L["faq_label"], *FAQ_MARK, False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
     items.append((L["contact"], L["contact_label"], "s", "#fff", True))
     # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
     split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}
