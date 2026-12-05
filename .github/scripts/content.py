@@ -5,6 +5,8 @@
   OFFICERS   役員
   BOOKS      書籍
 """
+import why  # 「どうして、いまイメージなのか？」のくわしいページと、トップページの「いま、気持ちとイメージが大切にされています」（why.py）
+
 SITE_URL = "https://learning-planning.github.io"
 ORG_JA = "一般社団法人ラーニング・プランニング研究所"
 ORG_EN = "Learning Planning Institute"
@@ -590,7 +592,6 @@ def pages(lang, H):
     import faq  # よくある質問ページ（.github/scripts/faq.py、2026年12月5日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
-    import why  # 「どうして、いまイメージなのか？」のくわしいページ（研究・世界の実践・子ども／大人／高齢の方）
     return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me)
 
 
@@ -927,6 +928,8 @@ def PAGES_JA(H):
 <div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
 </div></section>
 
+{why.home_section("ja", H)}
+
 {_award_news("ja", H)}
 
 {_pickup("ja", H)}
@@ -960,7 +963,8 @@ def PAGES_JA(H):
     pts = [("c", "var(--c1)", "Kotoba", "ことばの限界", ART_KOTOBA, "「うまく言えない」――その奥には、いつも豊かな世界があります。",
             "子どもの「べつに」「楽しかった」、新入社員の戸惑い、高齢の方の口ごもり。心の中に何もないわけではありません。ことばより先に、ぼんやりとしたイメージが、たしかにそこにあります。"),
            ("s", "var(--c2)", "Jidai", "時代の変化", art_jidai("正解を言う", "自分を語る"), "「正解を言える力」から、「自分を語る力」へ。",
-            "学校では「主体的・対話的で深い学び」が、社会では多様性の理解が求められています。共通するのは、自分の考えを持ち、対話のなかで深めていく力。ことば一本ではすくえない場面が、いま広がっています。"),
+            "学校では「主体的・対話的で深い学び」が、社会では多様性の理解が求められています。共通するのは、自分の考えを持ち、対話のなかで深めていく力。ことば一本ではすくえない場面が、いま広がっています。"
+            "2026年10月の次期学習指導要領の「審議まとめ」では、表に出にくい内面の「情意・感性」が、学びを方向づけるものとして位置づけられました（<a href=\"/why-image-feelings.html\">くわしく</a>）。"),
            ("t", "var(--c3)", "Image", "イメージの力", ART_IMAGE, "人はことばより先に、イメージで考えています。",
             "心理学・認知科学は、思考の入り口にいつもイメージがあることを示してきました。それを「色と形」で取り出すと、ぼんやりしていた考えに輪郭が生まれます。私たちの研究でも、子どもから高齢の方まで、深い考えを語り始める姿が繰り返し確認されてきました。")]
     spots = ["kotoba", "jidai", "image"]
@@ -969,9 +973,8 @@ def PAGES_JA(H):
                        f'{_works_row(spots[i], "ja", H, "子どもの作品から", "")}</div></article>'
                        for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("ホーム", "/"), ("どうして、いまイメージなのか？", "/why-image.html")]
-    import why  # 研究・世界の実践・世代別のページ（.github/scripts/why.py。12/5 に入口と3ページに分けた）
     body = H.phero("ja", "Why Image, Now", "どうして、いま<br>イメージなのか？",
-                   j("ことばの前に、いつもイメージがある。") + "<br>" + j("その理由を3つの視点でお伝えします。研究、世界の実践、子ども・大人・高齢の方それぞれの理由は、くわしいページでご紹介しています。"),
+                   j("ことばの前に、いつもイメージがある。") + "<br>" + j("その理由を3つの視点でお伝えします。次期学習指導要領が大切にする気持ちと感性、研究、世界の実践、子ども・大人・高齢の方それぞれの理由は、くわしいページでご紹介しています。"),
                    "c", "var(--c1)", "#EB5F0A", cr)
     body += why.hub_chips("ja", H)
     body += f'''<section class="band" id="points"><div class="wrap">{pts_html}</div></section>
@@ -983,12 +986,12 @@ def PAGES_JA(H):
 <div class="card" style="--k:var(--c2);justify-content:center"><span class="en">Next</span><h3>{j("この想いから、法人が生まれました")}</h3><p>{j("研究の成果を、教育・福祉・企業の現場へ。設立の主旨と、大切にしている3つの価値をご紹介します。")}</p><a class="more" href="/about.html">本法人設立の主旨へ</a></div>
 </div></div></section>'''
     wdesc = ("「ことばの限界」「時代の変化」「イメージの力」の3つの視点から、ことばになる前のイメージを「色と形」で表すことが、いま必要とされる理由をお伝えします。"
-             "研究（描画効果など）、世界の実践（ハーバード大学・イェール大学・WHO）、子ども・大人・高齢の方それぞれの理由も、出典つきのページで紹介しています。")
+             "次期学習指導要領の審議まとめ（2026年10月）が重視する「情意・感性」、研究（描画効果など）、世界の実践（ハーバード大学・イェール大学・WHO）、子ども・大人・高齢の方それぞれの理由も、出典つきのページで紹介しています。")
     out.append(dict(path="/why-image.html", alt="/en/why-image.html", title=f"どうして、いまイメージなのか？｜{ORG_JA}",
                     desc=wdesc, body=body, crumbs=cr,
                     ld=[ld_org("ja"), {"@context": "https://schema.org", "@type": "WebPage", "name": "どうして、いまイメージなのか？",
                                        "url": SITE_URL + "/why-image.html", "inLanguage": "ja", "description": wdesc,
-                                       "hasPart": [{"@type": "WebPage", "url": SITE_URL + u} for u in ("/why-image-research.html", "/why-image-world.html", "/why-image-everyone.html")]}]))
+                                       "hasPart": [{"@type": "WebPage", "url": SITE_URL + u} for u in why.hub_parts("ja")]}]))
 
     # ---------------- about
     sq = H.shape("s", "#8B0000")
@@ -1174,6 +1177,8 @@ def PAGES_EN(H):
 <div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}</div>
 </div></section>
 
+{why.home_section("en", H)}
+
 {_award_news("en", H)}
 
 {_pickup("en", H)}
@@ -1215,7 +1220,8 @@ def PAGES_EN(H):
     pts = [("c", "var(--c1)", "Kotoba · words", "The limits of words", ART_KOTOBA, "Behind “I can’t really say” there is always a rich world.",
             "A child’s “it was fine,” a new employee’s hesitation, an older person’s pause. None of these means there is nothing inside. Before words, there is already an image, vague but real."),
            ("s", "var(--c2)", "Jidai · the times", "A changing world", art_jidai("giving the answer", "voicing my view"), "From giving the right answer to voicing your own view.",
-            "Japanese schools now ask for proactive, interactive and deep learning; society asks us to understand diversity. Both need people who hold their own ideas and deepen them through dialogue. More and more, words alone are not enough."),
+            "Japanese schools now ask for proactive, interactive and deep learning; society asks us to understand diversity. Both need people who hold their own ideas and deepen them through dialogue. More and more, words alone are not enough. "
+            "Japan’s October 2026 summary toward the next national curriculum goes further, placing feelings and sensibility, the inner side that rarely shows, at the heart of learning (<a href=\"/en/why-image-feelings.html\">read more</a>)."),
            ("t", "var(--c3)", "Image", "The power of images", ART_IMAGE, "We think in images before we think in words.",
             "Psychology and cognitive science show that images sit at the doorway of thought. When we draw them out in color and shape, a vague idea gains an outline. In our research, learners from young children to older adults begin to talk about their ideas in depth.")]
     spots = ["kotoba", "jidai", "image"]
@@ -1224,8 +1230,7 @@ def PAGES_EN(H):
                        f'{_works_row(spots[i], "en", H, "", "From a student")}</div></article>'
                        for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("Home", "/en/"), ("Why images", "/en/why-image.html")]
-    import why
-    body = H.phero("en", "Why images, now", "Why start with images?", "Images always come before words. Here are three reasons; the research, practices from around the world, and why images matter at every age each have their own page.", "c", "var(--c1)", "#EB5F0A", cr)
+    body = H.phero("en", "Why images, now", "Why start with images?", "Images always come before words. Here are three reasons. Japan’s next curriculum and its focus on feelings, the research, practices from around the world, and why images matter at every age each have their own page.", "c", "var(--c1)", "#EB5F0A", cr)
     body += why.hub_chips("en", H)
     body += f'''<section class="band" id="points"><div class="wrap">{pts_html}</div></section>
 {why.hub_section("en", H)}
@@ -1236,12 +1241,12 @@ def PAGES_EN(H):
 <div class="card" style="--k:var(--c2);justify-content:center"><span class="en">Next</span><h3>Why we founded the institute</h3><p>Taking research to schools, workplaces and care settings, and the three values we hold.</p><a class="more" href="/en/about.html">Read our mission</a></div>
 </div></div></section>'''
     wdesc = ("The limits of words, a changing world and the power of images: three reasons to let learners draw their thinking in color and shape first. "
-             "With pages on the research, practices from around the world (Harvard, Yale, WHO) and why images matter for children, adults and older adults.")
+             "With pages on Japan’s next national curriculum and its focus on feelings and sensibility (October 2026), the research, practices from around the world (Harvard, Yale, WHO) and why images matter for children, adults and older adults.")
     out.append(dict(path="/en/why-image.html", alt="/why-image.html", title="Why start with images? | Learning Planning Institute",
                     desc=wdesc, body=body, crumbs=cr,
                     ld=[ld_org("en"), {"@context": "https://schema.org", "@type": "WebPage", "name": "Why start with images?",
                                        "url": SITE_URL + "/en/why-image.html", "inLanguage": "en", "description": wdesc,
-                                       "hasPart": [{"@type": "WebPage", "url": SITE_URL + u} for u in ("/en/why-image-research.html", "/en/why-image-world.html", "/en/why-image-everyone.html")]}]))
+                                       "hasPart": [{"@type": "WebPage", "url": SITE_URL + u} for u in why.hub_parts("en")]}]))
 
     # ---------------- about
     sq = H.shape("s", "#8B0000")

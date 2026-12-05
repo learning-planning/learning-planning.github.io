@@ -703,7 +703,7 @@ html[lang=ja] body{line-break:strict}
 .xr h3,.xw h3{margin:6px 0 10px;font-size:clamp(18px,2vw,21px);line-height:1.5}
 .xr p,.xw p,.xa li{margin:0 0 .7em;font-size:15.5px;line-height:1.9}
 .xtag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:700;color:var(--muted)}
-.xtag span{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--k);color:#fff;font-size:12.5px;letter-spacing:.04em}
+.xtag > span{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--k);color:#fff;font-size:12.5px;letter-spacing:.04em}
 .xsrc{margin:auto 0 0 !important;padding-top:12px;border-top:1px dashed var(--line);font-size:13px !important;line-height:1.7 !important;color:var(--muted)}
 .xsrc b{margin-right:8px;color:var(--ink)}
 .xsrc a{color:var(--muted);overflow-wrap:anywhere}
@@ -715,7 +715,7 @@ html[lang=ja] body{line-break:strict}
 .xorg{margin:0 0 4px !important;font-size:13px !important;font-weight:700;color:var(--k) !important;line-height:1.6 !important}
 .xstat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0 6px !important}
 .xstat b{font-family:var(--en);font-size:clamp(30px,3.6vw,40px);line-height:1.1;color:var(--k);letter-spacing:-.01em}
-.xstat span{font-size:13px;color:var(--muted);line-height:1.6;font-weight:700}
+.xstat > span{font-size:13px;color:var(--muted);line-height:1.6;font-weight:700}
 .xagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .xa h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:clamp(19px,2.1vw,22px)}
 .xa h3 .ic{width:18px;height:18px;flex:none}
@@ -793,3 +793,59 @@ html[lang=en] .foot-logo b{font-family:"Fraunces",Georgia,serif;font-size:18px;l
 .pubbox .pd{margin:0 0 12px;font-size:14.5px;line-height:1.85;color:var(--muted)}
 .pubbox .pill{min-height:40px;padding:0 18px;font-size:14px}
 @media (max-width:520px){.pubbox{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:18px}.pub-mark{width:64px;height:64px}}
+/* ---- 2026-12-05 トップの「いま、気持ちとイメージが大切にされています」と /why-image-feelings.html、研究ページの「開発者による研究」 */
+.nowgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.nowc{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:20px;padding:clamp(18px,2vw,24px);display:flex;flex-direction:column}
+.nowc p{margin:0 0 .6em;font-size:15px;line-height:1.85;color:var(--muted)}
+.nowc .xstat b{font-size:clamp(26px,2.6vw,34px)}
+.nowc .xh{margin:2px 0 8px;font-size:clamp(17px,1.7vw,19.5px);line-height:1.55}
+.now .btn-row{margin-top:clamp(22px,3vw,32px)}
+@media (max-width:1100px){.nowgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.nowgrid{grid-template-columns:1fr;gap:12px}.nowc{padding:18px 18px 16px}}
+html[lang=en] .nowc p{line-height:1.7}
+@media (min-width:1101px){.xhubgrid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:641px) and (max-width:1100px){.xhubgrid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xsec{scroll-margin-top:96px}
+.xsec + .xsec,.xmyth + .xsec{margin-top:clamp(52px,6vw,84px)}
+.xprose{max-width:48em}
+.xprose p{margin:0 0 1em;font-size:16px;line-height:1.95}
+html[lang=en] .xprose p{line-height:1.75}
+.xfig{margin:8px 0 0;padding:clamp(18px,2.4vw,28px);border-radius:20px;background:var(--bg);border:1px solid var(--line);text-align:center}
+.xfig-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xfig-out > span{display:flex;align-items:center;justify-content:center;padding:12px 14px;border-radius:14px;border:1.5px solid var(--k);background:#fff;font-weight:700;font-size:14.5px;line-height:1.6}
+.xfig-arrow{display:block;margin:10px auto;color:var(--k);font-size:22px;line-height:1;font-weight:700}
+.xfig-in{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:16px clamp(20px,4vw,40px);border-radius:999px;background:var(--k);color:#fff;max-width:100%}
+.xfig-in b{font-size:clamp(16px,1.9vw,20px);line-height:1.5}
+.xfig-in small{font-size:13.5px;line-height:1.6;opacity:.95}
+.xfig figcaption{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (max-width:620px){.xfig-out{grid-template-columns:1fr}.xfig-in{border-radius:22px}}
+.xsub{margin:clamp(28px,3.4vw,40px) 0 14px}
+.xlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.xlist li{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.85}
+.xlist li b{display:block;margin-bottom:2px;color:var(--k);font-size:14px}
+html[lang=en] .xlist li{line-height:1.7}
+.xsec .xmyth{margin-top:18px}
+.xnote{margin:16px 0 8px;font-size:14.5px;line-height:1.85;color:var(--muted);max-width:48em}
+.xtl{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.xtl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:start;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:18px;padding:18px 22px}
+.xtl .yr{font-family:var(--en);font-size:clamp(26px,2.8vw,32px);line-height:1.1;color:var(--k);font-weight:700}
+.xtl .xh{margin:0 0 6px}
+.xtl p{margin:0 0 .6em;font-size:15.5px;line-height:1.9}
+html[lang=en] .xtl p{line-height:1.7}
+@media (max-width:620px){.xtl li{grid-template-columns:1fr;gap:4px;padding:16px 18px}}
+.xpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.xp{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:20px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column}
+.xp p{margin:0 0 .7em;font-size:15px;line-height:1.85}
+.xp .xh{margin:8px 0 6px;font-size:clamp(17px,1.8vw,19px);line-height:1.6}
+.xp .xby{color:var(--muted);font-size:14px;font-weight:700}
+.xread{margin:auto 0 0 !important;padding-top:8px}
+.xothers{margin-top:18px;padding:clamp(20px,2.4vw,28px);border-radius:20px;border:1.5px dashed var(--tan);background:var(--paper)}
+.xothers .xh{margin:0 0 8px;font-size:clamp(17px,1.8vw,19px)}
+.xothers ul{margin:0 0 10px;padding-left:1.2em;font-size:14.5px;line-height:1.85}
+.xothers li{margin-bottom:6px}
+.xothers p{margin:0 0 12px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+.xothers .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+html[lang=en] :is(.xp p,.xothers ul,.xothers p){line-height:1.7}
+html[lang=ja] :is(.xstat span,.xorg,.xfig-out span,.xfig-in b,.xfig-in small,.xlist li b,.xtag,.xby){word-break:keep-all;overflow-wrap:anywhere}
+.xtag em{font-style:normal}
+.xhub-top .en,.xhub-stat{white-space:nowrap}
