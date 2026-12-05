@@ -921,7 +921,7 @@ def PAGES_JA(H):
     note_more = f'<div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">noteをもっと読む ↗</a></div>'
     body = f'''<section class="hero home"><div class="wrap">
 <div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">— Visualize Thoughts, Connect Minds</p>
-<h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1></div>
+<div class="hero-title"><h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1>{H.logo_mark("hero-mark", "(max-width:620px) 92px, 210px", True)}</div></div>
 <p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法「色と形」を、学校・企業・福祉の現場へ届けています。")}</p>
 {_qnav("ja", H)}
 <div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
@@ -1168,7 +1168,7 @@ def PAGES_EN(H):
     b4 = book_by("book4")
     body = f'''<section class="hero home"><div class="wrap">
 <div class="hero-main">{_award_badge("en", H)}<p class="kicker en">Visualize thoughts, connect minds</p>
-<h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1></div>
+<div class="hero-title"><h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1>{H.logo_mark("hero-mark", "(max-width:620px) 92px, 210px", True)}</div></div>
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students draw their thinking in color and shape first, then explain it in words. Ideas that were stuck become visible.</p>
 {_qnav("en", H)}
 <div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}</div>

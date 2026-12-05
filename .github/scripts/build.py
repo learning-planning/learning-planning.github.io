@@ -204,9 +204,17 @@ FONTS = {
     "en": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap",
 }
 
-LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30.5 8.6A16.5 16.5 0 1 0 40.2 27" fill="none" '
-        'stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="37.4" cy="13.6" r="4.6" '
-        'fill="none" stroke="#EB5F0A" stroke-width="2.6"/></svg>')
+# 研究所のロゴ（2026年12月5日〜）。画像は assets/img/logo/（元画像から背景を透明にして切り出したもの）
+LOGO_DIR = "/assets/img/logo/"
+LOGO = f'<img class="logo" src="{LOGO_DIR}mark-128.webp" width="48" height="48" alt="" decoding="async">'
+
+
+def logo_mark(cls, sizes, eager=False):
+    """ロゴマーク（大きく見せる場所用）。sizes は表示幅の目安。"""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="{cls}" src="{LOGO_DIR}mark.webp" srcset="{LOGO_DIR}mark-256.webp 256w, {LOGO_DIR}mark.webp 457w" '
+            f'sizes="{sizes}" width="457" height="457" alt="" {load} decoding="async">')
+
 
 # CSS・JS の版（中身から作る）。中身が変わるとURLが変わり、スマホなどに古い版が残らない
 ASSET_V = {f: hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:10]
@@ -283,7 +291,8 @@ def footer(lang, alt=None):
     ext = "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{esc(t)} ↗</a></li>' for t, h in L["ext_links"])
     return f'''<footer class="foot"><div class="wrap">
 <div class="grid">
-<div><a class="brand" href="{L["home"]}">{brand(lang)}</a>
+<div><a class="foot-logo" href="{L["home"]}"><img src="{LOGO_DIR}logo-full-light.webp" width="380" height="160" alt="Learning Planning" loading="lazy" decoding="async">
+<span>{"一般社団法人" if lang == "ja" else "Ibaraki, Japan"}<b>{esc(L["org"].replace("一般社団法人", ""))}</b></span></a>
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
@@ -301,7 +310,7 @@ def ld_org(lang):
     L = C.UI[lang]
     d = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org",
          "name": C.ORG_JA, "alternateName": [C.ORG_EN, "ラーニング・プランニング研究所"],
-         "url": SITE + "/", "logo": SITE + "/assets/favicon.svg", "image": SITE + "/assets/og.png",
+         "url": SITE + "/", "logo": SITE + LOGO_DIR + "icon-512.png", "image": SITE + og_default(lang),
          "description": L["org_desc"], "foundingDate": "2026-04-18",
          "address": {"@type": "PostalAddress", "addressRegion": "茨城県" if lang == "ja" else "Ibaraki",
                      "addressLocality": "潮来市" if lang == "ja" else "Itako", "addressCountry": "JP"},
@@ -322,6 +331,11 @@ EARLY_JS = ('<script>try{document.documentElement.classList.add("js");if(localSt
             'document.querySelector(\'meta[name="viewport"]\').setAttribute("content","width=1280")}}catch(e){}</script>')
 
 
+def og_default(lang):
+    """SNSで共有されたときの画像（ロゴ入り、日英）。"""
+    return "/assets/og.png" if lang == "ja" else "/assets/og-en.png"
+
+
 def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extra=""):
     L = C.UI[lang]
     canon = url(path)
@@ -330,7 +344,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
         ja_p, en_p = (path, alt) if lang == "ja" else (alt, path)
         alts = (f'<link rel="alternate" hreflang="ja" href="{url(ja_p)}"><link rel="alternate" hreflang="en" href="{url(en_p)}">'
                 f'<link rel="alternate" hreflang="x-default" href="{url(ja_p)}">')
-    img = image if image and image.startswith("http") else url(image or "/assets/og.png")
+    img = image if image and image.startswith("http") else url(image or og_default(lang))
     ldh = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -352,7 +366,11 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@suigoujugyo">
 <meta name="theme-color" content="#FFF8F1">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{LOGO_DIR}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{LOGO_DIR}favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="{LOGO_DIR}icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{LOGO_DIR}apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="{esc(L["rss"])}" href="{L["blog"]}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS[lang]}">
@@ -389,11 +407,23 @@ def crumb_nav(lang, crumbs):
 def phero(lang, en, h1, lead, kind, color_var, color_hex, crumbs):
     return f'''<section class="phero" style="--k:{color_var}"><div class="wrap">
 <div>{crumb_nav(lang, crumbs)}<span class="en">{en}</span><h1>{h1}</h1><p class="lead">{lead}</p></div>
-{shape(kind, color_hex, "big")}
+<div class="ph-logo">{logo_mark("ph-mark", "(max-width:700px) 96px, 250px", True)}<span class="ph-shape">{shape(kind, color_hex)}</span></div>
 </div></section>'''
 
 
 # ------------------------------------------------------------------ blog
+def publisher_box(lang):
+    """ブログ記事の最後：書き手（研究所）をロゴつきで紹介。"""
+    L = C.UI[lang]
+    if lang == "ja":
+        t, d, more = ("この記事を書いたのは", "茨城大学発ベンチャーとして、頭の中のイメージを色と形で表す学び「色と形」を、学校・企業・福祉の現場へ届けています。", "研究所について")
+    else:
+        t, d, more = ("Written by", "An Ibaraki University Venture in Japan. We bring Color &amp; Shape, a way of drawing what’s in your head before putting it into words, to schools, workplaces and care settings.", "About us")
+    return (f'<aside class="pubbox">{logo_mark("pub-mark", "96px")}<div><p class="pt">{t}</p>'
+            f'<p class="pn"><b>{esc(L["org"])}</b></p><p class="pd">{T(lang, d) if lang == "ja" else d}</p>'
+            f'<a class="pill" href="{"/about.html" if lang == "ja" else "/en/about.html"}">{more} →</a></div></aside>')
+
+
 def load_posts(lang):
     posts = []
     for f in sorted((ROOT / "content" / "blog" / lang).glob("*.md")):
@@ -529,6 +559,7 @@ def build_blog(lang, posts, alt_slugs):
 {hero_img}
 <div class="prose">{md(p["body"], lang)}</div>
 {bookbox}
+{publisher_box(lang)}
 {share}
 {pager}
 {rel}
@@ -538,10 +569,10 @@ def build_blog(lang, posts, alt_slugs):
               "description": p["description"], "datePublished": p["date"].isoformat(),
               "dateModified": p.get("updated", p["date"].isoformat()), "inLanguage": lang,
               "mainEntityOfPage": url(path), "url": url(path),
-              "image": (p["image"] if p.get("image", "").startswith("http") else url(p.get("image") or "/assets/og.png")),
+              "image": (p["image"] if p.get("image", "").startswith("http") else url(p.get("image") or og_default(lang))),
               "author": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"]},
               "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"],
-                            "logo": {"@type": "ImageObject", "url": SITE + "/assets/og.png"}},
+                            "logo": {"@type": "ImageObject", "url": SITE + LOGO_DIR + "icon-512.png", "width": 512, "height": 512}},
               "articleSection": label, "keywords": p.get("keywords", "")}
         page(lang, path, f'{p["title"]}｜{L["org_short"]}' if lang == "ja" else f'{p["title"]} | {L["org_short"]}',
              p["description"], body, alt=alt, crumbs=crumbs, ld=[ld], ogtype="article", image=p.get("image"),
@@ -640,6 +671,7 @@ def note_top(n=5):
 class H:
     esc = staticmethod(esc)
     jp = staticmethod(jp)
+    logo_mark = staticmethod(logo_mark)
     rich = staticmethod(rich)
     T = staticmethod(T)
     md = staticmethod(md)
