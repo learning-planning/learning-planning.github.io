@@ -242,8 +242,8 @@ def footer(lang, alt=None):
 <div><a class="brand" href="{L["home"]}">{brand(lang)}</a>
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
-<p class="desc">{esc(L["foot_addr"])}</p></div>
-<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["members"]}">{esc(L["members_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
 <div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["blog"]}feed.xml">{esc(L["rss"])}</a></li><li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
@@ -261,9 +261,12 @@ def ld_org(lang):
          "description": L["org_desc"], "foundingDate": "2026-04-18",
          "address": {"@type": "PostalAddress", "addressRegion": "茨城県" if lang == "ja" else "Ibaraki",
                      "addressLocality": "潮来市" if lang == "ja" else "Itako", "addressCountry": "JP"},
-         "founder": [{"@type": "Person", "name": n} for n in ("打越正貴", "宮本浩紀")],
-         "member": [{"@type": "OrganizationRole", "roleName": r, "member": {"@type": "Person", "name": n}}
-                    for r, n, *_ in C.OFFICERS[lang]],
+         "founder": [{"@type": "Person", "@id": SITE + "/members.html#" + m["id"], "name": m["name"]}
+                     for m in C.MEMBERS if m["id"] in ("uchikoshi", "miyamoto")],
+         "member": [{"@type": "OrganizationRole", "roleName": m["role_ja" if lang == "ja" else "role_en"],
+                     "member": {"@type": "Person", "@id": SITE + "/members.html#" + m["id"], "name": m["name"],
+                                "url": url(L["members"] + "#" + m["id"])}} for m in C.MEMBERS],
+         "knowsAbout": ["色と形", "イメージ", "思考の可視化", "Color & Shape", "image-based learning"],
          "award": L["award_ld"],
          "sameAs": [C.YT, C.XURL]}
     return d

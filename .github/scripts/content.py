@@ -27,8 +27,56 @@ REDIRECTS = {k: v for k, v in REDIRECTS.items() if v}
 OFFICERS = {
     "ja": [("代表理事", "打越正貴"), ("理事", "宮本浩紀"), ("理事", "成井紀英"), ("監事", "今泉友里")],
     "en": [("Representative Director", "Masaki Uchikoshi (打越正貴)"), ("Director", "Hiroki Miyamoto (宮本浩紀)"),
-           ("Director", "成井紀英"), ("Auditor", "Imaizumi (今泉友里)")],
+           ("Director", "成井紀英"), ("Auditor", "Yuri Imaizumi (今泉友里)")],
 }
+
+# 役員紹介ページ（/members.html・/en/members.html）。名前で検索したときにこのサイトが出るように、
+# フルネーム・読み・所属をページ本文・タイトル・構造化データ（Person）に入れている（2026年12月5日、ご依頼）。
+# 所属は KAKEN（科研費データベース）・researchmap（2026年12月確認）と、ご本人からのお知らせによる。変わったらここを直す。
+# 成井紀英の読み・ローマ字は未確認のため空欄（わかったら kana・en に入れる）。
+IBADAI = {"@type": "CollegeOrUniversity", "name": "茨城大学", "alternateName": "Ibaraki University", "url": "https://www.ibaraki.ac.jp/"}
+MEMBERS = [
+    dict(id="uchikoshi", name="打越正貴", kana="うちこし まさき", en="Masaki Uchikoshi", shape=("c", "#EB5F0A"),
+         role_ja="代表理事", role_en="Representative Director",
+         aff_ja="茨城大学 教育学野 教授", aff_en="Professor, Ibaraki University (education)",
+         bio_ja=["宮本浩紀とともに、ことばになる前の頭の中のイメージを色と形で描いて表す学びの手法「色と形」を開発しました。小・中学校の先生方と授業実践を重ねながら、日本学術振興会 科学研究費（科研費）による研究を続けています。",
+                 "科研費 挑戦的研究（萌芽）「言語とイメージの統合を促す学習方略“色と形”を活用した思考過程の可視化と質的分析」（2021〜2023年度）研究代表者。「色と形」シリーズの書籍の編著者。"],
+         bio_en=["Co-developer, with Hiroki Miyamoto, of Color & Shape, a learning method in which learners draw the image in their head in color and shape before putting it into words. He works with elementary and junior-high teachers on classroom practice and leads research funded by JSPS KAKENHI.",
+                 "Principal investigator of the KAKENHI project “Visualization of Thinking Process through Iro to Katachi (Colors and Shapes), which Combine Language and Image” (2021–2023). Co-editor of the Color & Shape books."],
+         links=[("KAKEN（科研費データベース）", "KAKEN researcher page (Japanese)", "https://nrid.nii.ac.jp/ja/nrid/1000010764970")],
+         knows=["色と形", "イメージ", "思考の可視化", "社会科教育", "教師教育"],
+         org=dict(IBADAI)),
+    dict(id="miyamoto", name="宮本浩紀", kana="みやもと ひろき", en="Hiroki Miyamoto", shape=("t", "#37790A"),
+         role_ja="理事", role_en="Director",
+         aff_ja="茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）教育方法開発コース 所属／全学教職センター 講師",
+         aff_en="Lecturer, Ibaraki University (Graduate School of Education, Teaching Methods Development course)",
+         bio_ja=["打越正貴とともに「色と形」を開発。道徳教育を中心に、イメージとことばの関係を心理学・認知科学の知見から研究しています。修士（教育学、早稲田大学）。",
+                 "科研費 基盤研究（C）「文章理解の認知科学的研究に基づく道徳教材モデルの開発と授業実践を通じた効果検証」（2021〜2023年度）研究代表者。論文に「心理学におけるイメージ概念活用の前史 ― イメージは知覚か概念か経験か？ ―」（宮本浩紀・打越正貴、茨城大学教育学部紀要（教育科学）73号、2024年）など。noteでも発信しています。"],
+         bio_en=["Co-developer of Color & Shape with Masaki Uchikoshi. Working mainly in moral education, he studies how images and words connect, drawing on psychology and cognitive science. M.A. in Education, Waseda University.",
+                 "Principal investigator of the KAKENHI project on moral-education materials grounded in the cognitive science of text comprehension (2021–2023). Author of a paper on the history of the concept of the image in psychology (with Masaki Uchikoshi, 2024). He also writes on note (in Japanese)."],
+         links=[("researchmap", "researchmap", "https://researchmap.jp/airu"),
+                ("KAKEN（科研費データベース）", "KAKEN researcher page (Japanese)", "https://nrid.nii.ac.jp/ja/nrid/1000000737918/"),
+                ("note", "note (Japanese)", NOTE)],
+         knows=["色と形", "イメージ", "道徳教育", "教育方法", "思考の可視化"],
+         org={"@type": "EducationalOrganization", "name": "茨城大学 大学院教育学研究科 教育実践高度化専攻 教育方法開発コース",
+              "parentOrganization": IBADAI}),
+    dict(id="narui", name="成井紀英", kana="", en="", shape=("s", "#8B0000"),
+         role_ja="理事", role_en="Director",
+         aff_ja="小学校教員（茨城県）", aff_en="Elementary school teacher, Ibaraki Prefecture",
+         bio_ja=["小学校の教室で、「色と形」を使った授業の実践と研究に取り組んでいます。",
+                 "論文「思考内容の可視化・言語化・共有化を促す指導方法（教具）の開発 ―児童が頭の中のイメージを「色と形」で表す道徳科の授業実践―」（成井紀英・打越正貴・宮本浩紀）で、道徳と特別活動の教育研究賞 敢闘賞（2025年2月、一般財団法人 総合初等教育研究所）。論文に「困っている子どもへの教育的支援の在り方 ―適切な学びの場の検討を通して―」（成井紀英・打越正貴、茨城大学教育学部紀要（教育科学）74号、2025年）など。"],
+         bio_en=["An elementary school teacher who puts Color & Shape into practice in the classroom and studies what it brings out in children.",
+                 "Lead author of a paper on moral-education lessons in which children show the images in their heads in color and shape (with Masaki Uchikoshi and Hiroki Miyamoto), which received an Encouragement Award in Japan’s Moral Education and Special Activities Research Awards in February 2025."],
+         links=[], knows=["色と形", "イメージ", "道徳教育", "小学校教育"], org=None),
+    dict(id="imaizumi", name="今泉友里", kana="いまいずみ ゆり", en="Yuri Imaizumi", shape=("h", "#660AAA"),
+         role_ja="監事", role_en="Auditor",
+         aff_ja="茨城大学 教育学野 講師", aff_en="Lecturer, Ibaraki University (education)",
+         bio_ja=["教師教育・教職大学院・教職専門開発学校（PDS）を研究テーマに、学校と大学をつなぐ授業研究や校内研修に取り組んでいます。",
+                 "論文に「視点を設定した授業研究中心の校内研修の成果と課題 ― 教員アンケート結果の経時的変化の分析を通して ―」（今泉友里・打越正貴・宮本浩紀、茨城大学教育学部紀要（教育科学）73号、2024年）など。"],
+         bio_en=["She researches teacher education, professional graduate schools for teachers, and professional development schools (PDS), and works on lesson study and in-school training that link schools and universities.",
+                 "Lead author of a 2024 paper on lesson-study-centered in-school training (with Masaki Uchikoshi and Hiroki Miyamoto)."],
+         links=[], knows=["教師教育", "授業研究", "校内研修", "教職大学院"], org=dict(IBADAI)),
+]
 
 # カテゴリ: key -> (表示名, 色, 形)
 CATS = {
@@ -75,7 +123,9 @@ UI = {
         cta_btn="お問い合わせ", sitemap="サイトマップ", follow="お問い合わせ・SNS", rss="ブログのRSS",
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
         foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
-        foot_addr="代表理事 打越正貴｜茨城県潮来市｜2026年4月18日設立",
+        foot_addr="茨城県潮来市｜2026年4月18日設立",
+        members="/members.html", members_label="役員紹介",
+        foot_team="役員：代表理事 打越正貴／理事 宮本浩紀・成井紀英／監事 今泉友里",
         award_post="/blog/" + AWARD_SLUG + ".html", award_short="茨城大学発ベンチャー（2026年11月 称号授与）",
         foot_tag="「色と形」の学び｜イメージでアタマの中が見える化プロジェクト",
         org_desc="ことばになる前のイメージを「色と形」で描き、思考を見えるかたちにする学びの手法を、学校・企業・福祉の現場へ届ける一般社団法人。茨城大学発ベンチャー。",
@@ -102,6 +152,8 @@ UI = {
         ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
+        members="/en/members.html", members_label="Our team",
+        foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, 成井紀英, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
         org_desc="A Japanese nonprofit general incorporated association that brings Color & Shape, a research-based, image-first learning method, to schools, companies and care settings. An Ibaraki University Venture.",
@@ -534,7 +586,83 @@ def pages(lang, H):
 
 
 def _officers_rows(lang, H):
-    return "<br>".join(f"{H.esc(r)}　{H.esc(n)}" if lang == "ja" else f"{H.esc(r)}: {H.esc(n)}" for r, n in OFFICERS[lang])
+    page = UI[lang]["members"]
+    rows = [f'{H.esc(r)}　<a href="{page}#{m["id"]}">{H.esc(n)}</a>' if lang == "ja" else f'{H.esc(r)}: <a href="{page}#{m["id"]}">{H.esc(n)}</a>'
+            for (r, n), m in zip(OFFICERS[lang], MEMBERS)]
+    more = "役員紹介を見る" if lang == "ja" else "Meet the team"
+    return "<br>".join(rows) + f'<br><a class="more" href="{page}">{more}</a>'
+
+
+def _person_ld(m, lang):
+    """役員1人分の構造化データ（schema.org Person）。名前・読み・所属で検索されたときの手がかりになる。"""
+    page = UI[lang]["members"]
+    alts = [m["name"][:2] + " " + m["name"][2:], m["kana"], m["en"]]
+    d = {"@context": "https://schema.org", "@type": "Person", "@id": SITE_URL + "/members.html#" + m["id"],
+         "name": m["name"], "alternateName": [a for a in alts if a], "url": SITE_URL + page + "#" + m["id"],
+         "jobTitle": m["role_ja"] if lang == "ja" else m["role_en"],
+         "description": (m["aff_ja"] + "。" + m["bio_ja"][0]) if lang == "ja" else (m["aff_en"] + ". " + m["bio_en"][0]),
+         "worksFor": [{"@type": "Organization", "@id": SITE_URL + "/#org", "name": ORG_JA}] + ([m["org"]] if m["org"] else []),
+         "knowsAbout": m["knows"]}
+    if m["org"]:
+        d["affiliation"] = m["org"]
+    if m["links"]:
+        d["sameAs"] = [u for *_, u in m["links"]]
+    return d
+
+
+def _members_page(lang, H):
+    """役員紹介ページ（日英）。"""
+    ja = lang == "ja"
+    j = H.jp if ja else (lambda s: H.esc(s))
+    cards = []
+    for m in MEMBERS:
+        k, col = m["shape"]
+        role = m["role_ja"] if ja else m["role_en"]
+        if ja:
+            name = f'<h2>{H.esc(m["name"])}</h2>'
+            sub = " ".join(f"<span>{H.esc(x)}</span>" for x in (m["kana"], m["en"]) if x)
+            sub = f'<p class="yomi">{sub}</p>' if sub else ""
+        elif m["en"]:
+            name = f'<h2>{H.esc(m["en"])}</h2>'
+            sub = f'<p class="yomi"><span lang="ja">{H.esc(m["name"])}</span></p>'
+        else:
+            name = f'<h2 lang="ja">{H.esc(m["name"])}</h2>'
+            sub = ""
+        bio = "".join(f"<p>{j(p)}</p>" for p in (m["bio_ja"] if ja else m["bio_en"]))
+        links = "".join(f'<a href="{u}" target="_blank" rel="noopener">{H.esc(lj if ja else le)} ↗</a>' for lj, le, u in m["links"])
+        links = f'<p class="mlinks">{links}</p>' if links else ""
+        cards.append(f'<article class="member" id="{m["id"]}" style="--k:{col}">'
+                     f'<div class="mhead">{H.shape(k, col)}<div><p class="role">{H.esc(role)}</p>{name}{sub}</div></div>'
+                     f'<p class="aff">{j(m["aff_ja"] if ja else m["aff_en"])}</p>{bio}{links}</article>')
+    names = "・".join(m["name"] for m in MEMBERS)
+    if ja:
+        cr = [("ホーム", "/"), ("本法人設立の主旨", "/about.html"), ("役員紹介", "/members.html")]
+        body = H.phero("ja", "Our Team", "役員紹介",
+                       j("「色と形」の研究と授業実践を重ねてきた4人が、法人の運営にあたっています。"), "c", "var(--c1)", "#EB5F0A", cr)
+        foot = (f'<p class="note members-note">{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、思考を見えるかたちにする学びの手法です。")}'
+                f'<br><a href="/#iro-katachi">「色と形」とは</a>　<a href="/howto.html">「色と形」の使い方</a>　'
+                f'<a href="/publications.html">出版情報</a>　<a href="/about.html">本法人設立の主旨・法人概要</a></p>')
+        title = f"役員紹介（{names}）｜{ORG_JA}"
+        desc = ("一般社団法人ラーニング・プランニング研究所の役員紹介。代表理事 打越正貴（茨城大学 教授）、"
+                "理事 宮本浩紀（茨城大学 教育方法開発コース）、理事 成井紀英、監事 今泉友里（茨城大学 講師）。"
+                "ことばになる前のイメージを「色と形」で見える化する学びの研究と実践に取り組んでいます。")
+        alt = "/en/members.html"
+    else:
+        cr = [("Home", "/en/"), ("About us", "/en/about.html"), ("Our team", "/en/members.html")]
+        body = H.phero("en", "Our team", "Meet the team",
+                       "The institute is run by four researchers and teachers who have built Color &amp; Shape through research and classroom practice.",
+                       "c", "var(--c1)", "#EB5F0A", cr)
+        foot = ('<p class="note members-note">Color &amp; Shape is a learning method in which learners draw the image in their head in color and shape, '
+                'then put it into words.<br><a href="/en/#how">How it works</a>　<a href="/en/howto.html">How to try it</a>　'
+                '<a href="/en/publications.html">Books</a>　<a href="/en/about.html">About us</a></p>')
+        title = "Our team: Masaki Uchikoshi, Hiroki Miyamoto and the board | Learning Planning Institute"
+        desc = ("The board of the Learning Planning Institute: Representative Director Masaki Uchikoshi (Ibaraki University), "
+                "Director Hiroki Miyamoto (Ibaraki University), Director 成井紀英 and Auditor Yuri Imaizumi (Ibaraki University). "
+                "They research and teach Color & Shape, an image-first learning method from Japan.")
+        alt = "/members.html"
+    body += f'<section class="band"><div class="wrap"><div class="members">{"".join(cards)}</div>{foot}</div></section>'
+    ld = [H.ld_org(lang)] + [_person_ld(m, lang) for m in MEMBERS]
+    return dict(path=UI[lang]["members"], alt=alt, title=title, desc=desc, body=body, crumbs=cr, ld=ld)
 
 
 def _award_badge(lang, H):
@@ -777,7 +905,7 @@ def PAGES_JA(H):
     body = f'''<section class="hero home"><div class="wrap">
 <div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">— Visualize Thoughts, Connect Minds</p>
 <h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1></div>
-<p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法を、学校・企業・福祉の現場へ届けています。")}</p>
+<p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法「色と形」を、学校・企業・福祉の現場へ届けています。")}</p>
 {_qnav("ja", H)}
 <div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
 </div></section>
@@ -799,15 +927,16 @@ def PAGES_JA(H):
 <div><div class="sec-head"><span class="en">Color &amp; Shape</span><h2>「色と形」とは</h2></div>
 <p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
 <p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばにするのが難しいときでも、自分の内面を表し、他者と分かち合うことができます。")}</p>
-<p class="note">開発：打越正貴・宮本浩紀（日本学術振興会 科学研究費による研究成果）</p>
+<p class="note">開発：<a href="/members.html#uchikoshi">打越正貴</a>・<a href="/members.html#miyamoto">宮本浩紀</a>（茨城大学／日本学術振興会 科学研究費による研究成果）</p>
 <div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a></div></div>
 <div class="intro-legend"><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
 {_works_row("intro", "ja", H, "英語の授業で「speech」を描いた、中学生の作品から", "")}
 </div></section>'''
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_JA, "url": SITE_URL + "/", "inLanguage": "ja"}
     ld_org = H.ld_org
-    out.append(dict(path="/", title=f"{ORG_JA}｜「色と形」でアタマの中を見える化", alt="/en/",
-                    desc="一般社団法人ラーニング・プランニング研究所（茨城大学発ベンチャー）の公式サイト。ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちにする学びの手法を、学校・企業・福祉の現場へ届けています。",
+    # 検索対策（12/5 ご依頼）：「色と形」「イメージ」で検索されたときに見つかるよう、タイトルの先頭に置く
+    out.append(dict(path="/", title=f"「色と形」でイメージを見える化｜{ORG_JA}", alt="/en/",
+                    desc="「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、考えや想いを見えるかたちにする学びの手法です。開発は打越正貴・宮本浩紀（茨城大学）。一般社団法人ラーニング・プランニング研究所（茨城大学発ベンチャー）が、学校・企業・福祉の現場へ届けています。",
                     body=body, ld=[ld_org("ja"), site_ld]))
 
     # ---------------- why
@@ -875,7 +1004,7 @@ def PAGES_JA(H):
 <tr><th scope="row">所在地</th><td>茨城県潮来市</td></tr>
 <tr><th scope="row">設立</th><td>2026年4月18日</td></tr>
 <tr><th scope="row">称号</th><td>茨城大学発ベンチャー（国立大学法人茨城大学、2026年11月16日授与）<br><a href="/blog/{AWARD_SLUG}.html">お知らせを読む</a></td></tr>
-<tr><th scope="row">「色と形」の開発</th><td>打越正貴・宮本浩紀</td></tr>
+<tr><th scope="row">「色と形」の開発</th><td><a href="/members.html#uchikoshi">打越正貴</a>・<a href="/members.html#miyamoto">宮本浩紀</a></td></tr>
 <tr><th scope="row">事業内容</th><td>学校教育の支援／ワークショップの運営／認定資格講座</td></tr>
 <tr><th scope="row">研究の基盤</th><td>日本学術振興会 科学研究費（科研費）による研究成果</td></tr>
 <tr><th scope="row">お問い合わせ</th><td><a href="/contact.html">お問い合わせページ</a></td></tr>
@@ -884,8 +1013,11 @@ def PAGES_JA(H):
 </tbody></table>
 </div></div></section>'''
     out.append(dict(path="/about.html", alt="/en/about.html", title=f"本法人設立の主旨・法人概要｜{ORG_JA}",
-                    desc="一般社団法人ラーニング・プランニング研究所の設立の主旨と法人概要。代表理事 打越正貴。茨城県潮来市、2026年4月設立。茨城大学発ベンチャー。「色と形」の研究成果（科研費）を学校教育の支援・ワークショップ・認定資格講座で社会へ還元します。",
+                    desc="一般社団法人ラーニング・プランニング研究所の設立の主旨と法人概要。代表理事 打越正貴、理事 宮本浩紀・成井紀英、監事 今泉友里。茨城県潮来市、2026年4月設立。茨城大学発ベンチャー。「色と形」の研究成果（科研費）を学校教育の支援・ワークショップ・認定資格講座で社会へ還元します。",
                     body=body, crumbs=cr, ld=[ld_org("ja")]))
+
+    # ---------------- members（役員紹介）
+    out.append(_members_page("ja", H))
 
     # ---------------- projects
     def rec(title, k, v, rows):
@@ -1007,7 +1139,7 @@ def PAGES_EN(H):
     who = [("Teachers", "Any subject, any grade: history, language arts, science, music, ethics, English as a foreign language."),
            ("Schools", "In-school training and lesson-study support to build student-centered, dialogue-rich classrooms."),
            ("Companies", "Workshops that help teams surface ideas and feelings that are hard to put into words."),
-           ("Care settings", "A gentle way for older adults and people who find words difficult to express themselves.")]
+           ("Care settings", "A gentle way for older adults, and for anyone at a moment when words are hard to find, to express what is inside.")]
     who_html = "".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in who)
     b4 = book_by("book4")
     body = f'''<section class="hero home"><div class="wrap">
@@ -1037,7 +1169,7 @@ def PAGES_EN(H):
 </div></section>
 
 <section class="band"><div class="wrap split">
-<div><div class="sec-head"><span class="en">Who it’s for</span><h2>Made for classrooms, useful everywhere</h2><p>Developed by Masaki Uchikoshi and Hiroki Miyamoto at Ibaraki University and validated through JSPS KAKENHI research, Color &amp; Shape needs no shared first language: the picture is the bridge.</p></div>
+<div><div class="sec-head"><span class="en">Who it’s for</span><h2>Made for classrooms, useful everywhere</h2><p>Developed by <a href="/en/members.html#uchikoshi">Masaki Uchikoshi</a> and <a href="/en/members.html#miyamoto">Hiroki Miyamoto</a> at Ibaraki University and validated through JSPS KAKENHI research, Color &amp; Shape needs no shared first language: the picture is the bridge.</p></div>
 <div class="split-art">{hero_art("words", "A profile of a head filled with colorful circles, triangles, squares and half-circles, linked to a speech bubble that says words")}</div></div>
 <div class="who">{who_html}</div>
 </div></section>
@@ -1110,7 +1242,7 @@ def PAGES_EN(H):
 <tr><th scope="row">Location</th><td>Itako, Ibaraki Prefecture, Japan</td></tr>
 <tr><th scope="row">Founded</th><td>April 18, 2026</td></tr>
 <tr><th scope="row">Recognition</th><td>Ibaraki University Venture (awarded by Ibaraki University, November 16, 2026)</td></tr>
-<tr><th scope="row">Method</th><td>Color &amp; Shape (iro to katachi), developed by Masaki Uchikoshi and Hiroki Miyamoto</td></tr>
+<tr><th scope="row">Method</th><td>Color &amp; Shape (iro to katachi), developed by <a href="/en/members.html#uchikoshi">Masaki Uchikoshi</a> and <a href="/en/members.html#miyamoto">Hiroki Miyamoto</a></td></tr>
 <tr><th scope="row">Activities</th><td>Support for schools · Workshops · Certification courses</td></tr>
 <tr><th scope="row">Research base</th><td>JSPS KAKENHI-funded research</td></tr>
 <tr><th scope="row">Contact</th><td><a href="/en/contact.html">Contact page</a> · {MAIL_HTML} <span class="note">(replace ★ with @)</span></td></tr>
@@ -1119,6 +1251,9 @@ def PAGES_EN(H):
     out.append(dict(path="/en/about.html", alt="/about.html", title="About us | Learning Planning Institute",
                     desc="Learning Planning Institute is a general incorporated association in Itako, Ibaraki, Japan, founded in 2026 to bring the research-based Color & Shape learning method to schools, workplaces and care settings. An Ibaraki University Venture.",
                     body=body, crumbs=cr, ld=[ld_org("en")]))
+
+    # ---------------- members (Our team)
+    out.append(_members_page("en", H))
 
     # ---------------- projects
     def rec(title, k, v, rows):
