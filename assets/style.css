@@ -655,3 +655,21 @@ details.stores .stores-list{margin-top:6px;gap:2px 12px}
 .tbl .more{padding-top:4px}
 html[lang=ja] .member .aff{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:760px){.members{grid-template-columns:1fr}.member{padding:24px 20px 20px}.member .mhead svg{width:46px;height:46px}}
+
+/* ---------- メニュー（スマホ・タブレット）の「SNS・その他」：フッターと同じ YouTube・X・note・サイトポリシー（2026年12月5日） ---------- */
+@media (max-width:1320px){
+ html .gnav li.gsub{padding:20px 4px 20px;border-bottom:1px solid var(--line)}
+ html .gnav li.gsub p{margin:0 0 10px;font-size:12.5px;letter-spacing:.08em;color:var(--muted)}
+ html .gnav li.gsub div{display:flex;flex-wrap:wrap;gap:8px}
+ html .gnav li.gsub a{display:inline-flex;font-family:var(--maru);font-size:14px;font-weight:700;line-height:1.3;padding:10px 16px;border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:999px;background:var(--paper);white-space:nowrap}
+ html .gnav li.gsub a:hover{border-color:var(--ink)}
+}
+/* PC幅のメニューバー：役員紹介を加えて7項目になったため、ロゴと項目のすき間を少し詰める（2026年12月5日） */
+@media (min-width:1321px){
+ .head .wrap{gap:6px}
+ .brand{gap:10px}
+ .brand b{font-size:16.5px}
+ .gnav ul{gap:0}
+ .gnav a{padding:10px 6px;gap:5px;font-size:13px}
+ .head .cta{padding:0 20px}
+}

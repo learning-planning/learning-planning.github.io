@@ -201,6 +201,14 @@ ICON_SP = ('<svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y
            '<path d="M10.8 17.6h2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
 
+def menu_more_links(lang):
+    """フッターの「お問い合わせ・SNS」と同じリンク（YouTube・X・note・サイトポリシー）。メニューでも使う。
+    ブログのRSSは画面には出さない（2026年12月5日ご依頼）。フィード自体は <head> の link rel="alternate" で案内している。"""
+    L = C.UI[lang]
+    ext = "".join(f'<a href="{h}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t, h in L["ext_links"])
+    return ext + f'<a href="{L["policy"]}">{esc(L["policy_label"])}</a>'
+
+
 def header(lang, cur, alt):
     L = C.UI[lang]
     items = [f'<li class="only-sp"><a href="{L["home"]}"' + (' aria-current="page"' if cur == L["home"] else "") +
@@ -210,6 +218,7 @@ def header(lang, cur, alt):
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk s" style="--k:var(--c1)"></span>{esc(L["contact_label"])}</a></li>')
+    items.append(f'<li class="only-sp gsub"><p>{esc(L["menu_more"])}</p><div>{menu_more_links(lang)}</div></li>')
     switch = alt or L["other_home"]
     items.append(f'<li class="only-sp"><a href="{switch}" hreflang="{L["other"]}">{ICON_GLOBE}{L["switch_long"]}</a></li>')
     items.append(f'<li class="only-sp vt vt-pc"><a href="#" role="button" data-view="pc">{ICON_PC}{esc(L["view_pc"])}</a></li>')
@@ -243,8 +252,8 @@ def footer(lang, alt=None):
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
-<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["members"]}">{esc(L["members_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
-<div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["blog"]}feed.xml">{esc(L["rss"])}</a></li><li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
 <nav class="viewbar" aria-label="{esc(L["view_label"])}"><a href="{switch}" hreflang="{L["other"]}">{ICON_GLOBE}{L["switch_long"]}</a>
