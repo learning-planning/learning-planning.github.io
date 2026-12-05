@@ -33,12 +33,13 @@ OFFICERS = {
 # 役員紹介ページ（/members.html・/en/members.html）。名前で検索したときにこのサイトが出るように、
 # フルネーム・読み・所属をページ本文・タイトル・構造化データ（Person）に入れている（2026年12月5日、ご依頼）。
 # 所属は KAKEN（科研費データベース）・researchmap（2026年12月確認）と、ご本人からのお知らせによる。変わったらここを直す。
+# 2026年12月5日ご依頼：打越正貴＝茨城大学 教育学野 特命研究員、成井紀英＝茨城県教育庁 鹿行教育事務所。
 # 成井紀英の読み・ローマ字は未確認のため空欄（わかったら kana・en に入れる）。
 IBADAI = {"@type": "CollegeOrUniversity", "name": "茨城大学", "alternateName": "Ibaraki University", "url": "https://www.ibaraki.ac.jp/"}
 MEMBERS = [
     dict(id="uchikoshi", name="打越正貴", kana="うちこし まさき", en="Masaki Uchikoshi", shape=("c", "#EB5F0A"),
          role_ja="代表理事", role_en="Representative Director",
-         aff_ja="茨城大学 教育学野 教授", aff_en="Professor, Ibaraki University (education)",
+         aff_ja="茨城大学 教育学野 特命研究員", aff_en="Specially Appointed Researcher, Ibaraki University (education)",
          bio_ja=["宮本浩紀とともに、ことばになる前の頭の中のイメージを色と形で描いて表す学びの手法「色と形」を開発しました。小・中学校の先生方と授業実践を重ねながら、日本学術振興会 科学研究費（科研費）による研究を続けています。",
                  "科研費 挑戦的研究（萌芽）「言語とイメージの統合を促す学習方略“色と形”を活用した思考過程の可視化と質的分析」（2021〜2023年度）研究代表者。「色と形」シリーズの書籍の編著者。"],
          bio_en=["Co-developer, with Hiroki Miyamoto, of Color & Shape, a learning method in which learners draw the image in their head in color and shape before putting it into words. He works with elementary and junior-high teachers on classroom practice and leads research funded by JSPS KAKENHI.",
@@ -62,12 +63,14 @@ MEMBERS = [
               "parentOrganization": IBADAI}),
     dict(id="narui", name="成井紀英", kana="", en="", shape=("s", "#8B0000"),
          role_ja="理事", role_en="Director",
-         aff_ja="小学校教員（茨城県）", aff_en="Elementary school teacher, Ibaraki Prefecture",
-         bio_ja=["小学校の教室で、「色と形」を使った授業の実践と研究に取り組んでいます。",
+         aff_ja="茨城県教育庁 鹿行教育事務所", aff_en="Rokko Education Office, Ibaraki Prefectural Board of Education",
+         bio_ja=["小学校の教室での実践をもとに、「色と形」を使った授業の研究に取り組んでいます。",
                  "論文「思考内容の可視化・言語化・共有化を促す指導方法（教具）の開発 ―児童が頭の中のイメージを「色と形」で表す道徳科の授業実践―」（成井紀英・打越正貴・宮本浩紀）で、道徳と特別活動の教育研究賞 敢闘賞（2025年2月、一般財団法人 総合初等教育研究所）。論文に「困っている子どもへの教育的支援の在り方 ―適切な学びの場の検討を通して―」（成井紀英・打越正貴、茨城大学教育学部紀要（教育科学）74号、2025年）など。"],
-         bio_en=["An elementary school teacher who puts Color & Shape into practice in the classroom and studies what it brings out in children.",
+         bio_en=["Drawing on classroom practice in elementary schools, researches Color & Shape lessons and what the method brings out in children.",
                  "Lead author of a paper on moral-education lessons in which children show the images in their heads in color and shape (with Masaki Uchikoshi and Hiroki Miyamoto), which received an Encouragement Award in Japan’s Moral Education and Special Activities Research Awards in February 2025."],
-         links=[], knows=["色と形", "イメージ", "道徳教育", "小学校教育"], org=None),
+         links=[], knows=["色と形", "イメージ", "道徳教育", "小学校教育"],
+         org={"@type": "GovernmentOrganization", "name": "茨城県教育庁 鹿行教育事務所",
+              "alternateName": "Rokko Education Office, Ibaraki Prefectural Board of Education"}),
     dict(id="imaizumi", name="今泉友里", kana="いまいずみ ゆり", en="Yuri Imaizumi", shape=("h", "#660AAA"),
          role_ja="監事", role_en="Auditor",
          aff_ja="茨城大学 教育学野 講師", aff_en="Lecturer, Ibaraki University (education)",
@@ -643,8 +646,8 @@ def _members_page(lang, H):
                 f'<br><a href="/#iro-katachi">「色と形」とは</a>　<a href="/howto.html">「色と形」の使い方</a>　'
                 f'<a href="/publications.html">出版情報</a>　<a href="/about.html">本法人設立の主旨・法人概要</a></p>')
         title = f"役員紹介（{names}）｜{ORG_JA}"
-        desc = ("一般社団法人ラーニング・プランニング研究所の役員紹介。代表理事 打越正貴（茨城大学 教授）、"
-                "理事 宮本浩紀（茨城大学 教育方法開発コース）、理事 成井紀英、監事 今泉友里（茨城大学 講師）。"
+        desc = ("一般社団法人ラーニング・プランニング研究所の役員紹介。代表理事 打越正貴（茨城大学 特命研究員）、"
+                "理事 宮本浩紀（茨城大学 教育方法開発コース）、理事 成井紀英（茨城県教育庁 鹿行教育事務所）、監事 今泉友里（茨城大学 講師）。"
                 "ことばになる前のイメージを「色と形」で見える化する学びの研究と実践に取り組んでいます。")
         alt = "/en/members.html"
     else:
@@ -657,7 +660,7 @@ def _members_page(lang, H):
                 '<a href="/en/publications.html">Books</a>　<a href="/en/about.html">About us</a></p>')
         title = "Our team: Masaki Uchikoshi, Hiroki Miyamoto and the board | Learning Planning Institute"
         desc = ("The board of the Learning Planning Institute: Representative Director Masaki Uchikoshi (Ibaraki University), "
-                "Director Hiroki Miyamoto (Ibaraki University), Director 成井紀英 and Auditor Yuri Imaizumi (Ibaraki University). "
+                "Director Hiroki Miyamoto (Ibaraki University), Director 成井紀英 (Ibaraki Prefectural Board of Education) and Auditor Yuri Imaizumi (Ibaraki University). "
                 "They research and teach Color & Shape, an image-first learning method from Japan.")
         alt = "/members.html"
     body += f'<section class="band"><div class="wrap"><div class="members">{"".join(cards)}</div>{foot}</div></section>'
