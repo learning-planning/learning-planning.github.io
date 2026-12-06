@@ -15,7 +15,7 @@ YT = "https://www.youtube.com/@image-visualize-project"
 XURL = "https://x.com/suigoujugyo"
 # アクセス解析（2026年12月7日、ご依頼）：Google アナリティクスだけを使う（Cloudflare などほかの解析は入れない）。
 # 空のあいだはタグもサイトポリシーの説明も出さない。
-GA_ID = ""  # Google アナリティクス 4 の測定ID（例: G-XXXXXXXXXX）。法人の Google アカウントのプロパティ
+GA_ID = "G-R6VXBK8YVC"  # Google アナリティクス 4 の測定ID。法人の Google アカウント（learning.planning.institute@gmail.com）のプロパティ「learning-planning.github.io」
 
 
 def analytics_policy(lang):
