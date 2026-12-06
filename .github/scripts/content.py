@@ -13,6 +13,27 @@ ORG_EN = "Learning Planning Institute"
 FORM_URL = ""  # 例: https://docs.google.com/forms/d/e/xxxxxxxx/viewform
 YT = "https://www.youtube.com/@image-visualize-project"
 XURL = "https://x.com/suigoujugyo"
+# アクセス解析（2026年12月7日、ご依頼）：Google アナリティクスだけを使う（Cloudflare などほかの解析は入れない）。
+# 空のあいだはタグもサイトポリシーの説明も出さない。
+GA_ID = ""  # Google アナリティクス 4 の測定ID（例: G-XXXXXXXXXX）。法人の Google アカウントのプロパティ
+
+
+def analytics_policy(lang):
+    """サイトポリシーの「アクセス解析について」（日英）。GA_ID が入っているときだけ出す。"""
+    if not GA_ID:
+        return ""
+    ext = ' target="_blank" rel="noopener"'
+    if lang == "ja":
+        return ('<h2>アクセス解析について</h2>\n<p>本サイトでは、どのページがどのくらい読まれているかを知り、サイトをよりよくするために、Google LLC の「Google アナリティクス」を利用しています。'
+                'Google アナリティクスは Cookie を使って、閲覧したページ、どこから来たか（検索・SNS など）、おおよその地域、端末やブラウザの種類などの情報を集めます。'
+                '集めた情報は統計として利用し、お名前やメールアドレスなど個人を特定する情報は含みません。広告のための機能は使っていません。</p>\n'
+                f'<p>情報の収集は、ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja"{ext}>Google アナリティクス オプトアウト アドオン</a>で止めることができます。'
+                f'Google による情報の扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja"{ext}>Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>')
+    return ('<h2>Analytics</h2>\n<p>To learn which pages people read and to improve this site, we use Google Analytics, provided by Google LLC. '
+            'It uses cookies to collect information such as the pages you view, how you arrived (for example, from a search or social media), your approximate region, and your device and browser type. '
+            'We use this only as statistics; it does not include your name, email address or anything else that identifies you, and we do not use advertising features.</p>\n'
+            f'<p>You can stop it by turning off cookies in your browser or by installing the <a href="https://tools.google.com/dlpage/gaoptout"{ext}>Google Analytics opt-out browser add-on</a>. '
+            f'For how Google uses this information, see <a href="https://policies.google.com/technologies/partner-sites"{ext}>How Google uses information from sites or apps that use our services</a>.</p>')
 NOTE = "https://note.com/mild_rue1780"
 VIDEO = "https://www.youtube.com/watch?v=Pa7TzrirWRc"
 MAIL_HTML = 'learning.planning.institute<span aria-label="アットマーク">★</span>gmail.com'
@@ -1191,13 +1212,14 @@ def PAGES_JA(H):
 <p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
 <h3>4. 開示・訂正・削除のご依頼</h3>
 <p>ご本人から個人情報の開示・訂正・削除等のご依頼があった場合は、ご本人であることを確認のうえ、速やかに対応します。<a href="/contact.html">お問い合わせページ</a>よりご連絡ください。</p>
+{analytics_policy("ja")}
 <h2>著作権について</h2>
 <p>本サイトに掲載している文章・画像・図などの著作権は、本法人または正当な権利を有する第三者に帰属します。私的利用など法令で認められた範囲を超えて、無断で転載・複製することはご遠慮ください。授業や研修での活用をご希望の場合は、お問い合わせください。</p>
 <h2>リンクについて</h2>
 <p>本サイトへのリンクは、原則として自由です。ただし、本サイトの内容を誤解させるような方法でのリンクはお断りします。</p>
 <h2>免責事項</h2>
 <p>本サイトの情報の正確性には十分注意していますが、その内容を保証するものではありません。本サイトの利用によって生じたいかなる損害についても、本法人は責任を負いかねます。掲載内容は予告なく変更することがあります。</p>
-<p class="note">制定：2026年12月</p>
+<p class="note">制定：2026年12月{"／改定：2026年12月7日（アクセス解析について追記）" if GA_ID else ""}</p>
 </div></div></section>'''
     out.append(dict(path="/policy.html", alt="/en/policy.html", title=f"サイトポリシー・プライバシーポリシー｜{ORG_JA}",
                     desc=f"{ORG_JA}のサイトポリシー（個人情報の取り扱い、著作権、リンク、免責事項）です。", body=body, crumbs=cr))
@@ -1430,13 +1452,14 @@ def PAGES_EN(H):
 <p>We do not share personal information with third parties without your consent, except where required by law.</p>
 <h3>Access, correction and deletion</h3>
 <p>To ask us to show, correct or delete your information, please <a href="/en/contact.html">contact us</a>. We will confirm your identity and respond promptly.</p>
+''' + analytics_policy("en") + '''
 <h2>Copyright</h2>
 <p>Text, images and figures on this site belong to the Learning Planning Institute or to their rightful owners. Please do not copy or republish them beyond what the law allows. If you would like to use them for teaching or training, just ask.</p>
 <h2>Links</h2>
 <p>You are welcome to link to this site, as long as the link does not misrepresent our content.</p>
 <h2>Disclaimer</h2>
 <p>We take care to keep information accurate but cannot guarantee it. We are not liable for any loss arising from use of this site. Content may change without notice.</p>
-<p class="note">Last updated: December 2026. If the English and Japanese versions differ, the Japanese version prevails.</p>
+<p class="note">Last updated: ''' + ("December 7, 2026" if GA_ID else "December 2026") + '''. If the English and Japanese versions differ, the Japanese version prevails.</p>
 </div></div></section>'''
     out.append(dict(path="/en/policy.html", alt="/policy.html", title="Privacy & site policy | Learning Planning Institute",
                     desc="Privacy policy and site terms of the Learning Planning Institute.", body=body, crumbs=cr))

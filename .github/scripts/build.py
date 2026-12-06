@@ -363,6 +363,17 @@ EARLY_JS = ('<script>try{document.documentElement.classList.add("js");if(localSt
             'document.querySelector(\'meta[name="viewport"]\').setAttribute("content","width=1280")}}catch(e){}</script>')
 
 
+def analytics_tags():
+    """アクセス解析（Google アナリティクス）のタグ（content.py の GA_ID が入っているときだけ）。全ページの <head> に入る。
+    Google アナリティクスは広告向けの機能（Google シグナル・広告のパーソナライズ）を切って使う。"""
+    t = ""
+    if C.GA_ID:
+        t += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={C.GA_ID}"></script>'
+              '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());'
+              f'gtag("config","{C.GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>\n')
+    return t
+
+
 def og_default(lang):
     """SNSで共有されたときの画像（ロゴ入り、日英）。"""
     return "/assets/og.png" if lang == "ja" else "/assets/og-en.png"
@@ -408,7 +419,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS[lang]}">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V["style.css"]}">
-{extra}{ldh}
+{analytics_tags()}{extra}{ldh}
 </head>'''
 
 
