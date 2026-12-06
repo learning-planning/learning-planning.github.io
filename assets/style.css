@@ -866,3 +866,12 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
 @media (min-width:861px) and (max-width:1180px){.qnav .arr{display:none}.qnav a{padding:6px 10px 6px 12px}}
 /* トップの最初の画面：右の「ブログ最新記事・note 人気記事」は上にそろえる（左の列が高くなっても下に押し出されないように。2026年12月6日） */
 @media (min-width:861px){.hero-panel{align-self:start}}
+/* 意味を表す小さな線のアイコン（build.py の icon()、2026年12月6日）。塗りの形の印（.mk）はメニュー専用 */
+.ico{display:inline-block;width:1.1em;height:1.1em;flex:none;color:var(--k,currentColor);vertical-align:-.2em}
+.ico *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.legend b .ico{width:22px;height:22px}
+.point h2 .ico{width:24px;height:24px}
+.rec h3 .ico{width:20px;height:20px}
+.m2 .ico{width:13px;height:13px;margin-right:-3px}
+.catchip .ico,.cats a .ico{width:15px;height:15px}
+.hp-head h2 .ico{width:15px;height:15px}

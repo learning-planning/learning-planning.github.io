@@ -93,6 +93,8 @@ CATS = {
            "classroom": ("In the classroom", "#37790A", "t"), "theory": ("How it works", "#660AAA", "h"),
            "books": ("Books", "#9A6B3F", "c"), "news": ("News", "#1d1915", "s")},
 }
+# ブログの分類のアイコン（2026年12月6日：メニューの印と同じ形を使わないように、意味を表す線のアイコンに）
+CAT_ICONS = {"basics": "star", "origin": "sprout", "classroom": "board", "theory": "layers", "books": "book", "news": "megaphone"}
 CAT_DESC = {
     "ja": {"basics": "「色と形」とはどんな学び方なのか。はじめての方に向けて、基本の考え方を紹介します。",
            "origin": "「色と形」は、ある中学校の社会科の教室から生まれました。誕生のいきさつをたどります。",
@@ -796,7 +798,7 @@ RANK_COLORS = ["#EB5F0A", "#8B0000", "#37790A", "#660AAA", "#5b4d43"]
 # メニューの形と色（ページの見出しのロゴの中央にも同じものを出す。12/5 ご依頼で、ずれをなくすため1か所にまとめた）
 # 上の7つは UI の nav、残りはここ。ヘッダーのメニュー（build.py の header）・トップのページ案内（_qnav）・各ページの見出し（build.py の phero）が使う
 FAQ_MARK = ("c", "var(--c4)")      # よくある質問：紫の円
-CONTACT_MARK = ("s", "var(--c1)")  # お問い合わせ：オレンジの四角（トップのページ案内は黒いボタンなので白で表示）
+CONTACT_MARK = ("h", "var(--c1)")  # お問い合わせ：オレンジの半円（12/6：使い方のオレンジの四角と重なっていたので変更。トップのページ案内は黒いボタンなので白で表示）
 
 
 def menu_mark(lang, path):
@@ -813,7 +815,7 @@ def _qnav(lang, H):
     L = UI[lang]
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
     items.append((L["faq"], L["faq_label"], *FAQ_MARK, False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
-    items.append((L["contact"], L["contact_label"], "s", "#fff", True))
+    items.append((L["contact"], L["contact_label"], CONTACT_MARK[0], "#fff", True))
     # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
     split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}
 
@@ -880,7 +882,7 @@ def _note_panel(H, lang="ja"):
         f'<button type="button" class="nr-btn nr-next" aria-label="{t["next"]}">{ICON_NEXT}</button>'
         f'<button type="button" class="nr-btn nr-pause" aria-label="{t["pause"]}" data-pause="{t["pause"]}" data-play="{t["play"]}">{ICON_PAUSE}{ICON_PLAY}</button></div>')
     return (f'<section class="hp-box hp-note nr" data-rotator aria-roledescription="{t["carousel"]}" aria-labelledby="hp-note-h">'
-            f'<div class="hp-head"><h2 id="hp-note-h"><span class="mk c" style="--k:var(--c3)"></span>{head[0]}</h2><span class="hp-sub">{head[1]}</span>{more}</div>'
+            f'<div class="hp-head"><h2 id="hp-note-h">{H.icon("doc", "var(--c3)")}{head[0]}</h2><span class="hp-sub">{head[1]}</span>{more}</div>'
             f'<div class="nr-track" aria-live="off">{"".join(slides)}</div>{ctrl}</section>')
 
 
@@ -900,7 +902,7 @@ def _blog_panel(lang, H, extra=2):
     return (f'<section class="hp-box hp-blog" aria-labelledby="hp-blog-h"><div class="hp-head"><h2 id="hp-blog-h"><span class="mk c" style="--k:#9A6B3F"></span>{title[0]}</h2>'
             f'<span class="hp-sub">{title[1]}</span>{more}</div>'
             f'<a class="hp-post" href="{H.post_path(lang, p["slug"])}"><span class="bt">{H.thumb(p, lang)}</span><span class="bx">'
-            f'<span class="m2"><span class="mk {kind}" style="--k:{color}"></span>{H.esc(label)}<time datetime="{p["date"].isoformat()}">'
+            f'<span class="m2">{H.cat_icon(p["category"], color)}{H.esc(label)}<time datetime="{p["date"].isoformat()}">'
             f'{H.fmt_date(p["date"], lang)}</time>{new}</span><h3>{H.T(lang, p["title"])}</h3><p>{H.T(lang, p["description"])}</p></span></a>'
             + (f'<ul class="hp-rest">{rest}</ul>' if rest else "") + '</section>')
 
@@ -922,7 +924,7 @@ def _note_list(H, n=6, lang="ja"):
         dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time>' if it.get("date") else ""
         img = f'<span class="bt">{_img(it["image"], 320, 168)}</span>' if it.get("image") else ""
         title = H.jp(it["title"]) if lang == "ja" else H.esc(it["title"])
-        out.append(f'<a class="bitem notei{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener">{img}<span class="bx"><span class="m2"><span class="mk t" style="--k:var(--c3)"></span>note{dt}</span>'
+        out.append(f'<a class="bitem notei{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener">{img}<span class="bx"><span class="m2">{H.icon("doc", "var(--c3)")}note{dt}</span>'
                    f'<h3>{title}</h3></span></a>')
     return f'<div class="blist">{"".join(out)}</div>'
 
@@ -931,9 +933,10 @@ def PAGES_JA(H):
     j = H.jp
     out = []
     # ---------------- index
-    legend = [("c", "var(--c1)", "表す", "自分の思いや考えが表せた"), ("t", "var(--c3)", "伝え合う", "思いや考えを伝え合えた"),
-              ("s", "var(--c2)", "気づく", "新たな気づきが生まれた"), ("h", "var(--c4)", "悩む", "なぜ？　どういうこと？")]
-    legend_html = "".join(f'<div><b><span class="mk {k}" style="--k:{v}"></span>{t}</b><p>{j(d)}</p></div>' for k, v, t, d in legend)
+    # 4つの姿のアイコン（12/6 ご依頼：メニューの印と同じ形・色だったので、意味を表すアイコンに）
+    legend = [("pencil", "var(--c1)", "表す", "自分の思いや考えが表せた"), ("chat", "var(--c3)", "伝え合う", "思いや考えを伝え合えた"),
+              ("bulb", "var(--c2)", "気づく", "新たな気づきが生まれた"), ("question", "var(--c4)", "悩む", "なぜ？　どういうこと？")]
+    legend_html = "".join(f'<div><b>{H.icon(k, v)}{t}</b><p>{j(d)}</p></div>' for k, v, t, d in legend)
     note_more = f'<div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">noteをもっと読む ↗</a></div>'
     body = f'''<section class="hero home"><div class="wrap">
 <div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">— Visualize Thoughts, Connect Minds</p>
@@ -984,7 +987,7 @@ def PAGES_JA(H):
             "心理学・認知科学は、思考の入り口にいつもイメージがあることを示してきました。それを「色と形」で取り出すと、ぼんやりしていた考えに輪郭が生まれます。私たちの研究でも、子どもから高齢の方まで、深い考えを語り始める姿が繰り返し確認されてきました。")]
     spots = ["kotoba", "jidai", "image"]
     pts_html = "".join(f'<article class="point" style="--k:{v}"><div class="art">{art}</div><div><span class="en">{en}</span>'
-                       f'<h2><span class="mk {k}"></span>{j(t)}</h2><p class="lead2">{j(lead)}</p><p>{d}</p>'
+                       f'<h2>{H.icon(("speech", "clock", "picture")[i], v)}{j(t)}</h2><p class="lead2">{j(lead)}</p><p>{d}</p>'
                        f'{_works_row(spots[i], "ja", H, "子どもの作品から", "")}</div></article>'
                        for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("ホーム", "/"), ("どうして、いまイメージなのか？", "/why-image.html")]
@@ -1064,7 +1067,7 @@ def PAGES_JA(H):
     # ---------------- projects
     def rec(title, k, v, rows):
         dl = "".join(f'<dt>{s}</dt><dd>{"".join(f"<span class=chip>{x}</span>" for x in items)}</dd>' for s, items in rows)
-        return f'<div class="rec" style="--k:{v}"><h3><span class="mk {k}"></span>{title}</h3><dl>{dl}</dl></div>'
+        return f'<div class="rec" style="--k:{v}"><h3>{H.icon("school", v)}{title}</h3><dl>{dl}</dl></div>'
     elem = [("国語", ["かさこじぞう", "ごんぎつね"]), ("算数", ["比例・反比例"]), ("理科", ["生命の誕生"]),
             ("社会", ["工業", "江戸時代"]), ("道徳", ["たん生日", "たまちゃん、大すき"]), ("音楽", ["ミッキーマウスマーチ", "ほか"])]
     jhs = [("国語", ["百科事典少女"]), ("社会", ["鎌倉", "安土桃山"]), ("道徳", ["百万石の実り"]), ("特別活動", ["キャリア教育"])]
@@ -1241,7 +1244,7 @@ def PAGES_EN(H):
             "Psychology and cognitive science show that images sit at the doorway of thought. When we draw them out in color and shape, a vague idea gains an outline. In our research, learners from young children to older adults begin to talk about their ideas in depth.")]
     spots = ["kotoba", "jidai", "image"]
     pts_html = "".join(f'<article class="point" style="--k:{v}"><div class="art">{art}</div><div><span class="en">{en}</span>'
-                       f'<h2><span class="mk {k}"></span>{t}</h2><p class="lead2">{lead}</p><p>{d}</p>'
+                       f'<h2>{H.icon(("speech", "clock", "picture")[i], v)}{t}</h2><p class="lead2">{lead}</p><p>{d}</p>'
                        f'{_works_row(spots[i], "en", H, "", "From a student")}</div></article>'
                        for i, (k, v, en, t, art, lead, d) in enumerate(pts))
     cr = [("Home", "/en/"), ("Why images", "/en/why-image.html")]
@@ -1310,7 +1313,7 @@ def PAGES_EN(H):
     # ---------------- projects
     def rec(title, k, v, rows):
         dl = "".join(f'<dt>{s}</dt><dd>{"".join(f"<span class=chip>{x}</span>" for x in items)}</dd>' for s, items in rows)
-        return f'<div class="rec" style="--k:{v}"><h3><span class="mk {k}"></span>{title}</h3><dl>{dl}</dl></div>'
+        return f'<div class="rec" style="--k:{v}"><h3>{H.icon("school", v)}{title}</h3><dl>{dl}</dl></div>'
     elem = [("Language arts", ["Kasajizo (folk tale)", "Gongitsune (Gon, the Little Fox)"]), ("Math", ["Proportion and inverse proportion"]),
             ("Science", ["The birth of life"]), ("Social studies", ["Industry", "The Edo period"]),
             ("Moral education", ["Birthdays", "Tama-chan, I love you"]), ("Music", ["Mickey Mouse March", "and more"])]

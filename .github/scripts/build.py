@@ -176,6 +176,32 @@ SHAPES = {
 }
 
 
+# 意味を表す小さな線のアイコン（2026年12月6日）。
+# 塗りの形の印（●■▲◗）はメニュー（各ページの印）専用。それ以外の小さな印（4つの姿・ブログの分類・見出しの印など）はこちらを使う。
+ICONS = {
+    "pencil": '<path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3"/>',
+    "chat": '<path d="M3 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2z M19 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-3"/>',
+    "bulb": '<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.3.8 2.4h6c0-1.1.2-1.8.8-2.4A6 6 0 0 0 12 3z"/>',
+    "question": '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4 M12 16.8v.1"/>',
+    "star": '<path d="M12 3l2.6 5.5 6 .7-4.5 4 1.3 5.9L12 16.1 6.6 19.1l1.3-5.9-4.5-4 6-.7z"/>',
+    "sprout": '<path d="M12 21v-8 M12 13c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5z M12 11c0-3.6 2.6-6.2 7.5-6.2 0 4-3 6.2-7.5 6.2z"/>',
+    "board": '<path d="M3 4h18v12H3z M8.5 20l2-4 M15.5 20l-2-4 M7 8.5h6 M7 11.5h4"/>',
+    "layers": '<path d="M12 3l9 4.5-9 4.5-9-4.5z M3 12l9 4.5 9-4.5 M3 16.5l9 4.5 9-4.5"/>',
+    "book": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5V5.5 M20 18v3H6.5 M8.5 7.5h7"/>',
+    "megaphone": '<path d="M3 10v4h3l9 5V5L6 10z M6 14v4.5 M18.5 9.5a3.5 3.5 0 0 1 0 5"/>',
+    "doc": '<path d="M6 3h8.5L19 7.5V21H6z M14 3v5h5 M9 12.5h7 M9 16.5h5"/>',
+    "speech": '<path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8 10h.01 M12 10h.01 M16 10h.01"/>',
+    "clock": '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7.5V12l3 2"/>',
+    "picture": '<path d="M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 8.6v.1"/>',
+    "school": '<path d="M3 21h18 M5 21V10l7-5 7 5v11 M10 21v-5h4v5 M12 9.6v.1"/>',
+}
+
+
+def icon(name, color="currentColor", cls="ico"):
+    """意味を表す小さな線のアイコン（ICONS）。色は --k。"""
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" style="--k:{color}">{ICONS[name]}</svg>'
+
+
 def shape(kind, color, cls="", label=None):
     a = f'role="img" aria-label="{esc(label)}"' if label else 'aria-hidden="true"'
     return f'<svg class="{cls}" viewBox="0 0 100 100" {a} fill="{color}">{SHAPES[kind]}</svg>'
@@ -470,6 +496,11 @@ def cat_of(lang, key):
     return C.CATS[lang].get(key, C.CATS[lang]["basics"])
 
 
+def cat_icon(key, color):
+    """ブログの分類のアイコン（content.py の CAT_ICONS）。"""
+    return icon(C.CAT_ICONS.get(key, "star"), color)
+
+
 def thumb(p, lang, big=False):
     if p.get("image"):
         return f'<img src="{esc(p["image"])}" alt="" loading="lazy" decoding="async">'
@@ -479,7 +510,7 @@ def thumb(p, lang, big=False):
 def bitem(p, lang, h="h3"):
     label, color, kind = cat_of(lang, p["category"])
     return (f'<a class="bitem" href="{post_path(lang, p["slug"])}"><span class="bt">{thumb(p, lang)}</span>'
-            f'<span class="bx"><span class="m2"><span class="mk {kind}" style="--k:{color}"></span>{esc(label)}'
+            f'<span class="bx"><span class="m2">{cat_icon(p["category"], color)}{esc(label)}'
             f'<time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time></span>'
             f'<{h}>{T(lang, p["title"])}</{h}></span></a>')
 
@@ -499,7 +530,7 @@ def build_blog(lang, posts, alt_slugs):
         for k in cats_present:
             label, color, kind = cat_of(lang, k)
             chips.append(f'<a href="{base}category/{k}.html"' + (' aria-current="page"' if cur == k else "") +
-                         f'><span class="mk {kind}" style="--k:{color}"></span>{esc(label)}</a>')
+                         f'>{cat_icon(k, color)}{esc(label)}</a>')
         return f'<nav class="cats" aria-label="{esc(L["cats_label"])}">{"".join(chips)}</nav>'
 
     def listing(items):
@@ -563,7 +594,7 @@ def build_blog(lang, posts, alt_slugs):
                     + (f'<figcaption>{T(lang, p["image_caption"])}</figcaption>' if p.get("image_caption") else "") + "</figure>") if p.get("image") else ""
         body = f'''<article class="article"><div class="wrap narrow">
 {crumb_nav(lang, crumbs)}
-<p class="m2"><a class="catchip" href="{base}category/{p["category"]}.html"><span class="mk {kind}" style="--k:{color}"></span>{esc(label)}</a><time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time><span>{reading_time(p, lang)}</span></p>
+<p class="m2"><a class="catchip" href="{base}category/{p["category"]}.html">{cat_icon(p["category"], color)}{esc(label)}</a><time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time><span>{reading_time(p, lang)}</span></p>
 <h1>{T(lang, p["title"])}</h1>
 <p class="lead">{T(lang, p["description"])}</p>
 {hero_img}
@@ -695,6 +726,8 @@ class H:
     thumb = staticmethod(thumb)
     cat_of = staticmethod(cat_of)
     post_path = staticmethod(post_path)
+    icon = staticmethod(icon)
+    cat_icon = staticmethod(cat_icon)
     note_key = staticmethod(note_key)
 
 
