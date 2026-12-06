@@ -864,3 +864,5 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
  .qnav .qh{white-space:nowrap}
 }
 @media (min-width:861px) and (max-width:1180px){.qnav .arr{display:none}.qnav a{padding:6px 10px 6px 12px}}
+/* トップの最初の画面：右の「ブログ最新記事・note 人気記事」は上にそろえる（左の列が高くなっても下に押し出されないように。2026年12月6日） */
+@media (min-width:861px){.hero-panel{align-self:start}}

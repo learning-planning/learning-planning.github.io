@@ -943,9 +943,9 @@ def PAGES_JA(H):
 <div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
 </div></section>
 
-{why.home_section("ja", H)}
-
 {_award_news("ja", H)}
+
+{why.home_section("ja", H)}
 
 {_pickup("ja", H)}
 
@@ -1192,9 +1192,9 @@ def PAGES_EN(H):
 <div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}</div>
 </div></section>
 
-{why.home_section("en", H)}
-
 {_award_news("en", H)}
+
+{why.home_section("en", H)}
 
 {_pickup("en", H)}
 
