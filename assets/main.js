@@ -22,7 +22,8 @@
     else img.addEventListener('error', () => fail(img), { once: true });
   });
 
-  // note 人気記事のカルーセル（6.5秒ごとに入れ替え）
+  // トップのカルーセル（ブログの記事・note 人気記事。6.5秒ごとに入れ替え）
+  // data-offset（ミリ秒）があれば、最初の切り替えをその分だけ遅らせる（ブログと note が同時に切り替わらないように）
   // 一時停止は「一時停止ボタン」「マウスを乗せている間」「キーボードで操作している間」だけ。
   // タップや記事を開いて戻ってきたあとに止まったままにならないよう、:hover や :focus では止めない。
   document.querySelectorAll('[data-rotator]').forEach(root => {
@@ -32,8 +33,8 @@
     const pause = root.querySelector('.nr-pause');
     if (slides.length < 2 || !pause) return;
     const DUR = 6500, STEP = 100;
-    let cur = 0, t = 0, playing = true, mouse = false, kbd = false;
-    const bar = () => dots.forEach((d, k) => d.style.setProperty('--p', k !== cur ? 0 : (playing ? Math.min(t / DUR, 1) : 1)));
+    let cur = 0, t = -(parseInt(root.dataset.offset, 10) || 0), playing = true, mouse = false, kbd = false;
+    const bar = () => dots.forEach((d, k) => d.style.setProperty('--p', k !== cur ? 0 : (playing ? Math.min(Math.max(t, 0) / DUR, 1) : 1)));
     const go = (i, byUser) => {
       cur = (i + slides.length) % slides.length;
       t = 0;

@@ -793,7 +793,6 @@ ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12
 ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
 ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.3 12z" fill="currentColor"/></svg>'
-RANK_COLORS = ["#EB5F0A", "#8B0000", "#37790A", "#660AAA", "#5b4d43"]
 
 
 # メニューの形と色（ページの見出しのロゴの中央にも同じものを出す。12/5 ご依頼で、ずれをなくすため1か所にまとめた）
@@ -840,17 +839,35 @@ def _img(src, w, h, eager=False):
 NOTE_TXT = {
     "ja": dict(more="noteへ ↗", empty="理事・宮本浩紀のnoteで、「色と形」の授業や考え方を発信しています。", read_btn="noteを読む ↗",
                head_rank=("note 人気記事", "スキの多い順 TOP5"), head_new=("note 新着記事", "最新{n}件"), go="noteで読む ↗",
-               rank="{i}<small>位</small>", likes="スキ {n}", dot_rank="{i}位の記事を表示", dot_new="{i}件目の記事を表示",
+               likes="スキ {n}", dot_rank="{i}位の記事を表示", dot_new="{i}件目の記事を表示",
                prev="前の記事", next="次の記事", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
     "en": dict(more="note ↗", empty="Board member Hiroki Miyamoto writes about Color &amp; Shape and learning on note (in Japanese).", read_btn="Read on note ↗",
                head_rank=("Popular on note", "Top 5 by likes"), head_new=("New on note", "Latest {n}"), go="Read on note (in Japanese) ↗",
-               rank="<small>#</small>{i}", likes="{n} likes", dot_rank="Show the #{i} article", dot_new="Show article {i}",
+               likes="{n} likes", dot_rank="Show the #{i} article", dot_new="Show article {i}",
                prev="Previous article", next="Next article", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
 }
 
 
+def _rotator(cls, head_html, slides, dots, t, offset=0):
+    """トップの入れ替わり表示（カルーセル）の外枠と操作ボタン。動きは assets/main.js の [data-rotator]。
+    offset（ミリ秒）だけ最初の切り替えを遅らせる（ブログと note が同時に切り替わらないように）。"""
+    ctrl = "" if len(slides) < 2 else (
+        f'<div class="nr-ctrl"><button type="button" class="nr-btn nr-prev" aria-label="{t["prev"]}">{ICON_PREV}</button>'
+        f'<div class="nr-dots">{"".join(dots)}</div>'
+        f'<button type="button" class="nr-btn nr-next" aria-label="{t["next"]}">{ICON_NEXT}</button>'
+        f'<button type="button" class="nr-btn nr-pause" aria-label="{t["pause"]}" data-pause="{t["pause"]}" data-play="{t["play"]}">{ICON_PAUSE}{ICON_PLAY}</button></div>')
+    off = f' data-offset="{offset}"' if offset else ""
+    return (f'<section class="hp-box {cls} nr" data-rotator{off} aria-roledescription="{t["carousel"]}" aria-labelledby="{cls}-h">'
+            f'{head_html}<div class="nr-track" aria-live="off">{"".join(slides)}</div>{ctrl}</section>')
+
+
+def _dot(label, i):
+    return f'<button type="button" aria-label="{label}"' + (' aria-current="true"' if i == 0 else "") + '><span></span></button>'
+
+
 def _note_panel(H, lang="ja"):
-    """note の人気記事（スキの多い順 TOP5）を入れ替わりで見せるカルーセル。記事は日本語なので、英語版では lang="ja" を付ける。"""
+    """note の人気記事（スキの多い順 TOP5）を入れ替わりで見せるカルーセル。記事は日本語なので、英語版では lang="ja" を付ける。
+    順位のマーク（1位・2位…）は出さない（2026年12月6日、ご依頼で外した）。"""
     t = NOTE_TXT[lang]
     if lang == "ja":
         items = H.note_top
@@ -865,47 +882,60 @@ def _note_panel(H, lang="ja"):
     n = len(items)
     slides, dots = [], []
     for i, it in enumerate(items):
-        rank = f'<b class="nr-rank" style="--k:{RANK_COLORS[i % 5]}">{t["rank"].format(i=i + 1)}</b>' if ranked else ""
         like = (f'<span class="nr-like" aria-label="{t["likes"].format(n=it["likes"])}">{HEART}{it["likes"]}</span>'
                 if ranked and it.get("likes") is not None else "")
         dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time>' if it.get("date") else ""
         slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
                       f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"{"" if it.get("image") else " class=\"noimg\""}>'
-                      + (f'<span class="nr-img">{_img(it["image"], 640, 335, i == 0)}{rank}</span>' if it.get("image") else "")
-                      + f'{"" if it.get("image") else rank}<span class="nr-txt"><span class="nr-meta">{like}{dt}</span>'
+                      + (f'<span class="nr-img">{_img(it["image"], 640, 335, i == 0)}</span>' if it.get("image") else "")
+                      + f'<span class="nr-txt"><span class="nr-meta">{like}{dt}</span>'
                       f'<span class="nr-title">{H.jp(it["title"]) if lang == "ja" else H.esc(it["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
-        lbl = (t["dot_rank"] if ranked else t["dot_new"]).format(i=i + 1)
-        dots.append(f'<button type="button" aria-label="{lbl}"' + (' aria-current="true"' if i == 0 else "") + '><span></span></button>')
+        dots.append(_dot((t["dot_rank"] if ranked else t["dot_new"]).format(i=i + 1), i))
     head = t["head_rank"] if ranked else (t["head_new"][0], t["head_new"][1].format(n=n))
-    ctrl = "" if n < 2 else (
-        f'<div class="nr-ctrl"><button type="button" class="nr-btn nr-prev" aria-label="{t["prev"]}">{ICON_PREV}</button>'
-        f'<div class="nr-dots">{"".join(dots)}</div>'
-        f'<button type="button" class="nr-btn nr-next" aria-label="{t["next"]}">{ICON_NEXT}</button>'
-        f'<button type="button" class="nr-btn nr-pause" aria-label="{t["pause"]}" data-pause="{t["pause"]}" data-play="{t["play"]}">{ICON_PAUSE}{ICON_PLAY}</button></div>')
-    return (f'<section class="hp-box hp-note nr" data-rotator aria-roledescription="{t["carousel"]}" aria-labelledby="hp-note-h">'
-            f'<div class="hp-head"><h2 id="hp-note-h">{H.icon("doc", "var(--c3)")}{head[0]}</h2><span class="hp-sub">{head[1]}</span>{more}</div>'
-            f'<div class="nr-track" aria-live="off">{"".join(slides)}</div>{ctrl}</section>')
+    head_html = (f'<div class="hp-head"><h2 id="hp-note-h">{H.icon("doc", "var(--c3)")}{head[0]}</h2>'
+                 f'<span class="hp-sub">{head[1]}</span>{more}</div>')
+    return _rotator("hp-note", head_html, slides, dots, t)
 
 
-def _blog_panel(lang, H, extra=2):
-    """ブログの最新記事（1本を大きく＋その前の数本）。"""
+# トップのブログ（2026年12月6日、ご依頼）：note と同じく入れ替わりで見せる。全部で5本。
+# 茨城大学発ベンチャーの称号の記事は、記事が何本増えても必ず1本目に出し、2本目からは新しい順。
+BLOG_PINNED = "ibaraki-university-venture"
+BLOG_SLIDES = 5
+BLOG_TXT = {
+    "ja": dict(head=("ブログ 最新記事", "毎日更新"), more="一覧へ →", go="記事を読む →", new="NEW", dot="{i}本目の記事を表示",
+               prev="前の記事", next="次の記事", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
+    "en": dict(head=("Latest from the blog", "A short read every day"), more="All posts →", go="Read the post →", new="New", dot="Show post {i}",
+               prev="Previous post", next="Next post", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
+}
+
+
+def _blog_items(lang, H, n=BLOG_SLIDES):
     posts = H.posts[lang]
-    L = UI[lang]
-    if not posts:
+    pinned = [p for p in posts if p["slug"] == BLOG_PINNED]
+    return (pinned + [p for p in posts if p["slug"] != BLOG_PINNED])[:n]
+
+
+def _blog_panel(lang, H):
+    """ブログの記事を入れ替わりで見せるカルーセル（1本目は BLOG_PINNED、そのあと新しい順。全部で BLOG_SLIDES 本）。"""
+    items = _blog_items(lang, H)
+    if not items:
         return ""
-    p = posts[0]
-    label, color, kind = H.cat_of(lang, p["category"])
-    new = ((' <b class="new">NEW</b>' if lang == "ja" else ' <b class="new">New</b>') if (H.today - p["date"]).days <= 1 else "")
-    title = ("ブログ 最新記事", "毎日更新") if lang == "ja" else ("Latest from the blog", "A short read every day")
-    more = f'<a class="hp-more" href="{L["blog"]}">{"一覧へ →" if lang == "ja" else "All posts →"}</a>'
-    rest = "".join(f'<li><a href="{H.post_path(lang, q["slug"])}"><time datetime="{q["date"].isoformat()}">'
-                   f'{(str(q["date"].month) + "/" + str(q["date"].day)) if lang == "ja" else q["date"].strftime("%b %-d")}</time><span>{H.T(lang, q["title"])}</span></a></li>' for q in posts[1:1 + extra])
-    return (f'<section class="hp-box hp-blog" aria-labelledby="hp-blog-h"><div class="hp-head"><h2 id="hp-blog-h"><span class="mk c" style="--k:#9A6B3F"></span>{title[0]}</h2>'
-            f'<span class="hp-sub">{title[1]}</span>{more}</div>'
-            f'<a class="hp-post" href="{H.post_path(lang, p["slug"])}"><span class="bt">{H.thumb(p, lang)}</span><span class="bx">'
-            f'<span class="m2">{H.cat_icon(p["category"], color)}{H.esc(label)}<time datetime="{p["date"].isoformat()}">'
-            f'{H.fmt_date(p["date"], lang)}</time>{new}</span><h3>{H.T(lang, p["title"])}</h3><p>{H.T(lang, p["description"])}</p></span></a>'
-            + (f'<ul class="hp-rest">{rest}</ul>' if rest else "") + '</section>')
+    t = BLOG_TXT[lang]
+    L = UI[lang]
+    n = len(items)
+    slides, dots = [], []
+    for i, p in enumerate(items):
+        label, color, kind = H.cat_of(lang, p["category"])
+        new = f'<b class="new">{t["new"]}</b>' if (H.today - p["date"]).days <= 1 else ""
+        slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
+                      f'<a href="{H.post_path(lang, p["slug"])}"><span class="nr-img">{H.thumb(p, lang)}</span>'
+                      f'<span class="nr-txt"><span class="nr-meta"><span class="nr-cat">{H.cat_icon(p["category"], color)}{H.esc(label)}</span>'
+                      f'<time datetime="{p["date"].isoformat()}">{H.fmt_date(p["date"], lang)}</time>{new}</span>'
+                      f'<span class="nr-title">{H.T(lang, p["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
+        dots.append(_dot(t["dot"].format(i=i + 1), i))
+    head_html = (f'<div class="hp-head"><h2 id="hp-blog-h"><span class="mk c" style="--k:#9A6B3F"></span>{t["head"][0]}</h2>'
+                 f'<span class="hp-sub">{t["head"][1]}</span><a class="hp-more" href="{L["blog"]}">{t["more"]}</a></div>')
+    return _rotator("hp-blog", head_html, slides, dots, t, offset=3250)
 
 
 def _note_list(H, n=6, lang="ja"):
