@@ -147,9 +147,10 @@ def md(text, lang):
             out.append("<ol>" + "".join("<li>" + inline(re.sub(r"^\d+\. ", "", l), lang) + "</li>" for l in lines) + "</ol>")
         elif all(l.startswith(">") for l in lines):
             out.append("<blockquote>" + "<br>".join(inline(l.lstrip('> '), lang) for l in lines) + "</blockquote>")
-        elif re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first) and len(lines) <= 2:
+        elif re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first) and len(lines) <= 4:
             m = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", first)
-            cap = f"<figcaption>{inline(lines[1], lang)}</figcaption>" if len(lines) == 2 else ""
+            # 画像の次の行（最大3行）は説明文。複数行は改行して並べる（例：前列・後列の名前）
+            cap = ("<figcaption>" + "<br>".join(inline(l, lang) for l in lines[1:]) + "</figcaption>") if len(lines) > 1 else ""
             img = f'<img src="{esc(m.group(2))}" alt="{esc(m.group(1))}" loading="lazy" decoding="async">'
             wk = C.work_by_img(m.group(2)) if "/assets/img/works/" in m.group(2) else None
             if wk:  # 子どもの作品の画像は、出典の本の Amazon（買える版）へリンクする

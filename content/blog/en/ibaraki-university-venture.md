@@ -23,6 +23,7 @@ Masaki Uchikoshi received the title from Ibaraki University President Yasuhiro S
 
 ![Group photo at the award ceremony](/assets/img/news/venture-2026-group.jpg)
 Front row, from left: Auditor Imaizumi, Director Hiroki Miyamoto, Representative Director Masaki Uchikoshi, President Yasuhiro Sagawa.
+Back row, center: Shigeru Kuramoto, Executive Director and Vice President (Academic Affairs); right: Professor [Munetoshi Sakai](https://researchers.ibaraki.ac.jp/search/detail.html?lang=en&st=researcher&systemId=0b3b55391de684eb), Deputy Director of the university's [Institute for Research, Innovation and Collaboration (iRIC)](https://www.iric.ibaraki.ac.jp/english).
 
 ## What comes next
 We will keep working to help learners “make what is in their heads visible,” in more classrooms, workplaces and care settings, in Japan and beyond. If you would like to bring Color & Shape to your school or team, [get in touch](/en/contact.html).
