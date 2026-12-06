@@ -935,7 +935,7 @@ def _blog_panel(lang, H):
         dots.append(_dot(t["dot"].format(i=i + 1), i))
     head_html = (f'<div class="hp-head"><h2 id="hp-blog-h"><span class="mk c" style="--k:#9A6B3F"></span>{t["head"][0]}</h2>'
                  f'<span class="hp-sub">{t["head"][1]}</span><a class="hp-more" href="{L["blog"]}">{t["more"]}</a></div>')
-    return _rotator("hp-blog", head_html, slides, dots, t, offset=3250)
+    return _rotator("hp-blog", head_html, slides, dots, t)  # note と同じ速さ・同じタイミングで切り替える（12/6 ご依頼）
 
 
 def _note_list(H, n=6, lang="ja"):
