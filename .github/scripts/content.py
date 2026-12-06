@@ -716,30 +716,31 @@ PICKUP_URL = dict(
 
 
 def _pickup(lang, H):
+    # カードの印は意味を表す線のアイコン（12/6 ご依頼。メニューの塗りの形の印と重ならないように）
     U, x = PICKUP_URL, ' target="_blank" rel="noopener"'
     if lang == "ja":
         j = H.jp
         ser = "".join(f'<li><a href="{u}"{x}><span class="no">{n}</span><span>{j(t)}</span><time>{d}</time></a></li>'
                       for n, d, u, t, _ in KYOIKU_SERIES)
         cards = [
-            ("c", "#EB5F0A", "紹介", "2025年4月30日", "茨城大学 公式サイトの研究インタビュー",
+            ("mic", "#EB5F0A", "紹介", "2025年4月30日", "茨城大学 公式サイトの研究インタビュー",
              f'<p class="ttl">{j("カラフルな「安土桃山」の絵文字を描いて学びを深める！？―子どものイメージと言葉をつなぎ自然な対話を生み出す「色と形」実践の研究")}</p>'
              f'<p>{j("茨城大学教育学部の打越正貴・宮本浩紀による「色と形」の研究が、大学の公式ニュースでインタビュー記事として紹介されました。生まれたきっかけや、社会、算数、理科、国語、音楽、道徳などでの実践、書くことや発表へのハードルが下がり、子どもたちのあいだに自然な対話が生まれる様子が語られています。")}</p>'
              '<p class="src">茨城大学 ニュース（研究）</p>',
              f'<a class="pill" href="{U["ibaraki"]}"{x}>記事を読む ↗</a>'),
-            ("h", "#660AAA", "受賞", "2023年3月", "ネクパブPODアワード2023 優秀賞",
+            ("trophy", "#660AAA", "受賞", "2023年3月", "ネクパブPODアワード2023 優秀賞",
              f'<p>{j("『思考が深まる！対話が生まれる！』（打越正貴・宮本浩紀 編著）が、Amazon POD（紙の本）の個人出版大賞で優秀賞に選ばれました。")}</p>'
              '<p class="src">主催：株式会社PUBFUN</p>',
              f'<a class="pill" href="{U["award"]}"{x}>主催者の発表を見る ↗</a><a class="btn" href="/publications.html#book-1">本の紹介</a>'),
-            ("t", "#37790A", "掲載", "2026年1月30日", "東京書籍「東書Eネット」特集",
+            ("news", "#37790A", "掲載", "2026年1月30日", "東京書籍「東書Eネット」特集",
              f'<p class="ttl">{j("特別支援学級の授業に密着！「色と形」で心情理解を深める")}</p>'
              f'<p>{j("特別支援学級での「色と形」の授業を取材した特集記事です。開発者として打越正貴・宮本浩紀が、授業のポイントと活用の広げ方を解説しています。")}</p>',
              f'<a class="pill" href="{U["tosho"]}"{x}>記事を読む ↗</a>'),
-            ("c", "#EB5F0A", "連載", "2024年8月〜2025年7月", "小学館「みんなの教育技術」連載（全5回）",
+            ("series", "#EB5F0A", "連載", "2024年8月〜2025年7月", "小学館「みんなの教育技術」連載（全5回）",
              f'<p class="ttl">{j("「色と形」で子どものアタマとココロが見えてくる！！")}</p>'
              f'<p>{j("小学校の先生向けウェブマガジンで、打越正貴・宮本浩紀が執筆。道徳や国語の授業、新学期の学級づくりでの活用例を紹介しています。")}</p>'
              f'<ol class="pk-list">{ser}</ol>', ""),
-            ("s", "#8B0000", "論文", "2025年2月", "道徳科の授業実践論文",
+            ("cap", "#8B0000", "論文", "2025年2月", "道徳科の授業実践論文",
              f'<p class="ttl">{j("思考内容の可視化・言語化・共有化を促す指導方法（教具）の開発 ―児童が頭の中のイメージを「色と形」で表す道徳科の授業実践―")}</p>'
              f'<p>{j("成井紀英（代表、潮来市立津知小学校）・打越正貴・宮本浩紀による実践論文です。")}</p>'
              f'<p class="src">{j("道徳と特別活動の教育研究賞 敢闘賞（主催：一般財団法人 総合初等教育研究所）")}</p>',
@@ -752,27 +753,27 @@ def _pickup(lang, H):
         ser = "".join(f'<li><a href="{u}"{x}><span class="no">{n}</span><span>{e(t)}</span><time>{d}</time></a></li>'
                       for n, d, u, _, t in KYOIKU_SERIES)
         cards = [
-            ("c", "#EB5F0A", "Interview", "April 30, 2025", "Featured by Ibaraki University",
+            ("mic", "#EB5F0A", "Interview", "April 30, 2025", "Featured by Ibaraki University",
              '<p>Ibaraki University’s official news site interviewed Masaki Uchikoshi and Hiroki Miyamoto of the Faculty of Education about their research on Color &amp; Shape: how the method began, lessons in social studies, math, science, Japanese, music and moral education, and how it lowers the hurdle of writing and speaking so that natural dialogue opens up among students.</p>'
              '<p class="src">Ibaraki University News (Research)</p>',
              f'<a class="pill" href="{U["ibaraki"]}"{x}>Read the interview (Japanese) ↗</a>'),
-            ("h", "#660AAA", "Award", "March 2023", "NextPublishing POD Award 2023, Excellence Prize",
+            ("trophy", "#660AAA", "Award", "March 2023", "NextPublishing POD Award 2023, Excellence Prize",
              '<p>Our Japanese handbook <i>Deeper Thinking, Real Dialogue</i> (eds. Masaki Uchikoshi &amp; Hiroki Miyamoto) won an Excellence Prize at Japan’s award for self-published print-on-demand books. Organizer: PUBFUN, Inc.</p>',
              f'<a class="pill" href="{U["award"]}"{x}>Official announcement (Japanese) ↗</a><a class="btn" href="/en/publications.html#book-1">About the book</a>'),
-            ("t", "#37790A", "Feature", "January 30, 2026", "Tokyo Shoseki: inside a special support class",
+            ("news", "#37790A", "Feature", "January 30, 2026", "Tokyo Shoseki: inside a special support class",
              '<p>Tokyo Shoseki, a leading Japanese textbook publisher, followed a special support class using Color &amp; Shape to understand characters’ feelings. Uchikoshi and Miyamoto explain the key points of the lesson.</p>',
              f'<a class="pill" href="{U["tosho"]}"{x}>Read the feature (Japanese) ↗</a>'),
-            ("c", "#EB5F0A", "Series", "2024–2025", "Five-part series for elementary teachers",
+            ("series", "#EB5F0A", "Series", "2024–2025", "Five-part series for elementary teachers",
              '<p>Written by Uchikoshi and Miyamoto for <i>Minna no Kyōiku Gijutsu</i>, Shogakukan’s web magazine for elementary school teachers. All articles are in Japanese.</p>'
              f'<ol class="pk-list">{ser}</ol>', ""),
-            ("s", "#8B0000", "Paper", "February 2025", "Practice paper on moral education",
+            ("cap", "#8B0000", "Paper", "February 2025", "Practice paper on moral education",
              '<p>A paper on Color &amp; Shape in moral education lessons, led by a teacher at an elementary school in Itako, Ibaraki, with Uchikoshi and Miyamoto. It received a commendation (Kantō-shō) in the Research Award for Moral Education and Special Activities.</p>',
              f'<a class="pill" href="{U["rmap"]}"{x}>Research record (researchmap) ↗</a>'),
         ]
         head = ('<div class="sec-head"><span class="en">Highlights</span><h2 id="pk-h">Features, awards and papers</h2>'
                 '<p>Where Color &amp; Shape has been recognized and written about in Japan.</p></div>')
     cards_html = "".join(
-        f'<article class="pk{" wide" if n == 0 else ""}" style="--k:{v}"><div class="pk-top">{H.shape(k, v, "ic")}'
+        f'<article class="pk{" wide" if n == 0 else ""}" style="--k:{v}"><div class="pk-top">{H.icon(k, v)}'
         f'<span class="tag">{tag}</span><span class="date">{date}</span></div><h3>{h}</h3>{body}'
         + (f'<div class="btn-row">{links}</div>' if links else "") + '</article>'
         for n, (k, v, tag, date, h, body, links) in enumerate(cards))

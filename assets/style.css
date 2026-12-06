@@ -504,7 +504,7 @@ html[lang=en] .hp-rest a{font-size:15px}
 .pk.wide{grid-column:1/-1}
 .pk{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:22px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px}
 .pk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pk-top .ic{width:30px;height:30px;flex:none}
+.pk-top .ico{width:26px;height:26px}
 .pk .tag{background:var(--k);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;letter-spacing:.06em}
 .pk .date{font-size:13.5px;color:var(--muted)}
 .pk h3{font-size:clamp(19px,2vw,22px);line-height:1.5;margin:2px 0 0}
