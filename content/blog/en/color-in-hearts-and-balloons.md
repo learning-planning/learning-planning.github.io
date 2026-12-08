@@ -2,6 +2,7 @@
 title: Color & Shape, approach 1: color in a heart or a balloon
 date: 2026-12-12
 category: basics
+series: howto
 book: book4
 description: The simplest way to start with Color & Shape: color in an outlined heart or balloon. Feelings that are hard to tell apart in words come through easily in color.
 keywords: Color and Shape, feelings, moral education, literature lessons, social-emotional learning, visual thinking, Japan
@@ -34,3 +35,5 @@ Label the character “the mean one” and that second feeling disappears. Put b
 The time a student spends deciding between two colors is time spent thinking about the character. And once the color is chosen, the next question arrives on its own: *Why that color?*
 
 Coloring a fixed shape is only the way in. How students can widen their expression from here is set out step by step, with student work, in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, with classroom reports from Japan, see *Color & Shape: Making Images Visible to Find the Words*.
+
+Step-by-step guidance for your own class is in [How to try Color & Shape](/en/howto.html), and common questions are answered in our [FAQ](/en/faq.html).

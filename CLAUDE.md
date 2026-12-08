@@ -37,6 +37,13 @@
 - 測定IDは `content.py` の `GA_ID`。入っているときだけ、`build.py` の `analytics_tags()` が全ページの `<head>` にタグを入れ、サイトポリシー（日英）に「アクセス解析について」（`analytics_policy()`）が出る。広告向けの機能（Google シグナル・広告のパーソナライズ）は切っている。
 - 名刺の QR → 旧 Wix サイト → 新サイトの転送には `utm_source=meishi&utm_medium=qr` を付けている（QR から来た人数がわかるように）。
 
+## 検索対策（2026年12月8日、ご依頼）
+- **ブログ記事の書き方は `content/blog/PLAN.md` の「検索で見つけてもらうための書き方」に従い、書いたら `python3 .github/scripts/seo_check.py <slug>` で「要修正」を0にする**（本文にサイト内リンク2つ以上、題の前半に検索されることば、description の長さ、image_alt など）。中身の薄い記事を量産しない（その記事にしかない場面・作品・数字・見方を必ず入れる）。
+- サイトマップの lastmod は、ほんとうの更新日がわかるページ（ブログ記事・一覧・分類）だけに付ける（ビルドした日を付けない）。記事を公開後に直したら front matter に `updated:`。
+- 記事の下に、続きもの（front matter の `series:`、`content.py` の `SERIES`）の目次と、分類ごとの「「色と形」をもっと知る」（`PILLAR_LINKS`）が自動で付く。
+- 全ページに `max-image-preview:large`。記事の構造化データ（BlogPosting）に author.url・isPartOf・dateModified。
+- IndexNow：鍵のファイル `static/<32桁>.txt`（消さない）。公開のあと `.github/scripts/indexnow.py` が、その日に公開・更新した記事を Bing などに知らせる（Google は対象外。Google へはサイトマップと Search Console）。
+
 ## トップのページ案内（9つのボタン）
 - PC・タブレット・スマホとも **3列×3行で、9つの枠をすべて同じ大きさ**にする（2026年12月5日、ご依頼）。文字は2行まで折り返してよい。「なぜ、いまイメージか」は「なぜ、いま／イメージか」の位置でだけ改行（`content.py` の `_qnav()` の split）。ボタンを増減するときは、9つ（3の倍数）を保つか、並びを見直す。
 

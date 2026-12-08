@@ -2,6 +2,7 @@
 title: Color & Shape, approach 3: add shapes of your own, from around age nine
 date: 2026-12-14
 category: basics
+series: howto
 book: book4
 description: Students can express ideas through shape as well as color. From around age nine, children use shape more and more. One fourth grader drew thorns on a heart.
 keywords: Color and Shape, shape, design, child development, age nine, moral education, Japan

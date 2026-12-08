@@ -30,3 +30,5 @@ Seen this way, a child who “can't say it” is not empty. They simply have no 
 
 ## Why the model helps
 Keep this picture in mind and you start to read student work differently. Beneath every sentence, what sea is moving, what bedrock lies below? Chapter 2 of *Color & Shape* explains each keyword in depth and shows how the model shapes real lessons.
+
+The research behind these ideas is summarized in [What research says about images](/en/why-image-research.html). New to the method? Start with [What is Color & Shape?](/en/blog/what-is-iro-to-katachi.html)

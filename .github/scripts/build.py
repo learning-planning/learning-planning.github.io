@@ -252,7 +252,8 @@ def logo_mark(cls, sizes=None, eager=False):
 ASSET_V = {f: hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:10]
            for f in ("style.css", "main.js")}
 
-SITEMAP = []  # (path, alt_path or None, lastmod)
+SITEMAP = []  # (path, alt_path or None, lastmod or None)
+INDEXNOW_POSTS = []  # 公開中のブログ記事（IndexNow で検索エンジンに知らせる候補。.github/scripts/indexnow.py が使う）
 
 
 def url(path):
@@ -394,6 +395,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 {EARLY_JS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -431,6 +433,8 @@ def write(path, text):
 
 def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="website", image=None, cta=True,
          lastmod=None, sitemap=True):
+    """lastmod はサイトマップの最終更新日。ほんとうの更新日がわかるページ（ブログ記事・一覧）だけに付ける。
+    ビルドした日を全ページに付けると、Google が lastmod を信用しなくなるため（2026年12月8日、検索対策）。"""
     lds = list(ld)
     if crumbs:
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -439,7 +443,7 @@ def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="we
            f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang, alt) + "\n</body>\n</html>\n")
     write(path, doc)
     if sitemap:
-        SITEMAP.append((path, alt, (lastmod or TODAY).isoformat()))
+        SITEMAP.append((path, alt, lastmod.isoformat() if lastmod else None))
 
 
 def crumb_nav(lang, crumbs):
@@ -500,6 +504,35 @@ def load_posts(lang):
         posts.append(meta)
     posts.sort(key=lambda p: (p["date"], p.get("order", "0")), reverse=True)
     return posts
+
+
+def post_updated(p):
+    """記事の最終更新日（front matter の updated:。なければ公開日）。"""
+    try:
+        return max(p["date"], date.fromisoformat(p["updated"])) if p.get("updated") else p["date"]
+    except ValueError:
+        return p["date"]
+
+
+def series_box(lang, p, posts):
+    """続きもの（front matter の series:）の記事の下に、同じシリーズの公開済みの記事を古い順に並べる（内部リンク）。"""
+    key = p.get("series", "")
+    if key not in C.SERIES:
+        return ""
+    parts = sorted((q for q in posts if q.get("series") == key), key=lambda q: q["date"])
+    if len(parts) < 2:
+        return ""
+    lis = "".join(
+        (f'<li aria-current="page"><span>{T(lang, q["title"])}</span><small>{esc(C.BLOG_LABELS[lang]["series_now"])}</small></li>' if q is p
+         else f'<li><a href="{post_path(lang, q["slug"])}">{T(lang, q["title"])}</a></li>') for q in parts)
+    return f'<nav class="series" aria-label="{esc(C.SERIES[key][lang])}"><p class="st">{esc(C.SERIES[key][lang])}</p><ol>{lis}</ol></nav>'
+
+
+def pillar_box(lang, p):
+    """記事の分類に合わせて、サイト内のくわしいページを3つ案内する（内部リンク）。"""
+    links = C.PILLAR_LINKS[lang].get(p["category"]) or C.PILLAR_LINKS[lang]["basics"]
+    lis = "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in links)
+    return f'<nav class="morelinks" aria-label="{esc(C.BLOG_LABELS[lang]["more"])}"><p class="st">{esc(C.BLOG_LABELS[lang]["more"])}</p><ul>{lis}</ul></nav>'
 
 
 def fmt_date(d, lang):
@@ -608,16 +641,21 @@ def build_blog(lang, posts, alt_slugs):
                  f'<a href="https://x.com/intent/post?text={urllib.request.quote(p["title"])}&url={urllib.request.quote(share_url)}" target="_blank" rel="noopener">X</a>'
                  f'<a href="https://www.facebook.com/sharer/sharer.php?u={urllib.request.quote(share_url)}" target="_blank" rel="noopener">Facebook</a>'
                  f'<a href="https://social-plugins.line.me/lineit/share?url={urllib.request.quote(share_url)}" target="_blank" rel="noopener">LINE</a></div>')
-        hero_img = (f'<figure class="hero-img"><img src="{esc(p["image"])}" alt="{esc(p.get("image_alt", ""))}" decoding="async">'
+        hero_img = (f'<figure class="hero-img"><img src="{esc(p["image"])}" alt="{esc(p.get("image_alt", ""))}" width="1200" height="630" fetchpriority="high" decoding="async">'
                     + (f'<figcaption>{T(lang, p["image_caption"])}</figcaption>' if p.get("image_caption") else "") + "</figure>") if p.get("image") else ""
+        upd_d = post_updated(p)
+        upd = (f'<span class="upd">{esc(C.BLOG_LABELS[lang]["updated"])} <time datetime="{upd_d.isoformat()}">{fmt_date(upd_d, lang)}</time></span>'
+               if upd_d > p["date"] else "")
         body = f'''<article class="article"><div class="wrap narrow">
 {crumb_nav(lang, crumbs)}
-<p class="m2"><a class="catchip" href="{base}category/{p["category"]}.html">{cat_icon(p["category"], color)}{esc(label)}</a><time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time><span>{reading_time(p, lang)}</span></p>
+<p class="m2"><a class="catchip" href="{base}category/{p["category"]}.html">{cat_icon(p["category"], color)}{esc(label)}</a><time datetime="{p["date"].isoformat()}">{fmt_date(p["date"], lang)}</time>{upd}<span>{reading_time(p, lang)}</span></p>
 <h1>{T(lang, p["title"])}</h1>
 <p class="lead">{T(lang, p["description"])}</p>
 {hero_img}
 <div class="prose">{md(p["body"], lang)}</div>
+{series_box(lang, p, posts)}
 {bookbox}
+{pillar_box(lang, p)}
 {publisher_box(lang)}
 {share}
 {pager}
@@ -626,16 +664,20 @@ def build_blog(lang, posts, alt_slugs):
 </div></article>'''
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
               "description": p["description"], "datePublished": p["date"].isoformat(),
-              "dateModified": p.get("updated", p["date"].isoformat()), "inLanguage": lang,
+              "dateModified": post_updated(p).isoformat(), "inLanguage": lang,
               "mainEntityOfPage": url(path), "url": url(path),
               "image": (p["image"] if p.get("image", "").startswith("http") else url(p.get("image") or og_default(lang))),
-              "author": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"]},
+              "author": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"],
+                         "url": url("/about.html" if lang == "ja" else "/en/about.html")},
+              "isPartOf": {"@type": "Blog", "name": L["blog_title"], "url": url(base)},
               "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": L["org"],
                             "logo": {"@type": "ImageObject", "url": SITE + LOGO_DIR + "icon-512.png", "width": 512, "height": 512}},
               "articleSection": label, "keywords": p.get("keywords", "")}
         page(lang, path, f'{p["title"]}｜{L["org_short"]}' if lang == "ja" else f'{p["title"]} | {L["org_short"]}',
              p["description"], body, alt=alt, crumbs=crumbs, ld=[ld], ogtype="article", image=p.get("image"),
-             lastmod=p["date"])
+             lastmod=post_updated(p))
+        INDEXNOW_POSTS.append({"url": url(path), "date": p["date"].isoformat(), "updated": post_updated(p).isoformat(),
+                               "src": f"content/blog/{lang}/{p['slug']}.md"})
 
     # RSS
     items = []
@@ -798,10 +840,13 @@ def main():
             ja_p, en_p = (path, alt) if not path.startswith("/en/") else (alt, path)
             x = (f'<xhtml:link rel="alternate" hreflang="ja" href="{url(ja_p)}"/>'
                  f'<xhtml:link rel="alternate" hreflang="en" href="{url(en_p)}"/>')
-        rows.append(f"<url><loc>{url(path)}</loc><lastmod>{lm}</lastmod>{x}</url>")
+        rows.append(f"<url><loc>{url(path)}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}{x}</url>")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(rows) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    # IndexNow 用の記事一覧（公開物ではないので _site の外に書く）
+    (ROOT / ".build").mkdir(exist_ok=True)
+    (ROOT / ".build" / "posts.json").write_text(json.dumps(INDEXNOW_POSTS, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"built {len(SITEMAP)} pages; posts ja={len(posts['ja'])} en={len(posts['en'])}; today={TODAY}")
 
 

@@ -26,3 +26,5 @@ Put the pictures side by side and the questions ask themselves: *Why did you cho
 
 ## Three weeks later
 One boy filled almost every letter with black. “Because being looked at is the scariest part,” he said. Together, he and his teacher found the English word *nervous*. What happened when he stood up to speak three weeks later? It is in the first pages of *Color & Shape*.
+
+To try this in your own class, see [How to try Color & Shape](/en/howto.html). For why putting feelings into color matters, read [why children and adults both need to make their feelings visible](/en/blog/why-visualize-emotions.html).

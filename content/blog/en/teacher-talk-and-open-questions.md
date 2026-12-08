@@ -2,6 +2,7 @@
 title: Why don't students talk more? What a study of teacher talk found
 date: 2026-12-16
 category: classroom
+series: worries
 book: book4
 description: Transcribe one of your lessons and you may find you did most of the talking. A Japanese study of 16 teachers' math lessons shows how rare open questions can be.
 keywords: teacher talk, student talk, open questions, closed questions, classroom discourse, math lessons, Color and Shape
@@ -34,3 +35,5 @@ Student learning needs to be seen from two sides: quantity, such as how often st
 When students rarely speak, it is tempting to look for the reason in the students. It may be more useful to start by asking how many real chances to share their thinking the lesson actually gives them.
 
 So how does Color & Shape lower the barrier to speaking up? The answer is in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, with classroom reports from Japan, see *Color & Shape: Making Images Visible to Find the Words*.
+
+Why drawing in color and shape makes it easier to speak is explained in [Why start with images?](/en/why-image.html), and the classroom steps are in [How to try Color & Shape](/en/howto.html).

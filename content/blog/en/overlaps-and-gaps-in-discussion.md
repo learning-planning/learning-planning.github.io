@@ -2,6 +2,7 @@
 title: When class discussion isn't for everyone: finding overlaps and gaps
 date: 2026-12-17
 category: classroom
+series: worries
 book: book4
 description: Japanese survey data suggest the hard part of discussion is deepening and sharing ideas, not listening. How Color & Shape helps students find overlaps and gaps.
 keywords: class discussion, student participation, dialogue, Japan national assessment, listening, Color and Shape, collaborative learning
@@ -29,3 +30,5 @@ In other words, the challenge seems to lie less in listening itself and more in 
 In a Color & Shape discussion, students show each other their pictures and look for the **overlaps** and the **gaps** in their learning. Why did we both pick that color? Why does your shape look so different from mine? When everyone's thinking is right there on paper, questions come more easily.
 
 How can every student, including those who usually listen, take part? How to run discussions built on overlaps and gaps is described in detail in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, see *Color & Shape: Making Images Visible to Find the Words*.
+
+See also the first post in this series, [why don't students talk more?](/en/blog/teacher-talk-and-open-questions.html) How to run the sharing time is also covered in [How to try Color & Shape](/en/howto.html).

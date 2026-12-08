@@ -2,6 +2,7 @@
 title: Color & Shape, approach 2: color a keyword before and after the lesson
 date: 2026-12-13
 category: basics
+series: howto
 book: book4
 description: Students color a keyword you choose at the start of a lesson and again at the end. Side by side, the two pictures show how their understanding has moved.
 keywords: Color and Shape, formative assessment, before and after, keyword, moral education, visible thinking, Japan
@@ -29,3 +30,5 @@ What colors does *birthday* bring to a second grader's mind? And when the lesson
 Whether the colors change or stay the same, asking *why* brings the learning out into words. For the teacher, the pair of pictures is also a clear signal of how the lesson's aim actually landed.
 
 So what did these second graders choose, before and after? That change, and how keyword lessons work in practice, are described in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, with student work and classroom reports, see *Color & Shape: Making Images Visible to Find the Words*.
+
+Step-by-step guidance is also in [How to try Color & Shape](/en/howto.html).

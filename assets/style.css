@@ -864,3 +864,17 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
 .m2 .ico{width:13px;height:13px;margin-right:-3px}
 .catchip .ico,.cats a .ico{width:15px;height:15px}
 .hp-head h2 .ico{width:15px;height:15px}
+
+/* ブログ記事：続きもの（シリーズ）の目次・「色と形」をもっと知る（2026年12月8日、検索対策の内部リンク） */
+.series,.morelinks{margin:36px 0 8px;padding:20px 24px;border:1px solid var(--line);border-radius:22px;background:var(--paper)}
+.series .st,.morelinks .st{margin:0 0 8px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.series ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.series li{font-size:15px;line-height:1.7}
+.series li a{text-decoration-color:var(--tan);text-underline-offset:3px}
+.series li[aria-current] span{font-weight:700}
+.series li small{margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--sand);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.morelinks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.morelinks li a{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;line-height:1.5;text-decoration:none}
+.morelinks li a:hover,.morelinks li a:focus-visible{border-color:var(--k);color:var(--k)}
+.m2 .upd{display:inline-flex;gap:4px}
+@media (max-width:520px){.series,.morelinks{padding:16px 18px}.series li{font-size:14.5px}}

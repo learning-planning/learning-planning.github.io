@@ -131,6 +131,34 @@ CAT_DESC = {
            "news": "News from the Learning Planning Institute."},
 }
 
+# ブログ記事の最後の「「色と形」をもっと知る」：分類ごとに、サイト内のくわしいページへ案内する
+# （2026年12月8日、ご依頼による検索対策。記事どうし・記事とくわしいページを内部リンクでつなぐ）
+PILLAR_LINKS = {
+    "ja": {"basics": [("/howto.html", "「色と形」の使い方"), ("/why-image.html", "どうして、いまイメージなのか？"), ("/faq.html", "よくある質問")],
+           "origin": [("/about.html", "本法人設立の主旨"), ("/members.html", "役員紹介"), ("/publications.html", "出版情報")],
+           "classroom": [("/howto.html", "「色と形」の使い方"), ("/projects.html", "プロジェクト・社会貢献活動"), ("/faq.html", "よくある質問")],
+           "theory": [("/why-image-research.html", "研究が示す、イメージの力"), ("/why-image-feelings.html", "気持ちが、学びの真ん中へ"), ("/why-image.html", "どうして、いまイメージなのか？")],
+           "books": [("/publications.html", "出版情報"), ("/howto.html", "「色と形」の使い方"), ("/faq.html", "よくある質問")],
+           "news": [("/about.html", "本法人設立の主旨"), ("/members.html", "役員紹介"), ("/projects.html", "プロジェクト・社会貢献活動")]},
+    "en": {"basics": [("/en/howto.html", "How to try Color & Shape"), ("/en/why-image.html", "Why start with images?"), ("/en/faq.html", "Frequently asked questions")],
+           "origin": [("/en/about.html", "About the institute"), ("/en/members.html", "Meet the team"), ("/en/publications.html", "Books")],
+           "classroom": [("/en/howto.html", "How to try Color & Shape"), ("/en/projects.html", "Color & Shape in Japanese schools"), ("/en/faq.html", "Frequently asked questions")],
+           "theory": [("/en/why-image-research.html", "What research says about images"), ("/en/why-image-feelings.html", "Feelings move to the heart of learning"), ("/en/why-image.html", "Why start with images?")],
+           "books": [("/en/publications.html", "Books"), ("/en/howto.html", "How to try Color & Shape"), ("/en/faq.html", "Frequently asked questions")],
+           "news": [("/en/about.html", "About the institute"), ("/en/members.html", "Meet the team"), ("/en/projects.html", "Color & Shape in Japanese schools")]},
+}
+# 続きもののブログ記事（front matter の series: に書くキー）。記事の下に、同じシリーズの公開済みの記事を順に並べる。
+SERIES = {
+    "howto": {"ja": "シリーズ「色と形」の使い方", "en": "Series: How to use Color & Shape"},
+    "worries": {"ja": "シリーズ 授業の悩みと「色と形」", "en": "Series: Common classroom challenges"},
+    "tips": {"ja": "シリーズ「色と形」のコツ", "en": "Series: Color & Shape tips"},
+    "practice": {"ja": "シリーズ 教室の実践から", "en": "Series: From the classroom"},
+}
+BLOG_LABELS = {
+    "ja": {"more": "「色と形」をもっと知る", "updated": "更新", "series_now": "この記事"},
+    "en": {"more": "Learn more about Color & Shape", "updated": "Updated", "series_now": "You are here"},
+}
+
 UI = {
     "ja": dict(
         home="/", home_label="ホーム", other="en", other_home="/en/", switch_label="EN", switch_long="English（英語版）", view_pc="PC版を表示", view_sp="スマホ版を表示", view_label="表示の切り替え",

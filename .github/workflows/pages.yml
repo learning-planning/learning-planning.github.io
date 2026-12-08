@@ -2,6 +2,7 @@
 # ・ファイルを更新したとき（push）
 # ・3時間おき（日本時間 0:17 を含む）… その日の日付のブログ記事を公開し、noteの新着を反映
 # ・手動（Actions タブの「Run workflow」）
+# 公開のあと、新しく公開・更新したブログ記事を IndexNow で検索エンジン（Bing など）に知らせる
 name: サイトを公開（ブログ・noteの新着を反映）
 
 on:
@@ -28,6 +29,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -44,3 +47,10 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # 新しく公開・更新したブログ記事を IndexNow（Bing など）に知らせる。失敗しても公開には影響しない（2026年12月8日〜）
+      - name: 検索エンジンに新しい記事を知らせる（IndexNow）
+        continue-on-error: true
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python3 .github/scripts/indexnow.py

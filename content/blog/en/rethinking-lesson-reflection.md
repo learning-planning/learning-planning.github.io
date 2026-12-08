@@ -2,6 +2,7 @@
 title: When end-of-lesson reflection becomes routine: helping students see themselves
 date: 2026-12-18
 category: classroom
+series: worries
 book: book4
 description: End-of-lesson reflection is everywhere, but is it done out of habit? What Japanese national data show, and reflection in which students come to see themselves.
 keywords: reflection, lesson goals, metacognition, self-regulated learning, Japan national assessment, Color and Shape
@@ -30,3 +31,5 @@ Yet anything that becomes routine risks turning into a formality. The same sente
 When Color & Shape is used for reflection, students show their image of the day's learning in color and shape, then explain it in words. As they keep doing this, reflection changes. Little by little, students begin to see **themselves** in it.
 
 What does reflection look like when students start to see themselves in it, and how does that change unfold? It is described in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, see *Color & Shape: Making Images Visible to Find the Words*.
+
+How to use it for reflection is covered in [How to try Color & Shape](/en/howto.html), and why putting feelings into words matters is discussed in [Feelings move to the heart of learning](/en/why-image-feelings.html).

@@ -2,6 +2,7 @@
 title: Color & Shape, approach 4: choose the script, from hiragana to the alphabet
 date: 2026-12-15
 category: basics
+series: howto
 book: book4
 description: Japanese students can write a keyword in hiragana, katakana, kanji or the alphabet. Choosing the script becomes part of the picture, and the work more personal.
 keywords: Color and Shape, Japanese writing systems, lettering, student voice, history lesson, Azuchi-Momoyama, Japan
@@ -31,3 +32,5 @@ The answer is in the book.
 Beyond this lies one more approach, in which students decide the keyword, or what to draw, for themselves. It offers the most freedom of all, and is best used once students are ready to look closely at their own thoughts and feelings.
 
 From coloring a given shape to choosing everything themselves, the whole path is laid out step by step, with many student works, in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, see *Color & Shape: Making Images Visible to Find the Words*.
+
+You can read all four approaches in order, starting with [approach 1: color in a heart or a balloon](/en/blog/color-in-hearts-and-balloons.html). Step-by-step guidance is also in [How to try Color & Shape](/en/howto.html).

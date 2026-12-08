@@ -25,3 +25,5 @@ When students explain a picture they drew in color and shape, that is exactly wh
 
 ## A diagram worth thinking with
 Chapter 2 of *Color & Shape* takes up this question through a striking diagram of how words, knowledge, values and experience meet in each person's inner sense of meaning. If you have ever wondered what understanding really is, start there.
+
+This question connects with [why we think with our hands first](/en/blog/think-with-your-hands.html). For the research side, see [What research says about images](/en/why-image-research.html).

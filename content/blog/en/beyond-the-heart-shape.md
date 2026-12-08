@@ -2,6 +2,7 @@
 title: Color & Shape, tip 1: not every feeling needs a heart
 date: 2026-12-19
 category: basics
+series: tips
 book: book4
 description: The heart is the obvious shape for a worksheet about feelings, but it hides a trap. A teardrop, a face, a shape of its own: free the form, and dialogue follows.
 keywords: Color and Shape, worksheets, feelings, moral education, literature lessons, classroom dialogue, visual thinking
@@ -32,3 +33,5 @@ Tears do not all carry the same feeling, so students’ colors will differ too. 
 School lessons, in Japan as anywhere, can slip into routine without anyone noticing. “Feelings? Draw a heart” may be one of those patterns. Freeing up the form is a small but real step toward breaking it.
 
 So which forms suit which scenes, and what else helps Color & Shape work well in class? Practical tips, with student work, are set out in our Japanese handbook *Deeper Thinking, Real Dialogue* (in Japanese). For an English introduction to the method, see *Color & Shape: Making Images Visible to Find the Words*.
+
+The basic approach is in [approach 1: color in a heart or a balloon](/en/blog/color-in-hearts-and-balloons.html), and why lessons slip into routine is the subject of [how lessons quietly become routine](/en/blog/lessons-become-routine.html).
