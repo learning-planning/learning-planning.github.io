@@ -131,6 +131,35 @@ CAT_DESC = {
            "news": "News from the Learning Planning Institute."},
 }
 
+# ブログ記事の「色をおくる」ボタン（いいね・スキの代わりの、研究所オリジナルの印。2026年12月9日、ご依頼）
+# 押されると、記事の名前と押された日時を、法人の Google アカウントの Google フォーム（回答はスプレッドシート）に記録し、
+# Google アナリティクスにもイベント send_color を送る。お名前・メールアドレスなどは記録しない。
+# COLOR_FORM の action が空のあいだは、フォームへの記録はせず（ボタンとアナリティクスのイベントだけ）。
+COLOR_FORM = {
+    "action": "",   # https://docs.google.com/forms/d/e/<フォームのID>/formResponse
+    "title": "",    # 「記事のタイトル」の質問の entry.番号
+    "url": "",      # 「記事のURL」の質問の entry.番号
+    "lang": "",     # 「言語」の質問の entry.番号
+}
+SEND_COLOR = {
+    "ja": {"q": "この記事が、心にとどいたら", "btn": "色をおくる", "done": "色がとどきました",
+           "note": "押した方のお名前などは記録しません"},
+    "en": {"q": "If this post spoke to you", "btn": "Send a color", "done": "Color received. Thank you!",
+           "note": "We never record who pressed it, only when."},
+}
+
+
+def send_color_policy(lang):
+    """サイトポリシーの「「色をおくる」ボタンについて」（日英）。"""
+    if lang == "ja":
+        return ('<h2>ブログの「色をおくる」ボタンについて</h2>\n<p>ブログ記事の「色をおくる」ボタンを押すと、押された記事の名前・アドレス・言語と、押された日時を記録します'
+                '（記録には Google LLC の「Google フォーム」と、上記の「Google アナリティクス」を使います）。お名前・メールアドレスなど、押した人がわかる情報は記録しません。'
+                '同じブラウザで同じ記事に何度も押されないよう、押したことをお使いのブラウザに保存します。</p>')
+    return ('<h2>The “Send a color” button</h2>\n<p>When you press “Send a color” on a blog post, we record the post’s title, address and language, and the time it was pressed '
+            '(using Google Forms and Google Analytics, both provided by Google LLC). We do not record your name, email address or anything else that identifies you. '
+            'Your browser remembers that you pressed it, so the same post is not counted twice from the same browser.</p>')
+
+
 # ブログ記事の最後の「「色と形」をもっと知る」：分類ごとに、サイト内のくわしいページへ案内する
 # （2026年12月8日、ご依頼による検索対策。記事どうし・記事とくわしいページを内部リンクでつなぐ）
 PILLAR_LINKS = {
@@ -1241,13 +1270,14 @@ def PAGES_JA(H):
 <h3>4. 開示・訂正・削除のご依頼</h3>
 <p>ご本人から個人情報の開示・訂正・削除等のご依頼があった場合は、ご本人であることを確認のうえ、速やかに対応します。<a href="/contact.html">お問い合わせページ</a>よりご連絡ください。</p>
 {analytics_policy("ja")}
+{send_color_policy("ja")}
 <h2>著作権について</h2>
 <p>本サイトに掲載している文章・画像・図などの著作権は、本法人または正当な権利を有する第三者に帰属します。私的利用など法令で認められた範囲を超えて、無断で転載・複製することはご遠慮ください。授業や研修での活用をご希望の場合は、お問い合わせください。</p>
 <h2>リンクについて</h2>
 <p>本サイトへのリンクは、原則として自由です。ただし、本サイトの内容を誤解させるような方法でのリンクはお断りします。</p>
 <h2>免責事項</h2>
 <p>本サイトの情報の正確性には十分注意していますが、その内容を保証するものではありません。本サイトの利用によって生じたいかなる損害についても、本法人は責任を負いかねます。掲載内容は予告なく変更することがあります。</p>
-<p class="note">制定：2026年12月{"／改定：2026年12月7日（アクセス解析について追記）" if GA_ID else ""}</p>
+<p class="note">制定：2026年12月／改定：2026年12月9日（アクセス解析と「色をおくる」ボタンについて追記）</p>
 </div></div></section>'''
     out.append(dict(path="/policy.html", alt="/en/policy.html", title=f"サイトポリシー・プライバシーポリシー｜{ORG_JA}",
                     desc=f"{ORG_JA}のサイトポリシー（個人情報の取り扱い、著作権、リンク、免責事項）です。", body=body, crumbs=cr))
@@ -1481,13 +1511,14 @@ def PAGES_EN(H):
 <h3>Access, correction and deletion</h3>
 <p>To ask us to show, correct or delete your information, please <a href="/en/contact.html">contact us</a>. We will confirm your identity and respond promptly.</p>
 ''' + analytics_policy("en") + '''
+''' + send_color_policy("en") + '''
 <h2>Copyright</h2>
 <p>Text, images and figures on this site belong to the Learning Planning Institute or to their rightful owners. Please do not copy or republish them beyond what the law allows. If you would like to use them for teaching or training, just ask.</p>
 <h2>Links</h2>
 <p>You are welcome to link to this site, as long as the link does not misrepresent our content.</p>
 <h2>Disclaimer</h2>
 <p>We take care to keep information accurate but cannot guarantee it. We are not liable for any loss arising from use of this site. Content may change without notice.</p>
-<p class="note">Last updated: ''' + ("December 7, 2026" if GA_ID else "December 2026") + '''. If the English and Japanese versions differ, the Japanese version prevails.</p>
+<p class="note">Last updated: December 9, 2026. If the English and Japanese versions differ, the Japanese version prevails.</p>
 </div></div></section>'''
     out.append(dict(path="/en/policy.html", alt="/policy.html", title="Privacy & site policy | Learning Planning Institute",
                     desc="Privacy policy and site terms of the Learning Planning Institute.", body=body, crumbs=cr))

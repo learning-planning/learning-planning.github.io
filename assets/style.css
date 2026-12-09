@@ -878,3 +878,25 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
 .morelinks li a:hover,.morelinks li a:focus-visible{border-color:var(--k);color:var(--k)}
 .m2 .upd{display:inline-flex;gap:4px}
 @media (max-width:520px){.series,.morelinks{padding:16px 18px}.series li{font-size:14.5px}}
+
+/* ブログ記事の「色をおくる」ボタン（いいね・スキの代わり。色相環の6色の花びら。2026年12月9日） */
+.sendc{margin:40px 0 8px;padding:22px 20px 18px;border-radius:24px;background:var(--paper);border:1px solid var(--line);text-align:center}
+.sendc .sc-q{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.sc-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 24px 8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.sc-btn:hover{border-color:var(--c1);color:var(--c1)}
+.sc-btn:active{transform:scale(.96)}
+.sc-mark{flex:none;overflow:visible}
+.sc-mark ellipse{fill:transparent;stroke:currentColor;stroke-width:1.6;transition:fill .35s var(--pd,0ms),stroke .35s var(--pd,0ms)}
+.sc-mark .sc-core{fill:var(--bg);stroke:currentColor;stroke-width:1.6;transition:fill .3s .3s}
+.sc-petals{transform-origin:24px 24px}
+.sc-l1{display:none}
+.sendc.is-sent .sc-btn{border-color:var(--line);background:var(--bg);color:var(--ink);cursor:default}
+.sendc.is-sent .sc-mark ellipse{fill:var(--pc);stroke:var(--pc)}
+.sendc.is-sent .sc-mark .sc-core{fill:#F2C91C;stroke:#F2C91C}
+.sendc.is-sent .sc-l0{display:none}
+.sendc.is-sent .sc-l1{display:inline}
+.sendc.is-anim .sc-petals{animation:scbloom .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes scbloom{0%{transform:rotate(-40deg) scale(.6)}100%{transform:rotate(0) scale(1)}}
+.sendc .sc-note{margin:12px 0 0;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sendc.is-anim .sc-petals{animation:none}.sc-mark ellipse,.sc-mark .sc-core{transition:none}}
+@media (max-width:520px){.sendc{padding:18px 14px 14px}.sc-btn{font-size:15px;padding:8px 20px 8px 12px}}

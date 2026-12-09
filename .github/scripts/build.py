@@ -514,6 +514,28 @@ def post_updated(p):
         return p["date"]
 
 
+def send_color_box(lang, p):
+    """ブログ記事の「色をおくる」ボタン（いいね・スキの代わり。研究所オリジナルの印：色相環の6色の花びら）。
+    押すと花びらに色がつき、記事の名前と日時を Google フォーム（content.py の COLOR_FORM）と Google アナリティクスに送る。"""
+    L = C.SEND_COLOR[lang]
+    petals = "".join(
+        f'<ellipse cx="24" cy="12.5" rx="5.6" ry="9" transform="rotate({i * 60} 24 24)" style="--pc:{c};--pd:{i * 45}ms"/>'
+        for i, c in enumerate(("#E9483F", "#F6A623", "#A9C93A", "#1DA9A0", "#2F7FE0", "#8A4FD1")))
+    mark = (f'<svg class="sc-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">'
+            f'<g class="sc-petals">{petals}</g><circle class="sc-core" cx="24" cy="24" r="4.2"/></svg>')
+    data = {"slug": p["slug"], "title": p["title"], "lang": lang, "url": url(post_path(lang, p["slug"]))}
+    f = C.COLOR_FORM
+    if f.get("action") and f.get("title"):
+        data["form"] = f["action"]
+        data["fields"] = {f["title"]: p["title"], **({f["url"]: data["url"]} if f.get("url") else {}),
+                          **({f["lang"]: lang} if f.get("lang") else {})}
+    return (f'<div class="sendc" data-sendc=\'{esc(json.dumps(data, ensure_ascii=False))}\'>'
+            f'<p class="sc-q">{esc(L["q"])}</p>'
+            f'<button type="button" class="sc-btn" aria-pressed="false">{mark}'
+            f'<span class="sc-l0">{esc(L["btn"])}</span><span class="sc-l1" aria-live="polite">{esc(L["done"])}</span></button>'
+            f'<p class="sc-note">{esc(L["note"])}</p></div>')
+
+
 def series_box(lang, p, posts):
     """続きもの（front matter の series:）の記事の下に、同じシリーズの公開済みの記事を古い順に並べる（内部リンク）。"""
     key = p.get("series", "")
@@ -653,6 +675,7 @@ def build_blog(lang, posts, alt_slugs):
 <p class="lead">{T(lang, p["description"])}</p>
 {hero_img}
 <div class="prose">{md(p["body"], lang)}</div>
+{send_color_box(lang, p)}
 {series_box(lang, p, posts)}
 {bookbox}
 {pillar_box(lang, p)}

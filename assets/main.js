@@ -79,6 +79,35 @@
     play(true);
   });
 
+  // ブログ記事の「色をおくる」ボタン（いいね・スキの代わりの、研究所オリジナルの印。2026年12月9日）
+  // 押すと花びらに色がつき、記事の名前と日時を Google フォームと Google アナリティクスに記録する（お名前などは送らない）。
+  // 同じブラウザで同じ記事を二度数えないよう、押したことを localStorage に覚えておく。
+  document.querySelectorAll('[data-sendc]').forEach(box => {
+    let d = {};
+    try { d = JSON.parse(box.dataset.sendc); } catch (err) { return; }
+    const btn = box.querySelector('.sc-btn');
+    const key = 'lpi-sendc:' + d.lang + ':' + d.slug;
+    const show = anim => {
+      box.classList.add('is-sent');
+      if (anim) box.classList.add('is-anim');
+      btn.setAttribute('aria-pressed', 'true');
+    };
+    try { if (localStorage.getItem(key)) show(false); } catch (err) { /* 保存できない環境でも押せる */ }
+    btn.addEventListener('click', () => {
+      if (box.classList.contains('is-sent')) return;
+      show(true);
+      try { localStorage.setItem(key, new Date().toISOString()); } catch (err) { /* 何もしない */ }
+      if (d.form && d.fields) {
+        const body = new URLSearchParams();
+        Object.keys(d.fields).forEach(k => body.append(k, d.fields[k]));
+        fetch(d.form, { method: 'POST', mode: 'no-cors', body: body }).catch(() => {});
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'send_color', { article_slug: d.slug, article_title: d.title, language: d.lang });
+      }
+    });
+  });
+
   // 「PC版を表示」「スマホ版を表示」：選んだ表示を覚えておき（次のページでも有効）、ページを開き直す
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-view]');
