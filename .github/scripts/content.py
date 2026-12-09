@@ -5,6 +5,7 @@
   OFFICERS   役員
   BOOKS      書籍
 """
+import re
 import why  # 「どうして、いまイメージなのか？」のくわしいページと、トップページの Why now 欄（why.py）
 
 SITE_URL = "https://learning-planning.github.io"
@@ -1041,6 +1042,46 @@ def _note_list(H, n=6, lang="ja"):
     return f'<div class="blist">{"".join(out)}</div>'
 
 
+X_TXT = {
+    "ja": dict(head="X（旧Twitter）投稿履歴", lead="理事・宮本浩紀が X（旧Twitter）で発信している、最近の投稿をご紹介します。",
+               go="X で見る ↗", more="X でもっと見る ↗", aria="X（旧Twitter）の投稿"),
+    "en": dict(head="Recent posts on X", lead="Recent posts on X (formerly Twitter) by board member Hiroki Miyamoto. The posts are in Japanese; we show them here in English.",
+               go="View on X (Japanese) ↗", more="More on X (Japanese) ↗", aria="Post on X"),
+}
+
+
+def _x_list(H, lang="ja", n=6):
+    """トップページ：X（旧Twitter）の投稿履歴（content/x-posts.json の新しい順に n 件）。カード全体が X の投稿へのリンク。
+    英語版は text_en（英訳）がある投稿だけを出す。"""
+    t = X_TXT[lang]
+    items = [it for it in H.x_posts if lang == "ja" or it.get("text_en")][:n]
+    if not items:
+        return ""
+    cards = []
+    for it in items:
+        text = it["text"] if lang == "ja" else it["text_en"]
+        body = "<br>".join(H.esc(line) for line in re.sub(r"\n{2,}", "\n", text.strip()).split("\n"))
+        img = f'<span class="xp-img">{_img(it["image"], 400, 210)}</span>' if it.get("image") else ""
+        cards.append(f'<a class="xpost{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener" aria-label="{t["aria"]}（{H.fmt_date(it["date"], lang)}）">'
+                     f'<span class="xp-head"><span class="xp-logo" aria-hidden="true">X</span><span class="xp-acc">@Suigoujugyo</span>'
+                     f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time></span>'
+                     f'<span class="xp-text">{body}</span>{img}<span class="xp-go">{t["go"]}</span></a>')
+    return f'<div class="xlist">{"".join(cards)}</div>'
+
+
+def _x_section(H, lang="ja", tone=""):
+    """トップページの note の下の「X（旧Twitter）投稿履歴」（日英）。"""
+    t = X_TXT[lang]
+    lst = _x_list(H, lang)
+    if not lst:
+        return ""
+    lead = H.jp(t["lead"]) if lang == "ja" else H.esc(t["lead"])
+    return (f'<section class="band{tone} follow" aria-labelledby="x-h" style="--k:var(--ink)"><div class="wrap">'
+            f'<div class="sec-head"><span class="en">From X</span><h2 id="x-h">{H.esc(t["head"])}</h2><p>{lead}</p></div>'
+            f'{lst}<div class="btn-row"><a class="btn" href="{XURL}" target="_blank" rel="noopener">{t["more"]}</a></div>'
+            f'</div></section>')
+
+
 def PAGES_JA(H):
     j = H.jp
     out = []
@@ -1071,6 +1112,8 @@ def PAGES_JA(H):
 {_note_list(H)}
 {note_more}
 </div></section>
+
+{_x_section(H, "ja", " white")}
 
 <section class="band" id="iro-katachi"><div class="wrap intro">
 <div class="intro-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
@@ -1322,6 +1365,8 @@ def PAGES_EN(H):
 {_note_list(H, lang="en")}
 <div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">More on note (Japanese) ↗</a></div>
 </div></section>
+
+{_x_section(H, "en")}
 
 <section class="band white" id="how"><div class="wrap">
 <div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>

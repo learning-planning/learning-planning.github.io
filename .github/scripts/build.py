@@ -787,6 +787,18 @@ def note_key(u):
     return m.group(1) if m else ""
 
 
+def x_posts():
+    """X（旧Twitter）の投稿履歴（content/x-posts.json、新しい順）。トップページの note の下に出す（12/9 ご依頼）。
+    X の公式のタイムライン埋め込みは、X にログインしていない人には表示されないため、投稿を JSON に書いて静的に出す。"""
+    f = ROOT / "content" / "x-posts.json"
+    if not f.exists():
+        return []
+    items = json.loads(f.read_text(encoding="utf-8"))
+    for it in items:
+        it["date"] = date.fromisoformat(it["date"])
+    return sorted(items, key=lambda it: it["date"], reverse=True)
+
+
 def note_titles_en():
     """英語版トップに出す note 記事タイトルの英訳（content/note-titles-en.json）。"""
     try:
@@ -872,6 +884,7 @@ def main():
     H.note_ranked, H.note_top_ranked = note_top()
     H.note_top = H.note_ranked[:5]
     H.note_en = note_titles_en()
+    H.x_posts = x_posts()
     missing = [i for i in H.note_ranked + H.note_new if note_key(i["url"]) not in H.note_en]
     for i in {note_key(i["url"]): i for i in missing}.values():
         print(f"note: no English title yet for {note_key(i['url'])}\t{i['title']}")
