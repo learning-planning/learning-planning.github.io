@@ -515,7 +515,7 @@ def post_updated(p):
 
 
 def send_color_box(lang, p):
-    """ブログ記事の「色をおくる」ボタン（いいね・スキの代わり。研究所オリジナルの印：色相環の6色の花びら）。
+    """ブログ記事の「なるほど」ボタン（いいね・スキの代わり。研究所オリジナルの印：色相環の6色の花びら）。
     押すと花びらに色がつき、記事の名前と日時を Google フォーム（content.py の COLOR_FORM）と Google アナリティクスに送る。"""
     L = C.SEND_COLOR[lang]
     petals = "".join(

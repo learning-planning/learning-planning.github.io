@@ -131,7 +131,8 @@ CAT_DESC = {
            "news": "News from the Learning Planning Institute."},
 }
 
-# ブログ記事の「色をおくる」ボタン（いいね・スキの代わりの、研究所オリジナルの印。2026年12月9日、ご依頼）
+# ブログ記事の「なるほど」ボタン（いいね・スキの代わりの、研究所オリジナルの印。2026年12月9日、ご依頼）
+# 最初は「色をおくる」「色がとどきました」だったが、同日「宗教的な雰囲気がある」とのことで「なるほど」に変えた
 # 押されると、記事の名前と押された日時を、法人の Google アカウントの Google フォーム（回答はスプレッドシート）に記録し、
 # Google アナリティクスにもイベント send_color を送る。お名前・メールアドレスなどは記録しない。
 # COLOR_FORM の action が空のあいだは、フォームへの記録はせず（ボタンとアナリティクスのイベントだけ）。
@@ -142,20 +143,20 @@ COLOR_FORM = {
     "lang": "",     # 「言語」の質問の entry.番号
 }
 SEND_COLOR = {
-    "ja": {"q": "この記事が、心にとどいたら", "btn": "色をおくる", "done": "色がとどきました",
+    "ja": {"q": "読んでみて、いかがでしたか", "btn": "なるほど", "done": "ありがとうございます！",
            "note": "押した方のお名前などは記録しません"},
-    "en": {"q": "If this post spoke to you", "btn": "Send a color", "done": "Color received. Thank you!",
+    "en": {"q": "Did this post give you an idea?", "btn": "Aha!", "done": "Thanks for letting us know!",
            "note": "We never record who pressed it, only when."},
 }
 
 
 def send_color_policy(lang):
-    """サイトポリシーの「「色をおくる」ボタンについて」（日英）。"""
+    """サイトポリシーの「「なるほど」ボタンについて」（日英）。"""
     if lang == "ja":
-        return ('<h2>ブログの「色をおくる」ボタンについて</h2>\n<p>ブログ記事の「色をおくる」ボタンを押すと、押された記事の名前・アドレス・言語と、押された日時を記録します'
+        return ('<h2>ブログの「なるほど」ボタンについて</h2>\n<p>ブログ記事の「なるほど」ボタンを押すと、押された記事の名前・アドレス・言語と、押された日時を記録します'
                 '（記録には Google LLC の「Google フォーム」と、上記の「Google アナリティクス」を使います）。お名前・メールアドレスなど、押した人がわかる情報は記録しません。'
                 '同じブラウザで同じ記事に何度も押されないよう、押したことをお使いのブラウザに保存します。</p>')
-    return ('<h2>The “Send a color” button</h2>\n<p>When you press “Send a color” on a blog post, we record the post’s title, address and language, and the time it was pressed '
+    return ('<h2>The “Aha!” button</h2>\n<p>When you press “Aha!” on a blog post, we record the post’s title, address and language, and the time it was pressed '
             '(using Google Forms and Google Analytics, both provided by Google LLC). We do not record your name, email address or anything else that identifies you. '
             'Your browser remembers that you pressed it, so the same post is not counted twice from the same browser.</p>')
 
@@ -1277,7 +1278,7 @@ def PAGES_JA(H):
 <p>本サイトへのリンクは、原則として自由です。ただし、本サイトの内容を誤解させるような方法でのリンクはお断りします。</p>
 <h2>免責事項</h2>
 <p>本サイトの情報の正確性には十分注意していますが、その内容を保証するものではありません。本サイトの利用によって生じたいかなる損害についても、本法人は責任を負いかねます。掲載内容は予告なく変更することがあります。</p>
-<p class="note">制定：2026年12月／改定：2026年12月9日（アクセス解析と「色をおくる」ボタンについて追記）</p>
+<p class="note">制定：2026年12月／改定：2026年12月9日（アクセス解析と「なるほど」ボタンについて追記）</p>
 </div></div></section>'''
     out.append(dict(path="/policy.html", alt="/en/policy.html", title=f"サイトポリシー・プライバシーポリシー｜{ORG_JA}",
                     desc=f"{ORG_JA}のサイトポリシー（個人情報の取り扱い、著作権、リンク、免責事項）です。", body=body, crumbs=cr))
