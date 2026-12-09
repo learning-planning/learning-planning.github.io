@@ -138,7 +138,8 @@ CAT_DESC = {
 # .github/apps-script/naruhodo.gs）に記録し、Google アナリティクスにもイベント send_color を送る。お名前・メールアドレスなどは記録しない。
 # 押された回数（日英の合計）は、各記事のボタンの横と、トップページのブログ新着のカードに表示する（12/9 ご依頼）。
 # NARUHODO_API（ウェブアプリの /exec の URL）が空のあいだは、回数の表示とスプレッドシートへの記録はしない（ボタンとアナリティクスだけ）。
-NARUHODO_API = ""
+NARUHODO_API = "https://script.google.com/macros/s/AKfycbx5p2uXuz5f7MhxVdh8B8Iog9J7GweUTFSpbTIKiUdpr4Lj4fo_fVg4GuG0RCmsb1X-/exec"
+# ↑ 法人の Google アカウントの Apps Script「ブログ「なるほど」の記録と回数」（12/9 公開）。記録はスプレッドシート「ブログ「なるほど」の記録」のシート「記録」
 SEND_COLOR = {
     "ja": {"q": "読んでみて、いかがでしたか", "btn": "なるほど", "done": "ありがとうございます！",
            "note": "押した方のお名前などは記録しません", "count": "なるほど {n}件"},
