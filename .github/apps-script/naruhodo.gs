@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */  // このスプレッドシートだけを読み書きする（ほかのファイルには触れない）
 /**
  * ブログの「なるほど」ボタンの記録と回数（一般社団法人ラーニング・プランニング研究所）
  * 2026年12月9日。Google Apps Script のウェブアプリとして、法人の Google アカウントのスプレッドシートで動かす。
@@ -8,7 +9,7 @@
  *
  * 設定のしかた（1回だけ）:
  *  1. 法人の Google アカウントで、新しいスプレッドシート「ブログ「なるほど」の記録」を作る
- *     （ファイル → 設定 で、タイムゾーンを「(GMT+09:00) 東京」に）。
+ *     （タイムゾーンは、最初の記録のときにスクリプトが「東京」に設定する）。
  *  2. 拡張機能 → Apps Script を開き、このファイルの中身をすべて貼り付けて保存する。
  *  3. デプロイ → 新しいデプロイ → 種類「ウェブアプリ」、次のユーザーとして実行「自分」、アクセスできるユーザー「全員」→ デプロイ。
  *     はじめての承認で「このアプリは Google で確認されていません」と出たら、「詳細」→「（安全ではないページ）に移動」→「許可」。
@@ -71,6 +72,7 @@ function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) {
+    ss.setSpreadsheetTimeZone('Asia/Tokyo');
     sh = ss.insertSheet(SHEET);
     sh.appendRow(HEADER);
     sh.setFrozenRows(1);
