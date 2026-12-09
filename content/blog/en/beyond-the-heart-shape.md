@@ -6,6 +6,9 @@ series: tips
 book: book4
 description: The heart is the obvious shape for a worksheet about feelings, but it hides a trap. A teardrop, a face, a shape of its own: free the form, and dialogue follows.
 keywords: Color and Shape, worksheets, feelings, moral education, literature lessons, classroom dialogue, visual thinking
+image: https://images.unsplash.com/photo-1487017931017-0e0d9e02bb0c?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: Photo of water droplets resting on a green leaf
+image_caption: Photo: Scott Webb / Unsplash
 ---
 Picture a lesson about how a character in a story feels. You are making the worksheet. What shape do you draw first?
 

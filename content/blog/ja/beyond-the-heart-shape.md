@@ -6,6 +6,9 @@ series: tips
 book: book1
 description: 気持ちを表すワークシートといえば、まずハート。でも、そこには落とし穴があります。涙のしずく、表情、そして形――「色と形」の表現方法は、もっと自由でいいのです。そこから対話も生まれます。
 keywords: 色と形, ワークシート, 心情理解, ハート, 道徳, 国語, 対話
+image: https://images.unsplash.com/photo-1487017931017-0e0d9e02bb0c?w=1200&h=630&fit=crop&auto=format&q=80
+image_alt: 緑の葉の上に、いくつもの水滴（しずく）がのっている写真
+image_caption: 写真：Scott Webb / Unsplash
 ---
 登場人物の気持ちを考える授業。ワークシートを作ろうとしたとき、真っ先に思い浮かぶ形は何でしょうか。
 
