@@ -133,31 +133,33 @@ CAT_DESC = {
 
 # ブログ記事の「なるほど」ボタン（いいね・スキの代わりの、研究所オリジナルの印。2026年12月9日、ご依頼）
 # 最初は「色をおくる」「色がとどきました」だったが、同日「宗教的な雰囲気がある」とのことで「なるほど」に変えた
-# 押されると、記事の名前と押された日時を、法人の Google アカウントの Google フォーム（回答はスプレッドシート）に記録し、
-# Google アナリティクスにもイベント send_color を送る。お名前・メールアドレスなどは記録しない。
-# COLOR_FORM の action が空のあいだは、フォームへの記録はせず（ボタンとアナリティクスのイベントだけ）。
-COLOR_FORM = {
-    "action": "",   # https://docs.google.com/forms/d/e/<フォームのID>/formResponse
-    "title": "",    # 「記事のタイトル」の質問の entry.番号
-    "url": "",      # 「記事のURL」の質問の entry.番号
-    "lang": "",     # 「言語」の質問の entry.番号
-}
+# 押されると、記事と押された日時を、法人の Google アカウントのスプレッドシート（Google Apps Script のウェブアプリ、
+# .github/apps-script/naruhodo.gs）に記録し、Google アナリティクスにもイベント send_color を送る。お名前・メールアドレスなどは記録しない。
+# 押された回数（日英の合計）は、各記事のボタンの横と、トップページのブログ新着のカードに表示する（12/9 ご依頼）。
+# NARUHODO_API（ウェブアプリの /exec の URL）が空のあいだは、回数の表示とスプレッドシートへの記録はしない（ボタンとアナリティクスだけ）。
+NARUHODO_API = ""
 SEND_COLOR = {
     "ja": {"q": "読んでみて、いかがでしたか", "btn": "なるほど", "done": "ありがとうございます！",
-           "note": "押した方のお名前などは記録しません"},
+           "note": "押した方のお名前などは記録しません", "count": "なるほど {n}件"},
     "en": {"q": "Did this post give you an idea?", "btn": "Aha!", "done": "Thanks for letting us know!",
-           "note": "We never record who pressed it, only when."},
+           "note": "We never record who pressed it, only when.", "count": "{n} Aha!"},
 }
 
 
 def send_color_policy(lang):
     """サイトポリシーの「「なるほど」ボタンについて」（日英）。"""
     if lang == "ja":
+        where = ("Google LLC の「Google Apps Script」「Google スプレッドシート」と、上記の「Google アナリティクス」" if NARUHODO_API
+                 else "上記の「Google アナリティクス」")
+        shown = "押された回数は、記事などに表示します。" if NARUHODO_API else ""
         return ('<h2>ブログの「なるほど」ボタンについて</h2>\n<p>ブログ記事の「なるほど」ボタンを押すと、押された記事の名前・アドレス・言語と、押された日時を記録します'
-                '（記録には Google LLC の「Google フォーム」と、上記の「Google アナリティクス」を使います）。お名前・メールアドレスなど、押した人がわかる情報は記録しません。'
+                f'（記録には{where}を使います）。お名前・メールアドレスなど、押した人がわかる情報は記録しません。{shown}'
                 '同じブラウザで同じ記事に何度も押されないよう、押したことをお使いのブラウザに保存します。</p>')
+    where = ("Google Apps Script and Google Sheets, together with Google Analytics, all provided by Google LLC" if NARUHODO_API
+             else "Google Analytics, provided by Google LLC")
+    shown = "The number of presses is shown on the site. " if NARUHODO_API else ""
     return ('<h2>The “Aha!” button</h2>\n<p>When you press “Aha!” on a blog post, we record the post’s title, address and language, and the time it was pressed '
-            '(using Google Forms and Google Analytics, both provided by Google LLC). We do not record your name, email address or anything else that identifies you. '
+            f'(using {where}). We do not record your name, email address or anything else that identifies you. {shown}'
             'Your browser remembers that you pressed it, so the same post is not counted twice from the same browser.</p>')
 
 
@@ -1009,7 +1011,7 @@ def _blog_panel(lang, H):
         slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
                       f'<a href="{H.post_path(lang, p["slug"])}"><span class="nr-img">{H.thumb(p, lang)}</span>'
                       f'<span class="nr-txt"><span class="nr-meta"><span class="nr-cat">{H.cat_icon(p["category"], color)}{H.esc(label)}</span>'
-                      f'<time datetime="{p["date"].isoformat()}">{H.fmt_date(p["date"], lang)}</time>{new}</span>'
+                      f'<time datetime="{p["date"].isoformat()}">{H.fmt_date(p["date"], lang)}</time>{new}{H.naruhodo_badge(lang, p["slug"])}</span>'
                       f'<span class="nr-title">{H.T(lang, p["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
         dots.append(_dot(t["dot"].format(i=i + 1), i))
     head_html = (f'<div class="hp-head"><h2 id="hp-blog-h"><span class="mk c" style="--k:#9A6B3F"></span>{t["head"][0]}</h2>'

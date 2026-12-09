@@ -900,3 +900,10 @@ html[lang=ja] :is(.nowtiles .nl,.nowtiles .nt){word-break:keep-all;overflow-wrap
 .sendc .sc-note{margin:12px 0 0;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.sendc.is-anim .sc-petals{animation:none}.sc-mark ellipse,.sc-mark .sc-core{transition:none}}
 @media (max-width:520px){.sendc{padding:18px 14px 14px}.sc-btn{font-size:15px;padding:8px 20px 8px 12px}}
+/* 「なるほど」の回数：記事のボタンの横と、トップのブログ新着の小さな印（12/9） */
+.sc-row{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.sc-count{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 12px;border-radius:999px;background:var(--sand);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.nh{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nh-mark{flex:none}
+.nh-mark ellipse{fill:var(--pc);stroke:none}
+.nh-mark .sc-core{fill:#F2C91C}

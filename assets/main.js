@@ -80,8 +80,46 @@
   });
 
   // ブログ記事の「なるほど」ボタン（いいね・スキの代わりの、研究所オリジナルの印。2026年12月9日）
-  // 押すと花びらに色がつき、記事の名前と日時を Google フォームと Google アナリティクスに記録する（お名前などは送らない）。
-  // 同じブラウザで同じ記事を二度数えないよう、押したことを localStorage に覚えておく。
+  // 押すと花びらに色がつき、記事と日時を記録先（<meta name="lpi-nh">、法人の Google スプレッドシート）と
+  // Google アナリティクスに送る（お名前などは送らない）。同じブラウザで同じ記事は一度だけ（localStorage）。
+  // 記録先があるときは、押された回数（日英の合計）を記事のボタンの横とトップのブログ新着に出す。
+  const nhApi = (document.querySelector('meta[name="lpi-nh"]') || {}).content || '';
+  const nhSet = (slug, n) => {
+    document.querySelectorAll('[data-nh="' + slug + '"]').forEach(el => {
+      const num = el.querySelector('.nh-n');
+      if (num) num.textContent = n;
+      if (el.dataset.nhLabel) el.setAttribute('aria-label', el.dataset.nhLabel.replace('{n}', n));
+    });
+  };
+  const nhMine = () => {  // このブラウザで押した記事（記録先に届く前でも、自分の分を数に入れるため）
+    const out = {};
+    try {
+      Object.keys(localStorage).forEach(k => {
+        const m = k.match(/^lpi-sendc:(?:ja|en):(.+)$/);
+        if (m) out[m[1]] = localStorage.getItem(k);
+      });
+    } catch (err) { /* 何もしない */ }
+    return out;
+  };
+  if (nhApi && document.querySelector('[data-nh]')) {
+    const show = counts => {
+      const mine = nhMine();
+      document.querySelectorAll('[data-nh]').forEach(el => {
+        const slug = el.dataset.nh;
+        let n = counts[slug] || 0;
+        if (mine[slug] && n < 1) n = 1;
+        nhSet(slug, n);
+      });
+    };
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('lpi-nh') || 'null'); } catch (err) { cached = null; }
+    if (cached && Date.now() - cached.t < 60000) show(cached.c);
+    else fetch(nhApi).then(r => r.json()).then(d => {
+      const c = d.counts || {};
+      try { sessionStorage.setItem('lpi-nh', JSON.stringify({ t: Date.now(), c: c })); } catch (err) { /* 何もしない */ }
+      show(c);
+    }).catch(() => {});
+  }
   document.querySelectorAll('[data-sendc]').forEach(box => {
     let d = {};
     try { d = JSON.parse(box.dataset.sendc); } catch (err) { return; }
@@ -97,10 +135,16 @@
       if (box.classList.contains('is-sent')) return;
       show(true);
       try { localStorage.setItem(key, new Date().toISOString()); } catch (err) { /* 何もしない */ }
-      if (d.form && d.fields) {
-        const body = new URLSearchParams();
-        Object.keys(d.fields).forEach(k => body.append(k, d.fields[k]));
-        fetch(d.form, { method: 'POST', mode: 'no-cors', body: body }).catch(() => {});
+      if (nhApi) {
+        const num = box.querySelector('.sc-count .nh-n');
+        const n = (parseInt(num && num.textContent, 10) || 0) + 1;
+        nhSet(d.slug, n);
+        try {
+          const c = JSON.parse(sessionStorage.getItem('lpi-nh') || 'null');
+          if (c) { c.c[d.slug] = n; sessionStorage.setItem('lpi-nh', JSON.stringify(c)); }
+        } catch (err) { /* 何もしない */ }
+        fetch(nhApi, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ slug: d.slug, lang: d.lang, title: d.title, url: d.url }) }).catch(() => {});
       }
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'send_color', { article_slug: d.slug, article_title: d.title, language: d.lang });

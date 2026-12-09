@@ -396,7 +396,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
-{EARLY_JS}
+{nh_meta()}{EARLY_JS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
@@ -514,25 +514,64 @@ def post_updated(p):
         return p["date"]
 
 
+NH_PETALS = ("#E9483F", "#F6A623", "#A9C93A", "#1DA9A0", "#2F7FE0", "#8A4FD1")
+
+
+def nh_mark(cls="sc-mark", size=40):
+    """「なるほど」の印：色相環の6色の花びら（研究所オリジナル。ハートなど、ほかのサービスの「いいね」の印は使わない）。"""
+    petals = "".join(f'<ellipse cx="24" cy="12.5" rx="5.6" ry="9" transform="rotate({i * 60} 24 24)" style="--pc:{c};--pd:{i * 45}ms"/>'
+                     for i, c in enumerate(NH_PETALS))
+    return (f'<svg class="{cls}" viewBox="0 0 48 48" width="{size}" height="{size}" aria-hidden="true">'
+            f'<g class="sc-petals">{petals}</g><circle class="sc-core" cx="24" cy="24" r="4.2"/></svg>')
+
+
+def fetch_naruhodo():
+    """「なるほど」の回数（記事の slug ごと、日英の合計）を、ビルドのときに記録先から読む。読めなければ空（ページ側の JS があとで読む）。"""
+    if not C.NARUHODO_API:
+        return {}
+    try:
+        req = urllib.request.Request(C.NARUHODO_API, headers={"User-Agent": "learning-planning-build"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        return {k: int(v) for k, v in (data.get("counts") or {}).items()}
+    except Exception as e:
+        print("naruhodo: could not read counts:", e)
+        return {}
+
+
+NARUHODO = {}
+
+
+def nh_meta():
+    """「なるほど」の記録先（ページの JS が回数を読み、押されたら記録する）。記録先がないときは出さない。"""
+    return f'<meta name="lpi-nh" content="{esc(C.NARUHODO_API)}">\n' if C.NARUHODO_API else ""
+
+
+def naruhodo_badge(lang, slug):
+    """トップページのブログ新着などに出す、小さな「なるほど」の印と回数。記録先がないときは出さない。"""
+    if not C.NARUHODO_API:
+        return ""
+    n = NARUHODO.get(slug, 0)
+    lab = C.SEND_COLOR[lang]["count"]
+    return (f'<span class="nh" data-nh="{esc(slug)}" data-nh-label="{esc(lab)}" aria-label="{esc(lab.format(n=n))}">'
+            f'{nh_mark("nh-mark", 15)}<span class="nh-n">{n}</span></span>')
+
+
 def send_color_box(lang, p):
     """ブログ記事の「なるほど」ボタン（いいね・スキの代わり。研究所オリジナルの印：色相環の6色の花びら）。
-    押すと花びらに色がつき、記事の名前と日時を Google フォーム（content.py の COLOR_FORM）と Google アナリティクスに送る。"""
+    押すと花びらに色がつき、記事と日時を記録先（content.py の NARUHODO_API）と Google アナリティクスに送る。
+    記録先があるときは、押された回数（日英の合計）をボタンの横に出す。"""
     L = C.SEND_COLOR[lang]
-    petals = "".join(
-        f'<ellipse cx="24" cy="12.5" rx="5.6" ry="9" transform="rotate({i * 60} 24 24)" style="--pc:{c};--pd:{i * 45}ms"/>'
-        for i, c in enumerate(("#E9483F", "#F6A623", "#A9C93A", "#1DA9A0", "#2F7FE0", "#8A4FD1")))
-    mark = (f'<svg class="sc-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">'
-            f'<g class="sc-petals">{petals}</g><circle class="sc-core" cx="24" cy="24" r="4.2"/></svg>')
     data = {"slug": p["slug"], "title": p["title"], "lang": lang, "url": url(post_path(lang, p["slug"]))}
-    f = C.COLOR_FORM
-    if f.get("action") and f.get("title"):
-        data["form"] = f["action"]
-        data["fields"] = {f["title"]: p["title"], **({f["url"]: data["url"]} if f.get("url") else {}),
-                          **({f["lang"]: lang} if f.get("lang") else {})}
+    count = ""
+    if C.NARUHODO_API:
+        n = NARUHODO.get(p["slug"], 0)
+        count = (f'<span class="sc-count" data-nh="{esc(p["slug"])}" data-nh-label="{esc(L["count"])}" '
+                 f'aria-label="{esc(L["count"].format(n=n))}"><span class="nh-n">{n}</span></span>')
     return (f'<div class="sendc" data-sendc=\'{esc(json.dumps(data, ensure_ascii=False))}\'>'
-            f'<p class="sc-q">{esc(L["q"])}</p>'
-            f'<button type="button" class="sc-btn" aria-pressed="false">{mark}'
-            f'<span class="sc-l0">{esc(L["btn"])}</span><span class="sc-l1" aria-live="polite">{esc(L["done"])}</span></button>'
+            f'<p class="sc-q">{esc(L["q"])}</p><div class="sc-row">'
+            f'<button type="button" class="sc-btn" aria-pressed="false">{nh_mark()}'
+            f'<span class="sc-l0">{esc(L["btn"])}</span><span class="sc-l1" aria-live="polite">{esc(L["done"])}</span></button>{count}</div>'
             f'<p class="sc-note">{esc(L["note"])}</p></div>')
 
 
@@ -811,6 +850,7 @@ class H:
     post_path = staticmethod(post_path)
     icon = staticmethod(icon)
     cat_icon = staticmethod(cat_icon)
+    naruhodo_badge = staticmethod(naruhodo_badge)
     note_key = staticmethod(note_key)
 
 
@@ -827,6 +867,7 @@ def main():
     slugs = {lang: {p["slug"] for p in posts[lang]} for lang in posts}
     H.posts = posts
     H.today = TODAY
+    NARUHODO.update(fetch_naruhodo())
     H.note_new = note_rss()
     H.note_ranked, H.note_top_ranked = note_top()
     H.note_top = H.note_ranked[:5]
