@@ -1021,66 +1021,53 @@ def _blog_panel(lang, H):
     return _rotator("hp-blog", head_html, slides, dots, t)  # note と同じ速さ・同じタイミングで切り替える（12/6 ご依頼）
 
 
-def _note_list(H, n=6, lang="ja"):
-    """トップページ下部：note の新着（上の人気記事と重ならないもの）。英語版は英訳のある記事を英語のタイトルで。"""
-    if lang == "ja":
-        shown = {i["url"] for i in H.note_top}
-        items = [i for i in H.note_new if i["url"] not in shown][:n]
-    else:
-        en_top = [i for i in H.note_ranked if H.note_key(i["url"]) in H.note_en][:5]
-        shown = {i["url"] for i in en_top}
-        items = [dict(i, title=H.note_en[H.note_key(i["url"])]) for i in H.note_new
-                 if i["url"] not in shown and H.note_key(i["url"]) in H.note_en][:n]
-    if not items:
-        return ""
-    out = []
-    for it in items:
-        dt = f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time>' if it.get("date") else ""
-        img = f'<span class="bt">{_img(it["image"], 320, 168)}</span>' if it.get("image") else ""
-        title = H.jp(it["title"]) if lang == "ja" else H.esc(it["title"])
-        out.append(f'<a class="bitem notei{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener">{img}<span class="bx"><span class="m2">{H.icon("doc", "var(--c3)")}note{dt}</span>'
-                   f'<h3>{title}</h3></span></a>')
-    return f'<div class="blist">{"".join(out)}</div>'
-
-
+# トップの X（旧Twitter）（2026年12月10日、ご依頼）：ブログ・note と同じ入れ替わり表示（カルーセル）で、その下に置く。
+# 投稿は content/x-posts.json（新しい順に X_SLIDES 件）。英語版は英訳（text_en）のある投稿だけ。
+X_SLIDES = 5
 X_TXT = {
-    "ja": dict(head="X（旧Twitter）投稿履歴", lead="理事・宮本浩紀が X（旧Twitter）で発信している、最近の投稿をご紹介します。",
-               go="X で見る ↗", more="X でもっと見る ↗", aria="X（旧Twitter）の投稿"),
-    "en": dict(head="Recent posts on X", lead="Recent posts on X (formerly Twitter) by board member Hiroki Miyamoto. The posts are in Japanese; we show them here in English.",
-               go="View on X (Japanese) ↗", more="More on X (Japanese) ↗", aria="Post on X"),
+    "ja": dict(head=("X（旧Twitter）投稿履歴", "最近の投稿"), more="X へ ↗", go="X で見る ↗", dot="{i}件目の投稿を表示",
+               prev="前の投稿", next="次の投稿", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
+    "en": dict(head=("Recent posts on X", "Translated from Japanese"), more="X ↗", go="View on X (Japanese) ↗", dot="Show post {i}",
+               prev="Previous post", next="Next post", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
 }
+X_ACCOUNT = "@Suigoujugyo"
+X_BADGE = '<span class="xp-logo" aria-hidden="true">X</span>'
 
 
-def _x_list(H, lang="ja", n=6):
-    """トップページ：X（旧Twitter）の投稿履歴（content/x-posts.json の新しい順に n 件）。カード全体が X の投稿へのリンク。
-    英語版は text_en（英訳）がある投稿だけを出す。"""
+def _x_text(text, lang):
+    """投稿の本文を1つの段落に（改行は、日本語では句読点のあとならそのままつなぎ、ほかは空白でつなぐ）。"""
+    out = ""
+    for line in (l.strip() for l in text.strip().split("\n")):
+        if not line:
+            continue
+        if out and not (lang == "ja" and re.search(r"[。！？!?」』）)‼︎]$", out)):
+            out += " "
+        out += line
+    return out
+
+
+def _x_panel(H, lang="ja"):
+    """トップの最初の画面：X（理事 宮本浩紀の @Suigoujugyo）の最近の投稿を、ブログ・note と同じ形で入れ替わりに見せる。
+    カード全体が X の投稿へのリンク。画像のない投稿は、X の印とアカウント名を画像の代わりに出す。"""
     t = X_TXT[lang]
-    items = [it for it in H.x_posts if lang == "ja" or it.get("text_en")][:n]
+    items = [it for it in H.x_posts if lang == "ja" or it.get("text_en")][:X_SLIDES]
     if not items:
         return ""
-    cards = []
-    for it in items:
-        text = it["text"] if lang == "ja" else it["text_en"]
-        body = "<br>".join(H.esc(line) for line in re.sub(r"\n{2,}", "\n", text.strip()).split("\n"))
-        img = f'<span class="xp-img">{_img(it["image"], 400, 210)}</span>' if it.get("image") else ""
-        cards.append(f'<a class="xpost{"" if img else " noimg"}" href="{H.esc(it["url"])}" target="_blank" rel="noopener" aria-label="{t["aria"]}（{H.fmt_date(it["date"], lang)}）">'
-                     f'<span class="xp-head"><span class="xp-logo" aria-hidden="true">X</span><span class="xp-acc">@Suigoujugyo</span>'
-                     f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time></span>'
-                     f'<span class="xp-text">{body}</span>{img}<span class="xp-go">{t["go"]}</span></a>')
-    return f'<div class="xlist">{"".join(cards)}</div>'
-
-
-def _x_section(H, lang="ja", tone=""):
-    """トップページの note の下の「X（旧Twitter）投稿履歴」（日英）。"""
-    t = X_TXT[lang]
-    lst = _x_list(H, lang)
-    if not lst:
-        return ""
-    lead = H.jp(t["lead"]) if lang == "ja" else H.esc(t["lead"])
-    return (f'<section class="band{tone} follow" aria-labelledby="x-h" style="--k:var(--ink)"><div class="wrap">'
-            f'<div class="sec-head"><span class="en">From X</span><h2 id="x-h">{H.esc(t["head"])}</h2><p>{lead}</p></div>'
-            f'{lst}<div class="btn-row"><a class="btn" href="{XURL}" target="_blank" rel="noopener">{t["more"]}</a></div>'
-            f'</div></section>')
+    n = len(items)
+    slides, dots = [], []
+    for i, it in enumerate(items):
+        text = _x_text(it["text"] if lang == "ja" else it["text_en"], lang)
+        img = (_img(it["image"], 640, 335, i == 0) if it.get("image")
+               else f'<span class="xp-ph">{X_BADGE}<span>{X_ACCOUNT}</span></span>')
+        slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
+                      f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"><span class="nr-img">{img}</span>'
+                      f'<span class="nr-txt"><span class="nr-meta"><span class="nr-cat">{X_ACCOUNT}</span>'
+                      f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time></span>'
+                      f'<span class="nr-title">{H.esc(text)}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
+        dots.append(_dot(t["dot"].format(i=i + 1), i))
+    head_html = (f'<div class="hp-head"><h2 id="hp-x-h">{X_BADGE}{H.esc(t["head"][0])}</h2>'
+                 f'<span class="hp-sub">{t["head"][1]}</span><a class="hp-more" href="{XURL}" target="_blank" rel="noopener">{t["more"]}</a></div>')
+    return _rotator("hp-x", head_html, slides, dots, t)  # ブログ・note と同じ速さ・同じタイミングで切り替わる
 
 
 def PAGES_JA(H):
@@ -1091,13 +1078,12 @@ def PAGES_JA(H):
     legend = [("pencil", "var(--c1)", "表す", "自分の思いや考えが表せた"), ("chat", "var(--c3)", "伝え合う", "思いや考えを伝え合えた"),
               ("bulb", "var(--c2)", "気づく", "新たな気づきが生まれた"), ("question", "var(--c4)", "悩む", "なぜ？　どういうこと？")]
     legend_html = "".join(f'<div><b>{H.icon(k, v)}{t}</b><p>{j(d)}</p></div>' for k, v, t, d in legend)
-    note_more = f'<div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">noteをもっと読む ↗</a></div>'
     body = f'''<section class="hero home"><div class="wrap">
 <div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">— Visualize Thoughts, Connect Minds</p>
 <h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1></div>
 <p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法「色と形」を、学校・企業・福祉の現場へ届けています。")}</p>
 {_qnav("ja", H)}
-<div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}</div>
+<div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}{_x_panel(H)}</div>
 </div></section>
 
 {_award_news("ja", H)}
@@ -1107,14 +1093,6 @@ def PAGES_JA(H):
 {_pickup("ja", H)}
 
 {_works_home("ja", H)}
-
-<section class="band white" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
-<div class="sec-head"><span class="en">From note</span><h2 id="note-h">noteの新着記事</h2><p>{j("理事・宮本浩紀がnoteで発信している、最新の記事をご紹介します。")}</p></div>
-{_note_list(H)}
-{note_more}
-</div></section>
-
-{_x_section(H, "ja", " white")}
 
 <section class="band" id="iro-katachi"><div class="wrap intro">
 <div class="intro-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
@@ -1350,7 +1328,7 @@ def PAGES_EN(H):
 <h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1></div>
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students draw their thinking in color and shape first, then explain it in words. Ideas that were stuck become visible.</p>
 {_qnav("en", H)}
-<div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}</div>
+<div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}{_x_panel(H, "en")}</div>
 </div></section>
 
 {_award_news("en", H)}
@@ -1360,14 +1338,6 @@ def PAGES_EN(H):
 {_pickup("en", H)}
 
 {_works_home("en", H)}
-
-<section class="band" aria-labelledby="note-h" style="--k:var(--c3)"><div class="wrap">
-<div class="sec-head"><span class="en">From note</span><h2 id="note-h">New on note</h2><p>Recent posts by board member Hiroki Miyamoto on note, a Japanese blogging platform. Titles are shown in English; the articles are in Japanese.</p></div>
-{_note_list(H, lang="en")}
-<div class="btn-row"><a class="btn" href="{NOTE}" target="_blank" rel="noopener">More on note (Japanese) ↗</a></div>
-</div></section>
-
-{_x_section(H, "en")}
 
 <section class="band white" id="how"><div class="wrap">
 <div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
