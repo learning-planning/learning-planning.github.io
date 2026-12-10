@@ -1031,7 +1031,7 @@ X_TXT = {
                prev="Previous post", next="Next post", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
 }
 X_ACCOUNT = "@Suigoujugyo"
-X_BADGE = '<span class="xp-logo" aria-hidden="true">X</span>'
+X_BADGE = '<span class="xp-logo" aria-hidden="true"></span>'  # 「X」の字は CSS で描く（見出しの文字が「XX（旧Twitter）…」と読まれないように）
 
 
 def _x_text(text, lang):
