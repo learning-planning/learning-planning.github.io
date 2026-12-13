@@ -931,12 +931,16 @@ NOTE_TXT = {
 }
 
 
-def _rotator(cls, head_html, slides, dots, t, offset=0):
+def _rotator(cls, head_html, slides, dots, t, offset=0, counter=False):
     """トップの入れ替わり表示（カルーセル）の外枠と操作ボタン。動きは assets/main.js の [data-rotator]。
-    offset（ミリ秒）だけ最初の切り替えを遅らせる（ブログと note が同時に切り替わらないように）。"""
-    ctrl = "" if len(slides) < 2 else (
+    offset（ミリ秒）だけ最初の切り替えを遅らせる（ブログと note が同時に切り替わらないように）。
+    counter=True のときは、点の代わりに進み具合のバー1本と「1 / 50」の番号を出す（件数の多い X の欄、12/13）。"""
+    n = len(slides)
+    middle = (f'<div class="nr-count"><span class="nr-bar"><span></span></span><span class="nr-num" aria-hidden="true">1 / {n}</span></div>'
+              if counter else f'<div class="nr-dots">{"".join(dots)}</div>')
+    ctrl = "" if n < 2 else (
         f'<div class="nr-ctrl"><button type="button" class="nr-btn nr-prev" aria-label="{t["prev"]}">{ICON_PREV}</button>'
-        f'<div class="nr-dots">{"".join(dots)}</div>'
+        f'{middle}'
         f'<button type="button" class="nr-btn nr-next" aria-label="{t["next"]}">{ICON_NEXT}</button>'
         f'<button type="button" class="nr-btn nr-pause" aria-label="{t["pause"]}" data-pause="{t["pause"]}" data-play="{t["play"]}">{ICON_PAUSE}{ICON_PLAY}</button></div>')
     off = f' data-offset="{offset}"' if offset else ""
@@ -1023,11 +1027,12 @@ def _blog_panel(lang, H):
 
 # トップの X（旧Twitter）（2026年12月10日、ご依頼）：ブログ・note と同じ入れ替わり表示（カルーセル）で、その下に置く。
 # 投稿は content/x-posts.json（新しい順に X_SLIDES 件）。英語版は英訳（text_en）のある投稿だけ。
-X_SLIDES = 5
+# 12/13 ご依頼で、X だけ過去の投稿50件を順に見せる。50個の点は細かすぎるので、X だけは進み具合のバー1本と「3 / 50」の番号にする。
+X_SLIDES = 50
 X_TXT = {
-    "ja": dict(head=("X（旧Twitter）投稿履歴", "最近の投稿"), more="X へ ↗", go="X で見る ↗", dot="{i}件目の投稿を表示",
+    "ja": dict(head=("X（旧Twitter）投稿履歴", "新しい順に{n}件"), more="X へ ↗", go="X で見る ↗", dot="{i}件目の投稿を表示",
                prev="前の投稿", next="次の投稿", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
-    "en": dict(head=("Recent posts on X", "Translated from Japanese"), more="X ↗", go="View on X (Japanese) ↗", dot="Show post {i}",
+    "en": dict(head=("Posts on X", "{n} posts, newest first · Translated from Japanese"), more="X ↗", go="View on X (Japanese) ↗", dot="Show post {i}",
                prev="Previous post", next="Next post", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
 }
 X_ACCOUNT = "@Suigoujugyo"
@@ -1059,15 +1064,16 @@ def _x_panel(H, lang="ja"):
         text = _x_text(it["text"] if lang == "ja" else it["text_en"], lang)
         img = (_img(it["image"], 640, 335, i == 0) if it.get("image")
                else f'<span class="xp-ph">{X_BADGE}<span>{X_ACCOUNT}</span></span>')
+        if i >= 2:  # 50件の画像を一度に読み込まないよう、3件目からは表示の直前に main.js が読み込む（data-src）
+            img = img.replace(' src="', ' data-src="', 1)
         slides.append(f'<article class="nr-slide{" is-on" if i == 0 else ""}" aria-roledescription="{t["slide"]}" aria-label="{i + 1} / {n}">'
                       f'<a href="{H.esc(it["url"])}" target="_blank" rel="noopener"><span class="nr-img">{img}</span>'
                       f'<span class="nr-txt"><span class="nr-meta"><span class="nr-cat">{X_ACCOUNT}</span>'
                       f'<time datetime="{it["date"].isoformat()}">{H.fmt_date(it["date"], lang)}</time></span>'
                       f'<span class="nr-title">{H.esc(text)}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
-        dots.append(_dot(t["dot"].format(i=i + 1), i))
     head_html = (f'<div class="hp-head"><h2 id="hp-x-h">{X_BADGE}{H.esc(t["head"][0])}</h2>'
-                 f'<span class="hp-sub">{t["head"][1]}</span><a class="hp-more" href="{XURL}" target="_blank" rel="noopener">{t["more"]}</a></div>')
-    return _rotator("hp-x", head_html, slides, dots, t)  # ブログ・note と同じ速さ・同じタイミングで切り替わる
+                 f'<span class="hp-sub">{H.esc(t["head"][1].format(n=n))}</span><a class="hp-more" href="{XURL}" target="_blank" rel="noopener">{t["more"]}</a></div>')
+    return _rotator("hp-x", head_html, slides, dots, t, counter=True)  # ブログ・note と同じ速さ・同じタイミングで切り替わる
 
 
 def PAGES_JA(H):

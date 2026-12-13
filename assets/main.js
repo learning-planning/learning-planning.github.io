@@ -18,6 +18,7 @@
   // 画像が読み込めないときは、デザインされた代替表示（.fb）を見せる
   const fail = img => img.remove();
   document.querySelectorAll('img[data-fb]').forEach(img => {
+    if (img.hasAttribute('data-src') && !img.getAttribute('src')) { img.addEventListener('error', () => fail(img), { once: true }); return; }  // 表示の直前に読み込む画像（X の欄）
     if (img.complete && img.naturalWidth === 0) fail(img);
     else img.addEventListener('error', () => fail(img), { once: true });
   });
@@ -33,13 +34,27 @@
     const pause = root.querySelector('.nr-pause');
     if (slides.length < 2 || !pause) return;
     const DUR = 6500, STEP = 100;
+    // 件数の多い欄（X の50件）は、点の代わりに進み具合のバー1本と「3 / 50」の番号（.nr-count）
+    const cbar = root.querySelector('.nr-count .nr-bar');
+    const num = root.querySelector('.nr-num');
     let cur = 0, t = -(parseInt(root.dataset.offset, 10) || 0), playing = true, mouse = false, kbd = false;
-    const bar = () => dots.forEach((d, k) => d.style.setProperty('--p', k !== cur ? 0 : (playing ? Math.min(Math.max(t, 0) / DUR, 1) : 1)));
+    const bar = () => {
+      const p = playing ? Math.min(Math.max(t, 0) / DUR, 1) : 1;
+      dots.forEach((d, k) => d.style.setProperty('--p', k !== cur ? 0 : p));
+      if (cbar) cbar.style.setProperty('--p', p);
+    };
+    // data-src の画像は、そのスライドと次のスライドを見せる直前に読み込む（X の50件を一度に読み込まないように）
+    const load = k => slides[(k + slides.length) % slides.length].querySelectorAll('img[data-src]').forEach(im => {
+      im.src = im.dataset.src; im.removeAttribute('data-src');
+    });
+    load(0); load(1);
     const go = (i, byUser) => {
       cur = (i + slides.length) % slides.length;
+      load(cur); load(cur + 1);
       t = 0;
       slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
       dots.forEach((d, k) => k === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      if (num) num.textContent = (cur + 1) + ' / ' + slides.length;
       if (byUser) track.setAttribute('aria-live', 'polite');
       bar();
     };

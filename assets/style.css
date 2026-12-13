@@ -426,6 +426,11 @@ html[lang=en] .nr-title{font-family:"Fraunces",Georgia,serif;font-size:17px;line
 .nr-dots button::before{background:var(--line)}
 .nr-dots button span{background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left center;transition:transform .1s linear}
 .nr-dots button[aria-current=true] span{transform:scaleX(var(--p,1))}
+/* 件数の多い欄（X の50件、12/13）：点の代わりに進み具合のバー1本と「3 / 50」の番号 */
+.nr-count{display:flex;align-items:center;gap:10px;flex:1;min-width:0;margin:0 4px;height:28px}
+.nr-bar{position:relative;flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.nr-bar span{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left center;transition:transform .1s linear}
+.nr-num{flex:none;min-width:4.6em;text-align:right;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .nr-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
 .nr-btn:hover{border-color:var(--ink)}
 .nr-btn svg{width:18px;height:18px}
