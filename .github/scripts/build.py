@@ -432,14 +432,16 @@ def write(path, text):
 
 
 def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="website", image=None, cta=True,
-         lastmod=None, sitemap=True):
+         lastmod=None, sitemap=True, bodyclass=None):
     """lastmod はサイトマップの最終更新日。ほんとうの更新日がわかるページ（ブログ記事・一覧）だけに付ける。
     ビルドした日を全ページに付けると、Google が lastmod を信用しなくなるため（2026年12月8日、検索対策）。"""
     lds = list(ld)
     if crumbs:
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": url(u)} for i, (n, u) in enumerate(crumbs)]})
-    doc = (head(lang, path, title, desc, alt, ogtype, lds, image) + "\n<body>\n" + header(lang, path, alt) +
+    # bodyclass：そのページだけの見た目に切り替えるときの印（トップページは "home"。2026年12月17日、案Cのデザイン）
+    body_tag = f'<body class="{bodyclass}">' if bodyclass else "<body>"
+    doc = (head(lang, path, title, desc, alt, ogtype, lds, image) + "\n" + body_tag + "\n" + header(lang, path, alt) +
            f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang, alt) + "\n</body>\n</html>\n")
     write(path, doc)
     if sitemap:

@@ -762,6 +762,13 @@ def _members_page(lang, H):
     return dict(path=UI[lang]["members"], alt=alt, title=title, desc=desc, body=body, crumbs=cr, ld=ld)
 
 
+def _hero_shapes(word):
+    """トップの最初の画面（茶色のタイル）の右側の飾り：円・三角・四角・半円と吹き出し。読み上げない（aria-hidden）。
+    2026年12月17日、案C（デザイン案）をサイトに反映。"""
+    return (f'<div class="hh-art" aria-hidden="true"><i class="hh-c"></i><i class="hh-t"></i><i class="hh-s"></i><i class="hh-h"></i>'
+            f'<span class="hh-word">{word}</span></div>')
+
+
 def _award_badge(lang, H):
     if lang == "ja":
         return (f'<a class="award" href="/blog/{AWARD_SLUG}.html">{medal("b")}<span><b>茨城大学発ベンチャー</b>'
@@ -1086,12 +1093,15 @@ def PAGES_JA(H):
     legend = [("pencil", "var(--c1)", "表す", "自分の思いや考えが表せた"), ("chat", "var(--c3)", "伝え合う", "思いや考えを伝え合えた"),
               ("bulb", "var(--c2)", "気づく", "新たな気づきが生まれた"), ("question", "var(--c4)", "悩む", "なぜ？　どういうこと？")]
     legend_html = "".join(f'<div><b>{H.icon(k, v)}{t}</b><p>{j(d)}</p></div>' for k, v, t, d in legend)
+    # 最初の画面（2026年12月17日、ご依頼でデザイン案Cに）：茶色のタイルに見出しを横いっぱい → ブログ・note・X（PC は横に3つ、スマホは縦）→ ページ案内（3列×3行）
     body = f'''<section class="hero home"><div class="wrap">
-<div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">— Visualize Thoughts, Connect Minds</p>
-<h1>ことばにならない<br>想いを、<br>見える<span class="u">かたち{UNDERLINE}</span>に。</h1></div>
+<div class="hh">{_hero_shapes("ことば")}
+<div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">Visualize Thoughts, Connect Minds</p>
+<h1><span class="ib">ことばにならない</span><span class="ib">想いを、</span><br><span class="ib">見える<span class="u">かたち</span>に。</span></h1></div>
 <p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法「色と形」を、学校・企業・福祉の現場へ届けています。")}</p>
-{_qnav("ja", H)}
+</div>
 <div class="hero-panel">{_blog_panel("ja", H)}{_note_panel(H)}{_x_panel(H)}</div>
+{_qnav("ja", H)}
 </div></section>
 
 {_award_news("ja", H)}
@@ -1117,7 +1127,7 @@ def PAGES_JA(H):
     # 検索対策（12/5 ご依頼）：「色と形」「イメージ」で検索されたときに見つかるよう、タイトルの先頭に置く
     out.append(dict(path="/", title=f"「色と形」でイメージを見える化｜{ORG_JA}", alt="/en/",
                     desc="「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、考えや想いを見えるかたちにする学びの手法です。開発は打越正貴・宮本浩紀（茨城大学）。一般社団法人ラーニング・プランニング研究所（茨城大学発ベンチャー）が、学校・企業・福祉の現場へ届けています。",
-                    body=body, ld=[ld_org("ja"), site_ld]))
+                    body=body, ld=[ld_org("ja"), site_ld], bodyclass="home"))
 
     # ---------------- why
     pts = [("c", "var(--c1)", "Kotoba", "ことばの限界", ART_KOTOBA, "「うまく言えない」――その奥には、いつも豊かな世界があります。",
@@ -1333,11 +1343,13 @@ def PAGES_EN(H):
     who_html = "".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in who)
     b4 = book_by("book4")
     body = f'''<section class="hero home"><div class="wrap">
+<div class="hh">{_hero_shapes("words")}
 <div class="hero-main">{_award_badge("en", H)}<p class="kicker en">Visualize thoughts, connect minds</p>
-<h1>Help every learner show what’s in their <span class="u">head{UNDERLINE}</span>.</h1></div>
+<h1>Help every learner show what’s in their <span class="u">head</span>.</h1></div>
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students draw their thinking in color and shape first, then explain it in words. Ideas that were stuck become visible.</p>
-{_qnav("en", H)}
+</div>
 <div class="hero-panel">{_blog_panel("en", H)}{_note_panel(H, "en")}{_x_panel(H, "en")}</div>
+{_qnav("en", H)}
 </div></section>
 
 {_award_news("en", H)}
@@ -1371,7 +1383,7 @@ def PAGES_EN(H):
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_EN, "url": SITE_URL + "/en/", "inLanguage": "en"}
     out.append(dict(path="/en/", alt="/", title="Learning Planning Institute | Color & Shape, an image-first learning method from Japan",
                     desc="Color & Shape helps students draw what is in their heads, then put it into words. A research-based learning method from Japan for any subject and any grade. An Ibaraki University Venture.",
-                    body=body, ld=[ld_org("en"), site_ld]))
+                    body=body, ld=[ld_org("en"), site_ld], bodyclass="home"))
 
     # ---------------- why
     pts = [("c", "var(--c1)", "Kotoba · words", "The limits of words", ART_KOTOBA, "Behind “I can’t really say” there is always a rich world.",
