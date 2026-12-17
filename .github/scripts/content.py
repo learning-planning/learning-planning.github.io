@@ -11,7 +11,9 @@ import why  # 「どうして、いまイメージなのか？」のくわしい
 SITE_URL = "https://learning-planning.github.io"
 ORG_JA = "一般社団法人ラーニング・プランニング研究所"
 ORG_EN = "Learning Planning Institute"
-FORM_URL = ""  # 例: https://docs.google.com/forms/d/e/xxxxxxxx/viewform
+# 法人の Google アカウントのフォーム「お問い合わせ（ホームページ）」（2026年12月17日に公開）。
+# 送信されると、Apps Script「ホームページのお問い合わせ通知」（.github/apps-script/contact-notify.gs）が法人のアドレスに内容入りのメールを送る。
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScYyxalizMf3dJ2o6iJ3q1uat2IZf7LqCRjS2IP-8a0bfZp_g/viewform"
 YT = "https://www.youtube.com/@image-visualize-project"
 XURL = "https://x.com/suigoujugyo"
 # アクセス解析（2026年12月7日、ご依頼）：Google アナリティクスだけを使う（Cloudflare などほかの解析は入れない）。
@@ -1270,7 +1272,8 @@ def PAGES_JA(H):
 
     # ---------------- contact
     cr = [("ホーム", "/"), ("お問い合わせ", "/contact.html")]
-    form = (f'<div class="formwrap"><iframe src="{FORM_URL}?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe></div>'
+    form = (f'<h2 id="form">フォームでのお問い合わせ</h2><p>{j("下のフォームに入力して送信してください。内容を確認のうえ、ご入力のメールアドレスにご返信します。")}</p>'
+            f'<div class="formwrap"><iframe src="{FORM_URL}?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe></div>'
             f'<p class="note"><a href="{FORM_URL}" target="_blank" rel="noopener">フォームを新しいタブで開く ↗</a></p>') if FORM_URL else ""
     body = H.phero("ja", "Contact", "お問い合わせ", j("授業づくり、校内研修、ワークショップ、講演、書籍についてなど、どうぞお気軽にご相談ください。"), "s", "var(--c1)", "#EB5F0A", cr)
     body += f'''<section class="band"><div class="wrap contact">
@@ -1506,7 +1509,8 @@ def PAGES_EN(H):
 
     # ---------------- contact
     cr = [("Home", "/en/"), ("Contact", "/en/contact.html")]
-    form = (f'<div class="formwrap"><iframe src="{FORM_URL}?embedded=true" title="Contact form" loading="lazy">Loading…</iframe></div>'
+    form = (f'<h2 id="form">Send us a message</h2><p>Fill in the form below (in English or Japanese) and we will reply to the email address you give us.</p>'
+            f'<div class="formwrap"><iframe src="{FORM_URL}?embedded=true" title="Contact form" loading="lazy">Loading…</iframe></div>'
             f'<p class="note"><a href="{FORM_URL}" target="_blank" rel="noopener">Open the form in a new tab ↗</a></p>') if FORM_URL else ""
     body = H.phero("en", "Get in touch", "Contact us", "Questions about the method, training, workshops, talks or the book? We reply in English or Japanese.", "s", "var(--c1)", "#EB5F0A", cr)
     body += f'''<section class="band"><div class="wrap contact"><div class="prose">
