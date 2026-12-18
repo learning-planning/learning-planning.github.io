@@ -928,15 +928,15 @@ def _img(src, w, h, eager=False):
     return f'<img data-fb src="{src.replace(chr(34), "%22")}" alt="" width="{w}" height="{h}" {load} decoding="async">'
 
 
-# トップの note 欄（2026年12月18日、ご依頼）：スキの多い順 TOP5 のあとに、最新の記事3件（TOP5 と重なる記事は飛ばす）。
+# トップの note 欄（2026年12月18日、ご依頼）：最新の記事3件（「新着」の印）を先に、そのあとスキの多い順 TOP5（新着は TOP5 と重なる記事を飛ばす）。
 NOTE_TOP, NOTE_NEW = 5, 3
 NOTE_TXT = {
     "ja": dict(more="noteへ ↗", empty="理事・宮本浩紀のnoteで、「色と形」の授業や考え方を発信しています。", read_btn="noteを読む ↗",
-               head_rank=("note 人気・新着", "人気TOP5・新着3件"), head_new=("note 新着記事", "最新{n}件"), go="noteで読む ↗",
+               head_rank=("note 新着・人気", "新着3件・人気TOP5"), head_new=("note 新着記事", "最新{n}件"), go="noteで読む ↗",
                likes="スキ {n}", new="新着", dot_rank="{i}位の記事を表示", dot_latest="新着{i}件目の記事を表示", dot_new="{i}件目の記事を表示",
                prev="前の記事", next="次の記事", pause="自動切り替えを停止", play="自動切り替えを再開", carousel="カルーセル", slide="スライド"),
     "en": dict(more="note ↗", empty="Board member Hiroki Miyamoto writes about Color &amp; Shape and learning on note (in Japanese).", read_btn="Read on note ↗",
-               head_rank=("Popular &amp; new on note", "Top 5 by likes + 3 latest"), head_new=("New on note", "Latest {n}"), go="Read on note (in Japanese) ↗",
+               head_rank=("New &amp; popular on note", "3 latest + top 5 by likes"), head_new=("New on note", "Latest {n}"), go="Read on note (in Japanese) ↗",
                likes="{n} likes", new="New", dot_rank="Show the #{i} article", dot_latest="Show new article {i}", dot_new="Show article {i}",
                prev="Previous article", next="Next article", pause="Pause auto-rotation", play="Resume auto-rotation", carousel="carousel", slide="slide"),
 }
@@ -973,10 +973,10 @@ def _note_panel(H, lang="ja"):
     else:  # 英語版：英訳のある記事だけ、英語のタイトルで（content/note-titles-en.json）
         en = lambda its: [dict(it, title=H.note_en[H.note_key(it["url"])]) for it in its if H.note_key(it["url"]) in H.note_en]
         top, pool = en(H.note_ranked)[:NOTE_TOP], en(H.note_latest)
-    # 人気 TOP5 のあとに、最新の記事3件（TOP5 に入っている記事は飛ばす）。スキの数が取れないときは新着5件だけ
+    # 最新の記事3件を先に、そのあと人気 TOP5（新着からは TOP5 に入っている記事を飛ばす）。スキの数が取れないときは新着5件だけ
     seen = {H.note_key(it["url"]) for it in top}
     latest = [it for it in pool if H.note_key(it["url"]) not in seen][:NOTE_NEW] if ranked else []
-    items = [dict(it, kind="top") for it in top] + [dict(it, kind="new") for it in latest]
+    items = [dict(it, kind="new") for it in latest] + [dict(it, kind="top") for it in top]
     more = f'<a class="hp-more" href="{NOTE}" target="_blank" rel="noopener">{t["more"]}</a>'
     if not items:
         empty = H.jp(t["empty"]) if lang == "ja" else t["empty"]
@@ -997,10 +997,10 @@ def _note_panel(H, lang="ja"):
                       f'<span class="nr-title">{H.jp(it["title"]) if lang == "ja" else H.esc(it["title"])}</span><span class="nr-go">{t["go"]}</span></span></a></article>')
         if not ranked:
             label = t["dot_new"].format(i=i + 1)
-        elif it["kind"] == "top":
-            label = t["dot_rank"].format(i=i + 1)
+        elif it["kind"] == "new":
+            label = t["dot_latest"].format(i=i + 1)
         else:
-            label = t["dot_latest"].format(i=i + 1 - len(top))
+            label = t["dot_rank"].format(i=i + 1 - len(latest))
         dots.append(_dot(label, i))
     head = t["head_rank"] if ranked else (t["head_new"][0], t["head_new"][1].format(n=n))
     head_html = (f'<div class="hp-head"><h2 id="hp-note-h">{H.icon("doc", "var(--c3)")}{head[0]}</h2>'
