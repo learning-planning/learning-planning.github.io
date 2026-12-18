@@ -885,6 +885,9 @@ def main():
     H.note_new = note_rss()
     H.note_ranked, H.note_top_ranked = note_top()
     H.note_top = H.note_ranked[:5]
+    # 新しい順（トップの note 欄で、人気 TOP5 のあとに最新3件を出す。12/18 ご依頼）
+    H.note_latest = (sorted([i for i in H.note_ranked if i.get("date")], key=lambda i: i["date"], reverse=True)
+                     if H.note_top_ranked else list(H.note_new))
     H.note_en = note_titles_en()
     H.x_posts = x_posts()
     missing = [i for i in H.note_ranked + H.note_new if note_key(i["url"]) not in H.note_en]
