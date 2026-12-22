@@ -1364,13 +1364,13 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const ANDROID = /Android/i.test(navigator.userAgent);
 /** 聞き取りを始める。onText に認識中の文字を渡し、stop() で確定した文字を返す */
 function listen(onText, onError) {
-  let base = "", now = "", want = true, quick = 0, began = 0, ended, cur;
+  let base = "", now = "", want = true, quick = 0, net = 0, began = 0, ended, cur;
   const text = () => (base + now).trim();
   const start = () => {
     cur = new SR(); cur.lang = "ja-JP"; cur.interimResults = true; cur.continuous = !ANDROID;   // Androidは連続認識だと同じ語が重複する
     cur.onresult = e => { now = Array.from(e.results, x => x[0].transcript).join(""); quick = 0; onText(text()); };
     cur.onerror = e => {
-      if (!want || e.error === "no-speech" || e.error === "aborted") return;
+      if (!want || e.error === "no-speech" || e.error === "aborted" || (e.error === "network" && net++ < 2)) return;   // 一時的な通信の失敗は、少し再開を試みる
       want = false;
       onError(e.error === "not-allowed" || e.error === "service-not-allowed" ? "マイクまたは音声認識を使えません。ブラウザの設定で、このサイトのマイクを「許可」にしてください。"
         : e.error === "audio-capture" ? "マイクが見つかりません。接続を確認してください。"
@@ -1390,7 +1390,7 @@ function listen(onText, onError) {
   };
   start();
   return { stop: () => new Promise(ok => {
-    want = false; const t = setTimeout(() => ok(text()), 2500);
+    want = false; const t = setTimeout(() => ok(text()), 4000);
     ended = () => { clearTimeout(t); ok(text()); };
     try { cur.stop(); } catch { ended(); }
   }), kill() { want = false; try { cur.abort(); } catch {} } };
@@ -1399,6 +1399,7 @@ function listen(onText, onError) {
 const PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const CAN_LISTEN = !!SR && !PHONE;                  // スマートフォンは録音と音声認識を同時に使えないことがある
 const MIME = ["audio/mp4;codecs=mp4a.40.2", "audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+const NO_SR = PHONE ? "スマートフォンでは、録音と文字起こしを同時に行えません。" : "このブラウザには、文字起こしの機能がありません。パソコンのEdgeかChromeで開くと使えます。";
 const T = { sid: "", report: "" };
 let stream, analyser, sealed = "", X;
 
@@ -1463,9 +1464,10 @@ function sMic() {
     try {
       await openMic();
       $("#t").innerHTML = `<canvas class="lv"></canvas><p class="state" role="status">録音しています…</p>`; meter($("#t canvas"));
-      const r = recorder(); let peak = 0; const iv = setInterval(() => { peak = Math.max(peak, level()); }, 60);
-      await new Promise(ok => setTimeout(ok, 5000)); clearInterval(iv); const b = await r.finish(); if (!$("#t")) return;
-      $("#t").innerHTML = `<p>自分の声がはっきり聞こえるか、聞き直してください。</p><audio controls src="${URL.createObjectURL(b)}"></audio><button id="mic" class="sm">もう一度試す</button>`;
+      const r = recorder(); let peak = 0, why = CAN_LISTEN ? "" : NO_SR; const ls = CAN_LISTEN ? listen(() => {}, m => { why = m; }) : null; const iv = setInterval(() => { peak = Math.max(peak, level()); }, 60);
+      await new Promise(ok => setTimeout(ok, 5000)); clearInterval(iv); const [b, said] = await Promise.all([r.finish(), ls ? ls.stop() : ""]); if (!$("#t")) return;
+      $("#t").innerHTML = `<p>自分の声がはっきり聞こえるか、聞き直してください。</p><audio controls src="${URL.createObjectURL(b)}"></audio>
+      ${said ? `<p><b>文字になった言葉：</b>「${esc(said)}」</p>` : `<div class="err"><b>声が文字になりませんでした。</b>${esc(why || "マイクの選択、声の大きさ、Windowsの「音声認識」の設定を確かめて、もう一度試してください。")}<br>このままでも録音は残るので、試問は受けられます。文字は最後に自分で入れます。</div>`}<button id="mic" class="sm">もう一度試す</button>`;
       $("#mic").onclick = test;
       if (peak < .08) showErr($("#e"), "声がとても小さいようです。マイクを口に近づけて、もう一度試してください。");
       $("#go").disabled = false; $("#why").textContent = "";
@@ -1499,11 +1501,11 @@ async function sExam(qs) {
     });
     const thought = await wait(X.w, "考える時間です。0になると録音が始まります", "すぐに答える");
     $("#c").classList.add("rec"); const cv = $("canvas"); cv.hidden = false; meter(cv);
-    const r = recorder(), ls = CAN_LISTEN ? listen(() => {}, () => {}) : null;
+    const r = recorder(), ls = CAN_LISTEN ? listen(() => {}, m => { why = m; }) : null; let why = CAN_LISTEN ? "" : NO_SR;
     const spoke = await wait(X.a, "● 録音しています。話し終えたらボタンを押してください", i + 1 < qs.length ? "答え終えて次へ" : "答え終えて終了", 3);
     $("#b").disabled = true; $("#st").textContent = "保存しています…";
     const [blob, text] = await Promise.all([r.finish(), ls ? ls.stop() : ""]);
-    out.push({ ...q, order: i + 1, think: Math.round(thought), sec: Math.round(spoke), text, by: text ? "auto" : "", audio: await dataUrl(blob) });
+    out.push({ ...q, order: i + 1, think: Math.round(thought), sec: Math.round(spoke), text, by: text ? "auto" : "", why: text ? "" : why || "声を文字にできませんでした。声が小さいか、マイクが別のものになっている可能性があります。", audio: await dataUrl(blob) });
   }
   stream.getTracks().forEach(t => t.stop()); stream = null;
   sDone({ v: 1, title: X.t, sid: T.sid, began: began.toISOString(), ended: new Date().toISOString(), report: T.report, answers: out });
@@ -1515,7 +1517,7 @@ function recordHtml(d) {
 function sDone(d) {
   const blank = d.answers.filter(a => !a.text), name = `口頭試問_${safe(d.sid)}.html`;
   app.innerHTML = `<h1>おつかれさまでした</h1>
-  ${blank.length ? `<div class="card"><h2>文字にできなかった回答があります</h2><p>録音を聞き直し、<b>話したとおりに</b>文字を入れてください。Windowsは「Windowsキー＋H」、Macは音声入力のキーで、声でも入力できます。時間がなければ空欄のまま提出してかまいません。</p>${blank.map(a => `<div class="qa"><p class="pre">${esc(a.q)}</p><audio controls src="${a.audio}"></audio><textarea data-n="${a.no}" aria-label="回答の文字"></textarea></div>`).join("")}</div>` : ""}
+  ${blank.length ? `<div class="card"><h2>文字にできなかった回答があります</h2><p>録音を聞き直し、<b>話したとおりに</b>文字を入れてください。Windowsは「Windowsキー＋H」、Macは音声入力のキーで、声でも入力できます。時間がなければ空欄のまま提出してかまいません。</p><p class="soft">考えられる理由：${esc([...new Set(blank.map(a => a.why))].join(" "))}</p>${blank.map(a => `<div class="qa"><p class="pre">${esc(a.q)}</p><audio controls src="${a.audio}"></audio><textarea data-n="${a.no}" aria-label="回答の文字"></textarea></div>`).join("")}</div>` : ""}
   <div class="card"><h2>提出ファイルを保存する</h2><p>ボタンを押すと「${esc(name)}」が保存されます。<b>このファイルを、先生が指定した場所に提出してください。</b></p><button class="p" id="sv">提出ファイルを保存</button><p id="m" role="status" style="margin-top:12px"></p></div>
   <details class="card"><summary><b>記録された内容を見る</b></summary>${d.answers.map(a => `<div class="qa"><p class="pre"><b>${esc(a.q)}</b></p><audio controls src="${a.audio}"></audio><p class="pre">${esc(a.text || "（文字なし）")}</p></div>`).join("")}<p class="soft">文字の誤りは直せませんが、先生は録音も確認できます。</p></details>`;
   $("#sv").onclick = () => {
@@ -1600,7 +1602,7 @@ function makeDocx(subs) {
 // ───────── 先生 ─────────
 const DEF_Q = ["あなたのレポートで一番大事な主張は何ですか。なぜそう考えましたか。", "引用した文献を1つ選び、著者の主張と自分の意見の違いを説明してください。", "あなたの結論に反対する人は、何と言うと思いますか。それにどう答えますか。", "書く途中で考えが変わったところ、または迷ったところはどこですか。"];
 const DEF_V = ["主張とその根拠を、自分の言葉で説明しているか", "文献の著者の主張と、自分の意見を区別しているか", "反対意見を想定し、それに答えているか", "執筆の過程を、レポートの内容に即して具体的に語っているか", "自分のレポートの一節を、例を挙げて説明しているか"];
-const P = { tab: 0, title: "", q: DEF_Q.join("\n"), w: 20, a: 90, s: true, i: "auto", reports: [], own: {}, subs: [], v: DEF_V.join("\n"), max: 8000 };
+const P = { tab: 0, title: "", q: DEF_Q.join("\n"), w: 20, a: 90, s: true, i: "auto", reports: [], own: {}, subs: [], v: DEF_V.join("\n"), max: 8000, one: true };
 const code = i => "A" + String(i + 1).padStart(2, "0");
 /** 行が「A01」の見出しなら [番号, 続きの文] を返す。かっこ、太字、表など、AIごとの書き方の違いを受け入れる */
 function headOf(line) {
@@ -1653,7 +1655,7 @@ function tOwn(p) {
   $("#l").innerHTML = `<div class="scroll"><table><tr><th>番号</th><th>学籍番号（直せます）</th><th>ファイル</th><th>字数</th><th>個別質問</th></tr>${P.reports.map((r, i) => `<tr><td>${code(i)}</td><td><input type="text" data-i="${i}" value="${esc(r.id)}" style="margin:0;min-width:9em" aria-label="学籍番号"></td><td>${esc(r.file)}</td><td>${r.text.length.toLocaleString()}</td><td style="white-space:normal;min-width:16em">${esc(P.own[r.id] || "まだ")}</td></tr>`).join("")}</table></div>`;
   $$("[data-i]").forEach(x => x.onchange = () => { const r = P.reports[x.dataset.i], q = P.own[r.id]; delete P.own[r.id]; r.id = normId(x.value); if (q) P.own[r.id] = q; });
   const head = `あなたは大学の口頭試問を準備する担当者です。次のレポートを書いた本人が、内容を理解しているかを確かめる質問を、1人に1問ずつ作ってください。\n\n決まり\n・レポートの具体的な記述を短く引用し、その意味、根拠、または具体例を尋ねる\n・レポートを読んでいない人には答えられず、書いた本人なら1分ほどで答えられる内容にする\n・1つの質問で聞くことは1つだけ。120字以内\n・難しさをできるだけそろえる\n・${DATA_RULE}\n\n出力の形式（この形だけを、1人1行で。前置きや説明は書かない）\nA01｜質問文\n\n`;
-  const list = batches(P.reports.map((r, i) => ({ c: code(i), text: `【${code(i)} のレポート】\n${mask(r.text)}\n\n` })), P.max).map(b => ({ who: b.map(x => x.c).join("、"), text: head + b.map(x => x.text).join("") }));
+  const list = batches(P.reports.map((r, i) => ({ c: code(i), text: `【${code(i)} のレポート】\n${mask(r.text)}\n\n` })), P.max).map(b => ({ who: b.map(x => x.c).join("、"), text: head.replace("A01｜質問文", b.map(x => `${x.c}｜質問文`).join("\n")) + b.map(x => x.text).join("") }));
   $("#n").innerHTML = `<div class="card"><h2>AIに質問を作らせる</h2><p>指示文をコピーして、Copilot Chat（ChatGPT、Gemini、Claudeでも可）に貼り付けてください。学籍番号は A01 などの番号に置きかえてあります。長くて貼り付けられないときは、ファイルで保存して添付します。</p><div id="pr"></div></div>
   <div class="card"><h2>AIの答えを貼り付ける</h2><textarea id="r" placeholder="A01｜……&#10;A02｜……"></textarea><div class="row" style="margin-top:10px"><button class="p" id="ap">質問を取り込む</button></div><div id="e3"></div></div>`;
   promptUI($("#pr"), list, "質問づくり");
@@ -1690,7 +1692,7 @@ function tMake(p) {
 function parseSub(html, file) {
   const x = new DOMParser().parseFromString(html, "text/html"), d = JSON.parse(x.getElementById("data").textContent), au = [...x.querySelectorAll("section audio")].map(a => a.getAttribute("src") || "");
   if (!Array.isArray(d.answers)) throw 0; const S = (v, n) => String(v ?? "").slice(0, n);
-  return { file, title: S(d.title, 100), sid: normId(S(d.sid, 40)), began: S(d.began, 40), report: S(d.report, 40000), ai: "", memo: "", answers: d.answers.slice(0, 30).map((a, i) => ({ no: +a.no || 0, order: +a.order || 0, kind: a.kind === "個別" ? "個別" : "共通", q: S(a.q, 1000), text: S(a.text, 8000), by: a.by === "self" ? "self" : a.by === "auto" ? "auto" : "", think: +a.think || 0, sec: +a.sec || 0, audio: /^data:audio\/[\w.+-]+(;[\w=.,+-]+)*;base64,[A-Za-z0-9+/=]*$/.test(au[i]) ? au[i] : "" })).sort((a, b) => a.no - b.no) };
+  return { file, title: S(d.title, 100), sid: normId(S(d.sid, 40)), began: S(d.began, 40), report: S(d.report, 40000), ai: "", memo: "", answers: d.answers.slice(0, 30).map((a, i) => ({ no: +a.no || 0, order: +a.order || 0, kind: a.kind === "個別" ? "個別" : "共通", q: S(a.q, 1000), text: S(a.text, 8000), by: a.by === "self" ? "self" : a.by === "auto" ? "auto" : "", why: S(a.why, 200), think: +a.think || 0, sec: +a.sec || 0, audio: /^data:audio\/[\w.+-]+(;[\w=.,+-]+)*;base64,[A-Za-z0-9+/=]*$/.test(au[i]) ? au[i] : "" })).sort((a, b) => a.no - b.no) };
 }
 function tRead(p) {
   p.innerHTML = `<div class="card"><h2>提出ファイルを読み込む</h2><p>集めた「口頭試問_学籍番号.html」を、まとめて選んでください。</p><label class="btn">提出ファイルを選ぶ<input type="file" id="f" multiple accept=".html,.htm" style="position:absolute;opacity:0;width:1px;height:1px"></label><div id="e"></div></div><div id="n"></div>`;
@@ -1702,40 +1704,83 @@ function tRead(p) {
   if (!P.subs.length) return;
   P.subs.forEach((s, i) => { s.code ||= code(i); }); { const u = new Set(); P.subs.forEach(s => { if (u.has(s.code)) { let i = 0; while (u.has(code(i)) || P.subs.some(o => o !== s && o.code === code(i))) i++; s.code = code(i); } u.add(s.code); }); }
   const dup = P.subs.filter((s, i) => P.subs.some((o, j) => j !== i && o.sid === s.sid)).map(s => s.sid);
-  $("#n").innerHTML = `<div class="card"><h2>回答を確認する（${P.subs.length}人）</h2>${dup.length ? `<div class="err">同じ学籍番号の提出が複数あります：${esc([...new Set(dup)].join("、"))}</div>` : ""}<p class="soft">文字は音声認識によるもので、誤りを含みます。録音を聞いて直した内容が、AIへの指示文と一覧表に反映されます。</p>
-  ${P.subs.map((s, i) => `<details class="stu"><summary>${s.code}　${esc(s.sid)}${s.answers.some(a => !a.text) ? '　<span class="tag off">文字なしの回答あり</span>' : ""}</summary><p class="soft">実施：${esc(new Date(s.began).toLocaleString("ja-JP"))}</p>
-    ${s.answers.map((a, j) => `<div class="qa"><p class="pre"><b>${a.kind}${a.kind === "共通" ? a.no : ""}</b>　${esc(a.q)}</p>${a.audio ? `<audio controls preload="none" src="${a.audio}"></audio>` : ""}<textarea data-s="${i}" data-a="${j}" aria-label="回答の文字">${esc(a.text)}</textarea><p class="soft">${a.order}番目に出題、考えた時間${a.think}秒、回答${a.sec}秒${a.by === "self" ? "、文字は本人が入力" : ""}</p></div>`).join("")}
+  const filled = s => s.answers.filter(a => a.text.trim()).length;
+  $("#n").innerHTML = `<div class="card"><h2>読み込んだ学生（${P.subs.length}人）</h2>${dup.length ? `<div class="err">同じ学籍番号の提出が複数あります：${esc([...new Set(dup)].join("、"))}</div>` : ""}<p class="soft">ファイルの中の学籍番号で自動的に見分け、番号を付けました。回答は、すべてこの番号と結び付いています。</p><div class="scroll"><table><tr><th>番号</th><th>学籍番号</th><th>ファイル</th><th>文字のある回答</th><th>AIの整理</th></tr>${P.subs.map((s, i) => `<tr><td><b>${s.code}</b></td><td>${esc(s.sid)}</td><td>${esc(s.file)}</td><td data-fill="${i}"></td><td data-done="${i}"></td></tr>`).join("")}</table></div><div id="bl"></div></div>
+  <div class="card"><h2>回答を確認する</h2><p class="soft">文字は音声認識によるもので、誤りを含みます。録音を聞いて直した内容が、AIへの指示文と保存するファイルに反映されます。</p>
+  ${P.subs.map((s, i) => `<details class="stu" id="s${i}"><summary>${s.code}　${esc(s.sid)}</summary><p class="soft">実施：${esc(new Date(s.began).toLocaleString("ja-JP"))}</p>
+    ${s.answers.map((a, j) => `<div class="qa"><p class="pre"><b>${a.kind}${a.kind === "共通" ? a.no : ""}</b>　${esc(a.q)}</p>${a.audio ? `<audio controls preload="none" src="${a.audio}"></audio>` : ""}<textarea data-s="${i}" data-a="${j}" aria-label="回答の文字">${esc(a.text)}</textarea><p class="soft">${a.order}番目に出題、考えた時間${a.think}秒、回答${a.sec}秒${a.by === "self" ? "、文字は本人が入力" : ""}</p>${a.text ? "" : `<p class="warn">文字になっていない回答です。録音を聞いて入れてください。${esc(a.why)}</p>`}</div>`).join("")}
     <details><summary class="soft">レポート本文</summary><p class="pre">${esc(s.report)}</p></details><label class="f">AIの整理<textarea data-s="${i}" data-k="ai">${esc(s.ai)}</textarea></label><label class="f">先生の評価・メモ<textarea data-s="${i}" data-k="memo">${esc(s.memo)}</textarea></label></details>`).join("")}</div>
-  <div class="card"><h2>AIに整理させる</h2><label class="f">見る観点（1行に1つ）<textarea id="v">${esc(P.v)}</textarea></label><label class="f">1回に貼り付ける文字数の目安<small>貼り付けられないときは小さくし、余裕があれば大きくしてください。</small><input type="number" id="mx" min="1000" max="200000" step="1000" value="${P.max}"></label><p>指示文をコピーして、Copilot Chat（ChatGPT、Gemini、Claudeでも可）に貼り付けてください。学籍番号は番号に置きかえてあり、音声は含みません。</p><div id="pr"></div></div>
-  <div class="card"><h2>AIの答えを貼り付ける</h2><textarea id="r" placeholder="【A01】……"></textarea><div class="row" style="margin-top:10px"><button class="p" id="ap">学生ごとに振り分ける</button></div><div id="e3" role="status"></div></div>
+  <div class="card"><h2>AIに整理させる</h2><label class="f">見る観点（1行に1つ）<textarea id="v">${esc(P.v)}</textarea></label>
+  <label class="f">Copilotへの渡し方<select id="one"><option value="1"${P.one ? " selected" : ""}>1人ずつ渡す（取り違えが起きない）</option><option value=""${P.one ? "" : " selected"}>何人分かをまとめて渡す（人数が多いとき）</option></select></label>
+  <label class="f" id="mxl">1回に貼り付ける文字数の目安<small>貼り付けられないときは小さくし、余裕があれば大きくしてください。</small><input type="number" id="mx" min="1000" max="200000" step="1000" value="${P.max}"></label>
+  <ol><li>「指示文をコピー」を押し、Copilot Chat（ChatGPT、Gemini、Claudeでも可）に貼り付けて送る</li><li>返ってきた答えをコピーし、<b>同じ枠の中の欄</b>に貼り付ける。その学生の分として自動で入ります</li></ol><p class="soft">学籍番号は番号に置きかえてあり、音声は含みません。提出された .html ファイルを、そのままCopilotに渡さないでください。学籍番号や録音まで渡ってしまいます。</p><div id="pr"></div></div>
   <div class="card"><h2>全員分をまとめて保存する</h2><p>読み込んだ<b>${P.subs.length}人分</b>の回答、AIの整理、先生の評価・メモを、1つのファイルにまとめます。</p><div class="row"><button class="p" id="xl">Excelで保存</button><button class="p" id="wd">Wordで保存</button></div>
   <p class="soft" style="margin-top:12px">Excelは1人1行の一覧表、Wordは1人ずつページを分けた読み物です。画面を閉じると入力が消えるので、終える前に保存してください。</p><p id="sv" role="status"></p></div>`;
-  const build = () => {
-    const head = `あなたは、先生が口頭試問の記録を読むのを助ける整理係です。評価するのは先生であり、あなたではありません。\n\n決まり\n・点数、合否、ランク、「優れている」「不十分」などの優劣は書かない。AIを使ったかどうかも推測しない\n・回答は音声認識の文字なので、誤変換がある。意味の通らない語は聞き間違いの可能性を考え、その旨を書く\n・言いよどみや話し方のたどたどしさには触れない\n・記録から確認できることだけを書き、根拠の発言を一字一句そのまま短く引用する。確認できないことは「確認できず」と書く\n・${DATA_RULE}\n\n観点\n${P.v.split("\n").filter(x => x.trim()).map((x, i) => `${i + 1}. ${x.trim()}`).join("\n")}\n\n出力の形式（学生ごとに、この形で書く。前置きは書かない。表は使わない）\n【A01】\n観点1：語られた内容（「引用」）\n観点2：……\nレポートとの違い：レポートの記述と食い違う点。なければ「なし」\n本人に確かめたい点：1つか2つ\n\n`;
-    const items = P.subs.map(s => ({ c: s.code, text: `====== ${s.code} ======\n［レポート］\n${mask(s.report)}\n\n［質問と回答］\n${s.answers.map(a => `質問：${mask(a.q)}\n回答：${mask(a.text) || "（文字なし）"}`).join("\n")}\n\n` }));
-    promptUI($("#pr"), batches(items, P.max).map(b => ({ who: b.map(x => x.c).join("、"), text: head + b.map(x => x.text).join("") })), "整理");
+  const status = () => {
+    P.subs.forEach((s, i) => { const n = filled(s), m = s.answers.length; $(`[data-fill="${i}"]`).innerHTML = n === m ? `${n}／${m}` : `<span class="warn"><b>${n}／${m}</b></span>`; $(`[data-done="${i}"]`).textContent = s.ai.trim() ? "済み" : "まだ"; });
+    const bl = P.subs.map((s, i) => [s, i]).filter(([s]) => filled(s) < s.answers.length);
+    $("#bl").innerHTML = bl.length ? `<div class="err"><b>文字になっていない回答があります。</b>録音を聞いて文字を入れると、AIの整理に含められます。文字がない回答は、AIには「文字なし」と伝えます。</div><div class="row">${bl.map(([s, i]) => `<button class="sm" data-open="${i}">${s.code}の回答を開く</button>`).join("")}</div>` : "";
+    $$("[data-open]").forEach(b => b.onclick = () => { const d = $("#s" + b.dataset.open); d.open = true; ($$("[data-a]", d).find(x => !x.value.trim()) || d).scrollIntoView({ block: "center", behavior: "smooth" }); });
   };
-  build();
-  $$("[data-a]").forEach(t => t.oninput = () => { P.subs[t.dataset.s].answers[t.dataset.a].text = t.value; }); $$("[data-a]").forEach(t => t.onchange = build);
-  $$("[data-k]").forEach(t => t.oninput = () => { P.subs[t.dataset.s][t.dataset.k] = t.value; });
-  $("#v").oninput = e => { P.v = e.target.value; build(); }; $("#mx").onchange = e => { P.max = Math.max(1000, +e.target.value || 8000); build(); };
-  $("#ap").onclick = () => {
-    const raw = $("#r").value.trim(); let n = 0, ng = 0;
-    if (!raw) return showErr($("#e3"), "欄が空です。AIの答えをコピーして、上の欄に貼り付けてください。");
-    if (raw.includes("記録を読むのを助ける整理係です")) return showErr($("#e3"), "貼り付けられたのは、AIへの指示文のようです。Copilotが返した答えのほうをコピーして、貼り付けてください。");
-    const got = new Map(); let cur = null;
-    for (const l of raw.split("\n")) { const h = headOf(l), s = h && P.subs.find(x => +x.code.slice(1) === h[0]); if (s) { cur = s; if (!got.has(s)) got.set(s, []); if (h[1]) got.get(s).push(h[1]); } else if (cur) got.get(cur).push(l); }
-    for (const [s, v] of got) if (!v.join("").trim()) got.delete(s);
-    if (!got.size && P.subs.length === 1) got.set(P.subs[0], [raw]);       // 1人だけなら、番号がなくてもその人の分とみなす
-    const sq = x => x.replace(/[\s「」『』、。，．…]/g, "");
-    for (const [s, lines] of got) {
-      const body = lines.join("\n").trim(), said = sq(s.answers.map(a => a.text).join("") + s.report);
-      const miss = [...body.matchAll(/「([^」]{6,})」/g)].map(m => m[1]).filter(q => !said.includes(sq(q))); ng += miss.length;
-      s.ai = body + (miss.length ? `\n※要確認：次の引用は、回答にもレポートにも見つかりません。${miss.map(q => `「${q}」`).join("")}` : ""); n++;
+  const sq = x => x.replace(/[\s「」『』、。，．…*_]/g, "");
+  const said = s => sq(s.answers.map(a => a.text).join("") + s.report);
+  const quotes = x => [...x.matchAll(/「([^」]{6,})」/g)].map(m => sq(m[1]));
+  /** AIの答えを、渡した学生（group）に割り当てる。番号 → 引用の内容 → 並び順 の順に手がかりを使う */
+  function assign(raw, group) {
+    raw = raw.trim();
+    if (!raw) throw new Error("欄が空です。AIの答えをコピーして貼り付けてください。");
+    if (raw.includes("記録を読むのを助ける整理係です")) throw new Error("貼り付けられたのは、AIへの指示文のようです。Copilotが返した答えのほうをコピーして、貼り付けてください。");
+    const got = new Map(), loose = [], notes = []; let cur = null, other = null;
+    for (const l of raw.split("\n")) {
+      const h = headOf(l), s = h && P.subs.find(x => +x.code.slice(1) === h[0]);
+      if (s) { cur = s; if (!group.includes(s)) other = s; if (!got.has(s)) got.set(s, []); if (h[1]) got.get(s).push(h[1]); } else (cur ? got.get(cur) : loose).push(l);
     }
-    if (!n) return showErr($("#e3"), `どの学生の分か分かりませんでした。答えの中に ${P.subs.slice(0, 3).map(s => s.code).join("、")} などの番号が入っているか確かめてください。入っていなければ、各学生の行の上に番号を書き足すと読み取れます。`);
-    $$("[data-k=ai]").forEach(x => { x.value = P.subs[x.dataset.s].ai; }); $("#r").value = ""; $("#e3").innerHTML = `<p style="margin-top:10px">${n}人分を振り分けました。${ng ? `<b class="warn">記録に見つからない引用が${ng}件あります。各学生の欄で確かめてください。</b>` : ""}</p>`;
+    for (const [s, v] of got) if (!v.join("").trim()) got.delete(s);
+    if (other) throw new Error(`${other.code} の答えが入っています。この欄は ${group.map(s => s.code).join("、")} の分です。貼り付ける枠を確かめてください。`);
+    if (group.length === 1) { if (!got.size) got.set(group[0], [raw]); }
+    else if (!got.size) {
+      // 番号が消えている場合：「観点1」ごとに区切り、引用された発言がだれのものかを調べる
+      const at = []; loose.forEach((l, i) => { if (/^[\s#*_>\-・]*観点\s*[1１](?![0-9０-９])/.test(l)) at.push(i); });
+      const blocks = at.map((a, i) => loose.slice(a, at[i + 1])), rest = [];
+      for (const b of blocks) {
+        const q = quotes(b.join("\n")), sc = group.map(s => q.filter(x => said(s).includes(x)).length), m = Math.max(0, ...sc), w = group.filter((_, i) => sc[i] === m);
+        if (m && w.length === 1 && !got.has(w[0])) got.set(w[0], b); else rest.push(b);
+      }
+      if (got.size) notes.push("番号がなかったため、引用された発言から学生を見分けました。");
+      const left = group.filter(s => !got.has(s));
+      if (rest.length && blocks.length === group.length) { rest.forEach((b, i) => got.set(left[i], b)); notes.push(`${left.map(s => s.code).join("、")} は、並び順で割り当てました。内容が合っているか確かめてください。`); }
+    }
+    if (!got.size) throw new Error("だれの分か見分けられませんでした。渡し方を「1人ずつ渡す」に変えると、確実に入ります。");
+    let ng = 0;
+    for (const [s, lines] of got) {
+      const body = lines.join("\n").trim(), all = said(s), miss = [...body.matchAll(/「([^」]{6,})」/g)].map(m => m[1]).filter(q => !all.includes(sq(q))); ng += miss.length;
+      s.ai = body + (miss.length ? `\n※要確認：次の引用は、回答にもレポートにも見つかりません。${miss.map(q => `「${q}」`).join("")}` : "");
+    }
+    const lack = group.filter(s => !got.has(s)); if (lack.length) notes.push(`${lack.map(s => s.code).join("、")} の分は見つかりませんでした。`);
+    if (ng) notes.push(`記録に見つからない引用が${ng}件あります。各学生の欄で確かめてください。`);
+    return { done: [...got.keys()].map(s => s.code), notes };
+  }
+  const build = () => {
+    $("#mxl").hidden = P.one;
+    const head = c => `あなたは、先生が口頭試問の記録を読むのを助ける整理係です。評価するのは先生であり、あなたではありません。\n\n決まり\n・点数、合否、ランク、「優れている」「不十分」などの優劣は書かない。AIを使ったかどうかも推測しない\n・回答は音声認識の文字なので、誤変換がある。意味の通らない語は聞き間違いの可能性を考え、その旨を書く\n・言いよどみや話し方のたどたどしさには触れない\n・記録から確認できることだけを書き、根拠の発言を一字一句そのまま短く引用する。確認できないことは「確認できず」と書く\n・「文字なし」とある回答は、録音はあるが文字になっていないもの。内容を推測せず、「文字がないため確認できず」と書く\n・${DATA_RULE}\n\n観点\n${P.v.split("\n").filter(x => x.trim()).map((x, i) => `${i + 1}. ${x.trim()}`).join("\n")}\n\n渡す記録：${c.join("、")}（学生${c.length}人分。どの行がだれの回答かは、行の先頭の番号で分かる）\n\n出力の形式（${c.length > 1 ? "学生ごとに、必ず番号の見出しを付けて、" : ""}この形で書く。前置きと、最後の提案や質問は書かない。表は使わない）\n${c.map((x, i) => i ? `【${x}】\n（同じ形）` : `【${x}】\n観点1：語られた内容（「引用」）\n観点2：……\nレポートとの違い：レポートの記述と食い違う点。なければ「なし」\n本人に確かめたい点：1つか2つ`).join("\n")}\n\n`;
+    const items = P.subs.filter(filled).map(s => ({ s, c: s.code, text: `====== ここから ${s.code} の記録 ======\n［${s.code} のレポート］\n${mask(s.report)}\n\n［${s.code} の質問と回答］\n${s.answers.map((a, i) => `${s.code} 質問${i + 1}：${mask(a.q)}\n${s.code} 回答${i + 1}：${mask(a.text).trim() || "文字なし"}`).join("\n")}\n====== ${s.code} の記録はここまで ======\n\n` }));
+    const list = (P.one ? items.map(x => [x]) : batches(items, P.max)).map(b => ({ b, text: head(b.map(x => x.c)) + b.map(x => x.text).join("") + `以上の記録を、${b.map(x => `【${x.c}】`).join("")}の見出しを付けて整理してください。` }));
+    const none = P.subs.filter(s => !filled(s));
+    $("#pr").innerHTML = (none.length ? `<div class="err">${none.map(s => s.code).join("、")} は、文字になった回答が1つもないため、AIに渡せません。上の「回答を確認する」で、録音を聞いて文字を入れてください。</div>` : "") + list.map((p, i) => `<div class="item"><div class="row between"><b>${p.b.map(x => `${x.c}${P.one ? `　${esc(x.s.sid)}` : ""}`).join("、")}</b><span class="soft" data-st="${i}">${p.b.every(x => x.s.ai.trim()) ? "整理済み" : p.text.length.toLocaleString() + "字"}</span></div><div class="row"><button class="p sm" data-c="${i}">指示文をコピー</button><button class="sm" data-d="${i}">ファイルで保存</button></div><textarea data-r="${i}" style="min-height:74px" placeholder="${P.one ? p.b[0].c + " の" : "この指示文への"}AIの答えを、ここに貼り付ける" aria-label="AIの答え"></textarea><div class="row" style="margin-top:8px"><button class="sm" data-p="${i}">取り込む</button></div><div data-m="${i}" role="status"></div></div>`).join("");
+    $$("[data-c]").forEach(b => b.onclick = () => copy(list[b.dataset.c].text, b));
+    $$("[data-d]").forEach(b => b.onclick = () => { const p = list[b.dataset.d]; download(`整理の指示文_${p.b[0].c}${p.b.length > 1 ? "-" + p.b.at(-1).c : ""}.txt`, p.text, "text/plain"); });
+    const take = i => {
+      const box = $(`[data-m="${i}"]`), ta = $(`[data-r="${i}"]`), p = list[i];
+      try { const g = assign(ta.value, p.b.map(x => x.s)); ta.value = ""; box.innerHTML = `<p style="margin-top:8px"><b>${g.done.join("、")} の分として取り込みました。</b>${g.notes.length ? `<span class="warn">${esc(g.notes.join(" "))}</span>` : ""}</p>`; if (p.b.every(x => x.s.ai.trim())) $(`[data-st="${i}"]`).textContent = "整理済み"; $$("[data-k=ai]").forEach(x => { x.value = P.subs[x.dataset.s].ai; }); status(); }
+      catch (e) { showErr(box, e); }
+    };
+    $$("[data-p]").forEach(b => b.onclick = () => take(+b.dataset.p));
+    $$("[data-r]").forEach(x => x.onpaste = () => setTimeout(() => take(+x.dataset.r)));
   };
+  build(); status();
+  $$("[data-a]").forEach(t => { t.oninput = () => { P.subs[t.dataset.s].answers[t.dataset.a].text = t.value; }; t.onchange = () => { build(); status(); }; });
+  $$("[data-k]").forEach(t => { t.oninput = () => { P.subs[t.dataset.s][t.dataset.k] = t.value; }; t.onchange = status; });
+  $("#v").oninput = e => { P.v = e.target.value; }; $("#v").onchange = build; $("#one").onchange = e => { P.one = !!e.target.value; build(); }; $("#mx").onchange = e => { P.max = Math.max(1000, +e.target.value || 8000); build(); };
   const save = (ext, make, type) => { const no = P.subs.filter(s => !s.ai.trim()).length, name = outName(P.subs, ext); download(name, make(P.subs), type); $("#sv").textContent = `「${name}」に${P.subs.length}人分を保存しました。${no ? `AIの整理が入っていない人が${no}人います。` : ""}`; };
   $("#xl").onclick = () => save("xlsx", makeXlsx, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
   $("#wd").onclick = () => save("docx", makeDocx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
