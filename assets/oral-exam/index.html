@@ -1525,6 +1525,78 @@ function sDone(d) {
   };
 }
 
+// ───────── Excel・Word の書き出し（このブラウザの中で作る） ─────────
+const xe = v => String(v ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "").replace(/\r\n?/g, "\n").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function zip(files) {
+  const te = new TextEncoder(), parts = [], dir = []; let off = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const n = te.encode(name), d = te.encode(XML + text); let c = ~0; for (const b of d) c = CRC[(c ^ b) & 255] ^ (c >>> 8); c = ~c >>> 0;
+    const h = new DataView(new ArrayBuffer(30)), e = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true);
+    for (const [v, o] of [[h, 4], [e, 6]]) { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, d.length, true); v.setUint32(o + 18, d.length, true); v.setUint16(o + 22, n.length, true); }
+    e.setUint32(42, off, true); parts.push(h, n, d); dir.push(e, n); off += 30 + n.length + d.length;
+  }
+  const size = dir.reduce((s, x) => s + x.byteLength, 0), z = new DataView(new ArrayBuffer(22)), k = Object.keys(files).length;
+  z.setUint32(0, 0x06054b50, true); z.setUint16(8, k, true); z.setUint16(10, k, true); z.setUint32(12, size, true); z.setUint32(16, off, true);
+  return new Blob([...parts, ...dir, z]);
+}
+const rels = l => `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([t, f], i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${t}" Target="${f}"/>`).join("")}</Relationships>`;
+const types = l => `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${l.map(([p, t]) => `<Override PartName="/${p}" ContentType="application/vnd.openxmlformats-officedocument.${t}+xml"/>`).join("")}</Types>`;
+const when = s => { const d = new Date(s), p = n => String(n).padStart(2, "0"); return isNaN(d) ? "" : `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const titles = subs => [...new Set(subs.map(s => s.title).filter(Boolean))];
+function outName(subs, ext) {
+  const d = new Date(), t = titles(subs);
+  return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")} 口頭試問まとめ${t.length === 1 ? " " + t[0].replace(/[\\/:*?"<>|&#'\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60) : ""}`.trim() + "." + ext;
+}
+const by = a => a.by === "self" ? "本人が入力" : a.by === "auto" ? "音声認識" : a.text ? "先生が入力" : "文字なし";
+
+function makeXlsx(subs) {
+  const col = n => { let s = ""; for (n++; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+  const cell = (v, r, c, st) => { const t = typeof v === "number"; return t ? `<c r="${col(c)}${r}" s="${st}"><v>${v}</v></c>` : `<c r="${col(c)}${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(String(v ?? "").slice(0, 32000))}</t></is></c>`; };
+  const sheet = (rows, widths, fix) => `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane xSplit="${fix}" ySplit="1" topLeftCell="${col(fix)}2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, c) => cell(v, i + 1, c, i ? 2 : 1)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(rows[0].length - 1)}${rows.length}"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`;
+  // 共通の質問は、質問文ごとに1列にまとめる
+  const qs = [...new Set(subs.flatMap(s => s.answers.filter(a => a.kind === "共通").map(a => a.q)))], own = subs.some(s => s.answers.some(a => a.kind === "個別"));
+  const one = [["学籍番号", "番号", "実施日時", ...qs, ...(own ? ["個別の質問", "個別の質問への回答"] : []), "AIの整理", "先生の評価・メモ"], ...subs.map(s => { const o = s.answers.find(a => a.kind === "個別"); return [s.sid, s.code, when(s.began), ...qs.map(q => s.answers.find(a => a.kind === "共通" && a.q === q)?.text || ""), ...(own ? [o?.q || "", o?.text || ""] : []), s.ai, s.memo]; })];
+  const all = [["学籍番号", "番号", "種類", "質問", "回答", "出題順", "考えた時間（秒）", "回答時間（秒）", "文字の入力"], ...subs.flatMap(s => s.answers.map(a => [s.sid, s.code, a.kind, a.q, a.text, a.order, a.think, a.sec, by(a)]))];
+  return zip({
+    "[Content_Types].xml": types([["xl/workbook.xml", "spreadsheetml.sheet.main"], ["xl/worksheets/sheet1.xml", "spreadsheetml.worksheet"], ["xl/worksheets/sheet2.xml", "spreadsheetml.worksheet"], ["xl/styles.xml", "spreadsheetml.styles"]]),
+    "_rels/.rels": rels([["officeDocument", "xl/workbook.xml"]]),
+    "xl/workbook.xml": `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="学生ごと" sheetId="1" r:id="rId1"/><sheet name="回答ごと" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'学生ごと'!$A$1:$${col(one[0].length - 1)}$${one.length}</definedName><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">'回答ごと'!$A$1:$I$${all.length}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">'学生ごと'!$1:$1</definedName><definedName name="_xlnm.Print_Titles" localSheetId="1">'回答ごと'!$1:$1</definedName></definedNames></workbook>`,
+    "xl/_rels/workbook.xml.rels": rels([["worksheet", "worksheets/sheet1.xml"], ["worksheet", "worksheets/sheet2.xml"], ["styles", "styles.xml"]]),
+    "xl/styles.xml": `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="游ゴシック"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="游ゴシック"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1D4B73"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD3DAE1"/></left><right style="thin"><color rgb="FFD3DAE1"/></right><top style="thin"><color rgb="FFD3DAE1"/></top><bottom style="thin"><color rgb="FFD3DAE1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,
+    "xl/worksheets/sheet1.xml": sheet(one, [14, 7, 17, ...qs.map(() => 38), ...(own ? [34, 38] : []), 56, 34], 1),
+    "xl/worksheets/sheet2.xml": sheet(all, [14, 7, 8, 40, 60, 9, 11, 11, 13], 1)
+  });
+}
+
+function makeDocx(subs) {
+  const run = (t, b) => `<w:r>${b ? "<w:rPr><w:b/></w:rPr>" : ""}${xe(t).split("\n").map((l, i) => `${i ? "<w:br/>" : ""}<w:t xml:space="preserve">${l}</w:t>`).join("")}</w:r>`;
+  const para = (t, st, b) => `<w:p>${st ? `<w:pPr><w:pStyle w:val="${st}"/></w:pPr>` : ""}${run(t, b)}</w:p>`;
+  const body = t => String(t).replace(/\*\*/g, "").split(/\n+/).filter(l => l.trim()).map(l => para(l.trim())).join("");
+  const W = [2100, 1000, 2500, 3470], tc = (t, i, h) => `<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/>${h ? '<w:shd w:val="clear" w:color="auto" w:fill="E6EEF5"/>' : ""}</w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>${run(t, h)}</w:p></w:tc>`;
+  const tr = (r, h) => `<w:tr><w:trPr><w:cantSplit/>${h ? "<w:tblHeader/>" : ""}</w:trPr>${r.map((t, i) => tc(t, i, h)).join("")}</w:tr>`;
+  const state = s => [s.answers.some(a => !a.text) && "文字なしの回答あり", !s.ai && "AIの整理なし", !s.memo && "評価・メモなし"].filter(Boolean).join("、") || "すべて入力済み";
+  const t = titles(subs), doc = para("口頭試問まとめ", "Title") + (t.length ? para(t.join("、")) : "") + para(`対象：${subs.length}人　作成日：${when(new Date()).slice(0, 10)}`) +
+    para("回答の文字は、音声認識によるものを含み、誤りがありえます。「AIの整理」は記録をまとめたもので、評価ではありません。評価は、録音と文字を確認した先生が行います。") +
+    para("対象者の一覧", "Heading2") + `<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/><w:tblW w:w="9070" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${tr(["学籍番号", "番号", "実施日時", "記録の状態"], 1)}${subs.map(s => tr([s.sid, s.code, when(s.began), state(s)])).join("")}</w:tbl>` +
+    subs.map(s => para(`${s.sid}（${s.code}）`, "Heading1") + para(`実施：${when(s.began)}`) + para("質問と回答", "Heading2") +
+      s.answers.map(a => para(`${a.kind}${a.kind === "共通" ? a.no : ""}　${a.q}`, "Question") + (a.text ? body(a.text) : para("（文字なし。録音を確認してください）"))).join("") +
+      para("AIの整理", "Heading2") + (s.ai.trim() ? body(s.ai) : para("（なし）")) + para("先生の評価・メモ", "Heading2") + (s.memo.trim() ? body(s.memo) : para("（なし）"))).join("");
+  const N = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const st = (id, name, p, r, extra = "") => `<w:style w:type="paragraph" ${id === "Question" ? 'w:customStyle="1" ' : ""}w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>${p}</w:pPr><w:rPr>${r}</w:rPr>${extra}</w:style>`;
+  return zip({
+    "[Content_Types].xml": types([["word/document.xml", "wordprocessingml.document.main"], ["word/styles.xml", "wordprocessingml.styles"], ["word/footer1.xml", "wordprocessingml.footer"]]),
+    "_rels/.rels": rels([["officeDocument", "word/document.xml"]]),
+    "word/_rels/document.xml.rels": rels([["styles", "styles.xml"], ["footer", "footer1.xml"]]),
+    "word/document.xml": `<w:document ${N}><w:body>${doc}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="851" w:footer="737" w:gutter="0"/></w:sectPr></w:body></w:document>`,
+    "word/footer1.xml": `<w:ftr ${N}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`,
+    "word/styles.xml": `<w:styles ${N}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="游ゴシック" w:hAnsi="游ゴシック" w:eastAsia="游ゴシック" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="ja-JP"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${st("Title", "Title", '<w:spacing w:after="160"/>', '<w:b/><w:color w:val="1D4B73"/><w:sz w:val="40"/><w:szCs w:val="40"/>')}${st("Heading1", "heading 1", '<w:keepNext/><w:pageBreakBefore/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="1D4B73"/></w:pBdr><w:spacing w:after="160"/><w:outlineLvl w:val="0"/>', '<w:b/><w:color w:val="1D4B73"/><w:sz w:val="32"/><w:szCs w:val="32"/>')}${st("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="320" w:after="120"/><w:outlineLvl w:val="1"/>', '<w:b/><w:color w:val="1D4B73"/><w:sz w:val="26"/><w:szCs w:val="26"/>')}${st("Question", "Question", '<w:keepNext/><w:spacing w:before="200" w:after="60"/>', "<w:b/>")}<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:left w:w="108" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style><w:style w:type="table" w:customStyle="1" w:styleId="Grid"><w:name w:val="Grid"/><w:basedOn w:val="TableNormal"/><w:tblPr><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(x => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="9AA8B5"/>`).join("")}</w:tblBorders></w:tblPr></w:style></w:styles>`
+  });
+}
+
+
 // ───────── 先生 ─────────
 const DEF_Q = ["あなたのレポートで一番大事な主張は何ですか。なぜそう考えましたか。", "引用した文献を1つ選び、著者の主張と自分の意見の違いを説明してください。", "あなたの結論に反対する人は、何と言うと思いますか。それにどう答えますか。", "書く途中で考えが変わったところ、または迷ったところはどこですか。"];
 const DEF_V = ["主張とその根拠を、自分の言葉で説明しているか", "文献の著者の主張と、自分の意見を区別しているか", "反対意見を想定し、それに答えているか", "執筆の過程を、レポートの内容に即して具体的に語っているか", "自分のレポートの一節を、例を挙げて説明しているか"];
@@ -1636,7 +1708,8 @@ function tRead(p) {
     <details><summary class="soft">レポート本文</summary><p class="pre">${esc(s.report)}</p></details><label class="f">AIの整理<textarea data-s="${i}" data-k="ai">${esc(s.ai)}</textarea></label><label class="f">先生の評価・メモ<textarea data-s="${i}" data-k="memo">${esc(s.memo)}</textarea></label></details>`).join("")}</div>
   <div class="card"><h2>AIに整理させる</h2><label class="f">見る観点（1行に1つ）<textarea id="v">${esc(P.v)}</textarea></label><label class="f">1回に貼り付ける文字数の目安<small>貼り付けられないときは小さくし、余裕があれば大きくしてください。</small><input type="number" id="mx" min="1000" max="200000" step="1000" value="${P.max}"></label><p>指示文をコピーして、Copilot Chat（ChatGPT、Gemini、Claudeでも可）に貼り付けてください。学籍番号は番号に置きかえてあり、音声は含みません。</p><div id="pr"></div></div>
   <div class="card"><h2>AIの答えを貼り付ける</h2><textarea id="r" placeholder="【A01】……"></textarea><div class="row" style="margin-top:10px"><button class="p" id="ap">学生ごとに振り分ける</button></div><div id="e3" role="status"></div></div>
-  <div class="card"><h2>一覧表に保存する</h2><p>回答の文字、AIの整理、先生のメモを、Excelで開ける表（CSV）にします。</p><button class="p" id="csv">一覧表を保存</button></div>`;
+  <div class="card"><h2>全員分をまとめて保存する</h2><p>読み込んだ<b>${P.subs.length}人分</b>の回答、AIの整理、先生の評価・メモを、1つのファイルにまとめます。</p><div class="row"><button class="p" id="xl">Excelで保存</button><button class="p" id="wd">Wordで保存</button></div>
+  <p class="soft" style="margin-top:12px">Excelは1人1行の一覧表、Wordは1人ずつページを分けた読み物です。画面を閉じると入力が消えるので、終える前に保存してください。</p><p id="sv" role="status"></p></div>`;
   const build = () => {
     const head = `あなたは、先生が口頭試問の記録を読むのを助ける整理係です。評価するのは先生であり、あなたではありません。\n\n決まり\n・点数、合否、ランク、「優れている」「不十分」などの優劣は書かない。AIを使ったかどうかも推測しない\n・回答は音声認識の文字なので、誤変換がある。意味の通らない語は聞き間違いの可能性を考え、その旨を書く\n・言いよどみや話し方のたどたどしさには触れない\n・記録から確認できることだけを書き、根拠の発言を一字一句そのまま短く引用する。確認できないことは「確認できず」と書く\n・${DATA_RULE}\n\n観点\n${P.v.split("\n").filter(x => x.trim()).map((x, i) => `${i + 1}. ${x.trim()}`).join("\n")}\n\n出力の形式（学生ごとに、この形で書く。前置きは書かない。表は使わない）\n【A01】\n観点1：語られた内容（「引用」）\n観点2：……\nレポートとの違い：レポートの記述と食い違う点。なければ「なし」\n本人に確かめたい点：1つか2つ\n\n`;
     const items = P.subs.map(s => ({ c: s.code, text: `====== ${s.code} ======\n［レポート］\n${mask(s.report)}\n\n［質問と回答］\n${s.answers.map(a => `質問：${mask(a.q)}\n回答：${mask(a.text) || "（文字なし）"}`).join("\n")}\n\n` }));
@@ -1663,12 +1736,9 @@ function tRead(p) {
     if (!n) return showErr($("#e3"), `どの学生の分か分かりませんでした。答えの中に ${P.subs.slice(0, 3).map(s => s.code).join("、")} などの番号が入っているか確かめてください。入っていなければ、各学生の行の上に番号を書き足すと読み取れます。`);
     $$("[data-k=ai]").forEach(x => { x.value = P.subs[x.dataset.s].ai; }); $("#r").value = ""; $("#e3").innerHTML = `<p style="margin-top:10px">${n}人分を振り分けました。${ng ? `<b class="warn">記録に見つからない引用が${ng}件あります。各学生の欄で確かめてください。</b>` : ""}</p>`;
   };
-  $("#csv").onclick = () => {
-    const c = v => { v = String(v ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }, max = Math.max(...P.subs.map(s => s.answers.length));
-    const id = v => /^0\d+$/.test(v) ? `"=""${v}"""` : c(v);       // Excelで先頭の0が消えないようにする
-    const rows = [["学籍番号", "番号", "実施日時", ...Array.from({ length: max }, (_, i) => [`質問${i + 1}`, `回答${i + 1}`]).flat(), "AIの整理", "先生の評価・メモ"].map(c).join(",")].concat(P.subs.map(s => [id(s.sid), ...[s.code, new Date(s.began).toLocaleString("ja-JP"), ...Array.from({ length: max }, (_, i) => [s.answers[i]?.q, s.answers[i]?.text]).flat(), s.ai, s.memo].map(c)].join(",")));
-    download("口頭試問_一覧.csv", "\ufeff" + rows.join("\r\n"), "text/csv");
-  };
+  const save = (ext, make, type) => { const no = P.subs.filter(s => !s.ai.trim()).length, name = outName(P.subs, ext); download(name, make(P.subs), type); $("#sv").textContent = `「${name}」に${P.subs.length}人分を保存しました。${no ? `AIの整理が入っていない人が${no}人います。` : ""}`; };
+  $("#xl").onclick = () => save("xlsx", makeXlsx, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  $("#wd").onclick = () => save("docx", makeDocx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
 }
 
 // ───────── 開始 ─────────
