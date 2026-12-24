@@ -1,6 +1,7 @@
 ---
 title: We are now an officially recognized Ibaraki University Venture
 date: 2026-12-04
+updated: 2026-12-24
 category: news
 description: On November 16, 2026, Ibaraki University, a Japanese national university, awarded the Learning Planning Institute the title of Ibaraki University Venture.
 image: /assets/img/news/venture-2026-certificate.jpg
@@ -23,7 +24,7 @@ Masaki Uchikoshi received the title from Ibaraki University President Yasuhiro S
 
 ![Group photo at the award ceremony](/assets/img/news/venture-2026-group.jpg)
 Front row, from left: Auditor Imaizumi, Director Hiroki Miyamoto, Representative Director Masaki Uchikoshi, President Yasuhiro Sagawa.
-Back row, center: Shigeru Kuramoto, Executive Director and Vice President (Academic Affairs); right: Professor Munetoshi Sakai, Deputy Director of the university's Institute for Research, Innovation and Collaboration (iRIC).
+Back row, left: Mr. Yasuda, Director of the Research Promotion Department; center: Shigeru Kuramoto, Executive Director and Vice President (Academic Affairs); right: Professor Munetoshi Sakai, Deputy Director of the university's Institute for Research, Innovation and Collaboration (iRIC).
 
 ## What comes next
 We will keep working to help learners “make what is in their heads visible,” in more classrooms, workplaces and care settings, in Japan and beyond. If you would like to bring Color & Shape to your school or team, [get in touch](/en/contact.html).
