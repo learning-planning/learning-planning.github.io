@@ -241,9 +241,9 @@
       toast.textContent = msg; toast.classList.add("on");
       clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2600);
     }
-    function closePanel() { panel.hidden = true; selected = null; resize(); }
+    function closePanel() { panel.hidden = true; root.classList.remove("open"); selected = null; resize(); }
     function renderPanel() {
-      if (!selected) { panel.hidden = true; return; }
+      if (!selected) { panel.hidden = true; root.classList.remove("open"); return; }
       var n = selected, h = "";
       if (n.type === "p") {
         var f = data.fields[n.field];
@@ -279,6 +279,7 @@
       var wasHidden = panel.hidden;
       panel.innerHTML = h;
       panel.hidden = false;
+      root.classList.add("open");
       if (wasHidden) resize();
       panel.querySelector(".rp-x").addEventListener("click", closePanel);
       [].forEach.call(panel.querySelectorAll("[data-k]"), function (b) { b.addEventListener("click", function () { select(kwById[b.dataset.k]); }); });

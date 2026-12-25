@@ -1109,6 +1109,7 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 .rmap-ctrl button:hover,.rmap-ctrl button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .rmap-legend{position:absolute;left:clamp(16px,2vw,24px);bottom:14px;margin:0;padding:7px 14px;list-style:none;display:flex;flex-wrap:wrap;gap:3px 16px;font-size:12px;color:rgba(255,255,255,.82);background:rgba(17,13,11,.6);border:1px solid rgba(255,255,255,.12);border-radius:14px;pointer-events:none;max-width:calc(100% - 32px)}
 .rmap-legend i,.rmap-papers i,.rp-head i,.rp-links i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2.5px solid var(--k);margin-right:7px;vertical-align:-1px;flex:none}
+.rmap.open .rmap-legend{max-width:calc(100% - min(340px,36%) - 56px)}
 .rmap-toast{position:absolute;left:50%;bottom:60px;transform:translate(-50%,10px);margin:0;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:700;font-size:14px;line-height:1.4;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:88%;text-align:center}
 .rmap-toast.on{opacity:1;transform:translate(-50%,0)}
 .rmap-panel{position:absolute;right:16px;top:64px;bottom:16px;width:min(340px,36%);overflow:auto;background:rgba(30,23,19,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:14px 18px 18px;z-index:2;line-height:1.6}
