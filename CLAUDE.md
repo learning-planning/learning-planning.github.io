@@ -45,6 +45,16 @@
 - 全ページに `max-image-preview:large`。記事の構造化データ（BlogPosting）に author.url・isPartOf・dateModified。
 - IndexNow：鍵のファイル `static/<32桁>.txt`（消さない）。公開のあと `.github/scripts/indexnow.py` が、その日に公開・更新した記事を Bing などに知らせる（Google は対象外。Google へはサイトマップと Search Console）。
 
+## AI の検索・回答サービス向けのしくみ（2026年12月26日、ご依頼。見た目は変えない）
+- 「人がページを見る機会が減っても、AI（Google の AI による概要・AI モード、ChatGPT 検索、Claude、Perplexity、Copilot など）に正しく読み取られ、紹介されるように」とのご依頼。**ページの見た目（`<body>` の中身）は変えない**（12/26 に全59ページで、変更前と `<body>` 以下が同じことを確認）。中身は `.github/scripts/ai_ready.py`。
+- **検索のためだけの隠しテキストは入れない**（Google などの規約違反）。足すものは、すべてページに見えている内容から作る。
+- 各ページの構造化データ：`page()` が `AI.enrich()` を呼び、ページ自身（WebPage／AboutPage／ContactPage／CollectionPage）を `@id`（`<URL>#webpage`）で足し、サイト（`/#website`）・研究所（`/#org`）・パンくず（`#breadcrumb`）・日英の翻訳ページ（`workTranslation`／`translationOfWork`）・主題（記事 `#article`、人、HowTo）とつなぐ。研究所の情報に問い合わせ先（`contactPoint`）とサイトポリシー。本の著者・論文の著者は役員紹介の人（`/members.html#id`）とつなぐ（`content.py` の `books_ld()`、`research.py` の `_article_ld()`）。論文のつながりマップのキーワードは `DefinedTermSet`。確かめるときは `python3 /home/claude/tools/ld_check.py`（壊れた JSON・つながっていない @id・翻訳ページの有無）。
+- `/llms.txt`（研究所の概要と全ページの一覧。日英）、`/llms-full.txt`（日本語の全ページの本文）、`/en/llms-full.txt`（英語）。ビルドのたびに自動で作る。トップの note・X の入れ替わり表示、ボタン、マップの操作部分は入れず、マップの中身（キーワードと論文・回数）は文字にして入れる。全文ファイルは beautifulsoup4・markdownify を使う（workflow の「部品を入れる」で入れる。入らなかったときは全文ファイルだけ作らない）。
+- `robots.txt`：すべてのクローラーに全ページを公開し、AI の検索・回答サービス（OAI-SearchBot、Claude-SearchBot、PerplexityBot など）も名前を挙げて許可。AI の学習用のクローラー（GPTBot・ClaudeBot・Google-Extended など）も今は止めていない（止めたいときは robots.txt に Disallow を足す）。
+- 全ページの robots メタに `max-snippet:-1, max-video-preview:-1`（AI の回答や検索結果での引用の長さを制限しない）。
+- IndexNow：コミットの説明に `[indexnow:all]` を入れると、公開のあとに全ページを Bing などに知らせる（サイト全体を直したときだけ使う）。
+- Google によると、AI による概要・AI モードに出るのに特別なファイルやマークアップは要らず、ふつうの検索対策と同じ（llms.txt は Google は読まない。ほかの AI サービスやエージェント向け）。Search Console の「生成 AI 機能」の設定がオフになっていないことはご本人に確認をお願いした。
+
 ## ブログの「なるほど」ボタン（2026年12月9日、ご依頼）
 - いいね・スキの代わりに、**すべてのブログ記事（これまでの記事も、これから作る記事も）の本文の下に「なるほど」ボタン**（英語版は “Aha!”）を自動で付ける（`build.py` の `send_color_box()`。記事ごとの設定は不要）。
 - 印は研究所オリジナル：色相環の6色の花びら（押すと色がつく）。**ハート・親指・拍手・星など、ほかのサービスの「いいね」に似た印や、「いいね」「スキ」ということばは使わない**（ご依頼）。最初の「色をおくる」「色がとどきました」は「宗教的な雰囲気がある」とのことで同日やめた。宗教的・スピリチュアルに聞こえることば（とどく、おくる、祈る など）も避ける。メニューの形の印（●■▲◗）も使わない。

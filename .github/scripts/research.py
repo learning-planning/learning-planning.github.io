@@ -515,9 +515,11 @@ def _list_page(lang, H, C):
 
 def _article_ld(p, lang, C, counts, conn):
     url = p["links"][0][1].replace("{jl}", "ja" if lang == "ja" else "en")
-    d = {"@type": "ScholarlyArticle", "headline": f'{p["title_ja"]}―{p["sub_ja"]}―', "alternativeHeadline": f'{p["title_en"]}: {p["sub_en"]}',
+    d = {"@type": "ScholarlyArticle", "@id": C.SITE_URL + "/research.html#" + p["id"],
+         "headline": f'{p["title_ja"]}―{p["sub_ja"]}―', "alternativeHeadline": f'{p["title_en"]}: {p["sub_en"]}',
          "inLanguage": "ja", "datePublished": p["date"], "pagination": p["pages"].replace("–", "-"),
-         "author": [{"@type": "Person", "name": a[0], "alternateName": a[1], **({"url": C.SITE_URL + "/members.html#" + a[2]} if a[2] else {})}
+         "author": [{"@type": "Person", "name": a[0], "alternateName": a[1],
+                     **({"@id": C.SITE_URL + "/members.html#" + a[2], "url": C.SITE_URL + "/members.html#" + a[2]} if a[2] else {})}
                     for a in p["authors"]],
          "isPartOf": {"@type": "Periodical", "name": p["journal_ja"], "alternateName": p["journal_en"]},
          "url": url, "keywords": [_kw_label(k, "ja") for k in _top_keywords(p, counts, conn, 8)],
@@ -529,6 +531,8 @@ def _article_ld(p, lang, C, counts, conn):
     pdf = next((u for k, u in p["links"] if k == "pdf"), None)
     if pdf:
         d["encoding"] = {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"}
+        d["isAccessibleForFree"] = True
+    elif any(k == "jstage" for k, _ in p["links"]):  # J-STAGE で全文を無料で読める
         d["isAccessibleForFree"] = True
     return d
 
@@ -600,8 +604,19 @@ def _map_page(lang, H, C):
 <script type="application/json" id="rmap-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="/assets/research.js?v={H.ASSET_V["research.js"]}" defer></script>'''
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["m_h1"], "url": C.SITE_URL + path, "inLanguage": lang,
-          "description": t["m_desc"], "isPartOf": {"@type": "WebPage", "url": C.SITE_URL + PATHS[lang][0]}}
-    return dict(path=path, alt=alt, title=t["m_title"], desc=t["m_desc"], body=body, crumbs=t["m_crumbs"], ld=[H.ld_org(lang), ld])
+          "description": t["m_desc"], "isPartOf": {"@type": "WebPage", "url": C.SITE_URL + PATHS[lang][0]},
+          "about": [{"@id": C.SITE_URL + "/research.html#" + p["id"]} for p in PAPERS]}
+    # マップに描かれているキーワード（2本以上の論文に出てくることば）。絵（canvas）の中身を、検索・AI にも読めるように（2026年12月26日）
+    terms = []
+    for k, kw in data["keywords"].items():
+        ps = [q for q in data["papers"] if q["kw"].get(k)]
+        if len(ps) >= 2:
+            names = ("、" if ja else "; ").join(q["short"] for q in ps)
+            terms.append({"@type": "DefinedTerm", "name": kw["label"],
+                          "description": (f"{len(ps)}本の論文に出てくることば（{names}）" if ja else f"Appears in {len(ps)} papers ({names})")})
+    kws = {"@context": "https://schema.org", "@type": "DefinedTermSet", "@id": C.SITE_URL + path + "#keywords",
+           "name": "論文をつなぐキーワード" if ja else "Keywords that link the papers", "hasDefinedTerm": terms}
+    return dict(path=path, alt=alt, title=t["m_title"], desc=t["m_desc"], body=body, crumbs=t["m_crumbs"], ld=[H.ld_org(lang), ld, kws])
 
 
 def pages(lang, H, C):

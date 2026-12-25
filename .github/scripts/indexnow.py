@@ -36,6 +36,22 @@ def changed_files(before, sha):
         return []
 
 
+def commit_message():
+    try:
+        return subprocess.run(["git", "log", "-1", "--format=%B", os.environ.get("GITHUB_SHA", "HEAD")], cwd=ROOT,
+                              capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return ""
+
+
+def all_urls():
+    """公開したサイトの sitemap.xml にある全ページ（日英）と、AI 向けの案内ファイル。"""
+    import re
+    sm = (ROOT / "_site" / "sitemap.xml").read_text(encoding="utf-8")
+    urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+    return urls + [SITE + "/llms.txt", SITE + "/llms-full.txt", SITE + "/en/llms-full.txt"]
+
+
 def main():
     k = key()
     posts = json.loads((ROOT / ".build" / "posts.json").read_text(encoding="utf-8"))
@@ -43,12 +59,14 @@ def main():
     now = datetime.now(JST)
     today = now.date().isoformat()
     urls = []
-    if event == "push":
+    if event == "push" and "[indexnow:all]" in commit_message():  # サイト全体を直したとき：全ページを知らせる（2026年12月26日〜）
+        urls = all_urls()
+    elif event == "push":
         changed = set(changed_files(os.environ.get("BEFORE_SHA", ""), os.environ.get("GITHUB_SHA", "HEAD")))
         urls = [p["url"] for p in posts if p["src"] in changed]
     elif event in ("schedule", "workflow_dispatch") and (now.hour < 3 or event == "workflow_dispatch"):
         urls = [p["url"] for p in posts if today in (p["date"], p["updated"])]
-    if urls:
+    if urls and len(urls) < 50:
         urls += [SITE + "/blog/", SITE + "/en/blog/"]
     urls = sorted(set(urls))
     print(f"IndexNow: event={event} jst={now:%Y-%m-%d %H:%M} urls={len(urls)}")

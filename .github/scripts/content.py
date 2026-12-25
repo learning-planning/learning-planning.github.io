@@ -694,6 +694,25 @@ def _officers_rows(lang, H):
     return "<br>".join(rows) + f'<br><a class="more" href="{page}">{more}</a>'
 
 
+def books_ld():
+    """出版情報の本（schema.org Book）の一覧。日英の出版情報ページで同じものを使う。著者は役員紹介の人（@id）とつなぐ。"""
+    items = []
+    for i, b in enumerate(BOOKS):
+        d = {"@type": "Book", "@id": SITE_URL + f"/publications.html#book-{i + 1}", "name": b["plain_ja"],
+             "author": [{"@type": "Person", "@id": SITE_URL + "/members.html#" + mid, "name": n}
+                        for mid, n in (("uchikoshi", "打越正貴"), ("miyamoto", "宮本浩紀"))],
+             "publisher": {"@type": "Organization", "name": b["publisher_ja"]}, "datePublished": b["iso"],
+             "image": SITE_URL + "/assets/img/" + b["mid"], "inLanguage": "en" if b["key"] == "book4" else "ja", "url": b["url"],
+             "about": {"@type": "Thing", "name": "色と形（Color & Shape）"},
+             **({"sameAs": [b["url_intl"]] + [u for _, u in amazon_more(b)]} if b.get("url_intl") else {})}
+        if b["isbn"]:
+            d["isbn"] = b["isbn"].replace("-", "")
+        if b.get("award_ld"):
+            d["award"] = b["award_ld"]
+        items.append({"@type": "ListItem", "position": i + 1, "item": d})
+    return items
+
+
 def _person_ld(m, lang):
     """役員1人分の構造化データ（schema.org Person）。名前・読み・所属で検索されたときの手がかりになる。"""
     page = UI[lang]["members"]
@@ -1283,17 +1302,7 @@ def PAGES_JA(H):
 <div class="desc">{desc}</div>
 <dl class="meta"><dt>出版社</dt><dd>{b["publisher_ja"]}</dd><dt>出版日</dt><dd>{b["date_ja"]}</dd>{isbn}<dt>価格</dt><dd>{b["price_ja"]}</dd></dl>
 <div class="btn-row">{amazon_buttons(b, "ja")}</div>{amazon_more_html(b, "ja")}</div></article>'''
-    items = []
-    for i, b in enumerate(BOOKS):
-        d = {"@type": "Book", "name": b["plain_ja"], "author": [{"@type": "Person", "name": n} for n in ("打越正貴", "宮本浩紀")],
-             "publisher": {"@type": "Organization", "name": b["publisher_ja"]}, "datePublished": b["iso"],
-             "image": SITE_URL + "/assets/img/" + b["mid"], "inLanguage": "en" if b["key"] == "book4" else "ja", "url": b["url"],
-             **({"sameAs": [b["url_intl"]] + [u for _, u in amazon_more(b)]} if b.get("url_intl") else {})}
-        if b["isbn"]:
-            d["isbn"] = b["isbn"].replace("-", "")
-        if b.get("award_ld"):
-            d["award"] = b["award_ld"]
-        items.append({"@type": "ListItem", "position": i + 1, "item": d})
+    items = books_ld()
     cr = [("ホーム", "/"), ("出版情報", "/publications.html")]
     body = H.phero("ja", "Publications", "出版情報", j("「色と形」シリーズの授業実践書から理論編、英語版まで。表紙をクリックすると販売ページへ移動します。"),
                    "h", "var(--c4)", "#660AAA", cr)
@@ -1539,7 +1548,7 @@ def PAGES_EN(H):
     body += f'<section class="band"><div class="wrap">{"".join(book_html(i) for i in order)}</div></section>'
     out.append(dict(path="/en/publications.html", alt="/publications.html", title="Books: Color & Shape (English edition) | Learning Planning Institute",
                     desc="Color & Shape: Making Images Visible to Find the Words, edited by Masaki Uchikoshi and Hiroki Miyamoto (2026, ISBN 978-4-9913617-2-2), plus the Japanese Color & Shape series.",
-                    body=body, crumbs=cr, ld=[ld_org("en")]))
+                    body=body, crumbs=cr, ld=[ld_org("en"), {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": books_ld()}]))
 
     # ---------------- contact
     cr = [("Home", "/en/"), ("Contact", "/en/contact.html")]

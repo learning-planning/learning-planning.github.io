@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import content as C  # noqa: E402
+import ai_ready as AI  # noqa: E402  AI の検索・回答サービス向けのしくみ（2026年12月26日）
 import hashlib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -359,7 +360,11 @@ def ld_org(lang):
                                 "url": url(L["members"] + "#" + m["id"])}} for m in C.MEMBERS],
          "knowsAbout": ["色と形", "イメージ", "思考の可視化", "Color & Shape", "image-based learning"],
          "award": L["award_ld"],
-         "sameAs": [C.YT, C.XURL]}
+         "sameAs": [C.YT, C.XURL],
+         # お問い合わせ先・サイトの方針（AI が「問い合わせ先は？」に答えるときの手がかり。2026年12月26日）
+         "contactPoint": {"@type": "ContactPoint", "contactType": "お問い合わせ" if lang == "ja" else "general inquiries",
+                          "url": url(L["contact"]), "availableLanguage": ["Japanese", "English"]},
+         "publishingPrinciples": url("/policy.html" if lang == "ja" else "/en/policy.html")}
     return d
 
 
@@ -400,7 +405,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {nh_meta()}{EARLY_JS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -444,6 +449,10 @@ def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="we
     if crumbs:
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": url(u)} for i, (n, u) in enumerate(crumbs)]})
+    # AI の検索・回答サービス向け：ページ自身の情報（WebPage など）を足し、サイト・研究所・翻訳ページとつなぐ（ai_ready.py）
+    AI.enrich(lang, path, title, desc, alt, crumbs, image if image and image.startswith("http") else url(image or og_default(lang)), lds)
+    if sitemap:
+        AI.register(lang, path, title, desc, body, alt)
     # bodyclass：そのページだけの見た目に切り替えるときの印（トップページは "home"。2026年12月17日、案Cのデザイン）
     body_tag = f'<body class="{bodyclass}">' if bodyclass else "<body>"
     doc = (head(lang, path, title, desc, alt, ogtype, lds, image) + "\n" + body_tag + "\n" + header(lang, path, alt) +
@@ -931,7 +940,10 @@ def main():
         rows.append(f"<url><loc>{url(path)}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}{x}</url>")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(rows) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(AI.robots(C.ORG_EN))
+    # AI 向けの案内（/llms.txt）と全ページの本文（/llms-full.txt・/en/llms-full.txt）。2026年12月26日
+    import research  # noqa: E402
+    print("llms:", AI.write_files(OUT, C, research))
     # IndexNow 用の記事一覧（公開物ではないので _site の外に書く）
     (ROOT / ".build").mkdir(exist_ok=True)
     (ROOT / ".build" / "posts.json").write_text(json.dumps(INDEXNOW_POSTS, ensure_ascii=False, indent=0), encoding="utf-8")

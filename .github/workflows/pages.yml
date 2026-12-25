@@ -36,6 +36,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # AI 向けの全文ファイル（llms-full.txt）を作るための部品。入らなくても公開は続ける（2026年12月26日〜）
+      - name: 部品を入れる（AI 向けの全文ファイル用）
+        continue-on-error: true
+        run: pip install --disable-pip-version-check -q "beautifulsoup4==4.15.0" "markdownify==1.2.3"
+
       - name: サイトを生成する
         run: python3 .github/scripts/build.py
 
@@ -49,6 +54,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       # 新しく公開・更新したブログ記事を IndexNow（Bing など）に知らせる。失敗しても公開には影響しない（2026年12月8日〜）
+      # コミットの説明に [indexnow:all] があるときは、全ページを知らせる（サイト全体を直したとき。2026年12月26日〜）
       - name: 検索エンジンに新しい記事を知らせる（IndexNow）
         continue-on-error: true
         env:
