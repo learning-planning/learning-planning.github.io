@@ -266,6 +266,7 @@ TXT = {
         m_how_h="つながりの見つけ方",
         m_how=["それぞれの論文の本文で、キーワード（{k}語）が何回出てくるかを数えています。2本以上の論文に出てくるキーワードが、論文と論文をつなぎます。",
                "論文を押すと、その論文の中でよく出てきて、まだつながっていない論文と結びつくキーワードから順に見つかります。キーワードを押すと、そのことばが出てくる論文と回数がわかります。",
+               "論文を押すと、点のすぐ下と右（スマホでは下）の欄に、論文を読むためのボタンが出ます。大学の紀要の論文は「PDFをダウンロード」、学会誌の論文は「J-STAGEで読む」（全文・無料）か「CiNiiで見る」（論文の情報・所蔵している図書館）です。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
         noscript="このマップを見るには JavaScript を有効にしてください。論文の一覧は「研究業績」のページにあります。",
@@ -275,7 +276,8 @@ TXT = {
                 found="見つけたキーワード", linked="つながっている論文", none="まだありません。", detail="論文の詳細を見る",
                 kwlab="キーワード", appears="このことばが出てくる論文", times="回", close="閉じる", papers_unit="本",
                 logfmt="「{k}」で {p} がつながりました", sep="・", conj="と", drag="ドラッグで動かせます",
-                newpair="新しくつながった組", via="つながりのことば")),
+                newpair="新しくつながった組", via="つながりのことば",
+                go_pdf="PDFをダウンロード", go_jstage="J-STAGEで読む", go_cinii="CiNiiで見る")),
     "en": dict(
         h1="Research", en="Papers & books",
         lead=["Papers and books by the institute’s directors and auditor.",
@@ -311,6 +313,7 @@ TXT = {
         m_how_h="How the links are found",
         m_how=["We count how often each of {k} keywords appears in the full text of each paper. A keyword that appears in two or more papers links them.",
                "When you tap a paper, the next keyword is one that appears often in that paper and connects it to a paper it is not yet linked to. Tap a keyword to see which papers use it, and how often.",
+               "Tapping a paper also shows a button for reading it, just below the dot and in the side panel (below the map on phones): “Download PDF” for university bulletin papers, and “Read on J-STAGE” (free full text) or “View on CiNii” (article record and library holdings) for journal papers. All papers are in Japanese.",
                "When a new paper is added, the links are recalculated."],
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
         noscript="Please turn on JavaScript to use the map. The list of papers is on the Research page.",
@@ -320,7 +323,8 @@ TXT = {
                 found="Keywords found", linked="Linked papers", none="None yet.", detail="Read about this paper",
                 kwlab="Keyword", appears="Papers that use this word", times="×", close="Close", papers_unit="",
                 logfmt="“{k}” links {p}", sep=", ", conj=" and ", drag="Drag to move",
-                newpair="New links", via="Linking words")),
+                newpair="New links", via="Linking words",
+                go_pdf="Download PDF", go_jstage="Read on J-STAGE", go_cinii="View on CiNii")),
 }
 
 
@@ -529,6 +533,15 @@ def _article_ld(p, lang, C, counts, conn):
     return d
 
 
+def _go(p, lang):
+    """マップで論文を押したときに出すボタン（紀要＝PDFのダウンロード、学会誌＝J-STAGE か CiNii）。"""
+    t = TXT[lang]
+    kind, url = p["links"][0]
+    url = url.replace("{jl}", "ja" if lang == "ja" else "en")
+    return dict(kind=kind, url=url, label=t[kind], chip=t["ui"]["go_" + kind],
+                note={"pdf": t["note_kiyo"], "jstage": t["note_jstage"], "cinii": t["note_cinii"]}[kind])
+
+
 def map_data(lang):
     """つながりマップに渡すデータ（論文・キーワード・分野・画面の文言）。"""
     ja = lang == "ja"
@@ -542,6 +555,7 @@ def map_data(lang):
                            title=(f'{p["title_ja"]}―{p["sub_ja"]}―' if ja else f'{p["title_en"]}: {p["sub_en"]}'),
                            year=p["date"][:4], field=p["field"], color=f["map"],
                            journal=(p["journal_ja"] if ja else p["journal_en"]), href=f'{list_path}#{p["id"]}',
+                           go=_go(p, lang),
                            kw={k: c for k, c in counts.get(p["id"], {}).items() if k in conn}))
     ids = [k["id"] for k in VOCAB if k["id"] in conn]
     keywords = {kid: dict(label=_kw_label(kid, lang), color=MAP_COLORS[i % len(MAP_COLORS)]) for i, kid in enumerate(ids)}
@@ -569,6 +583,7 @@ def _map_page(lang, H, C):
 <div class="rmap-top"><p class="rmap-hint">{H.esc(u["hint"])}</p><p class="rmap-count"><b data-n="kw">0</b><span> / {len(data["keywords"])} {H.esc(u["kw"])}</span><span class="sep">・</span><b data-n="pair">0</b><span data-n="pairtot"> {H.esc(u["pairs"])}</span></p></div>
 <div class="rmap-ctrl"><button type="button" data-act="auto" aria-pressed="false">▶ {H.esc(u["auto"])}</button><button type="button" data-act="all">{H.esc(u["all"])}</button><button type="button" data-act="reset">{H.esc(u["reset"])}</button></div>
 <ul class="rmap-legend">{legend}</ul>
+<a class="rmap-go" hidden target="_blank" rel="noopener"></a>
 <p class="rmap-toast" aria-hidden="true"></p></div>
 <aside class="rmap-panel" hidden></aside>
 </div>

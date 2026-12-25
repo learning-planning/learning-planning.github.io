@@ -65,6 +65,9 @@
     var toast = root.querySelector(".rmap-toast");
     var logEl = document.querySelector(".rmap-log");
     var autoBtn = root.querySelector('[data-act="auto"]');
+    var go = root.querySelector(".rmap-go");  // 選んだ論文のすぐ下に出る「PDFをダウンロード」「J-STAGEで読む」など
+    var goW = 0, goH = 0, goFor = null;
+    var phoneUI = window.matchMedia ? matchMedia("(max-width:760px)") : { matches: false };
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var font = getComputedStyle(document.body).fontFamily;
     var W = 0, H = 0, dpr = 1, S = 1, cx = 0, cy = 0;
@@ -127,6 +130,7 @@
                 : { lab: 12 * S, kf: 12.5 * S, yr: 10 * S, r: 19 * S, wrap: 140 * S, pmin: 150 * S, L: 120 * S, top: 92 * S,
                     botP: (W < 760 ? 104 : 104 * S), botK: (W < 760 ? 76 : 70 * S) };
       papers.forEach(function (p) { p.r = Z.r; });
+      goW = 0;
       if (!stars.length || stars.w !== W) {
         stars = []; stars.w = W;
         var n = Math.round(W * H / 9000);
@@ -241,8 +245,49 @@
       toast.textContent = msg; toast.classList.add("on");
       clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2600);
     }
-    function closePanel() { panel.hidden = true; root.classList.remove("open"); selected = null; resize(); }
+    var ICON = {
+      pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11 M7.5 10.5L12 15l4.5-4.5 M5 19.5h14"/></svg>',
+      ext: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>'
+    };
+    function goInner(g, text) {
+      return g.kind === "pdf" ? ICON.pdf + "<span>" + esc(text) + "</span>" : "<span>" + esc(text) + "</span>" + ICON.ext;
+    }
+    function goAttrs(g) {
+      return ' href="' + esc(g.url) + '" target="_blank" rel="noopener"' + (g.kind === "pdf" ? ' type="application/pdf"' : "");
+    }
+    /* 論文を選んでいるあいだ、点のすぐ下に、その論文を読むためのボタンを出す */
+    function updateGo() {
+      var p = selected && selected.type === "p" ? selected : null;
+      if (!go) return;
+      if (!p) { go.hidden = true; goFor = null; return; }
+      if (goFor !== p) {
+        goFor = p;
+        go.href = p.go.url;
+        if (p.go.kind === "pdf") go.type = "application/pdf"; else go.removeAttribute("type");
+        go.className = "rmap-go k-" + p.go.kind;
+        go.innerHTML = goInner(p.go, p.go.chip);
+        go.title = p.go.label;
+        go.setAttribute("aria-label", p.go.label + "（" + p.short + "）");
+        go.hidden = false;
+        go.style.animation = "none"; void go.offsetWidth; go.style.animation = "";
+        goW = go.offsetWidth; goH = go.offsetHeight;
+        placeGo();
+      }
+    }
+    function placeGo() {
+      if (!go || go.hidden || !goFor) return;
+      var p = goFor;
+      if (!goW) { goW = go.offsetWidth; goH = go.offsetHeight; }
+      var x = p.x - goW / 2, y = (p.lb || p.y + p.r + 30) + 7;
+      var floor = H - (phoneUI.matches ? 60 : 12);
+      if (y + goH > floor) y = p.y - p.r - 9 * S - goH;  // 下に入らないときは点の上に
+      var right = (!panel.hidden && W > 760) ? W - Math.min(340, W * 0.36) - 24 : W;
+      x = Math.max(8, Math.min(right - goW - 8, x));
+      go.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+    }
+    function closePanel() { panel.hidden = true; root.classList.remove("open"); selected = null; updateGo(); resize(); }
     function renderPanel() {
+      updateGo();
       if (!selected) { panel.hidden = true; root.classList.remove("open"); return; }
       var n = selected, h = "";
       if (n.type === "p") {
@@ -256,6 +301,7 @@
         var ol = Object.keys(others).sort(function (a, b) { return others[b].length - others[a].length; });
         h += '<div class="rp-head"><i style="--k:' + n.color + '"></i><p>' + esc(f.label) + " · " + n.year + '</p><button type="button" class="rp-x" aria-label="' + esc(T.close) + '">×</button></div>';
         h += "<h3>" + esc(n.title) + "</h3><p class=\"rp-j\">" + esc(n.journal) + "</p>";
+        h += '<p class="rp-go-row"><a class="rp-go k-' + n.go.kind + '"' + goAttrs(n.go) + ">" + goInner(n.go, n.go.label) + '</a></p><p class="rp-go-note">' + esc(n.go.note) + "</p>";
         h += '<p class="rp-sec">' + esc(T.found) + " <small>" + mine.length + " / " + total + "</small></p>";
         h += mine.length ? '<p class="rp-chips">' + mine.map(function (m) { return '<button type="button" class="rk" data-k="' + m.id + '" style="--k:' + m.color + '">' + esc(m.label) + "</button>"; }).join("") + "</p>" : '<p class="rp-none">' + esc(T.none) + "</p>";
         h += '<p class="rp-sec">' + esc(T.linked) + "</p>";
@@ -498,6 +544,7 @@
         ctx.fillText(p.year, p.x, p.y + 0.5);
         setFont(lab, 700);
         var lines = wrap(p.short, Z.wrap, 2);
+        p.lb = p.y + p.r + 6 * S + lines.length * lab * 1.25;
         ctx.textBaseline = "top";
         lines.forEach(function (l, li) {
           var y = p.y + p.r + 6 * S + li * lab * 1.25;
@@ -551,7 +598,7 @@
     function frame(ts) {
       raf = 0;
       var dt = Math.min(2, (ts - last) / 16.7); last = ts; now = ts;
-      step(dt); draw();
+      step(dt); draw(); placeGo();
       if (visible && !document.hidden) raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
