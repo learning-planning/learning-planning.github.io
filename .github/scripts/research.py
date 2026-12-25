@@ -1,0 +1,598 @@
+"""研究業績（/research.html）と、論文のつながりマップ（/research-map.html）。英語版は /en/ に同じ構成。
+
+2026年12月25日、ご依頼により追加。法人の理事・監事が書いた論文と著書を紹介する。content.py の pages() から読み込まれる。
+
+■ 論文の載せ方
+- PAPERS に1件ずつ書く（新しい論文は先頭でも末尾でもよい。表示は日付で並べ替える）。
+- kind：大学の紀要＝"kiyo"、学会誌＝"journal"。
+  - 紀要：大学のリポジトリで公開されている版（PDF）へ直接リンクする（ダウンロードできる。2026年12月25日、ご依頼）。
+  - 学会誌：著作権は学会にあるため、PDF はサイトに置かない。全文を無料で読めるページ（J-STAGE など）か、
+    書誌・所蔵がわかるページ（CiNii Research）へリンクする。
+  - 「〇〇学会紀要」は名前に「紀要」とあっても学会誌（例：アメリカ教育学会紀要）。
+- 受け取った原稿は完成版でないことがあるので、書誌（号・ページ・日付）と題は、リポジトリ・J-STAGE・NDLサーチで確かめた公開版に合わせる。
+- title_en：雑誌やリポジトリに英語の題があればそれ（en_official=True）。なければ研究所で訳した題。
+- 並べ方は「年代順」「分野別」「種類別」の3通り（assets/research.js がボタンで切り替える。JS がないときは年代順）。
+  分野は FIELDS。分野の印は意味を表す線のアイコン（build.py の ICONS）。メニューの形の印（●■▲◗）は使わない。
+
+■ つながりマップ
+- 論文の本文で VOCAB のキーワードが出てくる回数を数えた結果（content/research-keywords.json）を使う。
+  2本以上の論文に出てくるキーワードが、論文と論文をつなぐ。
+- 回数は .github/scripts/paper_keywords.py で数える（本文のファイルはリポジトリに入れない）。
+  論文を足したら：PAPERS に1件足す → 本文を <id>.txt にする → paper_keywords.py を実行 → 結果の JSON をコミット。
+  新しい分野のことばが出てきたら、VOCAB に足してから数え直す（スクリプトが候補を表示する）。
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# 分野。color はサイトの4色（一覧で使う）、map はマップ（暗い背景）用の明るい色。icon は build.py の ICONS
+FIELDS = {
+    "moral": dict(ja="道徳科の授業と教材", en="Moral education lessons & materials", color="#37790A", map="#8FDB63", icon="board"),
+    "us": dict(ja="アメリカの道徳教育・人格教育", en="Character education in the U.S.", color="#660AAA", map="#B98AFF", icon="globe"),
+    "bully": dict(ja="いじめと子どもの権利", en="Bullying & children’s rights", color="#8B0000", map="#FF7A7A", icon="shield"),
+    "read": dict(ja="読むこと・ことばと認知", en="Reading, language & cognition", color="#EB5F0A", map="#FFA24D", icon="book"),
+}
+
+KINDS = {
+    "kiyo": dict(ja="大学の紀要", en="University bulletin", group_ja="大学の紀要（PDFをダウンロードできます）",
+                 group_en="University bulletins (free PDF download)"),
+    "journal": dict(ja="学会誌", en="Academic journal", group_ja="学会誌（論文を読めるページ・論文の情報へご案内します）",
+                    group_en="Academic journals (links to the article or its record)"),
+}
+
+# 著者。member は content.py の MEMBERS の id（役員ならリンクが付く）
+MIYAMOTO = ("宮本浩紀", "Hiroki Miyamoto", "miyamoto")
+
+WASEDA = dict(journal_ja="早稲田大学大学院教育学研究科紀要 別冊", soc_ja="早稲田大学大学院教育学研究科",
+              journal_en="Bulletin of the Graduate School of Education, Waseda University (Separate Volume)", soc_en="")
+RINRI = dict(journal_ja="倫理道徳教育研究", soc_ja="日本倫理道徳教育学会",
+             journal_en="Rinri Dōtoku Kyōiku Kenkyū", soc_en="Japanese society for ethics and moral education")
+
+PAPERS = [
+    dict(id="teaching-materials-2026", date="2026-03", kind="journal", field="moral", also=[],
+         authors=[MIYAMOTO], note_ja="研究ノート・査読あり", note_en="Research note, peer-reviewed",
+         title_ja="「資料論」と「授業論」の連関に基づく「教材論」確立とその展望", sub_ja="道徳読み物資料が具備すべき要件の解明に着目して",
+         title_en="Toward a Theory of Teaching Materials That Links the Study of Materials and the Study of Lessons",
+         sub_en="What Story-Based Materials for Moral Education Should Offer", en_official=False,
+         **RINRI, vol_ja="第9号", vol_en="No. 9", pages="15–28",
+         short_ja="道徳の「教材論」", short_en="A theory of moral materials",
+         summary_ja=("1960年代から今日までの、道徳の読み物資料が備えるべき要件の移り変わりをたどり、資料の中身を検討する「資料論」と、"
+                     "授業のあり方を考える「授業論」を結ぶ「教材論」の確立を展望した研究ノート。「考え、議論する道徳」に合う資料の要件として、"
+                     "登場人物の言動や場面に無理がないこと、道徳的価値があらわに出ていないこと、複数の価値が見いだせることの3点を示した。"),
+         summary_en=("Traces how the requirements for story-based moral education materials have changed since the 1960s, and sketches a "
+                     "theory of teaching materials that links the study of the materials with the study of lessons. Proposes three requirements "
+                     "suited to “think and discuss” moral education: believable characters and settings, values that are not spelled out, "
+                     "and room for more than one value."),
+         links=[("cinii", "https://cir.nii.ac.jp/crid/1520307966451195904")]),
+    dict(id="reading-model-2021", date="2021-03", kind="journal", field="moral", also=["read"],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="認知言語学にもとづく読み物教材読解モデルの構築", sub_ja="道徳科における仮説的推論の活用可能性に着目して",
+         title_en="Building a Model of How Children Read Moral Education Stories, Based on Cognitive Linguistics",
+         sub_en="The Potential of Abductive Reasoning in Moral Education Lessons", en_official=False,
+         **RINRI, vol_ja="第4号", vol_en="No. 4", pages="1–14",
+         short_ja="読み物教材の読解モデル", short_en="How children read moral stories",
+         summary_ja=("道徳の読み物教材が「わかる」とはどういうことかを、言語学・論理学・認知言語学の知見から考えた論文。"
+                     "ことばの意味は読み手の知識と経験によってとらえられること、パースの仮説的推論（アブダクション）によって"
+                     "自分の知らない経験にも近づけることを示し、教材「手品師」を例に、子ども一人ひとりの経験を生かす授業を提案した。"),
+         summary_en=("Asks what it means to “understand” a story used in moral education, drawing on linguistics, logic and cognitive "
+                     "linguistics. Shows that readers grasp meaning through their own knowledge and experience, that Peirce’s abductive "
+                     "reasoning lets them reach experiences they have never had, and uses the story “The Magician” to propose lessons "
+                     "built on each child’s experience."),
+         links=[("cinii", "https://cir.nii.ac.jp/crid/1520573331252311168")]),
+    dict(id="anti-bullying-maryland-2018", date="2018-03-31", kind="journal", field="bully", also=["us"],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="反いじめ法施策に基づく子どもの権利保護の枠組み", sub_ja="メリーランド州における学校を基盤としたいじめ対応を中心として",
+         title_en="Anti-Bullying Laws and Policies Protecting Child’s Right", sub_en="School-Based Bullying Prevention Strategies in Maryland State",
+         en_official=True,
+         journal_ja="アメリカ教育研究", soc_ja="アメリカ教育学会", journal_en="American Educational Studies", soc_en="",
+         doi="10.51050/jaaes.28.0_110", vol_ja="第28号", vol_en="No. 28", pages="110–126",
+         short_ja="反いじめ法と子どもの権利", short_en="Anti-bullying laws & rights",
+         summary_ja=("いじめを子どもの基本的人権の問題としてとらえるアメリカの「反いじめ法施策」の成り立ちを整理し、高く評価されている"
+                     "メリーランド州について、いじめの報告の手順と、教職員・学校管理者の役割を分析した論文。責任の所在と手続きを"
+                     "はっきりさせる仕組みから、日本の「いじめ防止対策推進法」への示唆を引き出した。"),
+         summary_en=("Traces how U.S. anti-bullying laws and policies grew out of the protection of children’s basic rights, then analyzes "
+                     "Maryland’s highly rated system: how bullying is reported and what teachers and school administrators must do. "
+                     "Draws lessons for Japan’s 2013 Act for the Promotion of Measures to Prevent Bullying."),
+         links=[("jstage", "https://www.jstage.jst.go.jp/article/jaaes/28/0/28_110/_article/-char/{jl}")]),
+    dict(id="character-education-inquiry-2013", date="2013", kind="journal", field="us", also=[],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="20世紀初頭のアメリカにおける道徳教育の特質と課題", sub_ja="Character Education Inquiryの影響に着目して",
+         title_en="Features and Issues of Character Education in Early 20th-century America",
+         sub_en="Focusing on the Impact of the Character Education Inquiry", en_official=True,
+         journal_ja="道徳と教育", soc_ja="日本道徳教育学会", journal_en="Moral and Education", soc_en="Japanese Society for Moral Education",
+         vol_ja="第57巻 第331号", vol_en="Vol. 57, No. 331", pages="105–114",
+         short_ja="Character Education Inquiry", short_en="The Character Education Inquiry",
+         summary_ja=("20世紀初頭のアメリカの道徳教育（character education）の特質と課題を、ハートショーンとメイによる大規模な"
+                     "人格性の測定「Character Education Inquiry」の影響から考えた論文。子どもの行動はその場の状況に大きく左右されるという"
+                     "調査結果が、価値を直接教える指導の限界を示し、当時の道徳教育が下火になる一因となったことを論じた。"),
+         summary_en=("Explores early-20th-century American character education through the impact of Hartshorne and May’s large-scale "
+                     "Character Education Inquiry. Its finding that children’s behavior depends heavily on the situation exposed the limits "
+                     "of teaching values directly, and helps explain why the movement faded."),
+         links=[("cinii", "https://cir.nii.ac.jp/crid/1520853834655831936")]),
+    dict(id="service-learning-2013", date="2013-03-30", kind="kiyo", field="us", also=[],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="アメリカにおける道徳教育の新たな展開", sub_ja="人格教育の一手法としてのサービス・ラーニングに注目して",
+         title_en="The New Moral Education in the United States", sub_en="Focusing on Service Learning as a Way of Character Education",
+         en_official=True, **WASEDA, vol_ja="第20号-2", vol_en="No. 20-2", pages="59–68",
+         short_ja="人格教育とサービス・ラーニング", short_en="Service-learning in character education",
+         summary_ja=("人格教育の方法の一つとして行われるサービス・ラーニング（地域での活動と教科の学びを結びつける学習）に注目し、"
+                     "両者の特質と関係を明らかにした論文。価値を教えるだけでなく、子どもが地域の課題を見つけ、解決を考えて実行し、"
+                     "振り返る過程に、価値と実践を結びつける意義があることを示した。"),
+         summary_en=("Looks at service-learning, which links community service with classroom subjects, as a method within character "
+                     "education. Shows that when children find a local problem, plan and carry out a response and then reflect, values "
+                     "and practice come together."),
+         links=[("pdf", "https://waseda.repo.nii.ac.jp/record/10471/files/KyoikugakuKenkyukaKiyoBetsu_20_2_Miyamoto.pdf"),
+                ("repo", "https://hdl.handle.net/2065/39547")]),
+    dict(id="cyberbullying-2012", date="2012-10", kind="journal", field="bully", also=["us"],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="アメリカにおける「ネットいじめ」（cyber-bullying）の現状と対策", sub_ja="各州による「いじめ法施策」策定の特質と課題に焦点を当てて",
+         title_en="Situation and Problems of Cyber-Bullying in the United States",
+         sub_en="Focusing on the Characteristics and Problems of Bullying Laws and Policies", en_official=True,
+         journal_ja="アメリカ教育学会紀要", soc_ja="アメリカ教育学会", journal_en="Japanese Journal of American Educational Studies", soc_en="",
+         doi="10.51050/jjaes.23.0_27",
+         vol_ja="第23号", vol_en="No. 23", pages="27–39",
+         short_ja="アメリカの「ネットいじめ」対策", short_en="Cyberbullying in the U.S.",
+         summary_ja=("アメリカで深刻になっている「ネットいじめ」の現状を、従来のいじめと比べながら整理し、各州が定める「いじめ法施策」を"
+                     "連邦教育省の報告書（2011年）をもとに比べた論文。州によって中身に大きな差があることを示し、政府・州と学校が担う役割と、"
+                     "日本の対策への示唆をまとめた。"),
+         summary_en=("Reviews cyberbullying in the United States, comparing it with face-to-face bullying, and compares state anti-bullying "
+                     "laws and policies using the U.S. Department of Education’s 2011 analysis. Shows large differences between states and "
+                     "outlines the roles of governments and schools, with lessons for Japan."),
+         links=[("jstage", "https://www.jstage.jst.go.jp/article/jjaes/23/0/23_27/_article/-char/{jl}")]),
+    dict(id="character-education-methods-2012", date="2012-09-30", kind="kiyo", field="us", also=[],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="character educationで用いられる教育方法に関する考察", sub_ja="アメリカにおける取り組みの比較・検討から見出される方法上の特質について",
+         title_en="A Study of Methods of Education Used in Character Education",
+         sub_en="The Procedural Characteristics by Comparison and Consideration of Activities in United States", en_official=True,
+         **WASEDA, vol_ja="第20号-1", vol_en="No. 20-1", pages="47–56",
+         short_ja="人格教育の教育方法", short_en="Methods of character education",
+         summary_ja=("1990年代からアメリカで広がった人格教育（character education）を、教育方法の面から整理した論文。"
+                     "Character Education Partnership・Positive Action・Character Counts の3つの団体の原理を比べ、価値の提示、"
+                     "学級・学校の環境づくり、サービス・ラーニング、学校・家庭・地域の連携という4つの方法を見いだした。"),
+         summary_en=("Examines U.S. character education since the 1990s through its teaching methods. Comparing the principles of three "
+                     "national organizations, it identifies four approaches: presenting core values, improving class and school climate, "
+                     "service-learning, and partnership among schools, families and communities."),
+         links=[("pdf", "https://waseda.repo.nii.ac.jp/record/10450/files/KyoikugakuKenkyukaKiyoBetsu_20_1_Miyamoto.pdf"),
+                ("repo", "https://hdl.handle.net/2065/37465")]),
+    dict(id="whole-language-2011", date="2011-09-30", kind="kiyo", field="read", also=[],
+         authors=[MIYAMOTO], note_ja="査読あり", note_en="Peer-reviewed",
+         title_ja="ホール・ランゲージの基盤を構成する心理言語学の考察", sub_ja="読みのモデルの比較と読みの教育への示唆",
+         title_en="A Study of Psycholinguistics on the Basis of Whole Language",
+         sub_en="Comparison of Reading Models and Suggestion about Reading Activity", en_official=True,
+         **WASEDA, vol_ja="第19号-1", vol_en="No. 19-1", pages="35–46",
+         short_ja="ホール・ランゲージと読みのモデル", short_en="Whole Language & reading models",
+         summary_ja=("子どもが自然にことばを身につける道すじに沿った言語教育「ホール・ランゲージ」を支える心理言語学を取り上げ、"
+                     "ボトムアップ・トップダウン・相互作用の3つの読みのモデルを比べた論文。読むことは、読み手が自分の知識や経験を使い、"
+                     "テキストに問いを投げかけながら意味をつくる営みであることを示し、読みの教育への手がかりをまとめた。"),
+         summary_en=("Examines the psycholinguistics behind Whole Language, an approach that follows the way children naturally acquire "
+                     "language, and compares bottom-up, top-down and interactive models of reading. Shows that readers make meaning by "
+                     "bringing their own knowledge and experience and by asking questions of the text, and draws lessons for teaching reading."),
+         links=[("pdf", "https://waseda.repo.nii.ac.jp/record/10376/files/KyoikugakuKenkyukaKiyoBetsu_19_1_Miyamoto.pdf"),
+                ("repo", "https://hdl.handle.net/2065/33954")]),
+]
+
+# つながりマップのキーワード。pat は正規表現（本文を NFKC にして空白を取り、英字を小文字にしたものに当てる）。
+# min：その回数以上出てきたら「その論文のことば」とする（初期値2）。
+VOCAB = [
+    dict(id="bullying", ja="いじめ", en="Bullying", pat=["いじめ", "bullying"]),
+    dict(id="cyber", ja="ネットいじめ", en="Cyberbullying", pat=["ネットいじめ", "cyber-?bullying"]),
+    dict(id="bully_law", ja="いじめ法施策", en="Anti-bullying laws & policies", pat=["法施策", "いじめ法", "bullyinglaws"]),
+    dict(id="usdoe", ja="連邦教育省", en="U.S. Department of Education", pat=["連邦教育省", "合衆国教育省", "アメリカ教育省", "departmentofeducation"]),
+    dict(id="maryland", ja="メリーランド州", en="Maryland", pat=["メリーランド", "maryland"]),
+    dict(id="rights", ja="子どもの権利", en="Children’s rights", pat=["人権", "権利", "公民権"]),
+    dict(id="family", ja="家庭・保護者", en="Families & parents", pat=["保護者", "家庭"]),
+    dict(id="community", ja="地域社会", en="Community", pat=["地域社会", "コミュニティ", "community"]),
+    dict(id="school_climate", ja="学校環境", en="School climate", pat=["学校環境", "学校安全", "安全な学校"]),
+    dict(id="char_ed", ja="人格教育", en="Character education", pat=["人格教育", "charactereducation"]),
+    dict(id="char_orgs", ja="CEP・Character Counts", en="CEP & Character Counts!", pat=["charactercounts", "charactereducationpartnership", "positiveaction"]),
+    dict(id="lickona", ja="リコーナ", en="Thomas Lickona", pat=["リコーナ", "lickona", "likcona"]),
+    dict(id="sl", ja="サービス・ラーニング", en="Service-learning", pat=["サービス・ラーニング", "service-?learning"]),
+    dict(id="citizenship", ja="公民教育・市民性", en="Citizenship education", pat=["公民教育", "市民性", "citizenship"]),
+    dict(id="values_clar", ja="価値の明確化", en="Values clarification", pat=["価値の明確化", "valuesclarification"]),
+    dict(id="kohlberg", ja="コールバーグとモラルジレンマ", en="Kohlberg & moral dilemmas", pat=["モラルジレンマ", "コールバーグ", "kohlberg", "moraldilemma"], min=1),
+    dict(id="indoctrination", ja="価値の教え込み", en="Indoctrination", pat=["教え込み", "indoctrination", "押しつけ", "押し付け", "インドクトリネーション"]),
+    dict(id="moral_value", ja="道徳的価値", en="Moral values", pat=["道徳的価値"]),
+    dict(id="evidence", ja="効果の検証", en="Measuring effects", pat=["効果検証", "エビデンス", "効果を検証", "効果測定", "効果の検証"]),
+    dict(id="hands_on", ja="体験活動", en="Hands-on experience", pat=["体験"], min=3),
+    dict(id="subjects", ja="教科の学び", en="Learning in school subjects", pat=["教科教育", "教科の学習", "教科における学習", "教科内容"]),
+    dict(id="mext", ja="文部科学省", en="Japan’s Ministry of Education", pat=["文部科学省", "文部省"]),
+    dict(id="cos", ja="学習指導要領", en="Japan’s Course of Study", pat=["学習指導要領"], min=1),
+    dict(id="problem_solving", ja="問題解決的な学習", en="Problem-solving learning", pat=["問題解決的な学習", "問題解決学習"], min=1),
+    dict(id="moral_subject", ja="道徳科", en="Moral education as a school subject", pat=["道徳科", "特別の教科道徳"]),
+    dict(id="reading_mat", ja="読み物教材", en="Story-based materials", pat=["読み物教材", "読み物資料"]),
+    dict(id="characters", ja="登場人物", en="Characters in the story", pat=["登場人物", "主人公"]),
+    dict(id="magician", ja="教材「手品師」", en="“The Magician”", pat=["手品師"]),
+    dict(id="usami", ja="宇佐美寛", en="Hiroshi Usami", pat=["宇佐美"]),
+    dict(id="self_inv", ja="自我関与", en="Self-involvement", pat=["自我関与"], min=1),
+    dict(id="critical", ja="問い・批判的な検討", en="Questioning & critical review", pat=["批判的", "疑問"]),
+    dict(id="reading_models", ja="読みのモデル", en="Models of reading", pat=["読みのモデル", "読解モデル", "読解", "トップダウン", "ボトムアップ"]),
+    dict(id="meaning", ja="ことばの意味", en="How words carry meaning", pat=["言葉の意味", "意味の把握", "意味把握", "意味の判別", "意味を把握"]),
+    dict(id="knowledge_exp", ja="知識と経験", en="Knowledge & experience", pat=["経験", "背景知識", "知識"], min=4),
+    dict(id="inference", ja="推論と予測", en="Inference & prediction", pat=["推論", "推測", "予測"]),
+    dict(id="cognition", ja="認知科学・言語学", en="Cognitive science & linguistics", pat=["認知科学", "認知言語学", "心理言語学", "認知心理学", "言語学"]),
+    dict(id="history", ja="教育の歴史", en="History of education", pat=["歴史的", "20世紀", "1960年代", "戦後", "教育史"], min=5),
+    dict(id="us_ed", ja="アメリカの教育", en="Education in the U.S.", pat=["アメリカ", "合衆国"], min=5),
+    dict(id="japan", ja="日本への示唆", en="Lessons for Japan", pat=["我が国", "日本(?:の|に|で|へ)(?!道徳)"], min=3),
+]
+
+
+def keyword_counts():
+    """content/research-keywords.json（paper_keywords.py が書く）。なければ空。"""
+    f = ROOT / "content" / "research-keywords.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+# ---------------------------------------------------------------- ページ
+PATHS = {"ja": ("/research.html", "/research-map.html"), "en": ("/en/research.html", "/en/research-map.html")}
+MARK = ("s", "var(--c4)", "#660AAA")  # メニューの印（紫の四角）。content.py の UI の nav と同じ
+MAP_COLORS = ["#FF6B5E", "#FFB547", "#C5E35A", "#3FD0C4", "#5AA2FF", "#B07CFF"]  # キーワードの色（色相環の6色を暗い背景向けに）
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+TXT = {
+    "ja": dict(
+        h1="研究業績", en="Research",
+        lead=["法人の理事・監事が書いた論文と著書を紹介します。",
+              "大学の紀要の論文は、PDFをそのままダウンロードできます。学会誌の論文は、本文や論文の情報を読めるページへご案内します。"],
+        title="研究業績（論文・著書）｜一般社団法人ラーニング・プランニング研究所",
+        desc=("一般社団法人ラーニング・プランニング研究所の理事・監事による論文・著書の一覧。道徳教育、アメリカの人格教育、"
+              "いじめと子どもの権利、読むことと認知の研究を、年代順・分野別・種類別に紹介。紀要論文はPDFをダウンロードできます。"),
+        papers_h="論文", papers_lead="{n}本の論文を紹介しています。並べ方を選べます。",
+        views=[("year", "年代順"), ("field", "分野別"), ("kind", "種類別")], views_label="並べ方",
+        unit="本", year_unit="年", by="著者", kw="つながりのことば", map_link="マップで見る",
+        orig="", note_kiyo="大学のリポジトリで公開されている版（PDF）です。",
+        note_cinii="本文は学会誌に掲載されています。CiNii Research で、この号を所蔵している図書館を調べられます。",
+        note_jstage="J-STAGE で全文（PDF）を無料で読めます。",
+        pdf="PDFをダウンロード", repo="リポジトリのページ", jstage="J-STAGEで読む（全文・無料）", cinii="論文の情報（CiNii Research）",
+        more_h="ほかの業績", more_p="ここでは、法人の活動に深く関わる論文を選んで紹介しています。すべての業績は、各役員の researchmap・KAKEN をご覧ください。",
+        more_links=[("宮本浩紀（researchmap）", "https://researchmap.jp/airu"), ("打越正貴（KAKEN）", "https://nrid.nii.ac.jp/ja/nrid/1000010764970"),
+                    ("今泉友里（researchmap）", "https://researchmap.jp/7000024280")],
+        books_h="著書", books_lead="「色と形」シリーズの本です。くわしくは出版情報をご覧ください。", book_more="出版情報で見る",
+        mapcard_h="論文のつながりマップ", mapcard_p="論文の点を押すたびに、論文と論文をつなぐキーワードが見つかります。本文に出てくることばから、つながりを自動で判別しています。",
+        mapcard_btn="マップを開く", mapcard_en="Research Map", how_h="掲載について",
+        how=["大学の紀要の論文は、大学のリポジトリで公開されている版（PDF）へ直接リンクしています。",
+             "学会誌の論文は、学会の権利に配慮し、このサイトにはPDFを置かず、J-STAGE（全文を無料で読めるもの）や CiNii Research（論文の情報・所蔵）のページへご案内しています。",
+             "英語版の題は、雑誌やリポジトリに英語の題があるものはそのまま、ないものは研究所で訳したものです。"],
+        crumbs=[("ホーム", "/"), ("研究業績", "/research.html")],
+        # つながりマップ
+        m_h1="論文のつながりマップ", m_en="Research Map",
+        m_lead=["論文の点を押すたびに、その論文とほかの論文をつなぐキーワードがひとつ見つかります。",
+                "論文の本文に出てくることばを数えて、つながりを自動で判別しています。"],
+        m_title="論文のつながりマップ｜研究業績｜一般社団法人ラーニング・プランニング研究所",
+        m_desc=("理事・監事の論文どうしのつながりを、本文に出てくるキーワードから自動で見つけて描くマップ。論文を押すたびに、"
+                "論文と論文をつなぐキーワードが新しく見つかります。"),
+        m_crumbs=[("ホーム", "/"), ("研究業績", "/research.html"), ("論文のつながりマップ", "/research-map.html")],
+        m_papers_h="論文から探す", m_log_h="見つけたつながり", m_log_empty="まだありません。上のマップで論文の点を押すか、左の論文を選んでください。",
+        m_how_h="つながりの見つけ方",
+        m_how=["それぞれの論文の本文で、キーワード（{k}語）が何回出てくるかを数えています。2本以上の論文に出てくるキーワードが、論文と論文をつなぎます。",
+               "論文を押すと、その論文の中でよく出てきて、まだつながっていない論文と結びつくキーワードから順に見つかります。キーワードを押すと、そのことばが出てくる論文と回数がわかります。",
+               "論文を追加すると、マップのつながりも新しく計算されます。"],
+        m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
+        noscript="このマップを見るには JavaScript を有効にしてください。論文の一覧は「研究業績」のページにあります。",
+        ui=dict(hint="論文の点を押すと、つながりのキーワードが見つかります", kw="キーワード", pairs="つながった論文の組",
+                auto="自動で見つける", stop="止める", all="ぜんぶ見る", reset="はじめから", next="次のつながりを探す",
+                done="この論文から見つかるつながりは、ぜんぶ見つかりました。", complete="すべてのつながりが見つかりました！",
+                found="見つけたキーワード", linked="つながっている論文", none="まだありません。", detail="論文の詳細を見る",
+                kwlab="キーワード", appears="このことばが出てくる論文", times="回", close="閉じる", papers_unit="本",
+                logfmt="「{k}」で {p} がつながりました", sep="・", conj="と", drag="ドラッグで動かせます",
+                newpair="新しくつながった組", via="つながりのことば")),
+    "en": dict(
+        h1="Research", en="Papers & books",
+        lead=["Papers and books by the institute’s directors and auditor.",
+              "University bulletin papers can be downloaded as PDFs. For journal papers, we link to a page where you can read the article or find its record."],
+        title="Research: papers and books | Learning Planning Institute",
+        desc=("Papers and books by the board of the Learning Planning Institute: moral education, character education in the U.S., bullying "
+              "and children’s rights, and reading and cognition. Sort by year, field or type; bulletin papers are free to download."),
+        papers_h="Papers", papers_lead="{n} papers, all written in Japanese. Choose how to sort them.",
+        views=[("year", "By year"), ("field", "By field"), ("kind", "By type")], views_label="Sort papers",
+        unit="", year_unit="", by="Author", kw="Linking words", map_link="See on the map",
+        orig="Original Japanese title", note_kiyo="The version published in the university repository.",
+        note_cinii="The full text is in the journal; CiNii Research shows which libraries hold this issue.",
+        note_jstage="The full text (PDF) is free on J-STAGE.",
+        pdf="Download PDF", repo="Repository record", jstage="Read on J-STAGE (free full text)", cinii="Article record (CiNii Research)",
+        more_h="More publications", more_p="This page features the papers most closely tied to the institute’s work. For complete records, see each member’s researchmap or KAKEN page (in Japanese).",
+        more_links=[("Hiroki Miyamoto (researchmap)", "https://researchmap.jp/airu"), ("Masaki Uchikoshi (KAKEN)", "https://nrid.nii.ac.jp/ja/nrid/1000010764970"),
+                    ("Yuri Imaizumi (researchmap)", "https://researchmap.jp/7000024280")],
+        books_h="Books", books_lead="The Color & Shape series. See Books for details.", book_more="See on Books",
+        mapcard_h="Research map", mapcard_p="Tap a paper and a word that links it to another paper appears. The links are found automatically from the words in each paper.",
+        mapcard_btn="Open the map", mapcard_en="Explore the links", how_h="About these links",
+        how=["University bulletin papers link straight to the PDF published in the university’s repository.",
+             "Out of respect for the societies’ rights, we do not host PDFs of journal papers. We link to J-STAGE (free full text) or to CiNii Research (record and library holdings).",
+             "English titles are the journals’ or repositories’ own where they exist; the others are our translations."],
+        crumbs=[("Home", "/en/"), ("Research", "/en/research.html")],
+        m_h1="Research map", m_en="How the papers connect",
+        m_lead=["Each time you tap a paper, a new word appears that links it to other papers.",
+                "The links are found automatically by counting the words used in each paper."],
+        m_title="Research map: how the papers connect | Learning Planning Institute",
+        m_desc=("An interactive map of how the board’s papers connect. Links are found automatically from the words in each paper; "
+                "every tap on a paper reveals a new linking word."),
+        m_crumbs=[("Home", "/en/"), ("Research", "/en/research.html"), ("Research map", "/en/research-map.html")],
+        m_papers_h="Start from a paper", m_log_h="Links found", m_log_empty="Nothing yet. Tap a paper on the map, or choose one from the list.",
+        m_how_h="How the links are found",
+        m_how=["We count how often each of {k} keywords appears in the full text of each paper. A keyword that appears in two or more papers links them.",
+               "When you tap a paper, the next keyword is one that appears often in that paper and connects it to a paper it is not yet linked to. Tap a keyword to see which papers use it, and how often.",
+               "When a new paper is added, the links are recalculated."],
+        m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
+        noscript="Please turn on JavaScript to use the map. The list of papers is on the Research page.",
+        ui=dict(hint="Tap a paper to find a linking word", kw="keywords", pairs="linked pairs",
+                auto="Auto-discover", stop="Pause", all="Show all", reset="Start over", next="Find the next link",
+                done="Every link from this paper has been found.", complete="Every link has been found!",
+                found="Keywords found", linked="Linked papers", none="None yet.", detail="Read about this paper",
+                kwlab="Keyword", appears="Papers that use this word", times="×", close="Close", papers_unit="",
+                logfmt="“{k}” links {p}", sep=", ", conj=" and ", drag="Drag to move",
+                newpair="New links", via="Linking words")),
+}
+
+
+def _papers():
+    return sorted(PAPERS, key=lambda p: p["date"], reverse=True)
+
+
+def _connective(counts):
+    """2本以上の論文に出てくるキーワード（つながりになることば）。"""
+    seen = {}
+    for d in counts.values():
+        for k in d:
+            seen[k] = seen.get(k, 0) + 1
+    return {k for k, n in seen.items() if n >= 2}
+
+
+def _date(d, lang):
+    y, *rest = d.split("-")
+    m = int(rest[0]) if rest else None
+    if lang == "ja":
+        return f"{y}年{m}月" if m else f"{y}年"
+    return f"{MONTHS[m - 1]} {y}" if m else y
+
+
+def _kw_label(kid, lang):
+    kw = next(k for k in VOCAB if k["id"] == kid)
+    return kw["ja"] if lang == "ja" else kw["en"]
+
+
+def _top_keywords(p, counts, conn, n=6):
+    d = counts.get(p["id"], {})
+    return [k for k, _ in sorted(((k, c) for k, c in d.items() if k in conn), key=lambda x: -x[1])][:n]
+
+
+def _link(p, kind, url, lang, H, primary):
+    t = TXT[lang]
+    jl = "ja" if lang == "ja" else "en"
+    url = url.replace("{jl}", jl)
+    cls = "pill" if primary else "btn"
+    if kind == "pdf":
+        host = "（早稲田大学リポジトリ）" if lang == "ja" else " (Waseda University Repository)"
+        return (f'<a class="{cls} rs-pdf" href="{url}" target="_blank" rel="noopener" type="application/pdf">'
+                f'{H.icon("download")}{H.esc(t["pdf"])}<small>{H.esc(host)}</small></a>')
+    label = {"repo": t["repo"], "jstage": t["jstage"], "cinii": t["cinii"]}[kind]
+    return f'<a class="{cls}" href="{url}" target="_blank" rel="noopener">{H.esc(label)} ↗</a>'
+
+
+def _card(p, lang, H, C, counts, conn):
+    ja = lang == "ja"
+    t = TXT[lang]
+    f = FIELDS[p["field"]]
+    k = KINDS[p["kind"]]
+    j = H.jp if ja else H.esc
+    if ja:
+        title = f'{H.jp(p["title_ja"])}<span class="rs-sub">―{H.jp(p["sub_ja"])}―</span>'
+        orig = ""
+    else:
+        title = f'{H.esc(p["title_en"])}<span class="rs-sub">{H.esc(p["sub_en"])}</span>'
+        orig = (f'<p class="rs-orig"><span>{t["orig"]}:</span> <span lang="ja">{H.esc(p["title_ja"])}―{H.esc(p["sub_ja"])}―</span></p>')
+    members = C.UI[lang]["members"]
+    auth = []
+    for name_ja, name_en, mid in p["authors"]:
+        nm = name_ja if ja else name_en
+        auth.append(f'<a href="{members}#{mid}">{H.esc(nm)}</a>' if mid else H.esc(nm))
+    date = _date(p["date"], lang)
+    if ja:
+        soc = f'、{H.esc(p["soc_ja"])}' if p.get("soc_ja") else ""
+        cite = f'『{H.esc(p["journal_ja"])}』{H.esc(p["vol_ja"])}、{p["pages"]}頁{soc}、<span class="nw">{date}</span>'
+        note = H.esc(p["note_ja"])
+    else:
+        soc = f' ({H.esc(p["soc_en"])})' if p.get("soc_en") else ""
+        cite = f'<i>{H.esc(p["journal_en"])}</i>{soc}, {H.esc(p["vol_en"])}, pp. {p["pages"]}, <span class="nw">{date}</span>'
+        note = H.esc(p["note_en"])
+    kws = _top_keywords(p, counts, conn)
+    mp = PATHS[lang][1]
+    chips = "".join(f'<a href="{mp}?kw={kid}">{H.esc(_kw_label(kid, lang))}</a>' for kid in kws)
+    chips = f'<p class="rs-kw"><span>{t["kw"]}</span>{chips}</p>' if chips else ""
+    acts = "".join(_link(p, kind, url, lang, H, i == 0) for i, (kind, url) in enumerate(p["links"]))
+    first = p["links"][0][0]
+    hint = {"pdf": t["note_kiyo"], "jstage": t["note_jstage"], "cinii": t["note_cinii"]}.get(first, "")
+    return f'''<article class="rs-card" id="{p["id"]}" data-year="{p["date"][:4]}" data-field="{p["field"]}" data-kind="{p["kind"]}" data-date="{p["date"]}" style="--k:{f["color"]}">
+<div class="rs-meta"><span class="rs-kindb {p["kind"]}">{H.esc(k["ja"] if ja else k["en"])}</span><span class="rs-fld">{H.icon(f["icon"], f["color"])}{H.esc(f["ja"] if ja else f["en"])}</span><span class="rs-date">{date}</span></div>
+<h4 class="rs-title">{title}</h4>{orig}
+<p class="rs-auth">{"・".join(auth) if ja else ", ".join(auth)}</p>
+<p class="rs-cite">{cite}<span class="rs-note">{note}</span></p>
+<p class="rs-sum">{j(p["summary_ja"] if ja else p["summary_en"])}</p>
+{chips}
+<div class="rs-act">{acts}<a class="more" href="{mp}?p={p["id"]}">{t["map_link"]}</a></div>
+<p class="rs-hint">{j(hint)}</p>
+</article>'''
+
+
+def _groups(lang, H):
+    """並べ方ごとのまとまり（見出し・印・色）。assets/research.js が使う。"""
+    ja = lang == "ja"
+    t = TXT[lang]
+    ps = _papers()
+    years = sorted({p["date"][:4] for p in ps}, reverse=True)
+    def lab(s):
+        return H.jp(s) if ja else H.esc(s)
+    return {
+        "unit": t["unit"],
+        "year": [dict(id=y, label=f'{y}{t["year_unit"]}', color="var(--ink)") for y in years],
+        "field": [dict(id=fid, label=lab(f["ja"] if ja else f["en"]), color=f["color"], icon=H.icon(f["icon"], f["color"]))
+                  for fid, f in FIELDS.items()],
+        "kind": [dict(id=kid, label=lab(k["group_ja"] if ja else k["group_en"]), color="var(--c4)",
+                      icon=H.icon("download" if kid == "kiyo" else "book", "var(--c4)")) for kid, k in KINDS.items()],
+    }
+
+
+def _group_html(g, cards, unit):
+    icon = g.get("icon", "")
+    return (f'<section class="rs-group" style="--k:{g["color"]}"><h3 class="rs-gh">{icon}<span>{g["label"]}</span>'
+            f'<small>{len(cards)}{unit}</small></h3><div class="rs-cards">{"".join(cards)}</div></section>')
+
+
+def _mini_map():
+    """研究業績ページの、マップへの入口に描く小さな図（飾り）。"""
+    pts = [(60, 70, "#8FDB63"), (150, 40, "#B98AFF"), (240, 86, "#FF7A7A"), (120, 140, "#FFA24D"), (210, 160, "#B98AFF"), (290, 40, "#FF7A7A")]
+    kws = [(110, 92, "#FFB547"), (200, 110, "#3FD0C4"), (240, 40, "#5AA2FF")]
+    links = [(0, 0), (3, 0), (1, 1), (4, 1), (2, 1), (2, 2), (5, 2), (1, 2)]
+    ls = "".join(f'<line x1="{kws[k][0]}" y1="{kws[k][1]}" x2="{pts[p][0]}" y2="{pts[p][1]}" stroke="{kws[k][2]}" stroke-opacity=".55" stroke-width="1.6"/>' for p, k in links)
+    ns = "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="#1d1714" stroke="{c}" stroke-width="3"/>' for x, y, c in pts)
+    ks = "".join(f'<rect x="{x - 16}" y="{y - 7}" width="32" height="14" rx="7" fill="{c}" fill-opacity=".25" stroke="{c}"/>' for x, y, c in kws)
+    return f'<svg class="rs-mini" viewBox="0 0 340 190" aria-hidden="true">{ls}{ks}{ns}</svg>'
+
+
+def _books(lang, H, C):
+    ja = lang == "ja"
+    t = TXT[lang]
+    pub = "/publications.html" if ja else "/en/publications.html"
+    out = []
+    for i, b in enumerate(C.BOOKS):
+        n = i + 1
+        if ja:
+            lang_attr = ' lang="en"' if b["key"] == "book4" else ""
+            title = f'<h3{lang_attr}>{b["title_ja"]}</h3>'
+            by = f'<p class="by"{lang_attr}>{b["by_ja"]}</p>'
+            meta = f'{H.esc(b["publisher_ja"])}、{b["date_ja"]}'
+        else:
+            is_en = b["key"] == "book4"
+            title = f'<h3>{H.esc(b["title_en"] if is_en else b["gloss_en"])}</h3>'
+            by = '<p class="by">Masaki Uchikoshi &amp; Hiroki Miyamoto</p>'
+            meta = f'{H.esc(b["publisher_en"])}, {b["year"]}'
+        amz = "".join(f'<a href="{u}" target="_blank" rel="noopener">{H.esc(x)} ↗</a>' for x, u in C.amazon_links(b, lang, short=True))
+        out.append(f'<article class="rs-book">{C.cover(b, lang, H, w=160, h=235)}<div>{title}{by}<p class="meta">{meta}</p>'
+                   f'<p class="links"><a href="{pub}#book-{n}">{t["book_more"]}</a>{amz}</p></div></article>')
+    return "".join(out)
+
+
+def _list_page(lang, H, C):
+    ja = lang == "ja"
+    t = TXT[lang]
+    j = H.jp if ja else H.esc
+    counts = keyword_counts()
+    conn = _connective(counts)
+    ps = _papers()
+    groups = _groups(lang, H)
+    cards = {p["id"]: _card(p, lang, H, C, counts, conn) for p in ps}
+    initial = "".join(_group_html(g, [cards[p["id"]] for p in ps if p["date"][:4] == g["id"]], groups["unit"]) for g in groups["year"])
+    path, mp = PATHS[lang]
+    alt = PATHS["en" if ja else "ja"][0]
+    lead = "<br>".join(j(x) for x in t["lead"])
+    body = H.phero(lang, t["en"], j(t["h1"]), lead, *MARK, t["crumbs"])
+    views = "".join(f'<button type="button" data-view="{v}" aria-pressed="{"true" if v == "year" else "false"}">{H.esc(lbl)}</button>' for v, lbl in t["views"])
+    how = "".join(f"<li>{j(x)}</li>" for x in t["how"])
+    more = "".join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{H.esc(x)} ↗</a>' for x, u in t["more_links"])
+    body += f'''<section class="band rs-top"><div class="wrap">
+<a class="rs-mapcard" href="{mp}">{_mini_map()}<span class="rs-mc-t"><span class="en">{t["mapcard_en"]}</span><b>{j(t["mapcard_h"])}</b><span>{j(t["mapcard_p"])}</span></span><span class="pill light">{H.esc(t["mapcard_btn"])} →</span></a>
+</div></section>
+<section class="band white rs-papers" id="papers" aria-labelledby="papers-h"><div class="wrap">
+<div class="sec-head" style="--k:var(--c4)"><span class="en">Papers</span><h2 id="papers-h">{j(t["papers_h"])}</h2><p>{j(t["papers_lead"].format(n=len(ps)))}</p></div>
+<div class="rs-views" role="group" aria-label="{H.esc(t["views_label"])}">{views}</div>
+<div class="rs-list" data-view="year">{initial}</div>
+<script type="application/json" id="rs-groups">{json.dumps(groups, ensure_ascii=False).replace("</", "<\\/")}</script>
+<div class="rs-how"><h3>{j(t["how_h"])}</h3><ul>{how}</ul></div>
+</div></section>
+<section class="band rs-books-band" id="books" aria-labelledby="books-h"><div class="wrap">
+<div class="sec-head" style="--k:var(--c4)"><span class="en">Books</span><h2 id="books-h">{j(t["books_h"])}</h2><p>{j(t["books_lead"])}</p></div>
+<div class="rs-books">{_books(lang, H, C)}</div>
+<div class="rs-more"><h3>{j(t["more_h"])}</h3><p>{j(t["more_p"])}</p><div class="btn-row">{more}</div></div>
+</div></section>
+<script src="/assets/research.js?v={H.ASSET_V["research.js"]}" defer></script>'''
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t["h1"], "url": C.SITE_URL + path, "inLanguage": lang,
+          "description": t["desc"], "hasPart": [_article_ld(p, lang, C, counts, conn) for p in ps]}
+    return dict(path=path, alt=alt, title=t["title"], desc=t["desc"], body=body, crumbs=t["crumbs"], ld=[H.ld_org(lang), ld])
+
+
+def _article_ld(p, lang, C, counts, conn):
+    url = p["links"][0][1].replace("{jl}", "ja" if lang == "ja" else "en")
+    d = {"@type": "ScholarlyArticle", "headline": f'{p["title_ja"]}―{p["sub_ja"]}―', "alternativeHeadline": f'{p["title_en"]}: {p["sub_en"]}',
+         "inLanguage": "ja", "datePublished": p["date"], "pagination": p["pages"].replace("–", "-"),
+         "author": [{"@type": "Person", "name": a[0], "alternateName": a[1], **({"url": C.SITE_URL + "/members.html#" + a[2]} if a[2] else {})}
+                    for a in p["authors"]],
+         "isPartOf": {"@type": "Periodical", "name": p["journal_ja"], "alternateName": p["journal_en"]},
+         "url": url, "keywords": [_kw_label(k, "ja") for k in _top_keywords(p, counts, conn, 8)],
+         "abstract": p["summary_ja"] if lang == "ja" else p["summary_en"]}
+    if p.get("soc_ja"):
+        d["publisher"] = {"@type": "Organization", "name": p["soc_ja"]}
+    if p.get("doi"):
+        d["sameAs"] = "https://doi.org/" + p["doi"]
+    pdf = next((u for k, u in p["links"] if k == "pdf"), None)
+    if pdf:
+        d["encoding"] = {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"}
+        d["isAccessibleForFree"] = True
+    return d
+
+
+def map_data(lang):
+    """つながりマップに渡すデータ（論文・キーワード・分野・画面の文言）。"""
+    ja = lang == "ja"
+    counts = keyword_counts()
+    conn = _connective(counts)
+    list_path = PATHS[lang][0]
+    papers = []
+    for p in _papers():
+        f = FIELDS[p["field"]]
+        papers.append(dict(id=p["id"], short=p["short_ja"] if ja else p["short_en"],
+                           title=(f'{p["title_ja"]}―{p["sub_ja"]}―' if ja else f'{p["title_en"]}: {p["sub_en"]}'),
+                           year=p["date"][:4], field=p["field"], color=f["map"],
+                           journal=(p["journal_ja"] if ja else p["journal_en"]), href=f'{list_path}#{p["id"]}',
+                           kw={k: c for k, c in counts.get(p["id"], {}).items() if k in conn}))
+    ids = [k["id"] for k in VOCAB if k["id"] in conn]
+    keywords = {kid: dict(label=_kw_label(kid, lang), color=MAP_COLORS[i % len(MAP_COLORS)]) for i, kid in enumerate(ids)}
+    fields = {fid: dict(label=f["ja"] if ja else f["en"], color=f["map"]) for fid, f in FIELDS.items()}
+    return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, ui=TXT[lang]["ui"])
+
+
+def _map_page(lang, H, C):
+    ja = lang == "ja"
+    t = TXT[lang]
+    j = H.jp if ja else H.esc
+    data = map_data(lang)
+    path = PATHS[lang][1]
+    alt = PATHS["en" if ja else "ja"][1]
+    lead = "<br>".join(j(x) for x in t["m_lead"])
+    body = H.phero(lang, t["m_en"], j(t["m_h1"]), lead, *MARK, t["m_crumbs"])
+    legend = "".join(f'<li><i style="--k:{f["color"]}"></i>{H.esc(f["label"])}</li>' for f in data["fields"].values())
+    plist = "".join(f'<li><button type="button" data-p="{p["id"]}"><i style="--k:{p["color"]}"></i><b>{H.esc(p["short"])}</b><small>{p["year"]}</small></button></li>'
+                    for p in data["papers"])
+    how = "".join(f"<li>{j(x.format(k=len(data['keywords'])))}</li>" for x in t["m_how"])
+    u = t["ui"]
+    body += f'''<section class="rmap-band"><div class="wrap">
+<div class="rmap" id="rmap">
+<div class="rmap-stage"><canvas role="img" aria-label="{H.esc(t["m_canvas"])}"></canvas>
+<div class="rmap-top"><p class="rmap-hint">{H.esc(u["hint"])}</p><p class="rmap-count"><b data-n="kw">0</b><span> / {len(data["keywords"])} {H.esc(u["kw"])}</span><span class="sep">・</span><b data-n="pair">0</b><span data-n="pairtot"> {H.esc(u["pairs"])}</span></p></div>
+<div class="rmap-ctrl"><button type="button" data-act="auto" aria-pressed="false">▶ {H.esc(u["auto"])}</button><button type="button" data-act="all">{H.esc(u["all"])}</button><button type="button" data-act="reset">{H.esc(u["reset"])}</button></div>
+<ul class="rmap-legend">{legend}</ul>
+<p class="rmap-toast" aria-hidden="true"></p></div>
+<aside class="rmap-panel" hidden></aside>
+</div>
+<noscript><p class="rmap-nos">{j(t["noscript"])}</p></noscript>
+</div></section>
+<section class="band rmap-below-band"><div class="wrap">
+<div class="rmap-below">
+<div><h2>{j(t["m_papers_h"])}</h2><ul class="rmap-papers">{plist}</ul></div>
+<div><h2>{j(t["m_log_h"])}</h2><ol class="rmap-log" aria-live="polite"><li class="empty">{j(t["m_log_empty"])}</li></ol></div>
+</div>
+<div class="rs-how"><h3>{j(t["m_how_h"])}</h3><ul>{how}</ul></div>
+<p class="xback"><a class="more" href="{PATHS[lang][0]}">{j(t["m_back"])}</a></p>
+</div></section>
+<script type="application/json" id="rmap-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="/assets/research.js?v={H.ASSET_V["research.js"]}" defer></script>'''
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["m_h1"], "url": C.SITE_URL + path, "inLanguage": lang,
+          "description": t["m_desc"], "isPartOf": {"@type": "WebPage", "url": C.SITE_URL + PATHS[lang][0]}}
+    return dict(path=path, alt=alt, title=t["m_title"], desc=t["m_desc"], body=body, crumbs=t["m_crumbs"], ld=[H.ld_org(lang), ld])
+
+
+def pages(lang, H, C):
+    return [_list_page(lang, H, C), _map_page(lang, H, C)]
+
+
+def member_papers(mid):
+    """役員紹介ページで「研究業績」へのリンクを出すかどうか（その役員の論文がここにあるか）。"""
+    return any(a[2] == mid for p in PAPERS for a in p["authors"])

@@ -7,6 +7,7 @@
 """
 import re
 import why  # 「どうして、いまイメージなのか？」のくわしいページと、トップページの Why now 欄（why.py）
+import research  # 研究業績（research.py）
 
 SITE_URL = "https://learning-planning.github.io"
 ORG_JA = "一般社団法人ラーニング・プランニング研究所"
@@ -205,6 +206,7 @@ UI = {
              ("/members.html", "役員紹介", "役員紹介", "t", "var(--c2)"),
              ("/projects.html", "プロジェクト・社会貢献活動", "プロジェクト", "t", "var(--c3)"),
              ("/publications.html", "出版情報", "出版情報", "h", "var(--c4)"),
+             ("/research.html", "研究業績", "研究業績", "s", "var(--c4)"),  # 2026年12月25日追加（research.py）。紫の四角
              ("/blog/", "ブログ", "ブログ", "c", "#9A6B3F")],
         contact="/contact.html", contact_label="お問い合わせ", policy="/policy.html", policy_label="サイトポリシー・プライバシーポリシー",
         blog="/blog/", blog_label="ブログ", blog_title="ブログ｜一般社団法人ラーニング・プランニング研究所",
@@ -234,6 +236,7 @@ UI = {
              ("/en/members.html", "Our team", "Team", "t", "var(--c2)"),
              ("/en/projects.html", "Projects", "Projects", "t", "var(--c3)"),
              ("/en/publications.html", "Books", "Books", "h", "var(--c4)"),
+             ("/en/research.html", "Research", "Research", "s", "var(--c4)"),
              ("/en/blog/", "Blog", "Blog", "c", "#9A6B3F")],
         contact="/en/contact.html", contact_label="Get in touch", policy="/en/policy.html", policy_label="Privacy & site policy",
         blog="/en/blog/", blog_label="Blog", blog_title="Blog | Learning Planning Institute",
@@ -677,9 +680,10 @@ def pages(lang, H):
     import sys
     import howto  # 「色と形」の使い方ページ（.github/scripts/howto.py）
     import faq  # よくある質問ページ（.github/scripts/faq.py、2026年12月5日追加）
+    import research  # 研究業績・論文のつながりマップ（.github/scripts/research.py、2026年12月25日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
-    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me)
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):
@@ -727,6 +731,8 @@ def _members_page(lang, H):
             sub = ""
         bio = "".join(f"<p>{j(p)}</p>" for p in (m["bio_ja"] if ja else m["bio_en"]))
         links = "".join(f'<a href="{u}" target="_blank" rel="noopener">{H.esc(lj if ja else le)} ↗</a>' for lj, le, u in m["links"])
+        if research.member_papers(m["id"]):  # 研究業績のページに論文があれば、そこへのリンク（12/25）
+            links = f'<a href="{research.PATHS[lang][0]}">{"研究業績（論文・著書）" if ja else "Research (papers & books)"}</a>' + links
         links = f'<p class="mlinks">{links}</p>' if links else ""
         cards.append(f'<article class="member" id="{m["id"]}" style="--k:{col}">'
                      f'<div class="mhead">{H.shape(k, col)}<div><p class="role">{H.esc(role)}</p>{name}{sub}</div></div>'
@@ -907,6 +913,7 @@ def _qnav(lang, H):
     L = UI[lang]
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
     items.append((L["faq"], L["faq_label"], *FAQ_MARK, False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
+    # お問い合わせ（オレンジのボタン）は、3列×3行の下に横いっぱい（12/25：研究業績を足してメニューのページが9つになったため）
     items.append((L["contact"], L["contact_label"], CONTACT_MARK[0], "#fff", True))
     # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
     split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}

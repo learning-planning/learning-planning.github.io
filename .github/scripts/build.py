@@ -201,6 +201,11 @@ ICONS = {
     "news": '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7.5 8.5h6 M7.5 12h6 M7.5 15.5h4"/>',
     "series": '<path d="M8 3h11v14H8z M5 6v15h11 M11 7.5h5 M11 10.5h5 M11 13.5h3"/>',
     "cap": '<path d="M2 9l10-5 10 5-10 5z M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5 M22 9v5"/>',
+    # 研究業績（12/25）：分野＝地球（アメリカの道徳教育）・盾（いじめと子どもの権利）、PDFのダウンロード、つながりマップ
+    "globe": '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9 M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/>',
+    "shield": '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z M9 12l2.2 2.2L15.5 10"/>',
+    "download": '<path d="M12 4v11 M7.5 10.5L12 15l4.5-4.5 M5 19.5h14"/>',
+    "nodes": '<path d="M3.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M15.5 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M9.5 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M7.2 9.2L10.8 15.8 M16.9 8.2L13.1 15.8 M8.5 6.8L15.5 6.2"/>',
 }
 
 
@@ -250,7 +255,7 @@ def logo_mark(cls, sizes=None, eager=False):
 
 # CSS・JS の版（中身から作る）。中身が変わるとURLが変わり、スマホなどに古い版が残らない
 ASSET_V = {f: hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:10]
-           for f in ("style.css", "main.js")}
+           for f in ("style.css", "main.js", "research.js")}
 
 SITEMAP = []  # (path, alt_path or None, lastmod or None)
 INDEXNOW_POSTS = []  # 公開中のブログ記事（IndexNow で検索エンジンに知らせる候補。.github/scripts/indexnow.py が使う）
@@ -288,7 +293,7 @@ def header(lang, cur, alt):
              f'><span class="mk c" style="--k:var(--ink)"></span>{L["home_label"]}</a></li>']
     for href, full, short, k, col in L["nav"]:
         ac = ' aria-current="page"' if (cur == href or (href.endswith("/blog/") and cur.startswith(href))
-                                         or (href.endswith("/why-image.html") and cur.startswith(href[:-5] + "-"))) else ""
+                                         or (href.endswith(".html") and cur.startswith(href[:-5] + "-"))) else ""  # 下の階層（why-image-〇〇・research-map）も
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["faq"]}"' + (' aria-current="page"' if cur == L["faq"] else "") +
@@ -866,6 +871,7 @@ class H:
     cat_icon = staticmethod(cat_icon)
     naruhodo_badge = staticmethod(naruhodo_badge)
     note_key = staticmethod(note_key)
+    ASSET_V = ASSET_V
 
 
 def main():
