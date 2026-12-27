@@ -273,7 +273,7 @@ TXT = {
                "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "キーワードのパネルの「ほかのことばと共通点をさがす」で、ことばを2つ以上えらぶと、全部が出てくる論文と、いっしょに出てくることばがわかります。見つけたつながりや共通点は、マップの左下の「PDF」ボタン（またはパネルのボタン）で、論文の題名・著者・リンクつきの PDF にできます（印刷の画面で「PDFに保存」を選びます）。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
-        m_star_h="まず読みたい「中心の星」", m_star_p="特徴的なことばの重なりで、ほかの多くの論文とつながり、いくつものグループにまたがる論文です。マップでは金色の星で光ります。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
+        m_star_h="まず読みたい「中心の星」", m_star_p="星は2種類あり、切りかえて見られます。「多くとつながる星」（金色の ★）は、特徴的なことばでほかの多くの論文とつながる論文、「橋わたしの星」（水色の ✧）は、いくつものグループにまたがってテーマをつなぐ論文です。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
         m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文と図書です（CiNii Research から。J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。",
         m_rotate="スマホを横向きにすると、マップを大きく見られます。", m_open="開く", m_modes="マップの使い方",
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
@@ -312,6 +312,12 @@ TXT = {
                 pdf_note="回数は論文の本文から数えた目安です。マップの外の研究は、題名などの情報だけで、中身は読んでいません。",
                 pdf_print="印刷の画面で「PDFに保存」を選んでください", pdf_wait="PDFを作っています…", pdf_done="PDFを保存しました",
                 pdf_fail="PDFを作れませんでした", pdf_unavail="この画面ではPDFを保存できません",
+                star_mode_lab="星の種類", star_hub="多くとつながる星", star_bridge="橋わたしの星", star_both="両方",
+                star_hub_about="ほかの多くの論文と、特徴的なことばでつながっている論文です。その分野の代表的な入口の候補です。",
+                star_bridge_about="ことばがいくつものグループにまたがり、テーマとテーマをつないでいる論文です（マップでは水色の ✧）。",
+                star_both_about="多くとつながる星（金色の ★）と橋わたしの星（水色の ✧）を、両方表示しています。",
+                star_badge_hub="★ 多くとつながる星：まず読みたい論文", star_badge_bridge="✧ 橋わたしの星：テーマをつなぐ論文", star_badge_both="★ 多くとつながる星・橋わたしの星の両方",
+                star_r4="広がりの順位：候補{N}本中 {r}位",
                 star_r_head="選んだ理由", star_r1="特徴的なことばの重なりでつながる強さ：{N}本中 {r}位（{n}本とつながる）",
                 star_r2="ことばのグループへの広がり：{g}つ（{gl}）", star_r3="読み取り：{s}",
                 star_note="引用の数や雑誌の格は使っていません。読む順番の手がかりで、最後は読む人が判断します（選び方はマップの下）。",
@@ -364,7 +370,7 @@ TXT = {
                "On a phone, turn it sideways and the map fills the screen.",
                "In a keyword's panel, use “Compare with other words” to choose two or more words and see the papers that use all of them and the words that come with them. Use the “PDF” button at the lower left of the map (or the button in the panel) to save the links or the comparison as a PDF with each paper's title, authors and link (choose “Save as PDF” in the print window).",
                "When a new paper is added, the links are recalculated."],
-        m_star_h="Start with the central stars", m_star_p="These papers are linked to the most others through shared distinctive words and span several word groups; they shine gold on the map. Use “More to read” to move to a universe centered on the paper and find related studies.",
+        m_star_h="Start with the central stars", m_star_p="There are two kinds of star, and you can switch between them. Most-connected stars (gold ★) share distinctive words with many other papers; bridging stars (light-blue ✧) span several word groups and link topics. Use “More to read” to move to a universe centered on the paper and find related studies.",
         m_ext_h="Found in the parallel universe", m_ext_lead="Papers and books found with your words that are not on this map yet (from CiNii Research, which covers J-STAGE journals, university repositories and the National Diet Library\u2019s periodicals index; mostly in Japanese). Wikipedia, note and personal blogs are never shown.",
         m_rotate="Turn your phone sideways to see the map larger.", m_open="Open", m_modes="How to use the map",
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
@@ -403,6 +409,12 @@ TXT = {
                 pdf_note="Counts are estimates from each paper's full text. Studies beyond the map were found by title and have not been read.",
                 pdf_print="In the print window, choose “Save as PDF”", pdf_wait="Making the PDF…", pdf_done="PDF saved",
                 pdf_fail="Could not make the PDF", pdf_unavail="PDF saving is not available here",
+                star_mode_lab="Kind of star", star_hub="Most connected", star_bridge="Bridging", star_both="Both",
+                star_hub_about="Papers linked to many others through distinctive words: candidates for a representative way into the field.",
+                star_bridge_about="Papers whose words span several groups, linking one topic to another (light-blue ✧ on the map).",
+                star_both_about="Showing both the most-connected stars (gold ★) and the bridging stars (light-blue ✧).",
+                star_badge_hub="★ Most-connected star: a good place to start", star_badge_bridge="✧ Bridging star: links topics", star_badge_both="★ Both most connected and bridging",
+                star_r4="Rank for spread: #{r} of {N} candidates",
                 star_r_head="Why it was chosen", star_r1="Link strength through shared distinctive words: #{r} of {N} (linked to {n})",
                 star_r2="Word groups spanned: {g} ({gl})", star_r3="Read from: {s}",
                 star_note="No citation counts or journal rankings are used. It is a hint for what to read first; the judgment is yours (see how it works below the map).",
@@ -696,53 +708,57 @@ _FS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V
 
 
 STAR_REFS = [
-    ("Gough, D. (2007). Weight of Evidence: a framework for the appraisal of the quality and relevance of evidence. <i>Research Papers in Education</i>, 22(2), 213–228.", "https://doi.org/10.1080/02671520701296189"),
-    ("Hicks, D., Wouters, P., Waltman, L., de Rijcke, S., &amp; Rafols, I. (2015). Bibliometrics: The Leiden Manifesto for research metrics. <i>Nature</i>, 520, 429–431.", "https://doi.org/10.1038/520429a"),
-    ("小野寺夏生・伊神正貫（2016）「研究計量に関するライデン声明について」『STI Horizon』2(4), 35–39.", "https://doi.org/10.15108/stih.00050"),
     ("Aksnes, D. W., Langfeldt, L., &amp; Wouters, P. (2019). Citations, citation indicators, and research quality: An overview of basic concepts and theories. <i>SAGE Open</i>, 9(1).", "https://doi.org/10.1177/2158244019829575"),
     ("Herrmannova, D., Patton, R. M., Knoth, P., &amp; Stahl, C. G. (2018). Do citations and readership identify seminal publications? <i>Scientometrics</i>, 115(1), 239–262.", "https://doi.org/10.1007/s11192-018-2669-y"),
     ("文部科学省 科学技術・学術審議会 学術分科会 人文学・社会科学特別委員会（2023）「人文学・社会科学の研究成果のモニタリング指標について（とりまとめ）」", "https://www.mext.go.jp/content/20230328-mxt_sinkou01-000029028_07.pdf"),
+    ("Gough, D. (2007). Weight of Evidence: a framework for the appraisal of the quality and relevance of evidence. <i>Research Papers in Education</i>, 22(2), 213–228.", "https://doi.org/10.1080/02671520701296189"),
+    ("Hicks, D., Wouters, P., Waltman, L., de Rijcke, S., &amp; Rafols, I. (2015). Bibliometrics: The Leiden Manifesto for research metrics. <i>Nature</i>, 520, 429–431.", "https://doi.org/10.1038/520429a"),
+    ("小野寺夏生・伊神正貫（2016）「研究計量に関するライデン声明について」『STI Horizon』2(4), 35–39.", "https://doi.org/10.15108/stih.00050"),
+    ("Salton, G., Wong, A., &amp; Yang, C. S. (1975). A vector space model for automatic indexing. <i>Communications of the ACM</i>, 18(11), 613–620.", "https://doi.org/10.1145/361219.361220"),
     ("Salton, G., &amp; Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information Processing &amp; Management</i>, 24(5), 513–523.", "https://doi.org/10.1016/0306-4573(88)90021-0"),
-    ("Knoth, P., &amp; Herrmannova, D. (2014). Towards semantometrics: A new semantic similarity based measure for assessing a research publication's contribution. <i>D-Lib Magazine</i>, 20(11/12).", "https://doi.org/10.1045/november2014-knoth"),
+    ("Boyack, K. W., Newman, D., Duhon, R. J., Klavans, R., &amp; Patek, M. (2011). Clustering more than two million biomedical publications: Comparing the accuracies of nine text-based similarity approaches. <i>PLoS ONE</i>, 6(3), e18029.", "https://doi.org/10.1371/journal.pone.0018029"),
     ("Guimerà, R., &amp; Amaral, L. A. N. (2005). Functional cartography of complex metabolic networks. <i>Nature</i>, 433, 895–900.", "https://doi.org/10.1038/nature03288"),
+    ("Stirling, A. (2007). A general framework for analysing diversity in science, technology and society. <i>Journal of the Royal Society Interface</i>, 4(15), 707–719.", "https://doi.org/10.1098/rsif.2007.0213"),
     ("Carbonell, J., &amp; Goldstein, J. (1998). The use of MMR, diversity-based reranking for reordering documents and producing summaries. <i>Proceedings of SIGIR '98</i>, 335–336.", "https://doi.org/10.1145/290941.291025"),
 ]
 
 
 def star_method(lang="ja", unit="論文", all_full=True):
-    """「中心の星」と「グループのおすすめ」の選び方と、その根拠の文献（研究業績マップと試作で共通）"""
+    """「中心の星」と「グループのおすすめ」の選び方と、その根拠の文献（研究業績マップと試作で共通）。12/27 の文献検討をふまえて書き直し"""
     ja = lang == "ja"
     if ja:
         sm = "中心の星とおすすめの選び方（根拠の文献）"
-        lead = (f"どの{unit}が重要かを、引用の数や雑誌の格で決めることはしていません。人文学・社会科学、とくに日本語の{unit}や大学の紀要・図書は、"
-                "引用のデータベースに少なく、引用の数は研究の質の一部しか表さないことが知られているためです（Aksnes ほか 2019、文部科学省 2023）。"
-                "重要さは「何を知りたいか」によって変わる（Gough 2007）ので、本文のことばをもとに、次の4つを組み合わせています。")
+        lead = (f"どの{unit}が大切かを、引用の数や雑誌の格で決めることはしていません。引用の数は研究の影響をある程度表しますが、確かさ・独創性・社会的な価値を表すという証拠は見当たらず、"
+                f"総説と画期的な論文を見分ける精度も低〜中くらいにとどまります（Aksnes ほか 2019、Herrmannova ほか 2018）。日本の人文学・社会科学では、大学の紀要や図書、日本語の{unit}が多く、"
+                "引用のデータベースにはあまり入っていません（文部科学省 2023）。そこで、本文のことばをもとに、次のように選んでいます。星は「大切さの順位」ではなく、読みはじめる入口の候補です。")
         items = [
-            f"<b>特徴的なことばの重み</b>：その{unit}によく出てきて、ほかの{unit}にはあまり出てこないことばほど重くします（tf-idf。Salton &amp; Buckley 1988）。どの{unit}にも出てくることばは重さ0です。",
-            f"<b>ことばの重なりでつながる強さ</b>：特徴的なことばの重みがどれだけ似ているかを、ほかの全部の{unit}と比べて足し合わせます。引用ではなく本文のことばで{unit}どうしの関わりを見る考え方です（Knoth &amp; Herrmannova 2014）。",
-            "<b>グループへの広がり</b>：一つのグループのことばにかたよらず、いくつものグループにまたがるほど高くします（ネットワークの「参加係数」。Guimerà &amp; Amaral 2005）。分野と分野を橋わたしする位置にあるかを見ます。",
-            f"<b>読み取りの確かさ</b>：本文から読み取った{unit}を、紹介文・抜粋だけ、題名だけの{unit}より重くします" + ("（このマップの論文は、すべて本文から読み取っています）。" if all_full else "。"),
+            f"<b>特徴的なことばの重み</b>：その{unit}によく出てきて、ほかの{unit}にはあまり出てこないことばほど重くします（tf-idf。Salton &amp; Buckley 1988）。これは「その{unit}らしさ」を表す重みで、ことばの大切さそのものではありません。どの{unit}にも出てくることばは重さ0で、1本にしか出てこないことばは数えません。数えるのは研究所が選んだキーワードだけです。",
+            f"<b>多くとつながる星（★）</b>：特徴的なことばの重みがどれだけ似ているかを、ほかの全部の{unit}と比べて足し合わせ、その大きい順に選びます（ベクトル空間モデル。Salton ほか 1975、Boyack ほか 2011）。その分野の代表的な入口の候補です。",
+            f"<b>橋わたしの星（✧）</b>：ことばが一つのグループにかたよらず、いくつものグループにまたがる{unit}を選びます（グループごとの重みの割合から求める多様性の指標。Stirling 2007）。ほかとのつながりが中くらい以上で、2つ以上のグループにまたがるものが候補です。テーマとテーマをつなぐ{unit}の候補です。",
+            f"<b>二つを混ぜない</b>：つながりの強さと広がりを一つの点数にまとめると、片方がほとんどを決めてしまいます。そこで、ネットワーク研究で「多くとつながるもの」と「グループのあいだをつなぐもの」を別々の役割として扱う考え方（Guimerà &amp; Amaral 2005）にならって、二つの星を別々に選び、切りかえて見られるようにしています。",
+            f"<b>題名だけの{unit}は星にしない</b>：題名しか読めていない{unit}は、中身の大切さに関係なく、マップがそのことばを知らないので点が低く出ます。そこで、点数を割り引くのではなく、星やおすすめの候補から外し、「読み取り」の表示で区別します" + ("（このマップの論文は、すべて本文から読み取っています）。" if all_full else "。"),
         ]
-        tail = ("中心の星は「つながる強さ×（1＋広がり）×読み取りの確かさ」が高いものから、すでに選んだ星と似すぎないものを順に選びます（似たものばかりにならないための方法 MMR。Carbonell &amp; Goldstein 1998）。資料が多いときは、同じ種類から2件までです。"
-                "グループのおすすめは、そのグループの特徴的なことばの重みの合計（Gough 2007 の「問いとの関わり」にあたります）をもとに、同じように選びます。"
-                "数字は順位と件数だけを出し、選んだ理由をパネルに示しています。指標は読む順番の手がかりで、最後の判断は読む人にゆだねます（ライデン声明 2015 の原則1・4・5・8）。"
-                "なお、引用の数も「画期的な研究」を見分ける力は中くらいにとどまるという報告があります（Herrmannova ほか 2018）。")
+        tail = ("どちらの星も、すでに選んだ星と似すぎないものを順に選びます（似たものばかりにならないための方法 MMR。Carbonell &amp; Goldstein 1998）。資料が多いときは、同じ種類から2件までです。"
+                "グループのおすすめは、そのグループの特徴的なことばの重みの合計をもとに、同じように選びます（Gough 2007 の「問いとの関わり」の考え方に近いものです）。"
+                "数字は順位と件数だけを出し、選んだ理由をパネルに示しています。指標は読む順番の手がかりで、最後の判断は読む人にゆだねます（ライデン声明 2015）。"
+                "研究業績マップの論文は一人の研究者のものなので、ここでの「中心」は、その研究のまとまりの中での位置です。")
         refh = "根拠の文献"
     else:
         sm = "How the central stars and recommendations are chosen (sources)"
-        lead = ("Importance is not judged by citation counts or journal rankings. In the humanities and social sciences, and especially for Japanese-language papers, "
-                "university bulletins and books, citation databases are thin, and citations capture only part of research quality (Aksnes et al. 2019; MEXT 2023). "
-                "What matters depends on what you want to know (Gough 2007), so four signals from the full text are combined.")
+        lead = ("Stars are not chosen by citation counts or journal rankings. Citations reflect part of a study's impact, but there is no evidence that they capture its soundness, originality or value to society, "
+                "and they tell seminal papers from reviews with only low to moderate accuracy (Aksnes et al. 2019; Herrmannova et al. 2018). In Japan's humanities and social sciences, much of the work appears in university bulletins, "
+                f"books and Japanese-language {unit}s that citation databases barely cover (MEXT 2023). So the stars are drawn from each {unit}'s full text, as follows. A star is a suggested place to start reading, not a ranking of importance.")
         items = [
-            f"<b>Weight of distinctive words</b>: a word counts more when it appears often in a {unit} and rarely in the others (tf-idf; Salton &amp; Buckley 1988). A word found in every {unit} weighs nothing.",
-            f"<b>Link strength through shared words</b>: how similar a {unit}'s weighted words are to every other {unit}, added up. It looks at how {unit}s relate through their text rather than their citations (Knoth &amp; Herrmannova 2014).",
-            "<b>Spread across groups</b>: higher when a paper's words span several word groups instead of one (the network “participation coefficient”; Guimerà &amp; Amaral 2005), a sign that it bridges topics.",
-            f"<b>How the text was read</b>: items read from their full text count more than those known only from a summary or title" + (" (every paper on this map was read in full)." if all_full else "."),
+            f"<b>Weight of distinctive words</b>: a word counts more when it appears often in a {unit} and rarely in the others (tf-idf; Salton &amp; Buckley 1988). It shows what is distinctive about a {unit}, not how important the word is. Words found in every {unit} weigh nothing, words found in only one are not counted, and only the institute's chosen keywords are used.",
+            f"<b>Most-connected stars (★)</b>: how similar a {unit}'s weighted words are to every other {unit}, added up (the vector space model; Salton et al. 1975; Boyack et al. 2011). These are candidates for a representative way into the field.",
+            f"<b>Bridging stars (✧)</b>: {unit}s whose words spread across several word groups instead of staying in one (a diversity measure based on each group's share of the weight; Stirling 2007). Candidates must be at least moderately connected and span two or more groups. These are candidates for work that links topics.",
+            "<b>Kept separate</b>: folding connection and spread into one score lets one of them decide almost everything. Following the network-science practice of treating “well connected” and “linking groups” as two different roles (Guimerà &amp; Amaral 2005), the two kinds of star are chosen separately and you can switch between them.",
+            f"<b>No stars for title-only items</b>: when only a title has been read, the map knows too few of its words, so it scores low whatever its real value. Instead of discounting it, the map leaves it out of stars and recommendations and marks how it was read" + (f" (every {unit} on this map was read in full)." if all_full else "."),
         ]
-        tail = ("Central stars are picked from the top of link strength × (1 + spread) × reading confidence, skipping ones too similar to stars already chosen (maximal marginal relevance; Carbonell &amp; Goldstein 1998), with at most two of the same kind when there are many items. "
-                "Group recommendations are picked the same way from the total weight of that group's distinctive words (Gough's “relevance to the question”). "
-                "Only ranks and counts are shown, with the reasons in the panel. The signals are hints for what to read first, and the final judgment is the reader's "
-                "(Leiden Manifesto 2015, principles 1, 4, 5 and 8). Citation counts themselves show only moderate accuracy in picking out seminal work (Herrmannova et al. 2018).")
+        tail = ("Both kinds of star are picked one by one, skipping ones too similar to those already chosen (maximal marginal relevance; Carbonell &amp; Goldstein 1998), with at most two of the same kind when there are many items. "
+                "Group recommendations are picked the same way from the total weight of that group's distinctive words (close to Gough's “relevance to the question”, 2007). "
+                "Only ranks and counts are shown, with the reasons in the panel. The signals are hints for what to read first; the final judgment is the reader's (Leiden Manifesto 2015). "
+                "All papers on the research map are by one researcher, so “central” means central within that body of work.")
         refh = "Sources"
     lis = "".join(f"<li>{x}</li>" for x in items)
     refs = "".join(f'<li>{t} <a href="{u}" target="_blank" rel="noopener">{u.replace("https://", "")}</a></li>' for t, u in STAR_REFS)
