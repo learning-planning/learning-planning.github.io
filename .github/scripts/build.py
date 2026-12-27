@@ -376,12 +376,23 @@ EARLY_JS = ('<script>try{document.documentElement.classList.add("js");if(localSt
 
 def analytics_tags():
     """アクセス解析（Google アナリティクス）のタグ（content.py の GA_ID が入っているときだけ）。全ページの <head> に入る。
-    Google アナリティクスは広告向けの機能（Google シグナル・広告のパーソナライズ）を切って使う。"""
+    Google アナリティクスは広告向けの機能（Google シグナル・広告のパーソナライズ）を切って使う。
+    次のときはタグを読み込まない（アクセス数に入れない。2026年12月27日、ご依頼）：
+    ・自動操作のブラウザ（navigator.webdriver が true。Claude が公開サイトを確認するときの Playwright など）
+    ・そのブラウザで一度 ?notrack=1 を付けて開いたとき（localStorage の lpi-notrack。?notrack=0 で元に戻る）
+    gtag() 自体は定義しておくので、「なるほど」ボタンの gtag('event', …) はタグがなくてもエラーにならない。"""
     t = ""
     if C.GA_ID:
-        t += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={C.GA_ID}"></script>'
-              '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());'
-              f'gtag("config","{C.GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>\n')
+        t += ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+              '(function(){var off=false;try{var q=location.search;'
+              'if(/[?&]notrack=1(&|$)/.test(q))localStorage.setItem("lpi-notrack","1");'
+              'if(/[?&]notrack=0(&|$)/.test(q))localStorage.removeItem("lpi-notrack");'
+              'off=localStorage.getItem("lpi-notrack")==="1"}catch(e){}'
+              'if(navigator.webdriver||off)return;'
+              'var s=document.createElement("script");s.async=true;'
+              f's.src="https://www.googletagmanager.com/gtag/js?id={C.GA_ID}";document.head.appendChild(s);'
+              'gtag("js",new Date());'
+              f'gtag("config","{C.GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}})}})();</script>\n')
     return t
 
 
