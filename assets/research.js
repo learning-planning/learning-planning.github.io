@@ -132,23 +132,70 @@
     var pt = root.querySelector('[data-n="pairtot"]');
     if (pt) pt.textContent = " / " + (dense ? linkable : totalPairs) + " " + T.pairs;
 
-    /* 中心の星：特徴的なことばを、ほかの多くの論文・資料と共有しているもの（まず読みたいもの）。資料が多いときは同じ種類から2件まで */
-    var idfK = {};
-    allKw.forEach(function (k) { idfK[k] = Math.log2(papers.length / kwPapers[k].length) + 0.3; });
+    /* 中心の星とグループのおすすめ：引用の数や雑誌の格ではなく、本文のことばから選ぶ（根拠はページの「選び方」）
+       ① 特徴的なことばの重み（その論文によく出て、ほかの論文には少ないことばほど重い＝tf-idf）
+       ② ことばの重なりでつながる強さ（重みの似かたを、ほかの全部の論文と足し合わせる）
+       ③ ことばのグループへの広がり（参加係数：一つのグループにかたよらず、いくつものグループにまたがるか）
+       ④ 読み取りの確かさ（本文から＞紹介文・抜粋から＞題名だけ）。資料が多いときは、同じ種類から2件まで */
+    var groups = data.groups || null, gIds = groups ? Object.keys(groups) : [];
+    var idfK = {}, RELW = { "本文": 1, "抜粋": 0.75, "題名": 0.5 };
+    allKw.forEach(function (k) { idfK[k] = Math.log2(papers.length / kwPapers[k].length); });
     papers.forEach(function (p) {
-      var sc = 0;
-      Object.keys(p.kw).forEach(function (k) { if (idfK[k] != null) sc += Math.log2(1 + p.kw[k]) * idfK[k] * (kwPapers[k].length - 1); });
-      p.cs = sc;
-      var nb = {};
-      Object.keys(p.kw).forEach(function (k) { if (idfK[k] != null) kwPapers[k].forEach(function (q) { if (q !== p) nb[q.id] = 1; }); });
-      p.nb = Object.keys(nb).length;
+      var v = {}, nn = 0, gm = {}, tot = 0;
+      Object.keys(p.kw).forEach(function (k) { if (idfK[k] > 0 && !data.keywords[k].user) { v[k] = Math.log2(1 + p.kw[k]) * idfK[k]; nn += v[k] * v[k]; } });
+      Object.keys(v).forEach(function (k) { var g = data.keywords[k].group || "_"; gm[g] = (gm[g] || 0) + v[k]; tot += v[k]; });
+      p.vec = v; p.vn = Math.sqrt(nn) || 1; p.relw = RELW[p.src] || 1; p.gmass = gm;
+      p.part = tot ? 1 - Object.keys(gm).reduce(function (a, g) { return a + Math.pow(gm[g] / tot, 2); }, 0) : 0;
+      p.gspan = Object.keys(gm).filter(function (g) { return groups && groups[g] && gm[g] >= 0.15 * tot; }).sort(function (a, b) { return gm[b] - gm[a]; });
     });
-    var STARN = O.stars != null ? O.stars : (papers.length > 30 ? 6 : 2), starList = [], perF = {};
-    papers.slice().sort(function (a, b) { return b.cs - a.cs; }).forEach(function (p) {
-      if (starList.length >= STARN || !p.cs) return;
-      if (dense && (perF[p.field] || 0) >= 2) return;
-      perF[p.field] = (perF[p.field] || 0) + 1; p.star = starList.length + 1; starList.push(p);
+    papers.forEach(function (p) {
+      var st = 0, nb = 0;
+      papers.forEach(function (q) {
+        if (q === p) return;
+        var d = 0;
+        Object.keys(p.vec).forEach(function (k) { if (q.vec[k]) d += p.vec[k] * q.vec[k]; });
+        if (d > 0) { st += d / (p.vn * q.vn); nb++; }
+      });
+      p.str = st; p.nb = nb;
     });
+    papers.slice().sort(function (a, b) { return b.str - a.str; }).forEach(function (p, i) { p.strRank = i + 1; });
+    papers.forEach(function (p) { p.cs = p.str * (1 + (gIds.length > 1 ? p.part : 0)) * p.relw; });
+    function cosP(a, b) { var d = 0; Object.keys(a.vec).forEach(function (k) { if (b.vec[k]) d += a.vec[k] * b.vec[k]; }); return d / (a.vn * b.vn); }
+    /* 似たものばかりにならないように選ぶ（MMR：λ×点数 −（1−λ）×すでに選んだものとの似かた。Carbonell & Goldstein 1998） */
+    function mmrPick(items, val, n, lam) {
+      var mx = items.reduce(function (a, it) { return Math.max(a, val(it)); }, 0) || 1, out = [], perT = {}, left = items.slice();
+      while (out.length < n && left.length) {
+        var best = null, bs = -Infinity;
+        left.forEach(function (it) {
+          var p = it.p || it;
+          if (dense && (perT[p.field] || 0) >= 2) return;
+          var red = out.reduce(function (a, o) { return Math.max(a, cosP(p, o.p || o)); }, 0), sc = lam * val(it) / mx - (1 - lam) * red;
+          if (sc > bs) { bs = sc; best = it; }
+        });
+        if (!best) break;
+        out.push(best); left.splice(left.indexOf(best), 1);
+        var bp = best.p || best; perT[bp.field] = (perT[bp.field] || 0) + 1;
+      }
+      return out;
+    }
+    var STARN = O.stars != null ? O.stars : (papers.length > 30 ? 6 : 2);
+    var starList = mmrPick(papers.filter(function (p) { return p.cs > 0; }), function (p) { return p.cs; }, STARN, 0.5);  // 星はつながりと多様さを半々に（おすすめは問いに寄せて 0.7）
+    starList.forEach(function (p, i) { p.star = i + 1; });
+    function starWhy(p) {  // 選んだ理由（数字は順位と件数だけ。細かい点数は出さない）
+      var u = T.papers_unit || "", r = [T.star_r1.replace("{N}", papers.length).replace("{r}", p.strRank).replace("{n}", p.nb).replace(/\{u\}/g, u)];
+      if (gIds.length > 1 && p.gspan.length) r.push(T.star_r2.replace("{g}", p.gspan.length).replace("{gl}", p.gspan.map(function (g) { return groups[g].label; }).join(T.sep)));
+      if (p.src && T.srcl && T.srcl[p.src]) r.push(T.star_r3.replace("{s}", T.srcl[p.src]));
+      return r;
+    }
+    function recFor(g) {  // グループのおすすめ：そのグループの特徴的なことばが、多く・よく出てくる順
+      var gk = gKws(g);
+      var rs = papers.map(function (p) {
+        var m = 0, hits = [];
+        gk.forEach(function (k) { if (p.vec[k]) { m += p.vec[k]; hits.push(k); } });
+        return { p: p, m: m * p.relw, hits: hits.sort(function (a, b) { return p.vec[b] - p.vec[a]; }) };
+      }).filter(function (r) { return r.m > 0; });
+      return mmrPick(rs, function (r) { return r.m; }, dense ? 5 : 3, 0.7);
+    }
     var STARC = "#FFD36E";
     var kwNodes = [], kwById = {}, edges = [], linked = {}, revealed = 0, autoCount = 0;
     var KEEP = 10;  // キーワードが多いときは、新しい10個と、選んでいる論文・キーワードに関わるものだけ名前を出し、ほかは小さな点にする
@@ -157,7 +204,7 @@
     /* 別の宇宙（右どなり）：入口（入れたことば）と、外で見つかった研究 */
     var gates = [], exts = [], xEdges = [], cam = 0, camT = 0, camV = 0;
     /* グループ（タブ）：選ぶと、そのグループのことばをまとめて大きく出す（data.groups、キーワードの group） */
-    var groups = data.groups || null, lens = null, topEl = root.querySelector(".rmap-top"), tabsEl = null;
+    var lens = null, topEl = root.querySelector(".rmap-top"), tabsEl = null;
     var dfMax = 1;
     allKw.forEach(function (k) { dfMax = Math.max(dfMax, kwPapers[k].length); });
     function gKws(g) { return allKw.filter(function (k) { return data.keywords[k].group === g; }); }
@@ -369,22 +416,41 @@
     function key(s) { return norm(s).toLowerCase().replace(/[\s\u3000・:：,，.。「」『』（）()\-—―〜~]/g, ""); }
     var haveTitles = papers.map(function (p) { return key(p.title).slice(0, 18); });
     var haveUrls = papers.map(function (p) { return p.url || (p.go && p.go.url) || ""; });
+    /* マップの外の研究から外すもの（12/27 ご依頼）：Wikipedia、note、個人のブログ、SNS・動画、Q&A サイト */
+    var NOT_SOURCE = /(^|\.)(wikipedia\.org|wikiwand\.com|weblio\.jp|note\.com|note\.mu|ameblo\.jp|ameba\.jp|hatenablog\.(com|jp)|hateblo\.jp|hatenadiary\.(com|jp|org)|hatena\.ne\.jp|blog\.jp|livedoor\.(blog|jp)|blogspot\.com|blogger\.com|wordpress\.com|fc2\.com|seesaa\.net|jugem\.jp|exblog\.jp|goo\.ne\.jp|cocolog-nifty\.com|so-net\.ne\.jp|medium\.com|substack\.com|x\.com|twitter\.com|facebook\.com|instagram\.com|threads\.net|tiktok\.com|youtube\.com|youtu\.be|chiebukuro\.yahoo\.co\.jp|detail\.chiebukuro\.yahoo\.co\.jp|okwave\.jp|amazon\.co\.jp|amazon\.com|rakuten\.co\.jp|mercari\.com)$/i;
+    function notSource(it) {
+      var h = "";
+      try { h = new URL(it.url).hostname; } catch (e) { return true; }
+      if (NOT_SOURCE.test(h)) return true;
+      if (/\.(ac|ed|go|lg)\.jp$/i.test(h)) return false;  // 大学・学校・役所のサイトの「ブログ」（学校日記など）は残す
+      return /(^|\.)blog\./i.test(h) || /\/blog(s)?\//i.test(new URL(it.url).pathname);
+    }
     function isHave(it) {
       var t = key(it.title).slice(0, 18);
       return haveUrls.indexOf(it.url) >= 0 || (t.length >= 10 && haveTitles.indexOf(t) >= 0);
     }
-    function cinii(q) {
-      var url = "https://cir.nii.ac.jp/opensearch/articles?q=" + encodeURIComponent(q) + "&format=json&count=" + (O.extCount || 14) + "&sortorder=2";
+    /* CiNii Research（J-STAGE・大学のリポジトリ・国立国会図書館の雑誌記事索引などをまとめて探せる）。論文に加えて、図書も少し探す */
+    function ciniiOne(kind, q, n) {
+      var url = "https://cir.nii.ac.jp/opensearch/" + kind + "?q=" + encodeURIComponent(q) + "&format=json&count=" + n + "&sortorder=2";
       return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
         var items = (j.items || []).map(function (it) {
           var au = it["dc:creator"] || [];
           if (!Array.isArray(au)) au = [au];
+          var pub = String(it["prism:publicationName"] || it["dc:publisher"] || "");
           return { title: String(it.title || "").trim(), who: au.slice(0, 3).map(String).join(JA ? "・" : ", ") + (au.length > 3 ? (JA ? " ほか" : " et al.") : ""),
-            where: String(it["prism:publicationName"] || it["dc:publisher"] || ""), year: String(it["prism:publicationDate"] || "").slice(0, 4),
-            url: String(it["@id"] || ""), src: "CiNii Research" };
+            where: kind === "books" ? (T.ext_book || "") + (pub ? (JA ? "（" + pub + "）" : " (" + pub + ")") : "") : pub,
+            year: String(it["prism:publicationDate"] || "").slice(0, 4), url: String(it["@id"] || ""), src: "CiNii Research", book: kind === "books" };
         });
         items.total = +j["opensearch:totalResults"] || items.length;
-        items.more = "https://cir.nii.ac.jp/articles?q=" + encodeURIComponent(q);
+        return items;
+      });
+    }
+    function cinii(q) {
+      var books = O.extBooks ? ciniiOne("books", q, O.extBooks).catch(function () { return []; }) : Promise.resolve([]);
+      return Promise.all([ciniiOne("articles", q, O.extCount || 14), books]).then(function (r) {
+        var items = r[0].concat(r[1]);
+        items.total = (r[0].total || 0) + (r[1].total || 0);
+        items.more = "https://cir.nii.ac.jp/all?q=" + encodeURIComponent(q);
         return items;
       });
     }
@@ -420,7 +486,7 @@
       var run = O.ext === "claude" ? askClaude : cinii;
       run(node.label).then(function (items) {
         var keep = items.filter(function (it) {  // 雑誌の号そのもの（例：「道徳教育 1(1)」）や短すぎる題は除く
-          return it.title && it.title.length >= 6 && !/^\S{0,14}\s*\d+\s*[(（]\d+[)）]\s*$/.test(it.title) && !isHave(it);
+          return it.title && it.title.length >= 6 && !/^\S{0,14}\s*\d+\s*[(（]\d+[)）]\s*$/.test(it.title) && !isHave(it) && !notSource(it);
         });
         node.ext = { state: keep.length ? "done" : "none", items: [], total: items.total, more: items.more };
         if (keep.length) addGate(node, keep);
@@ -462,7 +528,7 @@
         var run = O.ext === "claude" ? askClaude(O.starPrompt.replace("{title}", p.title).replace("{org}", p.org || p.journal || "").replace("{year}", p.year || "").replace("{url}", p.url || (p.go && p.go.url) || ""))
           : (words.length ? cinii(words.join(" ")).then(function (it) { return it.length >= 3 || words.length < 2 ? it : cinii(words[0]); }) : Promise.resolve([]));
         run.then(function (items) {
-          var keep = items.filter(function (it) { return it.title && it.title.length >= 6 && !/^\S{0,14}\s*\d+\s*[(（]\d+[)）]\s*$/.test(it.title) && !isHave(it); }).slice(0, 12);
+          var keep = items.filter(function (it) { return it.title && it.title.length >= 6 && !/^\S{0,14}\s*\d+\s*[(（]\d+[)）]\s*$/.test(it.title) && !isHave(it) && !notSource(it); }).slice(0, 12);
           S.ext.state = keep.length ? "done" : "none"; S.ext.total = items.total; S.ext.more = items.more;
           if (keep.length) addGate(S, keep);
           showToast(keep.length ? T.star_found.replace("{n}", keep.length) : T.ext_none);
@@ -634,7 +700,8 @@
         });
         var ol = Object.keys(others).sort(function (a, b) { return others[b].length - others[a].length; });
         h += head('<i style="--k:' + n.color + '"></i>', f.label + (n.year ? " · " + n.year : ""));
-        if (n.star) h += '<p class="rp-star">' + esc(T.star_badge) + '</p><p class="rp-go-note">' + esc(T.star_why.replace("{n}", n.nb)) + "</p>";
+        if (n.star) h += '<p class="rp-star">' + esc(T.star_badge) + '</p><p class="rp-sec">' + esc(T.star_r_head) + '</p><ul class="rp-why">' +
+          starWhy(n).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="rp-go-note">' + esc(T.star_note) + "</p>";
         if (n.star || O.ext) h += '<p class="rp-go-row"><button type="button" class="rp-starbtn' + (n.star ? "" : " sub") + '">' + esc(n.star ? T.star_btn : T.star_btn2) + " ▸</button></p>";
         if (dense) {
           h += "<h3>" + esc(n.title) + "</h3><p class=\"rp-j\">" + esc(n.org) + (n.author ? (JA ? "（" + esc(n.author) + "）" : " (" + esc(n.author) + ")") : "") + "</p>";
@@ -696,6 +763,10 @@
         h += head('<i class="kw" style="--k:' + gr.color + '"></i>', T.tab_lab);
         h += '<h3 class="rp-kw" style="--k:' + gr.color + '">' + esc(gr.label) + "</h3>";
         if (gr.desc) h += '<p class="rp-go-note">' + esc(gr.desc) + "</p>";
+        var rc = recFor(n.id);
+        if (rc.length) h += '<p class="rp-sec">' + esc(T.rec_title) + '</p><ul class="rp-links rp-rec">' + rc.map(function (r) {
+          return paperLi(r.p, (r.p.star ? "★ " : "") + esc(T.rec_why.replace("{n}", r.hits.length).replace("{w}", r.hits.slice(0, 3).map(function (k) { return data.keywords[k].label; }).join(T.sep))));
+        }).join("") + '</ul><p class="rp-go-note">' + esc(T.rec_note) + "</p>";
         h += '<p class="rp-sec">' + esc(T.tab_words) + " <small>" + gk.length + "</small></p>";
         h += '<ul class="rp-bars">' + gk.map(function (k) {
           var c = kwPapers[k].length;
@@ -839,7 +910,7 @@
           });
           if (starList.length) {
             B.push({ k: "h2", s: "★ " + String(T.m_star_h || T.star_badge).replace(/^★\s*/, "") });
-            list(starList, function (p, i) { return docItem(p, i, T.star_nb.replace("{n}", p.nb)); });
+            list(starList, function (p, i) { return docItem(p, i, starWhy(p).join(PS.sl)); });
           }
         } else {  // 資料が多いとき：ことばごとには番号と短い題名だけを出し、題名・著者・URL は最後の一覧にまとめる（同じ資料をくり返さない）
           var no = {}, order = [], ref = function (p) { if (!no[p.id]) { order.push(p); no[p.id] = order.length; } return no[p.id]; };
@@ -1013,7 +1084,7 @@
       starBox.hidden = false;
       starBox.querySelector(".rmap-starlist").innerHTML = starList.map(function (p) {
         return '<li><span class="no">★</span><div><a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a><small>" +
-          esc([p.org || p.journal, p.year].filter(Boolean).join(" ・ ")) + " ・ " + esc(T.star_nb.replace("{n}", p.nb)) + '</small></div><p><button type="button" data-star-map="' + p.id + '">' +
+          esc([p.org || p.journal, p.year].filter(Boolean).join(" ・ ")) + '</small><small class="why">' + esc(starWhy(p).join(JA ? " ／ " : " · ")) + '</small></div><p><button type="button" data-star-map="' + p.id + '">' +
           esc(T.star_onmap) + '</button><button type="button" data-star-go="' + p.id + '">' + esc(T.star_go) + "</button></p></li>";
       }).join("");
       [].forEach.call(starBox.querySelectorAll("[data-star-map]"), function (b) { b.addEventListener("click", function () { warpTo(false); select(byId[b.dataset.starMap]); scrollToMap(); }); });

@@ -273,8 +273,8 @@ TXT = {
                "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "キーワードのパネルの「ほかのことばと共通点をさがす」で、ことばを2つ以上えらぶと、全部が出てくる論文と、いっしょに出てくることばがわかります。見つけたつながりや共通点は、マップの左下の「PDF」ボタン（またはパネルのボタン）で、論文の題名・著者・リンクつきの PDF にできます（印刷の画面で「PDFに保存」を選びます）。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
-        m_star_h="まず読みたい「中心の星」", m_star_p="特徴的なことばを、ほかの多くの論文と共有している論文です。マップでは金色の星で光ります。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
-        m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文です（CiNii Research から）。",
+        m_star_h="まず読みたい「中心の星」", m_star_p="特徴的なことばの重なりで、ほかの多くの論文とつながり、いくつものグループにまたがる論文です。マップでは金色の星で光ります。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
+        m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文と図書です（CiNii Research から。J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。",
         m_rotate="スマホを横向きにすると、マップを大きく見られます。", m_open="開く", m_modes="マップの使い方",
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
         noscript="このマップを見るには JavaScript を有効にしてください。論文の一覧は「研究業績」のページにあります。",
@@ -293,7 +293,7 @@ TXT = {
                 word_none_toast="「{k}」は、読み込んだ論文には出てきませんでした", word_how="回数は、論文の本文のことばの索引で数えた目安です。",
                 logword="あなたのことば「{k}」は {n}本の論文に出てきます（{p}）", lognone="あなたのことば「{k}」は、読み込んだ論文には出てきませんでした",
                 more_n="ほか {n}本", etc=" ほか",
-                ext_title="別の宇宙：まだ読み込んでいない研究", ext_loading="CiNii Research で探しています…", ext_loading_short="別の宇宙を探索中",
+                ext_title="別の宇宙：まだ読み込んでいない研究", ext_book="図書", ext_loading="CiNii Research で探しています…", ext_loading_short="別の宇宙を探索中",
                 ext_found="別の宇宙で {n}件の研究が見つかりました", ext_none="別の宇宙では見つかりませんでした",
                 ext_err="いまは別の宇宙を探せませんでした（通信を確かめてください）", ext_unavail="この画面では別の宇宙を探せません",
                 ext_see="別の宇宙で見る", ext_more="CiNii Research で {n}件をすべて見る", ext_list="見つかった研究",
@@ -312,6 +312,11 @@ TXT = {
                 pdf_note="回数は論文の本文から数えた目安です。マップの外の研究は、題名などの情報だけで、中身は読んでいません。",
                 pdf_print="印刷の画面で「PDFに保存」を選んでください", pdf_wait="PDFを作っています…", pdf_done="PDFを保存しました",
                 pdf_fail="PDFを作れませんでした", pdf_unavail="この画面ではPDFを保存できません",
+                star_r_head="選んだ理由", star_r1="特徴的なことばの重なりでつながる強さ：{N}本中 {r}位（{n}本とつながる）",
+                star_r2="ことばのグループへの広がり：{g}つ（{gl}）", star_r3="読み取り：{s}",
+                star_note="引用の数や雑誌の格は使っていません。読む順番の手がかりで、最後は読む人が判断します（選び方はマップの下）。",
+                rec_title="このグループでまず読みたい論文", rec_why="このグループのことば {n}語（{w}）",
+                rec_note="このグループの特徴的なことばが多く・よく出てくるものから、似たものが重ならないように選んでいます。★は中心の星。",
                 star_badge="★ 中心の星：まず読みたい論文", star_why="特徴的なことばを、ほかの {n}本の論文と多く共有している、このマップの中心にある論文です。",
                 star_btn="この星を中心に、さらに読む文献を見る", star_btn2="この論文を中心に、関連する文献を見る", star_title="星を中心にした宇宙",
                 star_about="「{k}」を中心にした宇宙です。この論文の主なことば（{w}）で CiNii Research から探した、関連する先行研究を並べています。",
@@ -359,8 +364,8 @@ TXT = {
                "On a phone, turn it sideways and the map fills the screen.",
                "In a keyword's panel, use “Compare with other words” to choose two or more words and see the papers that use all of them and the words that come with them. Use the “PDF” button at the lower left of the map (or the button in the panel) to save the links or the comparison as a PDF with each paper's title, authors and link (choose “Save as PDF” in the print window).",
                "When a new paper is added, the links are recalculated."],
-        m_star_h="Start with the central stars", m_star_p="These papers share the most distinctive words with the others; they shine gold on the map. Use “More to read” to move to a universe centered on the paper and find related studies.",
-        m_ext_h="Found in the parallel universe", m_ext_lead="Papers found with your words that are not on this map yet (from CiNii Research; mostly in Japanese).",
+        m_star_h="Start with the central stars", m_star_p="These papers are linked to the most others through shared distinctive words and span several word groups; they shine gold on the map. Use “More to read” to move to a universe centered on the paper and find related studies.",
+        m_ext_h="Found in the parallel universe", m_ext_lead="Papers and books found with your words that are not on this map yet (from CiNii Research, which covers J-STAGE journals, university repositories and the National Diet Library\u2019s periodicals index; mostly in Japanese). Wikipedia, note and personal blogs are never shown.",
         m_rotate="Turn your phone sideways to see the map larger.", m_open="Open", m_modes="How to use the map",
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
         noscript="Please turn on JavaScript to use the map. The list of papers is on the Research page.",
@@ -379,7 +384,7 @@ TXT = {
                 word_none_toast="None of the papers on the map use “{k}”", word_how="Counts are estimates from an index of the words in each paper.",
                 logword="Your word “{k}” appears in {n} papers ({p})", lognone="Your word “{k}” is not used in the papers on the map",
                 more_n="{n} more", etc=", and more",
-                ext_title="Parallel universe: studies not on the map", ext_loading="Searching CiNii Research…", ext_loading_short="Searching",
+                ext_title="Parallel universe: studies not on the map", ext_book="Book", ext_loading="Searching CiNii Research…", ext_loading_short="Searching",
                 ext_found="{n} studies found in the parallel universe", ext_none="Nothing found in the parallel universe",
                 ext_err="Could not search the parallel universe right now (check your connection)", ext_unavail="The parallel universe is not available here",
                 ext_see="See the parallel universe", ext_more="See all {n} results on CiNii Research", ext_list="Studies found",
@@ -398,6 +403,11 @@ TXT = {
                 pdf_note="Counts are estimates from each paper's full text. Studies beyond the map were found by title and have not been read.",
                 pdf_print="In the print window, choose “Save as PDF”", pdf_wait="Making the PDF…", pdf_done="PDF saved",
                 pdf_fail="Could not make the PDF", pdf_unavail="PDF saving is not available here",
+                star_r_head="Why it was chosen", star_r1="Link strength through shared distinctive words: #{r} of {N} (linked to {n})",
+                star_r2="Word groups spanned: {g} ({gl})", star_r3="Read from: {s}",
+                star_note="No citation counts or journal rankings are used. It is a hint for what to read first; the judgment is yours (see how it works below the map).",
+                rec_title="Read these first for this group", rec_why="{n} of this group's words ({w})",
+                rec_note="Chosen from the papers that use this group's distinctive words most, skipping ones too similar to those already listed. ★ marks a central star.",
                 star_badge="★ Central star: a must-read", star_why="Shares many distinctive words with {n} other papers, so it sits at the center of this map.",
                 star_btn="Put this star at the center and find more to read", star_btn2="Center on this paper and find related studies", star_title="A universe around this star",
                 star_about="A universe centered on “{k}.” These are related studies found on CiNii Research with this paper’s main words ({w}); most are in Japanese.",
@@ -673,7 +683,7 @@ def map_data(lang):
     fields = {fid: dict(label=f["ja"] if ja else f["en"], color=f["map"]) for fid, f in FIELDS.items()}
     # ことばを入れるモード：論文の本文のことばの索引（.github/scripts/paper_terms.py が作る assets/research-terms.json）
     # 別の宇宙：入れたことばで CiNii Research を検索（2026年12月27日）
-    opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=14)
+    opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=12, extBooks=4)
     return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, groups=groups, ui=TXT[lang]["ui"], opts=opts)
 
 
@@ -683,6 +693,61 @@ _LK_ICON = {
     "cinii": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>',
     "ext": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>'}
 _FS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg>'
+
+
+STAR_REFS = [
+    ("Gough, D. (2007). Weight of Evidence: a framework for the appraisal of the quality and relevance of evidence. <i>Research Papers in Education</i>, 22(2), 213–228.", "https://doi.org/10.1080/02671520701296189"),
+    ("Hicks, D., Wouters, P., Waltman, L., de Rijcke, S., &amp; Rafols, I. (2015). Bibliometrics: The Leiden Manifesto for research metrics. <i>Nature</i>, 520, 429–431.", "https://doi.org/10.1038/520429a"),
+    ("小野寺夏生・伊神正貫（2016）「研究計量に関するライデン声明について」『STI Horizon』2(4), 35–39.", "https://doi.org/10.15108/stih.00050"),
+    ("Aksnes, D. W., Langfeldt, L., &amp; Wouters, P. (2019). Citations, citation indicators, and research quality: An overview of basic concepts and theories. <i>SAGE Open</i>, 9(1).", "https://doi.org/10.1177/2158244019829575"),
+    ("Herrmannova, D., Patton, R. M., Knoth, P., &amp; Stahl, C. G. (2018). Do citations and readership identify seminal publications? <i>Scientometrics</i>, 115(1), 239–262.", "https://doi.org/10.1007/s11192-018-2669-y"),
+    ("文部科学省 科学技術・学術審議会 学術分科会 人文学・社会科学特別委員会（2023）「人文学・社会科学の研究成果のモニタリング指標について（とりまとめ）」", "https://www.mext.go.jp/content/20230328-mxt_sinkou01-000029028_07.pdf"),
+    ("Salton, G., &amp; Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information Processing &amp; Management</i>, 24(5), 513–523.", "https://doi.org/10.1016/0306-4573(88)90021-0"),
+    ("Knoth, P., &amp; Herrmannova, D. (2014). Towards semantometrics: A new semantic similarity based measure for assessing a research publication's contribution. <i>D-Lib Magazine</i>, 20(11/12).", "https://doi.org/10.1045/november2014-knoth"),
+    ("Guimerà, R., &amp; Amaral, L. A. N. (2005). Functional cartography of complex metabolic networks. <i>Nature</i>, 433, 895–900.", "https://doi.org/10.1038/nature03288"),
+    ("Carbonell, J., &amp; Goldstein, J. (1998). The use of MMR, diversity-based reranking for reordering documents and producing summaries. <i>Proceedings of SIGIR '98</i>, 335–336.", "https://doi.org/10.1145/290941.291025"),
+]
+
+
+def star_method(lang="ja", unit="論文", all_full=True):
+    """「中心の星」と「グループのおすすめ」の選び方と、その根拠の文献（研究業績マップと試作で共通）"""
+    ja = lang == "ja"
+    if ja:
+        sm = "中心の星とおすすめの選び方（根拠の文献）"
+        lead = (f"どの{unit}が重要かを、引用の数や雑誌の格で決めることはしていません。人文学・社会科学、とくに日本語の{unit}や大学の紀要・図書は、"
+                "引用のデータベースに少なく、引用の数は研究の質の一部しか表さないことが知られているためです（Aksnes ほか 2019、文部科学省 2023）。"
+                "重要さは「何を知りたいか」によって変わる（Gough 2007）ので、本文のことばをもとに、次の4つを組み合わせています。")
+        items = [
+            f"<b>特徴的なことばの重み</b>：その{unit}によく出てきて、ほかの{unit}にはあまり出てこないことばほど重くします（tf-idf。Salton &amp; Buckley 1988）。どの{unit}にも出てくることばは重さ0です。",
+            f"<b>ことばの重なりでつながる強さ</b>：特徴的なことばの重みがどれだけ似ているかを、ほかの全部の{unit}と比べて足し合わせます。引用ではなく本文のことばで{unit}どうしの関わりを見る考え方です（Knoth &amp; Herrmannova 2014）。",
+            "<b>グループへの広がり</b>：一つのグループのことばにかたよらず、いくつものグループにまたがるほど高くします（ネットワークの「参加係数」。Guimerà &amp; Amaral 2005）。分野と分野を橋わたしする位置にあるかを見ます。",
+            f"<b>読み取りの確かさ</b>：本文から読み取った{unit}を、紹介文・抜粋だけ、題名だけの{unit}より重くします" + ("（このマップの論文は、すべて本文から読み取っています）。" if all_full else "。"),
+        ]
+        tail = ("中心の星は「つながる強さ×（1＋広がり）×読み取りの確かさ」が高いものから、すでに選んだ星と似すぎないものを順に選びます（似たものばかりにならないための方法 MMR。Carbonell &amp; Goldstein 1998）。資料が多いときは、同じ種類から2件までです。"
+                "グループのおすすめは、そのグループの特徴的なことばの重みの合計（Gough 2007 の「問いとの関わり」にあたります）をもとに、同じように選びます。"
+                "数字は順位と件数だけを出し、選んだ理由をパネルに示しています。指標は読む順番の手がかりで、最後の判断は読む人にゆだねます（ライデン声明 2015 の原則1・4・5・8）。"
+                "なお、引用の数も「画期的な研究」を見分ける力は中くらいにとどまるという報告があります（Herrmannova ほか 2018）。")
+        refh = "根拠の文献"
+    else:
+        sm = "How the central stars and recommendations are chosen (sources)"
+        lead = ("Importance is not judged by citation counts or journal rankings. In the humanities and social sciences, and especially for Japanese-language papers, "
+                "university bulletins and books, citation databases are thin, and citations capture only part of research quality (Aksnes et al. 2019; MEXT 2023). "
+                "What matters depends on what you want to know (Gough 2007), so four signals from the full text are combined.")
+        items = [
+            f"<b>Weight of distinctive words</b>: a word counts more when it appears often in a {unit} and rarely in the others (tf-idf; Salton &amp; Buckley 1988). A word found in every {unit} weighs nothing.",
+            f"<b>Link strength through shared words</b>: how similar a {unit}'s weighted words are to every other {unit}, added up. It looks at how {unit}s relate through their text rather than their citations (Knoth &amp; Herrmannova 2014).",
+            "<b>Spread across groups</b>: higher when a paper's words span several word groups instead of one (the network “participation coefficient”; Guimerà &amp; Amaral 2005), a sign that it bridges topics.",
+            f"<b>How the text was read</b>: items read from their full text count more than those known only from a summary or title" + (" (every paper on this map was read in full)." if all_full else "."),
+        ]
+        tail = ("Central stars are picked from the top of link strength × (1 + spread) × reading confidence, skipping ones too similar to stars already chosen (maximal marginal relevance; Carbonell &amp; Goldstein 1998), with at most two of the same kind when there are many items. "
+                "Group recommendations are picked the same way from the total weight of that group's distinctive words (Gough's “relevance to the question”). "
+                "Only ranks and counts are shown, with the reasons in the panel. The signals are hints for what to read first, and the final judgment is the reader's "
+                "(Leiden Manifesto 2015, principles 1, 4, 5 and 8). Citation counts themselves show only moderate accuracy in picking out seminal work (Herrmannova et al. 2018).")
+        refh = "Sources"
+    lis = "".join(f"<li>{x}</li>" for x in items)
+    refs = "".join(f'<li>{t} <a href="{u}" target="_blank" rel="noopener">{u.replace("https://", "")}</a></li>' for t, u in STAR_REFS)
+    return (f'<details class="rmap-why"><summary>{sm}</summary><p>{lead}</p><ol>{lis}</ol><p>{tail}</p>'
+            f'<p class="rh">{refh}</p><ul class="refs">{refs}</ul></details>')
 
 
 def stage_controls(u, nkw, legend, modes_label, esc):
@@ -728,7 +793,7 @@ def _map_page(lang, H, C):
 <div><h2>{j(t["m_papers_h"])}</h2><ul class="rmap-papers">{plist}</ul></div>
 <div><h2>{j(t["m_log_h"])}</h2><ol class="rmap-log" aria-live="polite"><li class="empty">{j(t["m_log_empty"])}</li></ol></div>
 </div>
-<div class="rmap-stars" data-starbox hidden><h2>{j(t["m_star_h"])}</h2><p>{j(t["m_star_p"])}</p><ol class="rmap-starlist"></ol></div>
+<div class="rmap-stars" data-starbox hidden><h2>{j(t["m_star_h"])}</h2><p>{j(t["m_star_p"])}</p><ol class="rmap-starlist"></ol>{star_method(lang, "論文" if lang == "ja" else "paper")}</div>
 <div class="rmap-ext" data-extbox hidden><h2>{j(t["m_ext_h"])}</h2><p>{j(t["m_ext_lead"])}</p><ol class="rmap-extlist" aria-live="polite"></ol></div>
 <div class="rs-how"><h3>{j(t["m_how_h"])}</h3><ul>{how}</ul></div>
 <p class="xback"><a class="more" href="{PATHS[lang][0]}">{j(t["m_back"])}</a></p>

@@ -1217,6 +1217,18 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 .rp-doc .rd-note{font-size:11px;color:#555;margin-top:16px;border-top:1px solid #ccc;padding-top:8px}
 @media print{html.rmap-printing body>*:not(.rmap-print){display:none!important}html.rmap-printing .rmap-print{display:block!important}html.rmap-printing .rp-doc{width:auto;padding:0}html.rmap-printing .rp-doc li{break-inside:avoid}}
 .rp-star{margin:4px 0 2px;color:#FFD36E;font-weight:700;font-size:13px}
+.rp-why{margin:4px 0 0;padding-left:1.2em;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.88)}
+.rp-why li{margin:2px 0}
+.rp-rec span{color:rgba(255,255,255,.7)}
+.rmap-starlist small.why{display:block;margin-top:3px;color:#7a5a12;font-size:12px;line-height:1.5}
+.rmap-why{margin-top:14px;background:#fff;border:1.5px solid var(--line,#e6ddd2);border-radius:16px;padding:12px 16px}
+.rmap-why summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.rmap-why p,.rmap-why li{font-size:14px;line-height:1.75;color:var(--ink)}
+.rmap-why ol{padding-left:1.4em;margin:8px 0}
+.rmap-why .rh{font-weight:700;margin:12px 0 4px}
+.rmap-why .refs{padding-left:1.2em;margin:0}
+.rmap-why .refs li{font-size:12.5px;line-height:1.6;margin:0 0 4px;overflow-wrap:anywhere}
+.rmap-why .refs a{color:var(--muted)}
 .rp-starbtn{background:#FFD36E;color:#2a1d05;border:0;border-radius:999px;padding:10px 16px;font:700 13.5px/1.3 var(--maru);cursor:pointer;box-shadow:0 0 18px rgba(255,211,110,.35)}
 .rp-starbtn:hover{background:#fff}
 .rp-starbtn.sub{background:rgba(255,211,110,.14);color:#FFD36E;border:1px solid rgba(255,211,110,.6);box-shadow:none}
