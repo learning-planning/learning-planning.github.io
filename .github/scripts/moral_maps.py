@@ -112,6 +112,27 @@ def request_chip(lang, H):
             f'<span>{H.esc(t["chip_go"])}</span></a></p>')
 
 
+# 資料をしぼる（2026年12月28日、ご依頼）：マップの上の「資料の種類」の2つのまとまり。どの教材も、資料の種類（日本語の kind）でここに分ける。
+# 「論文は要らない、指導案と授業の資料だけでマップを見たい」という人のため。雑誌記事は、授業の実践を紹介する教育雑誌の記事なので授業の資料に入れる。
+KIND_GROUPS = {
+    "lesson": dict(ja="指導案・授業の資料", en="Lesson plans & classroom materials",
+                   kinds=("指導案", "実践報告", "指導資料集", "教師用指導書", "雑誌記事")),
+    "study": dict(ja="論文・研究・解説", en="Papers, studies & commentary",
+                  kinds=("研究論文", "研究報告書の要旨", "解説・コラム", "座談会", "書評")),
+}
+
+
+def kind_group(kind_ja):
+    for g, v in KIND_GROUPS.items():
+        if kind_ja in v["kinds"]:
+            return g
+    return "study"
+
+
+def kind_groups_opt(lang):
+    return {g: dict(label=v[lang]) for g, v in KIND_GROUPS.items()}
+
+
 def _materials():
     import tejina_map
     return [tejina_map]
@@ -129,7 +150,8 @@ TX = {
              "キーワードを押すと、そのことばでつながる資料と、そのことばの「中心文献」（★）が出ます。",
              "「ことばを入れる」で好きなことばを入れると、そのことばが出てくる資料とつながり、CiNii Research で見つけた研究が右どなりの「別の宇宙」に出ます。",
              "資料を選んで「さらに読む文献」を押すと、その資料を中心にした宇宙で、関連する研究を「同じ分野」と「分野をまたぐ」に分けて見られます。",
-             "マップの上の「期間」で、すべての年の資料を見るか、年代を区切って（たとえば2018年以降、1990年から2010年まで）見るかを選べます。"],
+             "マップの上の「期間」で、すべての年の資料を見るか、年代を区切って（たとえば2018年以降、1990年から2010年まで）見るかを選べます。",
+             "「資料をしぼる」で、資料の種類（指導案・授業の資料／論文・研究・解説）や発行元（点の色：教育委員会・学校・教科書会社・大学など）を選ぶと、その資料だけでマップを作りなおします。たとえば「指導案・授業の資料」を選べば、論文を除いた授業の資料だけのつながりが見られます。"],
         rule_h="キーワードの選び方（どの教材にも共通）",
         rule=["つながりに使うのは、資料によって使ったり使わなかったりする「分かれ目のことば」です。どの教材にも当てはまる5つの観点で分けています：授業の考え方／授業の方法（発問・場面）／学習活動・道具／価値のとらえ方／教材研究・研究の論点。",
               "次の「前提のことば」は、つながりには使いません（読み取りには残し、「ことばを入れる」では探せます）：資料を集めた条件（教材名・話の筋）、内容項目、制度・様式のことば（道徳科・学習指導要領・指導案の評価の欄など）、学習指導要領の目標の文言（多面的・多角的）、その教材の定番（読み取れた資料の7割以上に出てくることば）。",
@@ -151,7 +173,8 @@ TX = {
              "Tap a keyword to see the documents it links and its own key document (★).",
              "With “Type a word”, any word you enter links to the documents that use it, and studies found on CiNii Research appear in the parallel universe to the right.",
              "Select a document and tap “More to read” to move to a universe centered on it, where related studies are split into “same field” and “across fields.”",
-             "Use “Years” above the map to see documents from all years, or only from a period you choose (for example, 2018 onward, or 1990 to 2010)."],
+             "Use “Years” above the map to see documents from all years, or only from a period you choose (for example, 2018 onward, or 1990 to 2010).",
+             "Use “Filter documents” to choose a type (lesson plans and classroom materials, or papers, studies and commentary) or publishers (the dot colors: boards of education, schools, publishers, universities and so on). The map is rebuilt from those documents only, so choosing “Lesson plans & classroom materials” shows how the classroom materials connect without the papers."],
         rule_h="How keywords are chosen (the same for every story)",
         rule=["Links use “dividing words”: words that some documents use and others do not. They are sorted into five lenses that fit any story: the view of the lesson; lesson methods (questions and scenes); activities and tools; ways of reading the value; and issues in research on the story.",
               "“Shared premises” are not used for links (they stay in the readings and can still be searched with “Type a word”): the conditions we gathered by (the story’s title and plot), the content item, words from the system and lesson-plan forms (the moral education subject, the Course of Study, the assessment section), the wording of the Course of Study’s aims, and the story’s standard features (words found in 70% or more of the documents we could read).",

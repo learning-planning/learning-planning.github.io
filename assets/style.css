@@ -1484,7 +1484,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-years .yr-sel[hidden]{display:none}
 .rmap-years label{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .rmap-years select{font:600 14px/1.2 var(--maru);padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.rmap-years .yr-go{background:var(--c3);border-color:var(--c3);color:#fff}
+.rmap-years .yr-go{background:var(--c3,#37790A);border-color:var(--c3,#37790A);color:#fff}
 .rmap-years .yr-st{flex-basis:100%;color:var(--muted);font-size:13px}
 @media (orientation:landscape) and (max-height:540px){.rmap-years{display:none}}
 
@@ -1517,3 +1517,23 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .mm-cite-t{padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed var(--line);line-height:1.8;overflow-wrap:anywhere;user-select:all}
 .mm-cite-row{margin:10px 0 0}
 .mm-copy{cursor:pointer;font:inherit;font-weight:700;color:var(--ink)}
+
+/* 道徳教材マップ：資料をしぼる（資料の種類・発行元。2026年12月28日）。押すとすぐ、その資料だけでマップを作りなおす（research.js の pubBar） */
+.rmap-pubs{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:14px}
+.rmap-pubs .pf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rmap-pubs .pf-row+.pf-row{margin-top:10px}
+.rmap-pubs .lab{font-weight:700;color:var(--muted);min-width:5.5em}
+.rmap-pubs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:700 13px/1.2 var(--maru);color:var(--ink);cursor:pointer}
+.rmap-pubs button small{font-weight:600;opacity:.7;margin-left:2px}
+.rmap-pubs [data-kg][aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rmap-pubs .pf-f{display:inline-flex;align-items:center;gap:7px;color:var(--muted);background:#f6f2ee;border-style:dashed}
+.rmap-pubs .pf-f i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--k);background:transparent;flex:none}
+.rmap-pubs .pf-f[aria-pressed="true"]{color:var(--ink);background:#fff;border-style:solid;border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.rmap-pubs .pf-f[aria-pressed="true"] i{background:var(--k)}
+.rmap-pubs .pf-f.zero{opacity:.5}
+.rmap-pubs .pf-all{display:inline-flex;gap:6px;margin-left:auto}
+.rmap-pubs .pf-mini{padding:5px 10px;font-size:12px;color:var(--muted)}
+.rmap-pubs .pf-st{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.rmap-pubs .pf-reset{margin-left:6px;padding:4px 10px;font-size:12px;background:var(--c3,#37790A);border-color:var(--c3,#37790A);color:#fff}
+@media (max-width:620px){.rmap-pubs .lab{min-width:0;flex-basis:100%}.rmap-pubs .pf-all{margin-left:0}}
+@media (orientation:landscape) and (max-height:540px){.rmap-pubs{display:none}}

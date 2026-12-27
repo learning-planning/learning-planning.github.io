@@ -203,6 +203,9 @@ def build(lang):
         if not ja:
             tx += [en[1], en[2], E.ORG_EN[d["org"]]] + [_lab(k, "en") for k in d["f"]]
         docs[-1]["tx"] = " ".join(tx)
+    kind_ja = {d["id"]: d["kind"] for d in D.ALL_DOCS}
+    for x in docs:  # 資料の種類のまとまり（指導案・授業の資料／論文・研究・解説）
+        x["kg"] = MM.kind_group(kind_ja[x["id"]])
     order = [x for t in D.TYPES for x in sorted([x for x in docs if x["field"] == t], key=lambda x: -(x["year"] or 0))]
     for i, x in enumerate(order, 1):
         x["no"] = i
@@ -211,7 +214,8 @@ def build(lang):
     ui = dict(R.TXT[lang]["ui"], **(UI_JA if ja else UI_EN))
     opts = dict(dense=True, layout="ring", ext="cinii", extCount=12, extBooks=4, extPrefix="手品師", bridgeStars=False, kwStars=True,
                 fieldDisc0=["edu", "moral"],  # 「さらに読む文献」の分野：資料はどれも道徳教育
-                yearFilter=True, yearMin=1958)  # 期間で選ぶ（すべての年／年代を区切る）。道徳の時間の特設（1958年）から
+                yearFilter=True, yearMin=1958,  # 期間で選ぶ（すべての年／年代を区切る）。道徳の時間の特設（1958年）から
+                pubFilter=True, kindGroups=MM.kind_groups_opt(lang))  # 資料をしぼる（資料の種類・発行元。12/28）
     fields = {k: dict(label=(v[0] if ja else E.TYPE_EN[k]), color=v[1]) for k, v in D.TYPES.items()}
     data = dict(lang=lang, papers=docs, keywords=vocab, fields=fields, ui=ui, opts=opts,
                 groups={g: dict(label=v["label"], color=v["color"], desc=v["desc"]) for g, v in G.items()})

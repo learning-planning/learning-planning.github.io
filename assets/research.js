@@ -8,17 +8,34 @@
   var map = document.getElementById("rmap");
   /* 期間で選ぶ（12/27 ご依頼。道徳教材マップ）：data.opts.yearFilter のとき、マップの上に「すべての年／年代を区切る」を出す。
      期間を変えると、ページの中身をはじめの状態にもどして、選んだ期間の資料だけでマップを作りなおす（?from=1990&to=2010 でも開ける） */
-  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null;
+  /* 資料をしぼる（12/28 ご依頼。道徳教材マップ）：data.opts.pubFilter のとき、マップの上に「資料の種類」（指導案・授業の資料／論文・研究・解説）と
+     「発行元」（点の色：教育委員会・学校・大学など）の切りかえを出す。押すとすぐ、その資料だけでマップを作りなおす（?kind=lesson&pub=board,school でも開ける）。
+     PF = { pub: 発行元の種類の id の配列（null＝すべて）, kg: "lesson"／"study"（null＝すべて） } */
+  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null;
   if (map) bootMap(map);
   function bootMap(m) {
     var d0 = {};
     try { d0 = JSON.parse(document.getElementById("rmap-data").textContent); } catch (e) { d0 = {}; }
-    if ((d0.opts || {}).yearFilter) {
+    var o0 = d0.opts || {};
+    if (o0.yearFilter || o0.pubFilter) {
       MAPHOST = [document.querySelector("[data-rmap-host]"), m.closest("main")].filter(function (h) { return h && h.contains(m); })[0] || document.body;
       MAPPRISTINE = MAPHOST.innerHTML;
-      YR = yearsFromUrl();
+      if (o0.yearFilter) YR = yearsFromUrl();
+      if (o0.pubFilter) PF = pubsFromUrl(Object.keys(d0.fields || {}), o0.kindGroups || {});
     }
     initMap(m);
+  }
+  function pubsFromUrl(fids, kgs) {
+    try {
+      var q = new URLSearchParams(location.search), pub = q.get("pub"), kg = q.get("kind");
+      var f = pub == null ? null : pub.split(",").filter(function (x) { return fids.indexOf(x) >= 0; });
+      return normPF({ pub: f, kg: kgs[kg] ? kg : null }, fids);
+    } catch (e) { return null; }
+  }
+  function normPF(pf, fids) {  // 何もしぼっていないときは null
+    if (!pf) return null;
+    var pub = pf.pub && fids && pf.pub.length === fids.length ? null : pf.pub;
+    return !pub && !pf.kg ? null : { pub: pub, kg: pf.kg || null };
   }
   function yearsFromUrl() {
     try {
@@ -26,14 +43,16 @@
       return isNaN(a) && isNaN(b) ? null : { from: isNaN(a) ? 0 : a, to: isNaN(b) ? 0 : b };
     } catch (e) { return null; }
   }
-  function remap(yr) {
+  function remap(yr, pf) {  // pf を渡さないときは、いまの「資料をしぼる」のまま
+    if (arguments.length > 1) PF = pf;
     YR = yr; MAPGEN++;
     var y = window.scrollY || 0;
     MAPHOST.innerHTML = MAPPRISTINE;
     try {
       var u = new URL(location.href);
-      ["from", "to", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
+      ["from", "to", "pub", "kind", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
       if (yr) { if (yr.from) u.searchParams.set("from", yr.from); if (yr.to) u.searchParams.set("to", yr.to); }
+      if (PF) { if (PF.kg) u.searchParams.set("kind", PF.kg); if (PF.pub) u.searchParams.set("pub", PF.pub.join(",")); }
       history.replaceState(null, "", u.pathname + u.search + u.hash);
     } catch (e) { /* アーティファクトの中などでは URL を変えない */ }
     var m = document.getElementById("rmap");
@@ -101,6 +120,9 @@
       var y = +p.year;
       return y && (!YR.from || y >= YR.from) && (!YR.to || y <= YR.to);
     });
+    var YRP = data.papers;  // 期間で絞ったあと・資料の種類と発行元で絞る前
+    function pfOk(p, pub, kg) { return (!pub || pub.indexOf(p.field) >= 0) && (!kg || p.kg === kg); }
+    if (O.pubFilter && PF) data.papers = data.papers.filter(function (p) { return pfOk(p, PF.pub, PF.kg); });
     var stage = root.querySelector(".rmap-stage");
     var canvas = root.querySelector("canvas");
     var ctx = canvas.getContext("2d");
@@ -164,7 +186,9 @@
       Object.keys(p.kw).forEach(function (k) { (kwPapers[k] = kwPapers[k] || []).push(p); });
     });
     var allKw = Object.keys(data.keywords).filter(function (k) { return (kwPapers[k] || []).length >= 2; });
-    if (O.yearFilter) { yearBar(); if (YR) syncLists(); }
+    if (O.yearFilter) yearBar();
+    if (O.pubFilter) pubBar();
+    if (YR || PF) syncLists();
     function yearBar() {
       var ys = ALLP.map(function (p) { return +p.year; }).filter(Boolean);
       if (!ys.length) return;
@@ -176,7 +200,7 @@
         return h;
       }
       var st = !range ? T.yr_st_all.replace("{n}", ALLP.length).replace("{a}", dLo).replace("{b}", hi) :
-        (YR.to ? T.yr_st_range.replace("{b}", YR.to) : T.yr_st_from).replace("{a}", YR.from || lo).replace("{n}", data.papers.length).replace("{N}", ALLP.length);
+        (YR.to ? T.yr_st_range.replace("{b}", YR.to) : T.yr_st_from).replace("{a}", YR.from || lo).replace("{n}", YRP.length).replace("{N}", ALLP.length);
       var bar = document.createElement("div");
       bar.className = "rmap-years";
       bar.setAttribute("role", "group");
@@ -187,7 +211,7 @@
         '<span class="yr-sel"' + (range ? "" : " hidden") + '><label>' + esc(T.yr_pre0 || "") + '<select data-y0>' + opts(f0) + "</select>" + esc(T.yr_post0 || "") + "</label>" +
         '<label>' + esc(T.yr_pre1 || "") + '<select data-y1>' + opts(t0, true) + "</select>" + esc(T.yr_post1 || "") + "</label>" +
         '<button type="button" class="yr-go">' + esc(T.yr_apply) + "</button></span>" +
-        '<span class="yr-st">' + esc(st) + (range && ALLP.length > ys.length ? " " + esc(T.yr_unknown) : "") + (range && !data.papers.length ? " " + esc(T.yr_none) : "") + "</span>";
+        '<span class="yr-st">' + esc(st) + (range && ALLP.length > ys.length ? " " + esc(T.yr_unknown) : "") + (range && !YRP.length ? " " + esc(T.yr_none) : "") + "</span>";
       root.parentNode.insertBefore(bar, root);
       var sel = bar.querySelector(".yr-sel");
       bar.querySelector('[data-ym="all"]').addEventListener("click", function () { if (YR) remap(null); });
@@ -201,7 +225,48 @@
         remap({ from: a, to: b });
       });
     }
-    function syncLists() {  // ページの下の一覧も、選んだ期間の資料だけにする
+    function pubBar() {  // 資料をしぼる：資料の種類（指導案・授業の資料／論文・研究・解説）と発行元（点の色）
+      var KG = O.kindGroups || {}, kgIds = Object.keys(KG);
+      var pub = PF && PF.pub, kg = PF && PF.kg;
+      function count(f, g) { return YRP.filter(function (p) { return pfOk(p, f, g); }).length; }
+      var h = '<div class="pf-row"><span class="lab">' + esc(T.pf_kind) + "</span>" +
+        '<button type="button" data-kg="" aria-pressed="' + !kg + '">' + esc(T.pf_all) + " <small>" + count(pub, null) + "</small></button>";
+      kgIds.forEach(function (g) {
+        h += '<button type="button" data-kg="' + g + '" aria-pressed="' + (kg === g) + '">' + esc(KG[g].label) + " <small>" + count(pub, g) + "</small></button>";
+      });
+      h += '</div><div class="pf-row"><span class="lab">' + esc(T.pf_pub) + "</span>";
+      fieldIds.forEach(function (f) {
+        var on = !pub || pub.indexOf(f) >= 0, n = count([f], kg);
+        h += '<button type="button" class="pf-f' + (n ? "" : " zero") + '" data-f="' + f + '" aria-pressed="' + on + '" style="--k:' + data.fields[f].color + '"><i></i>' +
+          esc(data.fields[f].label) + " <small>" + n + "</small></button>";
+      });
+      h += '<span class="pf-all"><button type="button" class="pf-mini" data-pf="on">' + esc(T.pf_on) + '</button><button type="button" class="pf-mini" data-pf="off">' + esc(T.pf_off) + "</button></span></div>";
+      var st = PF ? T.pf_st.replace("{n}", data.papers.length).replace("{N}", YRP.length) : T.pf_st_all.replace("{n}", YRP.length);
+      h += '<p class="pf-st">' + esc(st) + (PF && !data.papers.length ? " " + esc(T.pf_none) : "") + " " + esc(T.pf_how) +
+        (PF ? ' <button type="button" class="pf-reset">' + esc(T.pf_reset) + "</button>" : "") + "</p>";
+      var bar = document.createElement("div");
+      bar.className = "rmap-pubs";
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", T.pf_label);
+      bar.innerHTML = h;
+      root.parentNode.insertBefore(bar, root);
+      function go(p, g) { remap(YR, normPF({ pub: p, kg: g }, fieldIds)); }
+      [].forEach.call(bar.querySelectorAll("[data-kg]"), function (b) {
+        b.addEventListener("click", function () { go(pub, b.dataset.kg || null); });
+      });
+      [].forEach.call(bar.querySelectorAll("[data-f]"), function (b) {
+        b.addEventListener("click", function () {
+          var cur = pub ? pub.slice() : fieldIds.slice(), f = b.dataset.f, i = cur.indexOf(f);
+          if (i >= 0) cur.splice(i, 1); else cur.push(f);
+          go(fieldIds.filter(function (x) { return cur.indexOf(x) >= 0; }), kg);  // 発行元の並びはいつも同じ順に
+        });
+      });
+      bar.querySelector('[data-pf="on"]').addEventListener("click", function () { go(null, kg); });
+      bar.querySelector('[data-pf="off"]').addEventListener("click", function () { go([], kg); });
+      var rs = bar.querySelector(".pf-reset");
+      if (rs) rs.addEventListener("click", function () { remap(YR, null); });
+    }
+    function syncLists() {  // ページの下の一覧も、選んだ期間・資料だけにする
       [].forEach.call(document.querySelectorAll(".tj-links li, .rmap-papers li"), function (li) {
         var b = li.querySelector("[data-p]");
         if (b) li.hidden = !byId[b.dataset.p];
