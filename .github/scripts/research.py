@@ -273,7 +273,7 @@ TXT = {
                "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "キーワードのパネルの「ほかのことばと共通点をさがす」で、ことばを2つ以上えらぶと、全部が出てくる論文と、いっしょに出てくることばがわかります。見つけたつながりや共通点は、マップの左下の「PDF」ボタン（またはパネルのボタン）で、論文の題名・著者・リンクつきの PDF にできます（印刷の画面で「PDFに保存」を選びます）。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
-        m_star_h="まず読みたい「中心の星」", m_star_p="星は2種類あり、切りかえて見られます。「多くとつながる星」（金色の ★）は、特徴的なことばでほかの多くの論文とつながる論文、「橋わたしの星」（水色の ✧）は、いくつものグループにまたがってテーマをつなぐ論文です。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
+        m_star_h="まず読みたい「中心の星」", m_star_p="星は2種類あり、切りかえて見られます。「多くとつながる星」（金色の ★）は、特徴的なことばでほかの多くの論文とつながる論文、「入口となる星」（水色の ✧）は、いくつものテーマにまたがっていて、そこから複数のテーマに入っていける論文です。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
         m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文と図書です（CiNii Research から。J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。",
         m_rotate="スマホを横向きにすると、マップを大きく見られます。", m_open="開く", m_modes="マップの使い方",
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
@@ -312,11 +312,11 @@ TXT = {
                 pdf_note="回数は論文の本文から数えた目安です。マップの外の研究は、題名などの情報だけで、中身は読んでいません。",
                 pdf_print="印刷の画面で「PDFに保存」を選んでください", pdf_wait="PDFを作っています…", pdf_done="PDFを保存しました",
                 pdf_fail="PDFを作れませんでした", pdf_unavail="この画面ではPDFを保存できません",
-                star_mode_lab="星の種類", star_hub="多くとつながる星", star_bridge="橋わたしの星", star_both="両方",
-                star_hub_about="ほかの多くの論文と、特徴的なことばでつながっている論文です。その分野の代表的な入口の候補です。",
-                star_bridge_about="ことばがいくつものグループにまたがり、テーマとテーマをつないでいる論文です（マップでは水色の ✧）。",
-                star_both_about="多くとつながる星（金色の ★）と橋わたしの星（水色の ✧）を、両方表示しています。",
-                star_badge_hub="★ 多くとつながる星：まず読みたい論文", star_badge_bridge="✧ 橋わたしの星：テーマをつなぐ論文", star_badge_both="★ 多くとつながる星・橋わたしの星の両方",
+                star_mode_lab="星の種類", star_hub="多くとつながる星", star_bridge="入口となる星", star_both="両方",
+                star_hub_about="ほかの多くの論文と、特徴的なことばでつながっている論文です。その分野のつながりの中心にある論文の候補です。",
+                star_bridge_about="ことばがいくつものテーマ（グループ）にまたがっていて、そこから複数のテーマに入っていける論文です（マップでは水色の ✧）。",
+                star_both_about="多くとつながる星（金色の ★）と入口となる星（水色の ✧）を、両方表示しています。",
+                star_badge_hub="★ 多くとつながる星：つながりの中心にある論文", star_badge_bridge="✧ 入口となる星：いくつものテーマへの入口になる論文", star_badge_both="★ 多くとつながる星・入口となる星の両方",
                 star_r4="広がりの順位：候補{N}本中 {r}位",
                 star_r_head="選んだ理由", star_r1="特徴的なことばの重なりでつながる強さ：{N}本中 {r}位（{n}本とつながる）",
                 star_r2="ことばのグループへの広がり：{g}つ（{gl}）", star_r3="読み取り：{s}",
@@ -370,7 +370,7 @@ TXT = {
                "On a phone, turn it sideways and the map fills the screen.",
                "In a keyword's panel, use “Compare with other words” to choose two or more words and see the papers that use all of them and the words that come with them. Use the “PDF” button at the lower left of the map (or the button in the panel) to save the links or the comparison as a PDF with each paper's title, authors and link (choose “Save as PDF” in the print window).",
                "When a new paper is added, the links are recalculated."],
-        m_star_h="Start with the central stars", m_star_p="There are two kinds of star, and you can switch between them. Most-connected stars (gold ★) share distinctive words with many other papers; bridging stars (light-blue ✧) span several word groups and link topics. Use “More to read” to move to a universe centered on the paper and find related studies.",
+        m_star_h="Start with the central stars", m_star_p="There are two kinds of star, and you can switch between them. Most-connected stars (gold ★) share distinctive words with many other papers; gateway stars (light-blue ✧) span several topics, so they open the way into more than one of them. Use “More to read” to move to a universe centered on the paper and find related studies.",
         m_ext_h="Found in the parallel universe", m_ext_lead="Papers and books found with your words that are not on this map yet (from CiNii Research, which covers J-STAGE journals, university repositories and the National Diet Library\u2019s periodicals index; mostly in Japanese). Wikipedia, note and personal blogs are never shown.",
         m_rotate="Turn your phone sideways to see the map larger.", m_open="Open", m_modes="How to use the map",
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
@@ -409,11 +409,11 @@ TXT = {
                 pdf_note="Counts are estimates from each paper's full text. Studies beyond the map were found by title and have not been read.",
                 pdf_print="In the print window, choose “Save as PDF”", pdf_wait="Making the PDF…", pdf_done="PDF saved",
                 pdf_fail="Could not make the PDF", pdf_unavail="PDF saving is not available here",
-                star_mode_lab="Kind of star", star_hub="Most connected", star_bridge="Bridging", star_both="Both",
-                star_hub_about="Papers linked to many others through distinctive words: candidates for a representative way into the field.",
-                star_bridge_about="Papers whose words span several groups, linking one topic to another (light-blue ✧ on the map).",
-                star_both_about="Showing both the most-connected stars (gold ★) and the bridging stars (light-blue ✧).",
-                star_badge_hub="★ Most-connected star: a good place to start", star_badge_bridge="✧ Bridging star: links topics", star_badge_both="★ Both most connected and bridging",
+                star_mode_lab="Kind of star", star_hub="Most connected", star_bridge="Gateway", star_both="Both",
+                star_hub_about="Papers linked to many others through distinctive words: candidates for the work at the center of the links.",
+                star_bridge_about="Papers whose words span several topics (word groups), so they can lead you into more than one of them (light-blue ✧ on the map).",
+                star_both_about="Showing both the most-connected stars (gold ★) and the gateway stars (light-blue ✧).",
+                star_badge_hub="★ Most-connected star: at the center of the links", star_badge_bridge="✧ Gateway star: a way into several topics", star_badge_both="★ Both most connected and a gateway",
                 star_r4="Rank for spread: #{r} of {N} candidates",
                 star_r_head="Why it was chosen", star_r1="Link strength through shared distinctive words: #{r} of {N} (linked to {n})",
                 star_r2="Word groups spanned: {g} ({gl})", star_r3="Read from: {s}",
@@ -730,11 +730,11 @@ def star_method(lang="ja", unit="論文", all_full=True):
         sm = "中心の星とおすすめの選び方（根拠の文献）"
         lead = (f"どの{unit}が大切かを、引用の数や雑誌の格で決めることはしていません。引用の数は研究の影響をある程度表しますが、確かさ・独創性・社会的な価値を表すという証拠は見当たらず、"
                 f"総説と画期的な論文を見分ける精度も低〜中くらいにとどまります（Aksnes ほか 2019、Herrmannova ほか 2018）。日本の人文学・社会科学では、大学の紀要や図書、日本語の{unit}が多く、"
-                "引用のデータベースにはあまり入っていません（文部科学省 2023）。そこで、本文のことばをもとに、次のように選んでいます。星は「大切さの順位」ではなく、読みはじめる入口の候補です。")
+                "引用のデータベースにはあまり入っていません（文部科学省 2023）。そこで、本文のことばをもとに、次のように選んでいます。星は「大切さの順位」ではなく、読みはじめる手がかりの候補です。")
         items = [
             f"<b>特徴的なことばの重み</b>：その{unit}によく出てきて、ほかの{unit}にはあまり出てこないことばほど重くします（tf-idf。Salton &amp; Buckley 1988）。これは「その{unit}らしさ」を表す重みで、ことばの大切さそのものではありません。どの{unit}にも出てくることばは重さ0で、1本にしか出てこないことばは数えません。数えるのは研究所が選んだキーワードだけです。",
-            f"<b>多くとつながる星（★）</b>：特徴的なことばの重みがどれだけ似ているかを、ほかの全部の{unit}と比べて足し合わせ、その大きい順に選びます（ベクトル空間モデル。Salton ほか 1975、Boyack ほか 2011）。その分野の代表的な入口の候補です。",
-            f"<b>橋わたしの星（✧）</b>：ことばが一つのグループにかたよらず、いくつものグループにまたがる{unit}を選びます（グループごとの重みの割合から求める多様性の指標。Stirling 2007）。ほかとのつながりが中くらい以上で、2つ以上のグループにまたがるものが候補です。テーマとテーマをつなぐ{unit}の候補です。",
+            f"<b>多くとつながる星（★）</b>：特徴的なことばの重みがどれだけ似ているかを、ほかの全部の{unit}と比べて足し合わせ、その大きい順に選びます（ベクトル空間モデル。Salton ほか 1975、Boyack ほか 2011）。その分野のつながりの中心にある{unit}の候補です。",
+            f"<b>入口となる星（✧）</b>：ことばが一つのグループにかたよらず、いくつものグループ（テーマ）にまたがる{unit}を選びます（グループごとの重みの割合から求める多様性の指標。Stirling 2007）。ほかとのつながりが中くらい以上で、2つ以上のグループにまたがるものが候補です。そこから複数のテーマへ入っていける{unit}の候補です。ただし、概説や研究動向をまとめた{unit}かどうかを確かめたものではありません。",
             f"<b>二つを混ぜない</b>：つながりの強さと広がりを一つの点数にまとめると、片方がほとんどを決めてしまいます。そこで、ネットワーク研究で「多くとつながるもの」と「グループのあいだをつなぐもの」を別々の役割として扱う考え方（Guimerà &amp; Amaral 2005）にならって、二つの星を別々に選び、切りかえて見られるようにしています。",
             f"<b>題名だけの{unit}は星にしない</b>：題名しか読めていない{unit}は、中身の大切さに関係なく、マップがそのことばを知らないので点が低く出ます。そこで、点数を割り引くのではなく、星やおすすめの候補から外し、「読み取り」の表示で区別します" + ("（このマップの論文は、すべて本文から読み取っています）。" if all_full else "。"),
         ]
@@ -750,8 +750,8 @@ def star_method(lang="ja", unit="論文", all_full=True):
                 f"books and Japanese-language {unit}s that citation databases barely cover (MEXT 2023). So the stars are drawn from each {unit}'s full text, as follows. A star is a suggested place to start reading, not a ranking of importance.")
         items = [
             f"<b>Weight of distinctive words</b>: a word counts more when it appears often in a {unit} and rarely in the others (tf-idf; Salton &amp; Buckley 1988). It shows what is distinctive about a {unit}, not how important the word is. Words found in every {unit} weigh nothing, words found in only one are not counted, and only the institute's chosen keywords are used.",
-            f"<b>Most-connected stars (★)</b>: how similar a {unit}'s weighted words are to every other {unit}, added up (the vector space model; Salton et al. 1975; Boyack et al. 2011). These are candidates for a representative way into the field.",
-            f"<b>Bridging stars (✧)</b>: {unit}s whose words spread across several word groups instead of staying in one (a diversity measure based on each group's share of the weight; Stirling 2007). Candidates must be at least moderately connected and span two or more groups. These are candidates for work that links topics.",
+            f"<b>Most-connected stars (★)</b>: how similar a {unit}'s weighted words are to every other {unit}, added up (the vector space model; Salton et al. 1975; Boyack et al. 2011). These are candidates for the work at the center of the links.",
+            f"<b>Gateway stars (✧)</b>: {unit}s whose words spread across several word groups (topics) instead of staying in one (a diversity measure based on each group's share of the weight; Stirling 2007). Candidates must be at least moderately connected and span two or more groups. These are candidates for a way into several topics at once. The map does not check whether a {unit} is a survey or review.",
             "<b>Kept separate</b>: folding connection and spread into one score lets one of them decide almost everything. Following the network-science practice of treating “well connected” and “linking groups” as two different roles (Guimerà &amp; Amaral 2005), the two kinds of star are chosen separately and you can switch between them.",
             f"<b>No stars for title-only items</b>: when only a title has been read, the map knows too few of its words, so it scores low whatever its real value. Instead of discounting it, the map leaves it out of stars and recommendations and marks how it was read" + (f" (every {unit} on this map was read in full)." if all_full else "."),
         ]
