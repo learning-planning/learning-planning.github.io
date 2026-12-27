@@ -221,7 +221,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
         foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
         foot_addr="茨城県潮来市｜2026年4月18日設立",
-        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問",
+        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問", maps="/moral-maps/", maps_label="道徳教材マップ",
         foot_team="役員：代表理事 打越正貴／理事 宮本浩紀・成井紀英／監事 今泉友里",
         award_post="/blog/" + AWARD_SLUG + ".html", award_short="茨城大学発ベンチャー（2026年11月 称号授与）",
         foot_tag="「色と形」の学び｜イメージでアタマの中が見える化プロジェクト",
@@ -251,7 +251,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
-        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ",
+        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ", maps="/en/moral-maps/", maps_label="Moral Story Maps",
         foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, 成井紀英, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
@@ -684,8 +684,8 @@ def pages(lang, H):
     import research  # 研究業績・論文のつながりマップ（.github/scripts/research.py、2026年12月25日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
-    import tejina_map  # 教材「手品師」つながりマップ（.github/scripts/tejina_map.py、2026年12月27日追加）
-    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + tejina_map.pages(lang, H, me)
+    import moral_maps  # 道徳教材マップ（入口と教材ごとのマップ。1つ目は「手品師」。2026年12月27日、研究業績とは別のコンテンツに）
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + moral_maps.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):
@@ -950,6 +950,12 @@ def _pickup(lang, H):
 </div></section>'''
 
 
+def _maps_home(lang, H):
+    """トップページの「道徳教材マップ」の欄（ピックアップのあと。2026年12月27日）。"""
+    import moral_maps
+    return moral_maps.home_band(lang, H)
+
+
 def _latest(lang, H, n=6):
     items = H.posts[lang][:n]
     return f'<div class="blist">{"".join(H.bitem(p, lang) for p in items)}</div>' if items else ""
@@ -1201,6 +1207,8 @@ def PAGES_JA(H):
 
 {_pickup("ja", H)}
 
+{_maps_home("ja", H)}
+
 {_works_home("ja", H)}
 
 <section class="band" id="iro-katachi"><div class="wrap intro">
@@ -1439,6 +1447,8 @@ def PAGES_EN(H):
 {why.home_section("en", H)}
 
 {_pickup("en", H)}
+
+{_maps_home("en", H)}
 
 {_works_home("en", H)}
 

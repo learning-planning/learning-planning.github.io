@@ -335,7 +335,7 @@ def footer(lang, alt=None):
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
-<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["maps"]}">{esc(L["maps_label"])}</a></li><li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
 <div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
@@ -932,6 +932,11 @@ def main():
         write(old, f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>移動しました</title>'
                    f'<link rel="canonical" href="{url(target)}"><meta http-equiv="refresh" content="0; url={target}">'
                    f'<meta name="robots" content="noindex"></head><body><p><a href="{target}">新しいページへ移動します</a></p></body></html>')
+
+    # 旧URL（ページの移動）からの転送：「手品師」のマップは研究業績の下から道徳教材マップへ（2026年12月27日）
+    import moral_maps as MM
+    for old, new in MM.REDIRECTS.items():
+        write(old, MM.redirect_html(old, new, url(new)))
 
     # 404
     write("/404.html", head("ja", "/404.html", "ページが見つかりません / Page not found", "", None) +

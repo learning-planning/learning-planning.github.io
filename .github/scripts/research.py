@@ -277,8 +277,6 @@ TXT = {
         papers_h="論文", papers_lead="{n}本の論文を紹介しています。並べ方を選べます。",
         views=[("year", "年代順"), ("field", "分野別"), ("kind", "種類別")], views_label="並べ方",
         unit="本", year_unit="年", by="著者", kw="つながりのことば", map_link="マップで見る",
-        tjcard_en="Lesson-plan map", tjcard_h="教材「手品師」つながりマップ", tjcard_btn="マップを開く",
-        tjcard_p="道徳の教材「手品師」について、全国の教育委員会・学校・大学・教科書会社などが公開している指導案や研究資料101件を集め、発問・活動・価値のとらえ方などのキーワードでつないだマップです。",
         orig="", note_kiyo="大学のリポジトリで公開されている版（PDF）です。",
         note_none="本文はオンラインでは公開されていません（題名と掲載誌の情報だけを載せています）。",
         note_cinii_only="本文はオンラインでは公開されていません。CiNii Research で論文の情報と、所蔵している図書館を調べられます。",
@@ -385,8 +383,6 @@ TXT = {
         papers_h="Papers", papers_lead="{n} papers, all written in Japanese. Choose how to sort them.",
         views=[("year", "By year"), ("field", "By field"), ("kind", "By type")], views_label="Sort papers",
         unit="", year_unit="", by="Author", kw="Linking words", map_link="See on the map",
-        tjcard_en="Lesson-plan map", tjcard_h="“The Magician” lesson-plan map", tjcard_btn="Open the map",
-        tjcard_p="101 lesson plans and studies on the Japanese moral education story “The Magician”, published online by boards of education, schools, universities and publishers, linked by keywords about questions, activities and ways of reading the value.",
         orig="Original Japanese title", note_kiyo="The version published in the university repository.",
         note_none="The full text is not available online (only the title and journal details are listed).",
         note_cinii_only="The full text is not available online. CiNii Research shows the record and which libraries hold it.",
@@ -704,7 +700,6 @@ def _list_page(lang, H, C):
     more = "".join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{H.esc(x)} ↗</a>' for x, u in t["more_links"])
     body += f'''<section class="band rs-top"><div class="wrap">
 <a class="rs-mapcard" href="{mp}">{_mini_map()}<span class="rs-mc-t"><span class="en">{t["mapcard_en"]}</span><b>{j(t["mapcard_h"])}</b><span>{j(t["mapcard_p"])}</span></span><span class="pill light">{H.esc(t["mapcard_btn"])} →</span></a>
-<a class="rs-mapcard rs-mapcard2" href="{"/tejina-map.html" if ja else "/en/tejina-map.html"}"><span class="rs-mc-t"><span class="en">{t["tjcard_en"]}</span><b>{j(t["tjcard_h"])}</b><span>{j(t["tjcard_p"])}</span></span><span class="pill light">{H.esc(t["tjcard_btn"])} →</span></a>
 </div></section>
 <section class="band white rs-papers" id="papers" aria-labelledby="papers-h"><div class="wrap">
 <div class="sec-head" style="--k:var(--c4)"><span class="en">Papers</span><h2 id="papers-h">{j(t["papers_h"])}</h2><p>{j(t["papers_lead"].format(n=len(ps)))}</p></div>

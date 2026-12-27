@@ -1,4 +1,6 @@
-"""教材「手品師」つながりマップ（/tejina-map.html・/en/tejina-map.html）。2026年12月27日、ご依頼によりサイトに載せた。
+"""教材「手品師」つながりマップ（/moral-maps/tejina.html・/en/moral-maps/tejina.html）。2026年12月27日、ご依頼によりサイトに載せた。
+
+同日、ご依頼で「研究業績」の下から、別のコンテンツ「道徳教材マップ」（moral_maps.py）の1つ目の教材に移した（旧URL /tejina-map.html は転送）。
 
 それまでは Claude のアーティファクト（非公開の試作）だった。マップの仕組みは研究業績の論文のつながりマップと同じ assets/research.js。
 - データは tejina_data.py（資料の題名・発行元・URL・研究所が読み取った特徴と要点。資料の本文は入れていない）。英語は tejina_en.py。
@@ -8,11 +10,12 @@
 import json
 from collections import Counter
 
+import moral_maps as MM
 import research as R
 import tejina_data as D
 import tejina_en as E
 
-PATHS = {"ja": "/tejina-map.html", "en": "/en/tejina-map.html"}
+PATHS = {"ja": "/moral-maps/tejina.html", "en": "/en/moral-maps/tejina.html"}
 W2 = {2: 3, 1: 1}
 
 # どの教材にも当てはまる5つの観点（キーワードの選び方の一般論）
@@ -47,8 +50,8 @@ LINK = {c for c in GOF if c not in PREMISE}
 
 TX = {
     "ja": dict(
-        h1="教材「手品師」つながりマップ", en="Lesson-plan map", crumbs=[("ホーム", "/"), ("研究業績", "/research.html"), ("教材「手品師」つながりマップ", PATHS["ja"])],
-        title="教材「手品師」つながりマップ｜研究業績｜一般社団法人ラーニング・プランニング研究所",
+        h1="教材「手品師」つながりマップ", en="Moral Story Map", crumbs=[("ホーム", "/"), ("道徳教材マップ", MM.HUB["ja"]), ("「手品師」", PATHS["ja"])],
+        title="教材「手品師」つながりマップ｜道徳教材マップ｜一般社団法人ラーニング・プランニング研究所",
         desc=("道徳の教材「手品師」について、全国の教育委員会・学校・大学・教科書会社などが公開している指導案や研究資料を集め、"
               "発問・活動・価値のとらえ方・研究の論点などのキーワードでつながりを描いたマップ。"),
         lead=["全国の教育委員会・教育センター・学校・大学・教科書会社などがインターネットで公開している、道徳の教材「手品師」の指導案・実践報告・研究資料を集めて、そのつながりを描きました。",
@@ -66,14 +69,14 @@ TX = {
         ext_lead="入れたことばと「手品師」で CiNii Research を検索して見つけた、このマップにまだ入っていない論文と図書です（J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。中身は読み取っていないので、つながりは引いていません。",
         kw_h="キーワードから探す", kw_note="押すと、そのキーワードでつながる資料がマップに出ます。数字は、そのキーワードが読み取れた資料の数です。",
         log_h="見つけたつながり", log_empty="まだありません。マップで資料の点を押すか、ことばを入れてください。",
-        find_h="読み取りから見えること", method_h="作り方と注意", back="研究業績へ", rotate="スマホを横向きにすると、マップを大きく見られます。",
+        find_h="読み取りから見えること", method_h="作り方と注意", back="道徳教材マップへ", rotate="スマホを横向きにすると、マップを大きく見られます。",
         noscript="このマップを見るには JavaScript を有効にしてください。資料の一覧は下にあります。", modes="マップの使い方"),
     "en": dict(
-        h1="“The Magician” lesson-plan map", en="Lesson-plan map", crumbs=[("Home", "/en/"), ("Research", "/en/research.html"), ("“The Magician” lesson-plan map", PATHS["en"])],
-        title="“The Magician” lesson-plan map | Research | Learning Planning Institute",
+        h1="“The Magician” lesson-plan map", en="Moral Story Map", crumbs=[("Home", "/en/"), ("Moral Story Maps", MM.HUB["en"]), ("“The Magician”", PATHS["en"])],
+        title="“The Magician” lesson-plan map | Moral Story Maps | Learning Planning Institute",
         desc=("A map of lesson plans and studies on the Japanese moral education story “The Magician” (Tejinashi), published online by boards of education, "
               "schools, universities and publishers across Japan, linked by keywords about questions, activities, ways of reading the value and research issues."),
-        lead=["“The Magician” (Tejinashi) is a standard reading in Japanese elementary moral education: a struggling street magician keeps his promise to perform for a lonely boy instead of taking his big chance at a grand theater. "
+        lead=["“The Magician” (Tejinashi) is a standard reading in Japanese elementary moral education: a little-known street magician keeps his promise to perform for a lonely boy instead of taking his big chance at a grand theater. "
               "We gathered lesson plans, practice reports and studies on it that boards of education, schools, universities and publishers have put online, and drew how they connect.",
               "Each time you tap a document, one keyword that links it to others is found. The number in each dot is the document’s number. Documents are in Japanese; titles here are our translations."],
         nums=["documents", "kinds of publisher", "keywords", "from"],
@@ -89,7 +92,7 @@ TX = {
         ext_lead="Papers and books found on CiNii Research with your words and “手品師” (The Magician) that are not on this map yet (it covers J-STAGE journals, university repositories and the National Diet Library’s article index; Wikipedia, note and personal blogs are left out). Their contents have not been read, so no links are drawn.",
         kw_h="Start from a keyword", kw_note="Tap a keyword to see the documents it links on the map. The number is how many documents it was found in.",
         log_h="Links found", log_empty="Nothing yet. Tap a document on the map, or type a word.",
-        find_h="What the readings show", method_h="How the map was made, and cautions", back="Back to Research", rotate="Turn your phone sideways to see the map larger.",
+        find_h="What the readings show", method_h="How the map was made, and cautions", back="Back to Moral Story Maps", rotate="Turn your phone sideways to see the map larger.",
         noscript="Please turn on JavaScript to use the map. The list of documents is below.", modes="How to use the map"),
 }
 
@@ -320,7 +323,7 @@ def _page(lang, H, C):
             f'<li><b>{len(linked)}</b>{t["nums"][2]}</li><li><b>{min(years)}</b>{t["nums"][3]}</li></ul>') if ja else (
             f'<ul class="tj-nums"><li><b>{len(docs)}</b> {t["nums"][0]}</li><li><b>{len(D.TYPES)}</b> {t["nums"][1]}</li>'
             f'<li><b>{len(linked)}</b> {t["nums"][2]}</li><li>{t["nums"][3]} <b>{min(years)}</b></li></ul>')
-    body = H.phero(lang, t["en"], j(t["h1"]), "", *R.MARK, t["crumbs"])
+    body = H.phero(lang, t["en"], j(t["h1"]), "", *MM.MARK, t["crumbs"])
     legend = "".join(f'<li><i style="--k:{f["color"]}"></i>{esc(f["label"])}</li>' for f in data["fields"].values())
     u = data["ui"]
     # 集めた資料の一覧（番号つき）
@@ -358,15 +361,37 @@ def _page(lang, H, C):
 </div>
 <h2>{j(t["find_h"])}</h2>{_findings(lang, docs, esc)}
 <div class="rs-how tj-method"><h3>{j(t["method_h"])}</h3><ul>{_methods(lang, len(GOF), len(LINK), n_ex, n_ti)}</ul></div>
-<p class="xback"><a class="more" href="{R.PATHS[lang][0]}">{j(t["back"])}</a></p>
+<p class="xback"><a class="more" href="{MM.HUB[lang]}">{j(t["back"])}</a></p>
 </div></section>
 <script type="application/json" id="rmap-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="/assets/research.js?v={H.ASSET_V["research.js"]}" defer></script>'''
     path = PATHS[lang]
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["h1"], "url": C.SITE_URL + path, "inLanguage": lang,
-          "description": t["desc"], "isPartOf": {"@type": "WebPage", "url": C.SITE_URL + R.PATHS[lang][0]},
+          "description": t["desc"], "isPartOf": {"@type": "CollectionPage", "url": C.SITE_URL + MM.HUB[lang]},
           "about": {"@type": "CreativeWork", "name": "手品師" if ja else "The Magician (Tejinashi)", "author": {"@type": "Person", "name": "江橋照雄" if ja else "Teruo Ebashi"}}}
     return dict(path=path, alt=PATHS["en" if ja else "ja"], title=t["title"], desc=t["desc"], body=body, crumbs=t["crumbs"], ld=[H.ld_org(lang), ld])
+
+
+_CARD = {}
+
+
+def card(lang):
+    """道徳教材マップの入口とトップページに出すカードの中身。"""
+    if lang not in _CARD:
+        data, _order = build(lang)
+        docs = data["papers"]
+        df = Counter(k for d in docs for k in d["kw"])
+        ja = lang == "ja"
+        byno = sorted(docs, key=lambda d: d["no"])
+        ring = [data["fields"][byno[i * len(byno) // 28]["field"]]["color"] for i in range(28)]  # 資料の種類の色（番号順に28点）
+        _CARD[lang] = dict(
+            path=PATHS[lang], en="The Magician" if ja else "手品師 (Tejinashi)",
+            h="「手品師」" if ja else "“The Magician”",
+            p=("大劇場に出るチャンスと、男の子との約束のあいだで迷う手品師の話（作：江橋照雄）。指導案・実践報告・研究資料を、発問・活動・価値のとらえ方などのキーワードでつないでいます。" if ja else
+               "A little-known street magician must choose between his big chance at a grand theater and his promise to a lonely boy (by Teruo Ebashi). Lesson plans, practice reports and studies are linked by keywords about questions, activities and ways of reading the value."),
+            n=len(docs), kw=sum(1 for c in data["keywords"] if df[c] >= 2), y0=min(d["year"] for d in docs if d["year"]),
+            ring=ring, kws=[g["color"] for g in GROUPS.values()])
+    return _CARD[lang]
 
 
 def pages(lang, H, C):
