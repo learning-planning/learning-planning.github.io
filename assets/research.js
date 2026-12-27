@@ -663,12 +663,20 @@
     }
     function closePanel() { panel.hidden = true; root.classList.remove("open"); selected = null; updateGo(); resize(); layoutGates(); }
     function yearOf(n) { return n.year ? String(n.year) : ""; }
+    /* パネルの一覧の各行：名前を押すとマップでその点を選び、右の小さなボタンで、その論文・資料そのもの（PDF・J-STAGE・CiNii・元のページ）を開く（12/27 ご依頼） */
+    function goChip(q) {
+      var g = q && q.go;
+      if (!g || !/^https?:\/\//.test(g.url || "")) return "";
+      var short = { pdf: "PDF", jstage: "J-STAGE", cinii: "CiNii" }[g.kind] || (JA ? "開く" : "Open");
+      return '<a class="rp-lk"' + goAttrs(g) + ' title="' + esc(g.label || g.chip) + '" aria-label="' + esc((q.title || q.short || "") + " — " + (g.chip || short)) + '">' + goInner(g, short) + "</a>";
+    }
     function paperLi(q, note) {
-      return '<li><button type="button" data-p="' + q.id + '"><i style="--k:' + q.color + '"></i>' + esc(q.short) + "<small>" + esc(yearOf(q)) + "</small></button><span>" + note + "</span></li>";
+      return '<li><div class="rp-row"><button type="button" data-p="' + q.id + '"><i style="--k:' + q.color + '"></i>' + esc(q.short) + "<small>" + esc(yearOf(q)) + "</small></button>" +
+        goChip(q) + "</div><span>" + note + "</span></li>";
     }
     function extLi(x) {
-      return '<li><button type="button" data-x="' + x.id + '"><i style="--k:' + x.color + '"></i>' + esc(x.it.title) + "<small>" + esc(x.it.year) + "</small></button><span>" +
-        esc([x.it.who, x.it.where].filter(Boolean).join(" ／ ")) + "</span></li>";
+      return '<li><div class="rp-row"><button type="button" data-x="' + x.id + '"><i style="--k:' + x.color + '"></i>' + esc(x.it.title) + "<small>" + esc(x.it.year) + "</small></button>" +
+        goChip(x) + "</div><span>" + esc([x.it.who, x.it.where].filter(Boolean).join(" ／ ")) + "</span></li>";
     }
     /* researchmap の研究者検索（研究キーワード）へのリンク。researchmap の API はブラウザから読めない（CORS なし・403）ため、リンクだけ */
     function rmLink(word) {
