@@ -256,7 +256,7 @@ def logo_mark(cls, sizes=None, eager=False):
 
 # CSS・JS の版（中身から作る）。中身が変わるとURLが変わり、スマホなどに古い版が残らない
 ASSET_V = {f: hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:10]
-           for f in ("style.css", "main.js", "research.js")}
+           for f in ("style.css", "main.js", "research.js", "img/logo/apple-touch-icon.png")}
 
 SITEMAP = []  # (path, alt_path or None, lastmod or None)
 INDEXNOW_POSTS = []  # 公開中のブログ記事（IndexNow で検索エンジンに知らせる候補。.github/scripts/indexnow.py が使う）
@@ -437,7 +437,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <link rel="icon" href="{LOGO_DIR}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{LOGO_DIR}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="{LOGO_DIR}icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="{LOGO_DIR}apple-touch-icon.png">
+<link rel="apple-touch-icon" href="{LOGO_DIR}apple-touch-icon.png?v={ASSET_V["img/logo/apple-touch-icon.png"]}">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="{esc(L["rss"])}" href="{L["blog"]}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -5,7 +5,7 @@
 
 使い方（手元で実行。PNG の書き出しに Playwright と Chrome を使う）:
     python3 .github/scripts/make_logo.py
-出力：assets/img/logo/ の SVG・PNG、static/favicon.ico
+出力：assets/img/logo/ の SVG・PNG、static/favicon.ico・static/apple-touch-icon.png
 """
 import math, pathlib, asyncio, io
 from fontTools.ttLib import TTFont
@@ -19,6 +19,9 @@ HUES = ["#E9483F", "#F2762A", "#F6A623", "#F2C91C", "#A9C93A", "#3EAE5A",
         "#1DA9A0", "#22B4DF", "#2F7FE0", "#5160D8", "#8A4FD1", "#D3489A"]
 KINDS = ["c", "t", "s", "h"]   # 円・三角・四角・半円
 INK, LIGHT = "#23262B", "#F3E9DD"
+# ホーム画面のアイコンの背景（サイトのフッター・トップの見出しのタイルと同じ茶色 --dark。2026年12月27日、ご依頼：
+# iPhone の「ホーム画面に追加」でアイコンの背景が白だったのを茶色に）
+DARK = "#2a221c"
 
 
 def shape(kind, s, color):
@@ -84,14 +87,17 @@ def mark_svg(simple=False):
 
 
 async def render(svgs):
-    """SVG を PNG に（背景透明）。svgs: [(svg文字列, 幅px, 高さpx, 出力パス, 背景色 or None)]"""
+    """SVG を PNG に（背景透明）。svgs: [(svg文字列, 幅px, 高さpx, 出力パス, 背景色 or None[, 余白の割合])]
+    背景色があるときの余白は、指定がなければ 9%（Android の maskable アイコンは丸く切り抜かれるので 20%）。"""
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         pg = await b.new_page()
-        for svg, w, h, out, bg in svgs:
+        for item in svgs:
+            svg, w, h, out, bg = item[:5]
+            ratio = item[5] if len(item) > 5 else 0.09
             await pg.set_viewport_size({"width": w, "height": h})
-            pad = round(min(w, h) * 0.09) if bg else 0
+            pad = round(min(w, h) * ratio) if bg else 0
             html = (f'<html><body style="margin:0;background:{bg or "transparent"};width:{w}px;height:{h}px;display:grid;place-items:center">'
                     f'<div style="width:{w - 2*pad}px;height:{h - 2*pad}px">{svg.replace("<svg ", "<svg width=\'100%\' height=\'100%\' ", 1)}</div></body></html>')
             await pg.set_content(html)
@@ -117,13 +123,17 @@ def main():
         (mark, 48, 48, OUT / "favicon-48.png", None),
         (small, 32, 32, OUT / "favicon-32.png", None),
         (small, 16, 16, OUT / "favicon-16.png", None),
-        (mark, 180, 180, OUT / "apple-touch-icon.png", "#FFFFFF"),
+        (mark, 180, 180, OUT / "apple-touch-icon.png", DARK),          # iPhone・iPad のホーム画面（茶色の背景）
+        (mark, 512, 512, OUT / "icon-maskable-512.png", DARK, 0.2),     # Android のホーム画面（丸く切り抜かれる）
+        (mark, 192, 192, OUT / "icon-maskable-192.png", DARK, 0.2),
         (full, fwpx, fh, OUT / "logo-full.png", None),
         (full_l, fwpx, fh, OUT / "logo-full-light.png", None),
     ]))
     from PIL import Image
     ico = [Image.open(OUT / n).convert("RGBA") for n in ("favicon-16.png", "favicon-32.png", "favicon-48.png")]
     ico[2].save(ROOT / "static" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:2])
+    # ホーム画面のアイコンをサイトの一番上（/apple-touch-icon.png）にも置く（<link> を見ずにこの場所を探しに来るアプリのため）
+    (ROOT / "static" / "apple-touch-icon.png").write_bytes((OUT / "apple-touch-icon.png").read_bytes())
     print("logo files:", sorted(p.name for p in OUT.iterdir()))
 
 
