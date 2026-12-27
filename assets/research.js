@@ -93,6 +93,10 @@
     });
     var byId = {};
     papers.forEach(function (p) { byId[p.id] = p; });
+    /* 資料の番号（12/27 ご依頼）：マップの点の中・パネルの一覧・中心の星・PDF の記録で同じ番号を使う。番号は data の no（なければ並び順）。資料が多いマップ（dense）だけで出す */
+    var NUM = O.numbers != null ? !!O.numbers : dense;
+    papers.forEach(function (p, i) { if (p.no == null) p.no = i + 1; });
+    function noTag(p) { return NUM && p && p.type === "p" ? '<b class="rp-no">' + p.no + "</b>" : ""; }
     if (O.layout === "ring") {  // 資料が多いとき：発行元の種類ごと・年の順に、二重の輪に並べる
       var ring = papers.slice().sort(function (a, b) {
         return fieldIds.indexOf(a.field) - fieldIds.indexOf(b.field) || (a.year || 9999) - (b.year || 9999);
@@ -700,7 +704,7 @@
       return '<a class="rp-lk"' + goAttrs(g) + ' title="' + esc(g.label || g.chip) + '" aria-label="' + esc((q.title || q.short || "") + " — " + (g.chip || short)) + '">' + goInner(g, short) + "</a>";
     }
     function paperLi(q, note) {
-      return '<li><div class="rp-row"><button type="button" data-p="' + q.id + '"><i style="--k:' + q.color + '"></i>' + esc(q.short) + "<small>" + esc(yearOf(q)) + "</small></button>" +
+      return '<li><div class="rp-row"><button type="button" data-p="' + q.id + '">' + noTag(q) + '<i style="--k:' + q.color + '"></i>' + esc(q.short) + "<small>" + esc(yearOf(q)) + "</small></button>" +
         goChip(q) + "</div><span>" + note + "</span></li>";
     }
     function extLi(x) {
@@ -742,7 +746,7 @@
           kwPapers[k].forEach(function (q) { if (q !== n) (others[q.id] = others[q.id] || []).push(k); });
         });
         var ol = Object.keys(others).sort(function (a, b) { return others[b].length - others[a].length; });
-        h += head('<i style="--k:' + n.color + '"></i>', f.label + (n.year ? " · " + n.year : ""));
+        h += head(noTag(n) + '<i style="--k:' + n.color + '"></i>', f.label + (n.year ? " · " + n.year : ""));
         if (n.star) h += '<p class="rp-star' + (n.starKind === "bridge" ? " br" : "") + '">' + esc(starBadge(n)) + '</p><p class="rp-sec">' + esc(T.star_r_head) + '</p><ul class="rp-why">' +
           starWhy(n).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><p class="rp-go-note">' + esc(T.star_note) + "</p>";
         if (n.star || O.ext) h += '<p class="rp-go-row"><button type="button" class="rp-starbtn' + (n.star ? "" : " sub") + '">' + esc(n.star ? T.star_btn : T.star_btn2) + " ▸</button></p>";
@@ -956,7 +960,7 @@
             list(starList, function (p, i) { return docItem(p, i, starWhy(p).join(PS.sl)); });
           }
         } else {  // 資料が多いとき：ことばごとには番号と短い題名だけを出し、題名・著者・URL は最後の一覧にまとめる（同じ資料をくり返さない）
-          var no = {}, order = [], ref = function (p) { if (!no[p.id]) { order.push(p); no[p.id] = order.length; } return no[p.id]; };
+          var no = {}, order = [], ref = function (p) { if (!no[p.id]) { order.push(p); no[p.id] = NUM ? p.no : order.length; } return no[p.id]; };
           var tag = function (p) { return (JA ? "［" + ref(p) + "］" : "[" + ref(p) + "] ") + (p.short || p.title); };
           if (starList.length) { B.push({ k: "h2", s: "★ " + String(T.m_star_h || T.star_badge).replace(/^★\s*/, "") }); B.push({ k: "p", s: starList.map(tag).join(PS.ls) }); }
           ks.forEach(function (n, i) {
@@ -964,6 +968,7 @@
             B.push({ k: "p", s: sets[i].map(tag).join(PS.ls) });
           });
           B.push({ k: "h2", s: T.pdf_list });
+          if (NUM) order.sort(function (a, b) { return a.no - b.no; });
           order.forEach(function (p) { B.push(docItem(p, no[p.id], p.nb && starList.indexOf(p) >= 0 ? "★" : "")); });
         }
       }
@@ -1139,7 +1144,7 @@
       [].forEach.call(sw.querySelectorAll("[data-starmode]"), function (b) { b.addEventListener("click", function () { setStarMode(b.dataset.starmode); }); });
       starBox.querySelector(".rmap-starlist").innerHTML = starList.map(function (p) {
         var br = p.starKind === "bridge";
-        return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div><a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a><small>" +
+        return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div>' + noTag(p) + '<a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a><small>" +
           esc([p.org || p.journal, p.year].filter(Boolean).join(" ・ ")) + '</small><small class="kind">' + esc(starBadge(p)) + '</small><small class="why">' + esc(starWhy(p).join(JA ? " ／ " : " · ")) + '</small></div><p><button type="button" data-star-map="' + p.id + '">' +
           esc(T.star_onmap) + '</button><button type="button" data-star-go="' + p.id + '">' + esc(T.star_go) + "</button></p></li>";
       }).join("");
@@ -1521,7 +1526,7 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 1.6 * S, 0, 6.283); ctx.stroke();
       if (p.star) { ctx.strokeStyle = rgba(starC(p), dim ? 0.4 : 1); ctx.lineWidth = 2 * S; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3 * S, 0, 6.283); ctx.stroke(); }
       if (yearTxt) {
-        setFont(Z.yr * (p.type === "x" ? 0.85 : 1), 700);
+        setFont(Z.yr * (p.type === "x" ? 0.85 : 1) * (yearTxt.length >= 3 && yearTxt.length < 4 ? 0.8 : 1), 700);
         ctx.fillStyle = dim ? "rgba(255,255,255,.45)" : "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(yearTxt, p.x, p.y + 0.5);
       }
@@ -1580,7 +1585,7 @@
           if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
           if (cmpOn) dim = cmpAnd.indexOf(p) < 0;
           var showLab = p.star || !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
-          drawDot(p, dim, showLab ? p.short : "", dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
+          drawDot(p, dim, showLab ? p.short : "", NUM ? String(p.no) : dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
         });
         kwNodes.forEach(function (n) {
           var b = ease((now - n.born) / 500), f = inB || (f0grp) ? null : focus;
