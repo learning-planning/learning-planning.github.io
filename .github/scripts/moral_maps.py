@@ -23,6 +23,14 @@ REDIRECTS = {"/tejina-map.html": "/moral-maps/tejina.html", "/en/tejina-map.html
 REQ_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfIx7M0DP3BWZFzN3cG-O-FdBsazxv4VEFfGt8mWMC3mv3bDA/viewform"
 REQ_FROM, REQ_UNTIL = "2026-12-27", "2027-01-10"
 REQ_ID = "request"
+OG = {"ja": "/assets/img/og/moral-maps.png", "en": "/assets/img/og/moral-maps-en.png"}  # SNS で共有されたときの画像（make_map_og.py）
+
+
+def date_text(iso, lang):
+    """2026-12-27 → 2026年12月27日／27 December 2026"""
+    import datetime
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.year}年{d.month}月{d.day}日" if lang == "ja" else f"{d.day} {d.strftime('%B')} {d.year}"
 
 
 def _req_until_iso():
@@ -204,7 +212,10 @@ def _hub(lang, H, C):
     items = [{"@type": "ListItem", "position": i + 1, "url": C.SITE_URL + m.card(lang)["path"], "name": m.card(lang)["h"]} for i, m in enumerate(_materials())]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": t["h1"], "url": C.SITE_URL + HUB[lang], "inLanguage": lang,
           "description": t["desc"], "mainEntity": {"@type": "ItemList", "itemListElement": items}}
-    return dict(path=HUB[lang], alt=HUB["en" if ja else "ja"], title=t["title"], desc=t["desc"], body=body, crumbs=crumbs, ld=[H.ld_org(lang), ld])
+    import datetime
+    upd = max(m.UPDATED for m in _materials())
+    return dict(path=HUB[lang], alt=HUB["en" if ja else "ja"], title=t["title"], desc=t["desc"], body=body, crumbs=crumbs, ld=[H.ld_org(lang), ld],
+                image=OG[lang], lastmod=datetime.date.fromisoformat(upd))
 
 
 def home_band(lang, H):
@@ -227,6 +238,15 @@ def redirect_html(old, new, canonical):
             f'<link rel="canonical" href="{canonical}"><meta name="robots" content="noindex">'
             f'<script>location.replace("{new}"+location.search+location.hash)</script>'
             f'<meta http-equiv="refresh" content="0; url={new}"></head><body><p><a href="{new}">{new}</a></p></body></html>')
+
+
+def files(lang):
+    """ページのほかに書き出すファイル（教材ごとの資料の一覧の CSV など）。build.py が書く。"""
+    out = []
+    for m in _materials():
+        if hasattr(m, "files"):
+            out += m.files(lang)
+    return out
 
 
 def pages(lang, H, C):

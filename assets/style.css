@@ -1507,3 +1507,13 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .mm-chip.closed{display:none}
 @media (max-width:999px){.mm-req-in{grid-template-columns:1fr}.mm-form iframe{height:1520px}}
 @media (max-width:620px){.mm-form iframe{height:2150px}}
+
+/* 道徳教材マップ：最終更新・引用のしかた（2026年12月27日） */
+.tj-upd{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.tj-upd a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.mm-cite{margin:28px 0 0;padding:20px 22px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.mm-cite h3{margin:0 0 8px;font-size:clamp(17px,1.8vw,20px)}
+.mm-cite p{margin:6px 0}
+.mm-cite-t{padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed var(--line);line-height:1.8;overflow-wrap:anywhere;user-select:all}
+.mm-cite-row{margin:10px 0 0}
+.mm-copy{cursor:pointer;font:inherit;font-weight:700;color:var(--ink)}

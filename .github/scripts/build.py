@@ -937,6 +937,10 @@ def main():
     import moral_maps as MM
     for old, new in MM.REDIRECTS.items():
         write(old, MM.redirect_html(old, new, url(new)))
+    # 道徳教材マップの資料の一覧（CSV。題名・発行元・年・リンクなどの情報だけ。2026年12月27日）
+    for lang in ("ja", "en"):
+        for path, text in MM.files(lang):
+            write(path, text)
 
     # 404
     write("/404.html", head("ja", "/404.html", "ページが見つかりません / Page not found", "", None) +

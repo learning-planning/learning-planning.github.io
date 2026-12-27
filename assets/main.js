@@ -25,6 +25,36 @@
     }
   });
 
+  // 引用のしかたの「閲覧日」：ページを開いた日を入れる（data-today="ja" / "en"）
+  document.querySelectorAll('[data-today]').forEach(el => {
+    const d = new Date();
+    el.textContent = el.dataset.today === 'ja' ? `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`
+      : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  });
+  // 「コピーする」ボタン（data-copy＝コピーする要素のセレクター）。押すとボタンの文字が data-done に2秒変わる
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const el = document.querySelector(b.dataset.copy);
+    if (!el) return;
+    const text = el.innerText.trim();
+    const done = () => {
+      const was = b.textContent;
+      b.textContent = b.dataset.done || '✓';
+      setTimeout(() => { b.textContent = was; }, 2000);
+    };
+    const fallback = () => {  // クリップボードが使えないときは、文字を選んだ状態にする
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      try { if (document.execCommand('copy')) done(); } catch (err) { /* 選んだ状態のまま */ }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  });
+
   // 画像が読み込めないときは、デザインされた代替表示（.fb）を見せる
   const fail = img => img.remove();
   document.querySelectorAll('img[data-fb]').forEach(img => {

@@ -16,6 +16,10 @@ import tejina_data as D
 import tejina_en as E
 
 PATHS = {"ja": "/moral-maps/tejina.html", "en": "/en/moral-maps/tejina.html"}
+CSV = {"ja": "/moral-maps/tejina-documents.csv", "en": "/en/moral-maps/tejina-documents.csv"}  # 集めた資料の一覧（題名・発行元・年・リンクなど。本文や要点は入れない）
+OG = {"ja": "/assets/img/og/moral-maps-tejina.png", "en": "/assets/img/og/moral-maps-tejina-en.png"}  # SNS で共有されたときの画像（make_map_og.py）
+# 公開日と最終更新日。資料を足したり外したりしたら UPDATED を変える（ページの「最終更新」・引用のしかた・サイトマップの lastmod・構造化データに出る）
+PUBLISHED, UPDATED = "2026-12-27", "2026-12-27"
 W2 = {2: 3, 1: 1}
 
 # どの教材にも当てはまる5つの観点（キーワードの選び方の一般論）
@@ -51,9 +55,9 @@ LINK = {c for c in GOF if c not in PREMISE}
 TX = {
     "ja": dict(
         h1="教材「手品師」つながりマップ", en="Moral Story Map", crumbs=[("ホーム", "/"), ("道徳教材マップ", MM.HUB["ja"]), ("「手品師」", PATHS["ja"])],
-        title="教材「手品師」つながりマップ｜道徳教材マップ｜一般社団法人ラーニング・プランニング研究所",
-        desc=("道徳の教材「手品師」について、全国の教育委員会・学校・大学・教科書会社などが公開している指導案や研究資料を集め、"
-              "発問・活動・価値のとらえ方・研究の論点などのキーワードでつながりを描いたマップ。"),
+        title="「手品師」の指導案・発問・研究{n}件をつなぐマップ｜道徳教材マップ｜一般社団法人ラーニング・プランニング研究所",
+        desc=("道徳の教材「手品師」の指導案・発問・板書・役割演技から研究論文まで、全国の教育委員会・学校・大学・教科書会社などが公開する{n}件を集め、"
+              "授業の考え方・発問・活動・価値のとらえ方などのキーワードでつないだマップ（{y0}年〜）。"),
         lead=["全国の教育委員会・教育センター・学校・大学・教科書会社などがインターネットで公開している、道徳の教材「手品師」の指導案・実践報告・研究資料を集めて、そのつながりを描きました。",
               "資料の点を押すたびに、その資料とほかの資料をつなぐキーワードがひとつ見つかります。点の中の数字は資料の番号です。"],
         nums=["件の資料", "種類の発行元", "のキーワード", "年から"],
@@ -73,9 +77,9 @@ TX = {
         noscript="このマップを見るには JavaScript を有効にしてください。資料の一覧は下にあります。", modes="マップの使い方"),
     "en": dict(
         h1="“The Magician” lesson-plan map", en="Moral Story Map", crumbs=[("Home", "/en/"), ("Moral Story Maps", MM.HUB["en"]), ("“The Magician”", PATHS["en"])],
-        title="“The Magician” lesson-plan map | Moral Story Maps | Learning Planning Institute",
-        desc=("A map of lesson plans and studies on the Japanese moral education story “The Magician” (Tejinashi), published online by boards of education, "
-              "schools, universities and publishers across Japan, linked by keywords about questions, activities, ways of reading the value and research issues."),
+        title="“The Magician” (Tejinashi): {n} moral education lesson plans and studies mapped | Moral Story Maps | Learning Planning Institute",
+        desc=("Lesson plans, key questions and studies on “The Magician” (Tejinashi), a Japanese moral education story: {n} documents published online by boards of education, "
+              "schools, universities and publishers across Japan, linked by keywords about the lesson, questions, activities and ways of reading the value ({y0}–)."),
         lead=["“The Magician” (Tejinashi) is a standard reading in Japanese elementary moral education: a little-known street magician keeps his promise to perform for a lonely boy instead of taking his big chance at a grand theater. "
               "We gathered lesson plans, practice reports and studies on it that boards of education, schools, universities and publishers have put online, and drew how they connect.",
               "Each time you tap a document, one keyword that links it to others is found. The number in each dot is the document’s number. Documents are in Japanese; titles here are our translations."],
@@ -353,7 +357,11 @@ def _page(lang, H, C):
                 for c in GROUPS[g]["ids"] if c in vocab) + "</p></div>" for g, v in G.items())
     n_ex = sum(d["src"] == "抜粋" for d in docs)
     n_ti = sum(d["src"] == "題名" for d in docs)
-    body += f'''<section class="band tj-intro"><div class="wrap">{lead}{nums}{MM.request_chip(lang, H)}</div></section>
+    upd = MM.date_text(UPDATED, lang)
+    upd_line = (f'<p class="tj-upd">最終更新：{upd}（資料{len(docs)}件）・<a href="#cite">引用のしかた</a>・<a href="{CSV[lang]}" download>資料の一覧（CSV）</a></p>' if ja else
+                f'<p class="tj-upd">Last updated {upd} ({len(docs)} documents) · <a href="#cite">How to cite</a> · <a href="{CSV[lang]}" download>Document list (CSV)</a></p>')
+    cite = _cite(lang, len(docs), esc, j)
+    body += f'''<section class="band tj-intro"><div class="wrap">{lead}{nums}{upd_line}{MM.request_chip(lang, H)}</div></section>
 <section class="rmap-band"><div class="wrap">
 <div class="rmap" id="rmap">
 <div class="rmap-stage"><canvas role="img" aria-label="{esc(t["canvas"])}"></canvas>
@@ -364,7 +372,7 @@ def _page(lang, H, C):
 </div></div></section>
 <section class="band rmap-below-band"><div class="wrap">
 <div class="rmap-stars" data-starbox hidden><h2>{j(t["star_h"])}</h2><p>{j(t["star_p"])}</p><ol class="rmap-starlist"></ol>{R.star_method(lang, "資料" if ja else "document", False, bridge=False, kwstar=True)}</div>
-<h2>{j(t["list_h"].format(n=len(docs)))}</h2><p class="tj-note">{j(t["list_note"])}</p><div class="tj-cols">{plist}</div>
+<h2>{j(t["list_h"].format(n=len(docs)))}</h2><p class="tj-note">{j(t["list_note"])} <a href="{CSV[lang]}" download>{"一覧をCSVでダウンロード" if ja else "Download the list as CSV"}</a></p><div class="tj-cols">{plist}</div>
 <div class="rmap-ext" data-extbox hidden><h2>{j(t["ext_h"])}</h2><p>{j(t["ext_lead"])}</p><ol class="rmap-extlist" aria-live="polite"></ol></div>
 <div class="tj-below">
 <div><h2>{j(t["kw_h"])}</h2><p class="tj-note">{j(t["kw_note"])}</p><div class="rmap-kwlist">{klist}</div>{_rule_box(lang, vocab, esc)}</div>
@@ -372,15 +380,99 @@ def _page(lang, H, C):
 </div>
 <h2>{j(t["find_h"])}</h2>{_findings(lang, docs, esc)}
 <div class="rs-how tj-method"><h3>{j(t["method_h"])}</h3><ul>{_methods(lang, len(GOF), len(LINK), n_ex, n_ti)}</ul></div>
+{cite}
 <p class="xback"><a class="more" href="{MM.HUB[lang]}">{j(t["back"])}</a></p>
 </div></section>
 <script type="application/json" id="rmap-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="/assets/research.js?v={H.ASSET_V["research.js"]}" defer></script>'''
     path = PATHS[lang]
+    title, desc = t["title"].format(n=len(docs)), t["desc"].format(n=len(docs), y0=min(years))
+    story = {"@type": "CreativeWork", "name": "手品師" if ja else "The Magician (Tejinashi)", "author": {"@type": "Person", "name": "江橋照雄" if ja else "Teruo Ebashi"}}
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["h1"], "url": C.SITE_URL + path, "inLanguage": lang,
-          "description": t["desc"], "isPartOf": {"@type": "CollectionPage", "url": C.SITE_URL + MM.HUB[lang]},
-          "about": {"@type": "CreativeWork", "name": "手品師" if ja else "The Magician (Tejinashi)", "author": {"@type": "Person", "name": "江橋照雄" if ja else "Teruo Ebashi"}}}
-    return dict(path=path, alt=PATHS["en" if ja else "ja"], title=t["title"], desc=t["desc"], body=body, crumbs=t["crumbs"], ld=[H.ld_org(lang), ld])
+          "description": desc, "isPartOf": {"@type": "CollectionPage", "url": C.SITE_URL + MM.HUB[lang]}, "about": story,
+          "datePublished": PUBLISHED, "dateModified": UPDATED}
+    import datetime
+    return dict(path=path, alt=PATHS["en" if ja else "ja"], title=title, desc=desc, body=body, crumbs=t["crumbs"],
+                ld=[H.ld_org(lang), ld, _dataset_ld(lang, C, docs, vocab, linked, years, story)],
+                image=OG[lang], lastmod=datetime.date.fromisoformat(UPDATED))
+
+
+def _cite_text(lang, n):
+    """引用のしかた（閲覧日はページを開いた日を JS が入れる。JS がないときは空欄）。"""
+    upd = MM.date_text(UPDATED, lang)
+    y = PUBLISHED[:4]
+    if lang == "ja":
+        return (f"一般社団法人ラーニング・プランニング研究所（{y}）「教材「手品師」つながりマップ」『道徳教材マップ』{upd}更新（資料{n}件）. "
+                f"https://learning-planning.github.io{PATHS['ja']}"), "（閲覧日：{d}）"
+    return (f"Learning Planning Institute. ({y}). The Magician (Tejinashi) lesson-plan map [Interactive map]. In Moral Story Maps. "
+            f"Updated {upd} ({n} documents). https://learning-planning.github.io{PATHS['en']}"), " (accessed {d})"
+
+
+def _cite(lang, n, esc, j):
+    ja = lang == "ja"
+    text, acc = _cite_text(lang, n)
+    blank = "　　年　月　日" if ja else "…"
+    acc_html = esc(acc).replace("{d}", f'<span data-today="{lang}">{blank}</span>')
+    h, p, note, btn = (("このマップを引用するとき", "論文・レポート・研修の資料などで、このマップや「読み取りから見えること」を使うときは、次のように出典を書いてください。",
+                        "個々の指導案や論文の内容を引用するときは、元の資料を確かめ、その資料を出典にしてください。", "コピーする") if ja else
+                       ("How to cite this map", "If you use this map or “What the readings show” in a paper, report or training material, please cite it like this:",
+                        "To quote a particular lesson plan or paper, check the original document and cite it instead.", "Copy"))
+    return (f'<div class="mm-cite" id="cite"><h3>{j(h)}</h3><p>{j(p)}</p>'
+            f'<p class="mm-cite-t" id="cite-text">{esc(text)}{acc_html}</p>'
+            f'<p class="mm-cite-row"><button type="button" class="btn mm-copy" data-copy="#cite-text" data-done="{"コピーしました" if ja else "Copied"}">{btn}</button></p>'
+            f'<p class="tj-note">{j(note)}</p></div>')
+
+
+def _dataset_ld(lang, C, docs, vocab, linked, years, story):
+    """Google のデータセット検索などに向けて、集めた資料の一覧を Dataset として示す（中身はページに見えている一覧と同じ）。"""
+    ja = lang == "ja"
+    path = PATHS[lang]
+    text, _acc = _cite_text(lang, len(docs))
+    name = (f"教材「手品師」の指導案・実践報告・研究資料の一覧（{len(docs)}件）" if ja else
+            f"Lesson plans, practice reports and studies on the moral education story “The Magician” ({len(docs)} documents)")
+    desc = (f"道徳の読み物教材「手品師」（作：江橋照雄）について、全国の教育委員会・教育センター・学校・大学・教科書会社・研究会がインターネットで公開している指導案・実践報告・研究資料と、"
+            f"CiNii Research・J-STAGE で見つけた論文 {len(docs)}件の一覧。資料ごとに、題名・発行元・著者・年・資料の種類・元の資料へのリンクと、"
+            f"研究所が読み取った特徴（授業の考え方・授業の方法（発問・場面）・学習活動・価値のとらえ方・研究の論点の5つの観点、{len(linked)}のキーワード）を記録しています。資料の本文は含みません。" if ja else
+            f"A list of {len(docs)} lesson plans, practice reports and studies on the Japanese moral education story “The Magician” (Tejinashi, by Teruo Ebashi), "
+            "published online by boards of education, education centers, schools, universities, textbook publishers and study groups across Japan, plus papers found on CiNii Research and J-STAGE. "
+            f"For each document it records the title, publisher, author, year, type and a link to the original, with features read by the institute under five lenses "
+            f"(view of the lesson, methods, activities, ways of reading the value, research issues; {len(linked)} keywords). It does not contain the documents themselves.")
+    kws = ["道徳", "道徳科", "手品師", "指導案", "発問", "読み物教材", "誠実"] if ja else ["moral education", "Japan", "Tejinashi", "The Magician", "lesson plans", "reading materials"]
+    kws += [vocab[c]["label"] for c in linked][:20]
+    return {"@context": "https://schema.org", "@type": "Dataset", "@id": C.SITE_URL + path + "#dataset", "name": name, "description": desc,
+            "url": C.SITE_URL + path, "inLanguage": lang, "isAccessibleForFree": True, "keywords": kws,
+            "creator": {"@id": C.SITE_URL + "/#org"}, "publisher": {"@id": C.SITE_URL + "/#org"},
+            "datePublished": PUBLISHED, "dateModified": UPDATED, "temporalCoverage": f"{min(years)}/{max(years)}",
+            "spatialCoverage": {"@type": "Place", "name": "日本" if ja else "Japan"}, "about": story, "creditText": text,
+            "variableMeasured": (["題名", "発行元", "著者", "年", "資料の種類", "発行元の種類", "読み取り（本文・抜粋・題名のみ）", "キーワード"] if ja else
+                                 ["title", "publisher", "author", "year", "document type", "publisher type", "read from (full text, excerpt, title only)", "keywords"]),
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": C.SITE_URL + CSV[lang]}],
+            "isPartOf": {"@type": "CollectionPage", "url": C.SITE_URL + MM.HUB[lang]}}
+
+
+def csv_text(lang):
+    """集めた資料の一覧（CSV、Excel で開けるよう BOM 付き）。題名・発行元・年・リンクなどの情報だけで、本文や要点は入れない。"""
+    import csv
+    import io
+    ja = lang == "ja"
+    data, order = build(lang)
+    vocab = data["keywords"]
+    safe = lambda v: ("'" + v) if isinstance(v, str) and v and v[0] in "=+-@" else v  # 表計算ソフトで式として動かないように
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\r\n")
+    w.writerow(["番号", "題名", "発行元", "著者", "年", "資料の種類", "発行元の種類", "教科書", "読み取り", "キーワード", "URL"] if ja else
+               ["No", "Title (our translation)", "Publisher", "Author", "Year", "Type", "Publisher type", "Textbook", "Read from", "Keywords", "URL (Japanese)"])
+    srcw = TX[lang]["srcw"]
+    for d in sorted(order, key=lambda x: x["no"]):
+        kw = "; ".join(vocab[c]["label"] for c in d["kw"] if c in vocab)
+        w.writerow([safe(x) for x in [d["no"], d["title"], d["org"], d["author"], d["year"] or "", d["kind"], data["fields"][d["field"]]["label"],
+                                      d["tb"], srcw[d["src"]], kw, d["url"]]])
+    return "\ufeff" + buf.getvalue()
+
+
+def files(lang):
+    """ページのほかに書き出すファイル（build.py が書く）。"""
+    return [(CSV[lang], csv_text(lang))]
 
 
 _CARD = {}
