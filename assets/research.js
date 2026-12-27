@@ -93,7 +93,7 @@
     });
     var byId = {};
     papers.forEach(function (p) { byId[p.id] = p; });
-    /* 資料の番号（12/27 ご依頼）：マップの点の中・パネルの一覧・中心の星・PDF の記録で同じ番号を使う。番号は data の no（なければ並び順）。資料が多いマップ（dense）だけで出す */
+    /* 資料の番号（12/27 ご依頼）：マップの点の中・パネルの一覧・中心文献・PDF の記録で同じ番号を使う。番号は data の no（なければ並び順）。資料が多いマップ（dense）だけで出す */
     var NUM = O.numbers != null ? !!O.numbers : dense;
     papers.forEach(function (p, i) { if (p.no == null) p.no = i + 1; });
     function noTag(p) { return NUM && p && p.type === "p" ? '<b class="rp-no">' + p.no + "</b>" : ""; }
@@ -140,7 +140,7 @@
        ① 特徴的なことばの重み（その論文によく出て、ほかの論文には少ないことばほど重い＝tf-idf）
        ② ことばの重なりでつながる強さ（重みのコサイン類似度を、ほかの全部の論文と足し合わせる）
        ③ ことばのグループへの広がり（グループごとの重みの割合から：1−Σ割合²。一つのグループにかたよらず、いくつものグループにまたがるか）
-       星は2種類（12/27 ご依頼）：「多くとつながる星」（②の順）と「入口となる星」（12/27 に「橋わたしの星」から改名。③の順。②が中くらい以上で、2つ以上のグループにまたがるもの）。
+       中心文献は2種類（12/27 ご依頼。同日「中心の星」から「中心文献」に改名）：「多くとつながる文献」（②の順）と「入口となる文献」（12/27 に「橋わたしの星」→「入口となる星」→「入口となる文献」と改名。③の順。②が中くらい以上で、2つ以上のグループにまたがるもの）。
        2つを1つの点数に混ぜない（Guimerà & Amaral 2005 も、つながりの強さと広がりを2つの軸のまま扱う）。
        題名だけの資料は、マップがその中身を知らないので星にもおすすめにもしない（読み取りの確かさは点数にかけず、表示で示す）。資料が多いときは同じ種類から2件まで */
     var groups = data.groups || null, gIds = groups ? Object.keys(groups) : [];
@@ -190,7 +190,7 @@
     var BRIDGE = O.bridgeStars !== false;  // 試作は false（12/27 ご依頼：教材全体の入口は星にしない）
     var bridgeCand = !BRIDGE ? [] : eligible.filter(function (p) { return gIds.length > 1 && p.gspan.length >= 2 && p.str >= strMed; });
     bridgeCand.slice().sort(function (a, b) { return b.part - a.part || b.str - a.str; }).forEach(function (p, i) { p.partRank = i + 1; });
-    /* 似たものを避けるのは、それぞれの上位の中だけ（上位から遠い順位の資料が「多くとつながる星」にならないように） */
+    /* 似たものを避けるのは、それぞれの上位の中だけ（上位から遠い順位の資料が「多くとつながる文献」にならないように） */
     var SHORT = Math.ceil(STARN * 2.5);
     var starSets = {
       hub: mmrPick(eligible.slice().sort(function (a, b) { return b.str - a.str; }).slice(0, SHORT), function (p) { return p.str; }, STARN, 0.5),
@@ -1538,7 +1538,7 @@
     var kstP = null;
     function drawDot(p, dim, label, yearTxt) {
       var st = p.star || (p === kstP ? 7 : 0);
-      if (st) {  // 中心の星：金色の光と、回る十字の光
+      if (st) {  // 中心文献（★）：金色の光と、回る十字の光
         var gl = ctx.createRadialGradient(p.x, p.y, p.r, p.x, p.y, p.r * 3.6);
         gl.addColorStop(0, rgba(starC(p), dim ? 0.12 : 0.42)); gl.addColorStop(1, rgba(starC(p), 0));
         ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.6, 0, 6.283); ctx.fill();
