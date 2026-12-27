@@ -29,12 +29,12 @@ def norm(text):
     return re.sub(r"\s+", "", t).lower()
 
 
-def count(text):
+def count(text, least=None):
     t = norm(text)
     out = {}
     for kw in research.VOCAB:
         n = sum(len(re.findall(p, t)) for p in kw["pat"])
-        if n >= kw.get("min", 2):
+        if n >= (least or kw.get("min", 2)):
             out[kw["id"]] = n
     return out
 
@@ -55,15 +55,18 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     src = Path(sys.argv[1])
-    texts = {}
+    texts, titles = {}, {}
     for p in research.PAPERS:
         f = src / f'{p["id"]}.txt'
         if f.exists():
             texts[p["id"]] = f.read_text(encoding="utf-8")
+        elif p.get("src") == "題名":  # 本文がオンラインで公開されていない論文：題名と副題のことばだけで数える（1回でよい。12/27）
+            titles[p["id"]] = p["title_ja"] + " " + p.get("sub_ja", "")
         else:
             print(f"本文がありません（前回の結果を残します）: {f}")
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    res = {p["id"]: (count(texts[p["id"]]) if p["id"] in texts else old.get(p["id"], {})) for p in research.PAPERS}
+    res = {p["id"]: (count(texts[p["id"]]) if p["id"] in texts else count(titles[p["id"]], 1) if p["id"] in titles else old.get(p["id"], {}))
+           for p in research.PAPERS}
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     # 確認用の表：キーワードごとに、出てくる論文
     for kw in research.VOCAB:

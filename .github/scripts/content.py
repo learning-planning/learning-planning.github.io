@@ -684,7 +684,8 @@ def pages(lang, H):
     import research  # 研究業績・論文のつながりマップ（.github/scripts/research.py、2026年12月25日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
-    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me)
+    import tejina_map  # 教材「手品師」つながりマップ（.github/scripts/tejina_map.py、2026年12月27日追加）
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + tejina_map.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):

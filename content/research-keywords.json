@@ -15,7 +15,12 @@
   "self_inv": 3,
   "critical": 13,
   "knowledge_exp": 15,
-  "history": 19
+  "history": 19,
+  "questioning": 6,
+  "tokumoku": 4,
+  "shinjou": 4,
+  "giron": 4,
+  "naiyou": 9
  },
  "reading-model-2021": {
   "moral_value": 6,
@@ -32,7 +37,8 @@
   "meaning": 18,
   "knowledge_exp": 101,
   "inference": 56,
-  "cognition": 26
+  "cognition": 26,
+  "thinking": 3
  },
  "anti-bullying-maryland-2018": {
   "bullying": 260,
@@ -49,7 +55,8 @@
   "critical": 8,
   "history": 10,
   "us_ed": 35,
-  "japan": 8
+  "japan": 8,
+  "naiyou": 4
  },
  "character-education-inquiry-2013": {
   "family": 8,
@@ -61,7 +68,10 @@
   "evidence": 2,
   "history": 22,
   "us_ed": 17,
-  "japan": 3
+  "japan": 3,
+  "psych": 8,
+  "assess": 2,
+  "morality": 14
  },
  "service-learning-2013": {
   "bullying": 8,
@@ -81,7 +91,9 @@
   "subjects": 10,
   "cos": 2,
   "us_ed": 22,
-  "japan": 12
+  "japan": 12,
+  "morality": 5,
+  "social_studies": 3
  },
  "cyberbullying-2012": {
   "bullying": 226,
@@ -115,7 +127,10 @@
   "cos": 2,
   "problem_solving": 1,
   "us_ed": 29,
-  "japan": 6
+  "japan": 6,
+  "morality": 3,
+  "curriculum": 9,
+  "social_studies": 4
  },
  "whole-language-2011": {
   "critical": 9,
@@ -123,6 +138,353 @@
   "meaning": 16,
   "knowledge_exp": 21,
   "inference": 9,
-  "cognition": 24
+  "cognition": 24,
+  "image": 5
+ },
+ "schank-script-2026": {
+  "knowledge_exp": 2
+ },
+ "expression-evaluation-2026": {
+  "image": 1,
+  "assess": 1
+ },
+ "off-ct-2026": {
+  "teacher_ed": 1,
+  "career": 1,
+  "curriculum": 1
+ },
+ "triadic-lesson-2026": {
+  "moral_subject": 1,
+  "reading_mat": 1,
+  "mock": 1,
+  "naiyou": 1
+ },
+ "abstract-concepts-2026": {
+  "moral_subject": 1,
+  "abstract": 1
+ },
+ "storytelling-2026": {
+  "knowledge_exp": 1,
+  "psych": 1,
+  "selfc": 1
+ },
+ "autonomous-questions-2026": {},
+ "creativity-music-2026": {},
+ "study-log-2025": {
+  "assess": 2
+ },
+ "hanasaki-yama-2025": {
+  "moral_subject": 1,
+  "mock": 1,
+  "questioning": 1
+ },
+ "hikigaeru-roba-2025": {
+  "moral_subject": 1,
+  "mock": 1
+ },
+ "naita-akaoni-2025": {
+  "moral_subject": 1,
+  "mock": 1,
+  "yusaburi": 1
+ },
+ "abstract-words-2025": {
+  "moral_subject": 1,
+  "abstract": 1
+ },
+ "kasumigaura-2024": {
+  "integrated": 1
+ },
+ "vygotsky-image-2024": {
+  "image": 1
+ },
+ "image-debate-2023": {
+  "hands_on": 6,
+  "cos": 1,
+  "critical": 6,
+  "knowledge_exp": 37,
+  "cognition": 48,
+  "image": 137,
+  "thinking": 2,
+  "psych": 41,
+  "philosophy": 16
+ },
+ "image-prehistory-2023": {
+  "critical": 5,
+  "knowledge_exp": 23,
+  "inference": 3,
+  "cognition": 2,
+  "image": 156,
+  "thinking": 2,
+  "psych": 26,
+  "philosophy": 13
+ },
+ "school-training-2023": {
+  "knowledge_exp": 25,
+  "inference": 9,
+  "image": 3,
+  "lesson_study": 43,
+  "yusaburi": 13,
+  "integrated": 14,
+  "curriculum": 9
+ },
+ "image-concept-2023": {
+  "indoctrination": 2,
+  "subjects": 5,
+  "mext": 12,
+  "usami": 10,
+  "critical": 3,
+  "meaning": 2,
+  "knowledge_exp": 14,
+  "cognition": 2,
+  "image": 222,
+  "psych": 8,
+  "verbal": 6,
+  "social_studies": 14
+ },
+ "career-education-2022": {
+  "career": 2,
+  "tokkatsu": 1,
+  "curriculum": 1
+ },
+ "lesson-study-survey-2022": {
+  "lesson_study": 1
+ },
+ "image-thinking-2022": {
+  "usami": 65,
+  "critical": 2,
+  "knowledge_exp": 18,
+  "image": 164,
+  "thinking": 35,
+  "symbol": 130,
+  "verbal": 8,
+  "philosophy": 9
+ },
+ "child-assessment-2021": {
+  "moral_subject": 1,
+  "thinking": 1,
+  "assess": 2
+ },
+ "thinking-guidance-2021": {
+  "usami": 48,
+  "critical": 7,
+  "meaning": 5,
+  "knowledge_exp": 77,
+  "inference": 2,
+  "cognition": 3,
+  "japan": 3,
+  "image": 113,
+  "thinking": 61,
+  "symbol": 23,
+  "psych": 6,
+  "verbal": 22,
+  "philosophy": 6
+ },
+ "literacy-wac-2021": {
+  "mext": 2,
+  "cos": 6,
+  "critical": 5,
+  "knowledge_exp": 24,
+  "cognition": 25,
+  "us_ed": 12,
+  "japan": 5,
+  "psych": 6
+ },
+ "regret-1-2020": {
+  "bullying": 101,
+  "rights": 2,
+  "family": 2,
+  "moral_value": 17,
+  "hands_on": 11,
+  "mext": 10,
+  "cos": 4,
+  "moral_subject": 13,
+  "reading_mat": 14,
+  "characters": 7,
+  "usami": 3,
+  "self_inv": 5,
+  "critical": 9,
+  "reading_models": 2,
+  "knowledge_exp": 19,
+  "regret": 61,
+  "giron": 2
+ },
+ "regret-2-2020": {
+  "moral_value": 2,
+  "hands_on": 4,
+  "cos": 1,
+  "moral_subject": 10,
+  "reading_mat": 30,
+  "characters": 5,
+  "usami": 10,
+  "self_inv": 1,
+  "critical": 2,
+  "reading_models": 8,
+  "meaning": 2,
+  "knowledge_exp": 12,
+  "inference": 24,
+  "questioning": 7,
+  "regret": 15,
+  "tokumoku": 4,
+  "giron": 2,
+  "naiyou": 19
+ },
+ "kangae-giron-2020": {
+  "bullying": 2,
+  "moral_value": 10,
+  "hands_on": 3,
+  "mext": 10,
+  "cos": 24,
+  "problem_solving": 2,
+  "moral_subject": 27,
+  "reading_mat": 8,
+  "characters": 10,
+  "self_inv": 1,
+  "critical": 3,
+  "meaning": 3,
+  "knowledge_exp": 9,
+  "history": 7,
+  "shinjou": 17,
+  "giron": 60,
+  "morality": 14,
+  "curriculum": 13
+ },
+ "tokumoku-2020": {
+  "kohlberg": 1,
+  "mext": 8,
+  "cos": 15,
+  "moral_subject": 13,
+  "reading_mat": 9,
+  "characters": 2,
+  "magician": 4,
+  "usami": 64,
+  "self_inv": 2,
+  "critical": 9,
+  "meaning": 5,
+  "knowledge_exp": 32,
+  "japan": 4,
+  "tokumoku": 132,
+  "shinjou": 3,
+  "giron": 4,
+  "naiyou": 4,
+  "morality": 4
+ },
+ "yusaburi-2020": {
+  "cos": 1,
+  "usami": 4,
+  "critical": 5,
+  "knowledge_exp": 7,
+  "inference": 2,
+  "history": 6,
+  "japan": 3,
+  "thinking": 3,
+  "lesson_study": 16,
+  "questioning": 15,
+  "yusaburi": 62
+ },
+ "bullying-problem-solving-2019": {
+  "bullying": 142,
+  "family": 2,
+  "indoctrination": 2,
+  "hands_on": 6,
+  "mext": 7,
+  "cos": 9,
+  "problem_solving": 27,
+  "moral_subject": 14,
+  "critical": 4,
+  "giron": 8,
+  "naiyou": 16
+ },
+ "evidence-character-2019": {
+  "usdoe": 6,
+  "family": 17,
+  "community": 19,
+  "school_climate": 2,
+  "char_ed": 109,
+  "char_orgs": 18,
+  "values_clar": 2,
+  "kohlberg": 5,
+  "evidence": 143,
+  "cos": 1,
+  "knowledge_exp": 9,
+  "us_ed": 51,
+  "japan": 7,
+  "morality": 3
+ },
+ "william-james-2019": {
+  "hands_on": 7,
+  "critical": 6,
+  "meaning": 4,
+  "knowledge_exp": 36,
+  "inference": 2,
+  "history": 6,
+  "us_ed": 5,
+  "psych": 24,
+  "selfc": 24,
+  "philosophy": 112
+ },
+ "curriculum-history-2018": {
+  "family": 3,
+  "mext": 30,
+  "cos": 34,
+  "problem_solving": 1,
+  "critical": 3,
+  "knowledge_exp": 90,
+  "history": 40,
+  "japan": 28,
+  "curriculum": 43,
+  "social_studies": 39
+ },
+ "teaching-practice-2017": {
+  "rights": 4,
+  "family": 12,
+  "community": 4,
+  "hands_on": 18,
+  "mext": 22,
+  "knowledge_exp": 34,
+  "japan": 6,
+  "early": 110,
+  "teacher_ed": 156
+ },
+ "kindergarten-moral-2016": {
+  "family": 7,
+  "community": 2,
+  "citizenship": 2,
+  "hands_on": 3,
+  "mext": 6,
+  "cos": 5,
+  "moral_subject": 2,
+  "history": 15,
+  "japan": 9,
+  "early": 61,
+  "morality": 11,
+  "curriculum": 9,
+  "social_studies": 6
+ },
+ "self-psychology-2015": {
+  "knowledge_exp": 6,
+  "inference": 4,
+  "history": 11,
+  "psych": 76,
+  "selfc": 99
+ },
+ "postwar-moral-2013": {
+  "history": 2,
+  "social_studies": 1
+ },
+ "service-learning-tokkatsu-2012": {
+  "sl": 1,
+  "career": 1,
+  "tokkatsu": 1
+ },
+ "us-moral-practice-2011": {
+  "char_ed": 2,
+  "us_ed": 1
+ },
+ "great-debate-2010": {
+  "history": 1,
+  "us_ed": 1
+ },
+ "durkheim-2009": {
+  "morality": 2
  }
 }

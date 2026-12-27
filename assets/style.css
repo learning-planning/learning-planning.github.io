@@ -1381,3 +1381,52 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 .prose .btn-row a.pill{color:#fff;text-decoration:none}
 .prose .btn-row a.pill:hover{color:#fff}
 .prose .btn-row a.btn{color:var(--ink);text-decoration:none}
+
+/* 教材「手品師」つながりマップ（/tejina-map.html、tejina_map.py。2026年12月27日にサイトへ） */
+.tj-intro p{max-width:62em}
+.tj-nums{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.tj-nums li{background:#fff;border-radius:14px;padding:8px 16px;font-size:13px}
+.tj-nums b{font-size:22px;margin-right:4px;font-family:var(--mincho)}
+.tj-below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media (max-width:900px){.tj-below{grid-template-columns:1fr}}
+.tj-g h3 i,.tj-kg h4 i,.tj-bars i,td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:6px;vertical-align:0}
+.tj-g h3 small{color:var(--muted);font-weight:400}
+.tj-g .rmap-papers{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tj-kg h4{font-size:13px;margin:12px 0 6px;color:var(--muted)}
+.tj-kg p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tj-kg .rk{font:600 12.5px/1.3 var(--maru);border:1.5px solid var(--k);background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer}
+.tj-kg .rk small{margin-left:5px;color:var(--muted);font-weight:400}
+.tj-kg .rk:hover{background:color-mix(in srgb,var(--k) 35%,#fff)}
+.tj-kg .rk[disabled]{opacity:.45;cursor:default}
+.tj-bars{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.tj-bars li{display:grid;grid-template-columns:minmax(0,18em) 1fr 4.5em;gap:10px;align-items:center;font-size:13.5px}
+.tj-bars .bar{height:10px;background:#f1e8de;border-radius:99px;overflow:hidden}
+.tj-bars .bar b{display:block;height:100%;background:linear-gradient(90deg,#FFA24D,#FF7A7A)}
+.tj-bars .n{text-align:right;font-weight:700}.tj-bars .n small{color:var(--muted);font-weight:400}
+@media (max-width:620px){.tj-bars li{grid-template-columns:1fr 3.5em}.tj-bars .bar{grid-column:1/-1;grid-row:2}}
+.tj-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media (max-width:760px){.tj-two{grid-template-columns:1fr}}
+.tj-list{margin:0;padding-left:1.2em;font-size:14px}
+.tj-note{font-size:12.5px;color:var(--muted)}
+.tj-chips{display:flex;flex-wrap:wrap;gap:8px}.tj-chips span{background:#f6efe7;border-radius:999px;padding:4px 12px;font-size:13px}
+.tj-method li{margin:4px 0}
+.tj-cols{columns:2 420px;column-gap:28px}
+.tj-cols .tj-g{break-inside:avoid-column}
+.tj-links{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.tj-links li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;break-inside:avoid}
+.tj-links a{font-weight:700;font-size:14px;line-height:1.5;color:var(--ink);text-decoration:none}
+.tj-links a:hover{text-decoration:underline}
+.tj-rule{margin:14px 0 6px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.tj-rule summary{font-weight:800;cursor:pointer}
+.tj-rule h4{margin:12px 0 4px;font-size:14px}
+.tj-rule ul,.tj-rule ol{margin:0;padding-left:1.3em;font-size:13.5px;line-height:1.7}
+.tj-rule li{margin:3px 0}
+.tj-rule li i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--k);margin-right:6px;vertical-align:-1px}
+.tj-rule li span{color:var(--muted);font-size:12.5px}
+.tj-no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:21px;padding:0 6px;margin-right:8px;border-radius:999px;background:#2a221c;color:#fff;font:800 12px/1 var(--maru);font-variant-numeric:tabular-nums;vertical-align:2px}
+.tj-links .ar{margin-left:4px;color:var(--muted);font-weight:400}
+.tj-links small{grid-column:1;font-size:12px;color:var(--muted);line-height:1.5}
+.tj-onmap{grid-column:2;grid-row:1/3;align-self:center;border:1px solid var(--line);background:#faf6f1;border-radius:999px;padding:7px 11px;font:700 12px/1.2 var(--maru);cursor:pointer;white-space:nowrap;color:var(--ink)}
+.tj-onmap:hover{border-color:var(--ink)}
+.tj-intro .tj-nums li{background:var(--sand)}
+.rs-mapcard2{grid-template-columns:minmax(0,1fr) auto;margin-top:14px;background:radial-gradient(120% 140% at 80% 30%,#2b2a3d,#0f0e17 70%)}
+@media (max-width:760px){.rs-mapcard2{grid-template-columns:1fr}}

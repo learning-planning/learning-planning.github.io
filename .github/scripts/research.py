@@ -32,6 +32,10 @@ FIELDS = {
     "us": dict(ja="アメリカの道徳教育・人格教育", en="Character education in the U.S.", color="#660AAA", map="#B98AFF", icon="globe"),
     "bully": dict(ja="いじめと子どもの権利", en="Bullying & children’s rights", color="#8B0000", map="#FF7A7A", icon="shield"),
     "read": dict(ja="読むこと・ことばと認知", en="Reading, language & cognition", color="#EB5F0A", map="#FFA24D", icon="book"),
+    # 12/27 researchmap の論文を足したときに加えた分野
+    "learn": dict(ja="イメージ・思考と学び", en="Images, thinking & learning", color="#0E7C86", map="#5FE0D2", icon="bulb"),
+    "teach": dict(ja="授業づくりと教師の学び", en="Lesson design & teacher learning", color="#1D5FA8", map="#7DB8FF", icon="school"),
+    "history": dict(ja="教育の歴史と思想", en="History & philosophy of education", color="#7A5230", map="#E3B98A", icon="clock"),
 }
 
 KINDS = {
@@ -39,6 +43,8 @@ KINDS = {
                  group_en="University bulletins (free PDF download)"),
     "journal": dict(ja="学会誌", en="Academic journal", group_ja="学会誌（論文を読めるページ・論文の情報へご案内します）",
                     group_en="Academic journals (links to the article or its record)"),
+    "other": dict(ja="論集・報告書", en="Collection or report", group_ja="そのほかの論集・報告書（論文の情報へご案内します）",
+                  group_en="Other collections & reports (links to the record)"),
 }
 
 # 著者。member は content.py の MEMBERS の id（役員ならリンクが付く）
@@ -172,6 +178,10 @@ PAPERS = [
                 ("repo", "https://hdl.handle.net/2065/33954")]),
 ]
 
+# 12/27 researchmap をもとに足した論文（research_more.py）
+from research_more import PAPERS_MORE  # noqa: E402
+PAPERS += PAPERS_MORE
+
 # つながりマップのキーワード。pat は正規表現（本文を NFKC にして空白を取り、英字を小文字にしたものに当てる）。
 # min：その回数以上出てきたら「その論文のことば」とする（初期値2）。
 VOCAB = [
@@ -214,6 +224,33 @@ VOCAB = [
     dict(id="history", ja="教育の歴史", en="History of education", pat=["歴史的", "20世紀", "1960年代", "戦後", "教育史"], min=5),
     dict(id="us_ed", ja="アメリカの教育", en="Education in the U.S.", pat=["アメリカ", "合衆国"], min=5),
     dict(id="japan", ja="日本への示唆", en="Lessons for Japan", pat=["我が国", "日本(?:の|に|で|へ)(?!道徳)"], min=3),
+    # ---- 12/27 researchmap の論文を足したときに加えたことば（イメージ・思考／授業づくりと教師の学び／歴史と思想／道徳の授業）
+    dict(id="image", ja="イメージ", en="Images", pat=["イメージ", "image"], min=3),
+    dict(id="thinking", ja="思考の過程と指導", en="Thinking processes", pat=["思考過程", "思考指導", "思考・理解"]),
+    dict(id="symbol", ja="記号・シンボル", en="Signs & symbols", pat=["シンボル", "記号"], min=5),
+    dict(id="psych", ja="心理学", en="Psychology", pat=["心理学"], min=5),
+    dict(id="verbal", ja="言語化", en="Putting things into words", pat=["言語化"], min=3),
+    dict(id="selfc", ja="自己・自我", en="The self", pat=["自我", "自己"], min=10),
+    dict(id="abstract", ja="抽象概念・抽象語", en="Abstract concepts", pat=["抽象概念", "抽象語", "抽象的な概念"]),
+    dict(id="lesson_study", ja="授業研究・校内研修", en="Lesson study & in-school training", pat=["授業研究", "校内研修"], min=3),
+    dict(id="mock", ja="模擬授業", en="Practice lessons", pat=["模擬授業"]),
+    dict(id="questioning", ja="発問", en="Teachers’ questions", pat=["発問"], min=5),
+    dict(id="yusaburi", ja="ゆさぶり", en="Challenging questions (yusaburi)", pat=["ゆさぶり", "揺さぶり"]),
+    dict(id="integrated", ja="小中一貫教育", en="Integrated elementary & lower secondary", pat=["小中一貫"]),
+    dict(id="early", ja="幼児教育・幼小の接続", en="Early childhood & the move to school", pat=["幼児教育", "幼稚園", "幼小"], min=5),
+    dict(id="teacher_ed", ja="教員養成・教職大学院", en="Teacher education", pat=["教員養成", "教育実習", "教職大学院", "養成校"], min=3),
+    dict(id="career", ja="キャリア教育・進路指導", en="Career education", pat=["キャリア", "進路指導"]),
+    dict(id="tokkatsu", ja="特別活動", en="Special activities", pat=["特別活動"]),
+    dict(id="assess", ja="学習の評価", en="Assessing learning", pat=["評価モデル", "指導と評価", "評価方法", "学習評価", "主体の評価", "スタディ・ログ", "学習履歴"]),
+    dict(id="regret", ja="後悔", en="Regret", pat=["後悔"], min=3),
+    dict(id="tokumoku", ja="徳目主義", en="Virtue-list teaching", pat=["徳目"], min=3),
+    dict(id="shinjou", ja="心情理解・心情主義", en="Focus on characters’ feelings", pat=["心情理解", "心情主義", "心情の読み取り"]),
+    dict(id="giron", ja="考え、議論する道徳", en="Moral education that thinks and discusses", pat=["考え、議論する", "考え議論する", "議論する道徳", "質的転換"]),
+    dict(id="naiyou", ja="内容項目", en="Value items", pat=["内容項目"], min=3),
+    dict(id="morality", ja="道徳性", en="Morality", pat=["道徳性"], min=3),
+    dict(id="curriculum", ja="教育課程", en="Curriculum", pat=["教育課程", "カリキュラム"], min=5),
+    dict(id="philosophy", ja="哲学・思想", en="Philosophy", pat=["哲学", "プラグマティズム"], min=5),
+    dict(id="social_studies", ja="社会科", en="Social studies", pat=["社会科"], min=3),
 ]
 
 
@@ -240,7 +277,11 @@ TXT = {
         papers_h="論文", papers_lead="{n}本の論文を紹介しています。並べ方を選べます。",
         views=[("year", "年代順"), ("field", "分野別"), ("kind", "種類別")], views_label="並べ方",
         unit="本", year_unit="年", by="著者", kw="つながりのことば", map_link="マップで見る",
+        tjcard_en="Lesson-plan map", tjcard_h="教材「手品師」つながりマップ", tjcard_btn="マップを開く",
+        tjcard_p="道徳の教材「手品師」について、全国の教育委員会・学校・大学・教科書会社などが公開している指導案や研究資料101件を集め、発問・活動・価値のとらえ方などのキーワードでつないだマップです。",
         orig="", note_kiyo="大学のリポジトリで公開されている版（PDF）です。",
+        note_none="本文はオンラインでは公開されていません（題名と掲載誌の情報だけを載せています）。",
+        note_cinii_only="本文はオンラインでは公開されていません。CiNii Research で論文の情報と、所蔵している図書館を調べられます。",
         note_cinii="本文は学会誌に掲載されています。CiNii Research で、この号を所蔵している図書館を調べられます。",
         note_jstage="J-STAGE で全文（PDF）を無料で読めます。",
         pdf="PDFをダウンロード", repo="リポジトリのページ", jstage="J-STAGEで読む（全文・無料）", cinii="論文の情報（CiNii Research）",
@@ -273,7 +314,7 @@ TXT = {
                "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "キーワードのパネルの「ほかのことばと共通点をさがす」で、ことばを2つ以上えらぶと、全部が出てくる論文と、いっしょに出てくることばがわかります。見つけたつながりや共通点は、マップの左下の「PDF」ボタン（またはパネルのボタン）で、論文の題名・著者・リンクつきの PDF にできます（印刷の画面で「PDFに保存」を選びます）。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
-        m_star_h="まず読みたい「中心文献」", m_star_p="中心文献は2種類あり、切りかえて見られます。「多くとつながる文献」（金色の ★）は、特徴的なことばでほかの多くの論文とつながる論文、「入口となる文献」（水色の ✧）は、いくつものテーマにまたがっていて、そこから複数のテーマに入っていける論文です。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
+        m_star_h="まず読みたい「中心文献」", m_star_p="ここに出るのは、特徴的なことばでほかの多くの論文とつながる「多くとつながる文献」（金色の ★、同じ分野からは2本まで）です。キーワードを押すと、そのことばの中心文献（そのことばを中心的に扱う論文のうち、そのことばでつながる論文の「重心」にいちばん近い論文）も ★ で光り、パネルの上に出ます。本文を読めていない論文（題名だけ）は中心文献にしません。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
         m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文と図書です（CiNii Research から。J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。",
         m_rotate="スマホを横向きにすると、マップを大きく見られます。", m_open="開く", m_modes="マップの使い方",
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
@@ -285,7 +326,10 @@ TXT = {
                 kwlab="キーワード", appears="このことばが出てくる論文", times="回", close="閉じる", papers_unit="本",
                 logfmt="「{k}」で {p} がつながりました", sep="・", conj="と", drag="ドラッグで動かせます",
                 newpair="新しくつながった組", via="つながりのことば",
-                go_pdf="PDFをダウンロード", go_jstage="J-STAGEで読む", go_cinii="CiNiiで見る",
+                go_pdf="PDFをダウンロード", go_jstage="J-STAGEで読む", go_cinii="CiNiiで見る", no_online="本文はオンラインでは公開されていません。",
+                kstar_title="このことばの中心文献", kstar_c="中心的に扱っている", kstar_t="扱っている",
+                kstar_why="このことばが本文から読み取れた{a}本の「重心」（いっしょに出てくるほかのことばの平均）にいちばん近く、このことばを{c}論文です（よくいっしょに出てくることば{n}語のうち{m}語を扱っています）",
+                kstar_note="このことばでつながる論文の、いちばん典型的な扱い方が見られる論文です。重なりの割合で比べるので、長い論文ほど有利にはなりません。",
                 mode_auto="自動で拾う", mode_word="ことばを入れる", hint_word="ことばを入れると、そのことばが出てくる論文とつながります",
                 ph="例：いじめ、人格教育、読み物教材", submit="つなぐ", q_label="マップに入れることば", user="あなたのことば",
                 word_in="入れたことば", word_tip="「自動で拾う」に切りかえると、この論文からつながりのキーワードが見つかります。",
@@ -338,7 +382,11 @@ TXT = {
         papers_h="Papers", papers_lead="{n} papers, all written in Japanese. Choose how to sort them.",
         views=[("year", "By year"), ("field", "By field"), ("kind", "By type")], views_label="Sort papers",
         unit="", year_unit="", by="Author", kw="Linking words", map_link="See on the map",
+        tjcard_en="Lesson-plan map", tjcard_h="“The Magician” lesson-plan map", tjcard_btn="Open the map",
+        tjcard_p="101 lesson plans and studies on the Japanese moral education story “The Magician”, published online by boards of education, schools, universities and publishers, linked by keywords about questions, activities and ways of reading the value.",
         orig="Original Japanese title", note_kiyo="The version published in the university repository.",
+        note_none="The full text is not available online (only the title and journal details are listed).",
+        note_cinii_only="The full text is not available online. CiNii Research shows the record and which libraries hold it.",
         note_cinii="The full text is in the journal; CiNii Research shows which libraries hold this issue.",
         note_jstage="The full text (PDF) is free on J-STAGE.",
         pdf="Download PDF", repo="Repository record", jstage="Read on J-STAGE (free full text)", cinii="Article record (CiNii Research)",
@@ -370,7 +418,7 @@ TXT = {
                "On a phone, turn it sideways and the map fills the screen.",
                "In a keyword's panel, use “Compare with other words” to choose two or more words and see the papers that use all of them and the words that come with them. Use the “PDF” button at the lower left of the map (or the button in the panel) to save the links or the comparison as a PDF with each paper's title, authors and link (choose “Save as PDF” in the print window).",
                "When a new paper is added, the links are recalculated."],
-        m_star_h="Start with the key papers", m_star_p="There are two kinds of key paper, and you can switch between them. Most-connected papers (gold ★) share distinctive words with many other papers; gateway papers (light-blue ✧) span several topics, so they open the way into more than one of them. Use “More to read” to move to a universe centered on the paper and find related studies.",
+        m_star_h="Start with the key papers", m_star_p="Listed here are the most-connected papers (gold ★, at most two per field), which share distinctive words with many other papers. When you open a keyword, its own key paper also lights up with ★ and appears at the top of the panel: among the papers that treat the keyword as a main topic, the one closest to the centroid of all the papers it links. Papers we could read only by title are never key papers. Use “More to read” to move to a universe centered on a paper and find related studies.",
         m_ext_h="Found in the parallel universe", m_ext_lead="Papers and books found with your words that are not on this map yet (from CiNii Research, which covers J-STAGE journals, university repositories and the National Diet Library\u2019s periodicals index; mostly in Japanese). Wikipedia, note and personal blogs are never shown.",
         m_rotate="Turn your phone sideways to see the map larger.", m_open="Open", m_modes="How to use the map",
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
@@ -382,6 +430,9 @@ TXT = {
                 kwlab="Keyword", appears="Papers that use this word", times="×", close="Close", papers_unit="",
                 logfmt="“{k}” links {p}", sep=", ", conj=" and ", drag="Drag to move",
                 newpair="New links", via="Linking words",
+                no_online="The full text is not available online.", kstar_title="Key paper for this keyword", kstar_c="treats it as a main topic", kstar_t="mentions it",
+                kstar_why="Closest to the centroid (the average pattern of the other keywords) of the {a} papers whose full text includes this keyword, and {c} (covers {m} of the {n} keywords that most often appear with it)",
+                kstar_note="Shows the most typical way this keyword is handled across the papers it links. The comparison uses proportions, so longer papers gain no advantage.",
                 go_pdf="Download PDF", go_jstage="Read on J-STAGE", go_cinii="View on CiNii",
                 mode_auto="Discover", mode_word="Type a word", hint_word="Type a word to link it to the papers that use it",
                 ph="e.g. bullying, character education", submit="Link", q_label="A word to add to the map", user="Your word",
@@ -440,10 +491,20 @@ NOT_LINKING = {"mext", "cos", "usdoe", "us_ed", "japan"}
 KW_GROUPS = {
     "lesson": dict(ja="道徳の授業と教材", en="Moral lessons & materials", color="#8FDB63",
                    desc_ja="道徳科の授業づくりと、読み物教材の研究に関わることば。", desc_en="Words about planning moral lessons and studying reading materials.",
-                   ids=["moral_subject", "reading_mat", "characters", "magician", "usami", "self_inv", "critical", "problem_solving", "moral_value", "subjects"]),
+                   ids=["moral_subject", "reading_mat", "characters", "magician", "usami", "self_inv", "critical", "problem_solving", "moral_value", "subjects",
+                        "regret", "tokumoku", "shinjou", "giron", "naiyou", "morality"]),
+    "image": dict(ja="イメージ・思考と心理学", en="Images, thinking & psychology", color="#5FE0D2",
+                  desc_ja="イメージと言葉、思考の過程、心理学に関わることば。", desc_en="Words about images and words, thinking processes and psychology.",
+                  ids=["image", "thinking", "symbol", "psych", "verbal", "selfc", "abstract"]),
+    "teach": dict(ja="授業づくりと教師の学び", en="Lesson design & teacher learning", color="#7DB8FF",
+                  desc_ja="発問や授業研究、教員養成、評価、学校段階のつながりに関わることば。", desc_en="Words about questioning, lesson study, teacher education, assessment and links between school stages.",
+                  ids=["questioning", "yusaburi", "mock", "lesson_study", "teacher_ed", "assess", "career", "tokkatsu", "integrated", "early"]),
+    "hist": dict(ja="教育の歴史と思想", en="History & philosophy of education", color="#E3B98A",
+                 desc_ja="教育の歴史、教育課程の変化、哲学・思想に関わることば。", desc_en="Words about the history of education, changes in the curriculum, and philosophy.",
+                 ids=["history", "curriculum", "philosophy", "social_studies"]),
     "char": dict(ja="人格教育・アメリカの道徳教育", en="Character education in the U.S.", color="#B98AFF",
                  desc_ja="アメリカの人格教育の考え方・方法・歴史に関わることば。", desc_en="Ideas, methods and history of character education in the U.S.",
-                 ids=["char_ed", "char_orgs", "lickona", "sl", "citizenship", "values_clar", "kohlberg", "indoctrination", "evidence", "hands_on", "history"]),
+                 ids=["char_ed", "char_orgs", "lickona", "sl", "citizenship", "values_clar", "kohlberg", "indoctrination", "evidence", "hands_on"]),
     "bully": dict(ja="いじめと子どもの権利", en="Bullying & children’s rights", color="#FF7A7A",
                   desc_ja="いじめへの対応と、子どもの権利に関わることば。", desc_en="Words about responding to bullying and children’s rights.",
                   ids=["bullying", "cyber", "bully_law", "maryland", "rights"]),
@@ -456,13 +517,27 @@ KW_GROUPS = {
 }
 
 
+TEIBAN = 0.7  # 本文を読めた論文の7割以上に出てくることばは、この論文群の「定番」（前提）とみなす（12/27、手品師のマップと同じ一般論）
+
+
+def _teiban(counts):
+    """本文を読めた論文の7割以上に出てくることば（つながりに使わない）。{id: 割合}"""
+    full = [p["id"] for p in PAPERS if p.get("src", "本文") != "題名"]
+    seen = {}
+    for pid in full:
+        for k in counts.get(pid, {}):
+            seen[k] = seen.get(k, 0) + 1
+    return {k: n / len(full) for k, n in seen.items() if full and n / len(full) >= TEIBAN}
+
+
 def _connective(counts):
-    """2本以上の論文に出てくるキーワード（つながりになることば）。NOT_LINKING は外す。"""
+    """2本以上の論文に出てくるキーワード（つながりになることば）。NOT_LINKING（制度・行政のことばなど）と、定番のことばは外す。"""
     seen = {}
     for d in counts.values():
         for k in d:
             seen[k] = seen.get(k, 0) + 1
-    return {k for k, n in seen.items() if n >= 2 and k not in NOT_LINKING}
+    tb = _teiban(counts)
+    return {k for k, n in seen.items() if n >= 2 and k not in NOT_LINKING and k not in tb}
 
 
 def _date(d, lang):
@@ -489,7 +564,10 @@ def _link(p, kind, url, lang, H, primary):
     url = url.replace("{jl}", jl)
     cls = "pill" if primary else "btn"
     if kind == "pdf":
-        host = "（早稲田大学リポジトリ）" if lang == "ja" else " (Waseda University Repository)"
+        hj, he = (("茨城大学学術情報リポジトリ", "Ibaraki University Repository") if "rose-ibadai" in url else
+                  ("信州豊南短期大学リポジトリ", "Shinshu Honan Junior College Repository") if "honan.repo" in url else
+                  ("早稲田大学リポジトリ", "Waseda University Repository"))
+        host = f"（{hj}）" if lang == "ja" else f" ({he})"
         return (f'<a class="{cls} rs-pdf" href="{url}" target="_blank" rel="noopener" type="application/pdf">'
                 f'{H.icon("download")}{H.esc(t["pdf"])}<small>{H.esc(host)}</small></a>')
     label = {"repo": t["repo"], "jstage": t["jstage"], "cinii": t["cinii"]}[kind]
@@ -527,14 +605,16 @@ def _card(p, lang, H, C, counts, conn):
     chips = "".join(f'<a href="{mp}?kw={kid}">{H.esc(_kw_label(kid, lang))}</a>' for kid in kws)
     chips = f'<p class="rs-kw"><span>{t["kw"]}</span>{chips}</p>' if chips else ""
     acts = "".join(_link(p, kind, url, lang, H, i == 0) for i, (kind, url) in enumerate(p["links"]))
-    first = p["links"][0][0]
+    first = p["links"][0][0] if p["links"] else ""
     hint = {"pdf": t["note_kiyo"], "jstage": t["note_jstage"], "cinii": t["note_cinii"]}.get(first, "")
+    if p.get("src") == "題名":  # 本文がオンラインで公開されていない論文（12/27）
+        hint = t["note_cinii_only"] if p["links"] else t["note_none"]
     return f'''<article class="rs-card" id="{p["id"]}" data-year="{p["date"][:4]}" data-field="{p["field"]}" data-kind="{p["kind"]}" data-date="{p["date"]}" style="--k:{f["color"]}">
 <div class="rs-meta"><span class="rs-kindb {p["kind"]}">{H.esc(k["ja"] if ja else k["en"])}</span><span class="rs-fld">{H.icon(f["icon"], f["color"])}{H.esc(f["ja"] if ja else f["en"])}</span><span class="rs-date">{date}</span></div>
 <h4 class="rs-title">{title}</h4>{orig}
 <p class="rs-auth">{"・".join(auth) if ja else ", ".join(auth)}</p>
 <p class="rs-cite">{cite}<span class="rs-note">{note}</span></p>
-<p class="rs-sum">{j(p["summary_ja"] if ja else p["summary_en"])}</p>
+{f'<p class="rs-sum">{j(p["summary_ja"] if ja else p["summary_en"])}</p>' if p.get("summary_ja") else ""}
 {chips}
 <div class="rs-act">{acts}<a class="more" href="{mp}?p={p["id"]}">{t["map_link"]}</a></div>
 <p class="rs-hint">{j(hint)}</p>
@@ -618,6 +698,7 @@ def _list_page(lang, H, C):
     more = "".join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{H.esc(x)} ↗</a>' for x, u in t["more_links"])
     body += f'''<section class="band rs-top"><div class="wrap">
 <a class="rs-mapcard" href="{mp}">{_mini_map()}<span class="rs-mc-t"><span class="en">{t["mapcard_en"]}</span><b>{j(t["mapcard_h"])}</b><span>{j(t["mapcard_p"])}</span></span><span class="pill light">{H.esc(t["mapcard_btn"])} →</span></a>
+<a class="rs-mapcard rs-mapcard2" href="{"/tejina-map.html" if ja else "/en/tejina-map.html"}"><span class="rs-mc-t"><span class="en">{t["tjcard_en"]}</span><b>{j(t["tjcard_h"])}</b><span>{j(t["tjcard_p"])}</span></span><span class="pill light">{H.esc(t["tjcard_btn"])} →</span></a>
 </div></section>
 <section class="band white rs-papers" id="papers" aria-labelledby="papers-h"><div class="wrap">
 <div class="sec-head" style="--k:var(--c4)"><span class="en">Papers</span><h2 id="papers-h">{j(t["papers_h"])}</h2><p>{j(t["papers_lead"].format(n=len(ps)))}</p></div>
@@ -638,7 +719,7 @@ def _list_page(lang, H, C):
 
 
 def _article_ld(p, lang, C, counts, conn):
-    url = p["links"][0][1].replace("{jl}", "ja" if lang == "ja" else "en")
+    url = p["links"][0][1].replace("{jl}", "ja" if lang == "ja" else "en") if p["links"] else C.SITE_URL + "/research.html#" + p["id"]
     d = {"@type": "ScholarlyArticle", "@id": C.SITE_URL + "/research.html#" + p["id"],
          "headline": f'{p["title_ja"]}―{p["sub_ja"]}―', "alternativeHeadline": f'{p["title_en"]}: {p["sub_en"]}',
          "inLanguage": "ja", "datePublished": p["date"], "pagination": p["pages"].replace("–", "-"),
@@ -647,7 +728,7 @@ def _article_ld(p, lang, C, counts, conn):
                     for a in p["authors"]],
          "isPartOf": {"@type": "Periodical", "name": p["journal_ja"], "alternateName": p["journal_en"]},
          "url": url, "keywords": [_kw_label(k, "ja") for k in _top_keywords(p, counts, conn, 8)],
-         "abstract": p["summary_ja"] if lang == "ja" else p["summary_en"]}
+         **({"abstract": p["summary_ja"] if lang == "ja" else p["summary_en"]} if p.get("summary_ja") else {})}
     if p.get("soc_ja"):
         d["publisher"] = {"@type": "Organization", "name": p["soc_ja"]}
     if p.get("doi"):
@@ -664,6 +745,8 @@ def _article_ld(p, lang, C, counts, conn):
 def _go(p, lang):
     """マップで論文を押したときに出すボタン（紀要＝PDFのダウンロード、学会誌＝J-STAGE か CiNii）。"""
     t = TXT[lang]
+    if not p["links"]:
+        return None
     kind, url = p["links"][0]
     url = url.replace("{jl}", "ja" if lang == "ja" else "en")
     return dict(kind=kind, url=url, label=t[kind], chip=t["ui"]["go_" + kind],
@@ -677,14 +760,14 @@ def map_data(lang):
     conn = _connective(counts)
     list_path = PATHS[lang][0]
     papers = []
-    for p in _papers():
+    for no, p in enumerate(_papers(), 1):
         f = FIELDS[p["field"]]
         papers.append(dict(id=p["id"], short=p["short_ja"] if ja else p["short_en"],
                            title=(f'{p["title_ja"]}―{p["sub_ja"]}―' if ja else f'{p["title_en"]}: {p["sub_en"]}'),
                            year=p["date"][:4], field=p["field"], color=f["map"],
                            journal=(p["journal_ja"] if ja else p["journal_en"]), href=f'{list_path}#{p["id"]}',
                            go=_go(p, lang), who=("・" if ja else ", ").join(a[0] if ja else a[1] for a in p["authors"]),
-                           kw={k: c for k, c in counts.get(p["id"], {}).items() if k in conn}))
+                           kw={k: c for k, c in counts.get(p["id"], {}).items() if k in conn}, src=p.get("src", "本文"), no=no))
     ids = [k["id"] for k in VOCAB if k["id"] in conn]
     gof = {k: g for g, v in KW_GROUPS.items() for k in v["ids"]}
     keywords = {kid: dict(label=_kw_label(kid, lang), color=KW_GROUPS[gof[kid]]["color"] if kid in gof else MAP_COLORS[i % len(MAP_COLORS)],
@@ -695,7 +778,9 @@ def map_data(lang):
     fields = {fid: dict(label=f["ja"] if ja else f["en"], color=f["map"]) for fid, f in FIELDS.items()}
     # ことばを入れるモード：論文の本文のことばの索引（.github/scripts/paper_terms.py が作る assets/research-terms.json）
     # 別の宇宙：入れたことばで CiNii Research を検索（2026年12月27日）
-    opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=12, extBooks=4)
+    opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=12, extBooks=4,
+                # 12/27 ご依頼：手品師のつながりマップと同じ方針（論文が多いときの並べ方・番号、✧ は出さない、ことばごとの中心文献）
+                dense=True, layout="ring", numbers=True, bridgeStars=False, kwStars=True)
     return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, groups=groups, ui=TXT[lang]["ui"], opts=opts)
 
 
@@ -775,6 +860,35 @@ def star_method(lang="ja", unit="論文", all_full=True, bridge=True, kwstar=Fal
             f'<p class="rh">{refh}</p><ul class="refs">{refs}</ul></details>')
 
 
+def kw_rule_box(lang, counts, conn, esc):
+    """キーワードの選び方（一般論）。教材「手品師」つながりマップと同じ考え方（12/27 ご依頼）"""
+    ja = lang == "ja"
+    full = [p for p in PAPERS if p.get("src", "本文") != "題名"]
+    tb = _teiban(counts)
+    sep = "、" if ja else ", "
+    groups = "".join(f'<li><b><i style="--k:{v["color"]}"></i>{esc(v["ja"] if ja else v["en"])}</b>{"：" if ja else ": "}{esc(v["desc_ja"] if ja else v["desc_en"])}<br><span>'
+                     f'{sep.join(esc(_kw_label(k, lang)) for k in v["ids"] if k in conn)}</span></li>' for v in KW_GROUPS.values())
+    lab = lambda ks: sep.join(_kw_label(k, lang) for k in ks)
+    pd = sep.join((f"{_kw_label(k, lang)}（{round(r * 100)}%）" if ja else f"{_kw_label(k, lang)} ({round(r * 100)}%)") for k, r in sorted(tb.items(), key=lambda x: -x[1])) or ("なし" if ja else "none")
+    if ja:
+        return ('<details class="tj-rule" open><summary>キーワードの選び方（一般論）</summary>'
+                '<p>キーワードには、論文によって使ったり使わなかったりする<b>「分かれ目のことば」</b>を選びます。どの論文にも共通する<b>「前提のことば」</b>は、論文の違いを表さないので、つながりに使いません（教材「手品師」つながりマップと同じ考え方です）。</p>'
+                f'<h4>分かれ目のことば（ことばのグループ）</h4><ul>{groups}</ul><h4>前提のことば（つながりに使わない）</h4><ol>'
+                '<li><b>論文を集めた条件</b>：研究所の理事・監事の、教育学の論文であること（いまは宮本浩紀の論文）。「教育」「学校」「子ども」「授業」のような広いことばは、はじめからキーワードにしていません。</li>'
+                f'<li><b>制度・行政のことば</b>：{esc(lab(["mext", "cos", "usdoe"]))}。</li>'
+                f'<li><b>どの論文にも出てくる広いことば</b>：{esc(lab(["us_ed", "japan"]))}。</li>'
+                f'<li><b>この論文群の定番</b>：本文を読めた論文（{len(full)}本）の{round(TEIBAN * 100)}%以上に出てくることば。いまは {esc(pd)}。</li>'
+                '</ol><p class="tj-note">前提のことばも数えています（「ことばを入れる」で探せます）。本文がオンラインで公開されていない論文は、題名と副題のことばだけで数えています。</p></details>')
+    return ('<details class="tj-rule" open><summary>How keywords are chosen (general rules)</summary>'
+            '<p>Keywords are <b>words that divide the papers</b>: words some papers use and others do not. <b>Shared premises</b>, which every paper has in common, say nothing about how papers differ, so they are not used for links (the same rules as the “The Magician” lesson-plan map).</p>'
+            f'<h4>Dividing words (keyword groups)</h4><ul>{groups}</ul><h4>Shared premises (not used for links)</h4><ol>'
+            '<li><b>What the papers were gathered by</b>: education papers by the institute’s directors and auditor (for now, Hiroki Miyamoto’s). Broad words such as education, school, children and lessons were never made keywords.</li>'
+            f'<li><b>Words from the system and government</b>: {esc(lab(["mext", "cos", "usdoe"]))}.</li>'
+            f'<li><b>Broad words found in almost every paper</b>: {esc(lab(["us_ed", "japan"]))}.</li>'
+            f'<li><b>Standard features of these papers</b>: words found in {round(TEIBAN * 100)}% or more of the {len(full)} papers we could read in full. Now: {esc(pd)}.</li>'
+            '</ol><p class="tj-note">Premise words are still counted (you can search them with “Type a word”). Papers whose full text is not online are counted from their titles and subtitles only.</p></details>')
+
+
 def stage_controls(u, nkw, legend, modes_label, esc):
     """マップの上の操作（モードの切りかえ・自動で見つける・ことばを入れる・別の宇宙・全画面）。「手品師」マップの試作でも使う"""
     return f'''<div class="rmap-top"><div class="rmap-modes" role="group" aria-label="{esc(modes_label)}"><button type="button" data-mode="auto" aria-pressed="true">{esc(u["mode_auto"])}</button><button type="button" data-mode="word" aria-pressed="false">{esc(u["mode_word"])}</button></div>
@@ -799,9 +913,9 @@ def _map_page(lang, H, C):
     lead = "<br>".join(j(x) for x in t["m_lead"])
     body = H.phero(lang, t["m_en"], j(t["m_h1"]), lead, *MARK, t["m_crumbs"])
     legend = "".join(f'<li><i style="--k:{f["color"]}"></i>{H.esc(f["label"])}</li>' for f in data["fields"].values())
-    plist = "".join(f'<li><button type="button" data-p="{p["id"]}"><i style="--k:{p["color"]}"></i><b>{H.esc(p["short"])}</b><small>{p["year"]}</small></button>'
-                    f'<a class="lk" href="{H.esc(p["go"]["url"])}" target="_blank" rel="noopener" title="{H.esc(p["go"]["label"])}" aria-label="{H.esc(p["go"]["label"])}（{H.esc(p["short"])}）">'
-                    f'{_LK_ICON[p["go"]["kind"]]}<span>{H.esc(p["go"]["chip"])}</span></a></li>'
+    plist = "".join(f'<li><button type="button" data-p="{p["id"]}"><b class="rp-no">{p["no"]}</b><i style="--k:{p["color"]}"></i><b>{H.esc(p["short"])}</b><small>{p["year"]}</small></button>'
+                    + (f'<a class="lk" href="{H.esc(p["go"]["url"])}" target="_blank" rel="noopener" title="{H.esc(p["go"]["label"])}" aria-label="{H.esc(p["go"]["label"])}（{H.esc(p["short"])}）">'
+                       f'{_LK_ICON[p["go"]["kind"]]}<span>{H.esc(p["go"]["chip"])}</span></a>' if p["go"] else "") + '</li>'
                     for p in data["papers"])
     how = "".join(f"<li>{j(x.format(k=len(data['keywords'])))}</li>" for x in t["m_how"])
     u = t["ui"]
@@ -818,7 +932,8 @@ def _map_page(lang, H, C):
 <div><h2>{j(t["m_papers_h"])}</h2><ul class="rmap-papers">{plist}</ul></div>
 <div><h2>{j(t["m_log_h"])}</h2><ol class="rmap-log" aria-live="polite"><li class="empty">{j(t["m_log_empty"])}</li></ol></div>
 </div>
-<div class="rmap-stars" data-starbox hidden><h2>{j(t["m_star_h"])}</h2><p>{j(t["m_star_p"])}</p><ol class="rmap-starlist"></ol>{star_method(lang, "論文" if lang == "ja" else "paper")}</div>
+<div class="rmap-stars" data-starbox hidden><h2>{j(t["m_star_h"])}</h2><p>{j(t["m_star_p"])}</p><ol class="rmap-starlist"></ol>{star_method(lang, "論文" if lang == "ja" else "paper", False, bridge=False, kwstar=True)}</div>
+{kw_rule_box(lang, keyword_counts(), _connective(keyword_counts()), H.esc)}
 <div class="rmap-ext" data-extbox hidden><h2>{j(t["m_ext_h"])}</h2><p>{j(t["m_ext_lead"])}</p><ol class="rmap-extlist" aria-live="polite"></ol></div>
 <div class="rs-how"><h3>{j(t["m_how_h"])}</h3><ul>{how}</ul></div>
 <p class="xback"><a class="more" href="{PATHS[lang][0]}">{j(t["m_back"])}</a></p>

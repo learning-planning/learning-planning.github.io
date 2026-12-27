@@ -508,6 +508,7 @@
       });
     }
     function cinii(q) {
+      if (O.extPrefix && q.indexOf(O.extPrefix) < 0) q = O.extPrefix + " " + q;  // 教材のマップ：教材名と合わせて探す（12/27）
       var books = O.extBooks ? ciniiOne("books", q, O.extBooks).catch(function () { return []; }) : Promise.resolve([]);
       return Promise.all([ciniiOne("articles", q, O.extCount || 14), books]).then(function (r) {
         var items = r[0].concat(r[1]);
@@ -787,7 +788,8 @@
         } else {
           h += "<h3>" + esc(n.title) + "</h3><p class=\"rp-j\">" + esc(n.journal) + "</p>";
         }
-        h += '<p class="rp-go-row"><a class="rp-go k-' + n.go.kind + '"' + goAttrs(n.go) + ">" + goInner(n.go, n.go.label) + '</a></p><p class="rp-go-note">' + esc(n.go.note) + "</p>";
+        if (n.go) h += '<p class="rp-go-row"><a class="rp-go k-' + n.go.kind + '"' + goAttrs(n.go) + ">" + goInner(n.go, n.go.label) + '</a></p><p class="rp-go-note">' + esc(n.go.note) + "</p>";
+        else if (T.no_online) h += '<p class="rp-go-note">' + esc(T.no_online) + "</p>";
         var words = mine.filter(function (m) { return m.user; }), autos = mine.filter(function (m) { return !m.user; });
         if (words.length) {
           h += '<p class="rp-sec">' + esc(T.word_in) + "</p>";
@@ -1181,7 +1183,7 @@
       if (sw) [].forEach.call(sw.querySelectorAll("[data-starmode]"), function (b) { b.addEventListener("click", function () { setStarMode(b.dataset.starmode); }); });
       starBox.querySelector(".rmap-starlist").innerHTML = starList.map(function (p) {
         var br = p.starKind === "bridge";
-        return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div>' + noTag(p) + '<a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a><small>" +
+        return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div>' + noTag(p) + (p.go ? '<a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>" : "<b>" + esc(p.title) + "</b>") + "<small>" +
           esc([p.org || p.journal, p.year].filter(Boolean).join(" ・ ")) + '</small><small class="kind">' + esc(starBadge(p)) + '</small><small class="why">' + esc(starWhy(p).join(JA ? " ／ " : " · ")) + '</small></div><p><button type="button" data-star-map="' + p.id + '">' +
           esc(T.star_onmap) + '</button><button type="button" data-star-go="' + p.id + '">' + esc(T.star_go) + "</button></p></li>";
       }).join("");
@@ -1625,7 +1627,7 @@
           var dim = f && f !== p && !(f.type === "k" ? (kwPapers[f.id] || []).indexOf(p) >= 0 : sharesFound(f, p));
           if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
           if (cmpOn) dim = cmpAnd.indexOf(p) < 0;
-          var showLab = p.star || p === kstP || !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
+          var showLab = p.star || p === kstP || !(dense && (phone || papers.length > 40)) || selected === p || hover === p || (f && !dim);
           drawDot(p, dim, showLab ? p.short : "", NUM ? String(p.no) : dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
         });
         kwNodes.forEach(function (n) {
