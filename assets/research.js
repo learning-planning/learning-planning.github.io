@@ -670,18 +670,24 @@
       return '<li><button type="button" data-x="' + x.id + '"><i style="--k:' + x.color + '"></i>' + esc(x.it.title) + "<small>" + esc(x.it.year) + "</small></button><span>" +
         esc([x.it.who, x.it.where].filter(Boolean).join(" ／ ")) + "</span></li>";
     }
+    /* researchmap の研究者検索（研究キーワード）へのリンク。researchmap の API はブラウザから読めない（CORS なし・403）ため、リンクだけ */
+    function rmLink(word) {
+      if (!T.rm_link || !word) return "";
+      return '<p class="rp-go-note rp-rm"><a href="https://researchmap.jp/researchers?research_interests%5Bkeyword%5D=' + encodeURIComponent(word) +
+        '" target="_blank" rel="noopener">' + esc(T.rm_link.replace("{k}", word)) + " ↗</a></p>";
+    }
     function extSection(n) {  // 入れたことばのパネル：別の宇宙
       var e = n.ext || {}, h = '<p class="rp-sec rp-mv">' + esc(T.ext_title) + "</p>";
       if (e.state === "loading") return h + '<p class="rp-none rp-busy">' + esc(T.ext_loading) + "</p>";
-      if (e.state === "unavail") return h + '<p class="rp-none">' + esc(T.ext_unavail) + "</p>";
-      if (e.state === "error") return h + '<p class="rp-none">' + esc(T.ext_err) + "</p>";
-      if (e.state === "none") return h + '<p class="rp-none">' + esc(T.ext_none) + "</p>";
+      if (e.state === "unavail") return h + '<p class="rp-none">' + esc(T.ext_unavail) + "</p>" + rmLink(n.label);
+      if (e.state === "error") return h + '<p class="rp-none">' + esc(T.ext_err) + "</p>" + rmLink(n.label);
+      if (e.state === "none") return h + '<p class="rp-none">' + esc(T.ext_none) + "</p>" + rmLink(n.label);
       if (e.state !== "done") return "";
       h = '<p class="rp-sec rp-mv">' + esc(T.ext_title) + " <small>" + e.items.length + esc(T.papers_unit) + "</small></p>";
       h += '<p class="rp-go-row"><button type="button" class="rp-warp">' + esc(T.ext_see) + " ▸</button></p>";
       h += '<ul class="rp-links">' + e.items.slice(0, 6).map(extLi).join("") + "</ul>";
       if (e.more) h += '<p class="rp-go-note"><a href="' + esc(e.more) + '" target="_blank" rel="noopener">' + esc(T.ext_more.replace("{n}", e.total)) + " ↗</a></p>";
-      return h;
+      return h + rmLink(n.label);
     }
     function renderPanel() {
       updateGo();
