@@ -379,13 +379,14 @@ def analytics_tags():
     Google アナリティクスは広告向けの機能（Google シグナル・広告のパーソナライズ）を切って使う。
     次のときはタグを読み込まない（アクセス数に入れない。2026年12月27日、ご依頼）：
     ・自動操作のブラウザ（navigator.webdriver が true。Claude が公開サイトを確認するときの Playwright など）
-    ・そのブラウザで一度 ?notrack=1 を付けて開いたとき（localStorage の lpi-notrack。?notrack=0 で元に戻る）
+    ・そのブラウザで一度 ?notrack=1 を付けて開いたか、理事・関係者向けの /notrack.html（/en/notrack.html）を開いたとき
+      （localStorage の lpi-notrack。?notrack=0 で元に戻る）
     gtag() 自体は定義しておくので、「なるほど」ボタンの gtag('event', …) はタグがなくてもエラーにならない。"""
     t = ""
     if C.GA_ID:
         t += ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
               '(function(){var off=false;try{var q=location.search;'
-              'if(/[?&]notrack=1(&|$)/.test(q))localStorage.setItem("lpi-notrack","1");'
+              'if(/[?&]notrack=1(&|$)/.test(q)||/\\/notrack\\.html$/.test(location.pathname))localStorage.setItem("lpi-notrack","1");'
               'if(/[?&]notrack=0(&|$)/.test(q))localStorage.removeItem("lpi-notrack");'
               'off=localStorage.getItem("lpi-notrack")==="1"}catch(e){}'
               'if(navigator.webdriver||off)return;'
@@ -401,7 +402,7 @@ def og_default(lang):
     return "/assets/og.png" if lang == "ja" else "/assets/og-en.png"
 
 
-def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extra=""):
+def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extra="", noindex=False):
     L = C.UI[lang]
     canon = url(path)
     alts = ""
@@ -416,7 +417,7 @@ def head(lang, path, title, desc, alt, ogtype="website", ld=(), image=None, extr
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="{"noindex" if noindex else "max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
 {nh_meta()}{EARLY_JS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -453,7 +454,7 @@ def write(path, text):
 
 
 def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="website", image=None, cta=True,
-         lastmod=None, sitemap=True, bodyclass=None):
+         lastmod=None, sitemap=True, bodyclass=None, noindex=False):
     """lastmod はサイトマップの最終更新日。ほんとうの更新日がわかるページ（ブログ記事・一覧）だけに付ける。
     ビルドした日を全ページに付けると、Google が lastmod を信用しなくなるため（2026年12月8日、検索対策）。"""
     lds = list(ld)
@@ -466,7 +467,7 @@ def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="we
         AI.register(lang, path, title, desc, body, alt)
     # bodyclass：そのページだけの見た目に切り替えるときの印（トップページは "home"。2026年12月17日、案Cのデザイン）
     body_tag = f'<body class="{bodyclass}">' if bodyclass else "<body>"
-    doc = (head(lang, path, title, desc, alt, ogtype, lds, image) + "\n" + body_tag + "\n" + header(lang, path, alt) +
+    doc = (head(lang, path, title, desc, alt, ogtype, lds, image, noindex=noindex) + "\n" + body_tag + "\n" + header(lang, path, alt) +
            f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang, alt) + "\n</body>\n</html>\n")
     write(path, doc)
     if sitemap:

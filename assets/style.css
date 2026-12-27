@@ -1364,3 +1364,13 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
  .rmap-rotate{display:none}
 }
 @media (prefers-reduced-motion:reduce){.rmap-log li{animation:none}.rmap-toast{transition:none}.rs-mapcard{transition:none}.rmap-warp.busy span,.rp-busy{animation:none}}
+/* 理事・関係者向け「アクセス数から外す」（/notrack.html・/en/notrack.html） */
+.nt-status{border-radius:18px;padding:20px 24px;background:var(--sand);border:1.5px solid var(--line)}
+.nt-status .nt-msg{margin:0;font-weight:700;font-size:17px;line-height:1.8}
+.nt-status.is-ok{background:#eaf4e2;border-color:#9cc77f}
+.nt-status.is-ok .nt-msg::before{content:"✓ ";color:#37790A}
+.nt-status.is-ng{background:#fdeeee;border-color:#e3a0a0}
+.nt-notes{margin:24px 0 0;padding-left:1.3em;font-size:15.5px;line-height:1.95}
+.prose .btn-row a.pill{color:#fff;text-decoration:none}
+.prose .btn-row a.pill:hover{color:#fff}
+.prose .btn-row a.btn{color:var(--ink);text-decoration:none}

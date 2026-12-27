@@ -38,6 +38,7 @@
 - 測定IDは `content.py` の `GA_ID`。入っているときだけ、`build.py` の `analytics_tags()` が全ページの `<head>` にタグを入れ、サイトポリシー（日英）に「アクセス解析について」（`analytics_policy()`）が出る。広告向けの機能（Google シグナル・広告のパーソナライズ）は切っている。
 - 名刺の QR → 旧 Wix サイト → 新サイトの転送には `utm_source=meishi&utm_medium=qr` を付けている（QR から来た人数がわかるように）。
 - **Claude の確認作業をアクセス数に入れない（2026年12月27日、ご依頼）**：自動操作のブラウザ（`navigator.webdriver` が true）ではタグを読み込まない（`analytics_tags()`）。公開サイトを Playwright などで確かめるときは、念のため `googletagmanager.com`・`google-analytics.com` へのリクエストも止める（`page.route(...)` で abort）。内蔵ブラウザなど人が使うブラウザで公開サイトを確かめるときは、最初に `?notrack=1` を付けて開く（そのブラウザでは以後数えない。`?notrack=0` で戻る）。
+- **理事・関係者の閲覧も数えない（2026年12月27日、ご依頼）**：理事・関係者向けのページ `/notrack.html`（英語 `/en/notrack.html`、`content.py` の `_notrack_page()`）を開くと、そのブラウザでは以後数えない（`analytics_tags()` がこのページのパスを見て `lpi-notrack` を保存し、ページには「✓ 数えない設定になりました」と出る）。端末・ブラウザごとに1回。元に戻すのは `/?notrack=0`。このページは検索に出さない（`page(..., sitemap=False, noindex=True)`。サイトマップ・llms.txt にも入らない）。メニュー・フッターからはリンクしない（理事にはURLを直接伝える）。
 
 ## 検索対策（2026年12月8日、ご依頼）
 - **ブログ記事の書き方は `content/blog/PLAN.md` の「検索で見つけてもらうための書き方」に従い、書いたら `python3 .github/scripts/seo_check.py <slug>` で「要修正」を0にする**（本文にサイト内リンク2つ以上、題の前半に検索されることば、description の長さ、image_alt など）。中身の薄い記事を量産しない（その記事にしかない場面・作品・数字・見方を必ず入れる）。

@@ -5,6 +5,7 @@
   OFFICERS   役員
   BOOKS      書籍
 """
+import json
 import re
 import why  # 「どうして、いまイメージなのか？」のくわしいページと、トップページの Why now 欄（why.py）
 import research  # 研究業績（research.py）
@@ -713,6 +714,54 @@ def books_ld():
     return items
 
 
+def _notrack_page(lang, H):
+    """理事・関係者向け：開いたブラウザをアクセス解析から外すページ（/notrack.html・/en/notrack.html）。
+    検索には出さない（noindex・サイトマップに入れない）。外す処理は head の analytics_tags() がこのページのパスを見て行い、
+    ここでは結果を目で見てわかるように表示するだけ。元に戻すのは /?notrack=0（2026年12月27日、ご依頼）。"""
+    ja = lang == "ja"
+    j = H.jp if ja else (lambda s: s)
+    if ja:
+        cr = [("ホーム", "/"), ("アクセス数から外す", "/notrack.html")]
+        body = H.phero("ja", "For our team", "アクセス数から外す",
+                       j("理事・関係者向けのページです。") + "<br>" + j("このページを開いたブラウザでは、ホームページの閲覧をアクセス解析に数えません。"),
+                       "c", "var(--c1)", "#EB5F0A", cr)
+        msg = dict(nojs="このページは JavaScript を使います。JavaScript をオンにして、開き直してください。",
+                   ok="このブラウザでは、アクセス数に数えない設定になりました。",
+                   ng="このブラウザでは設定を保存できませんでした（プライベートブラウズやサイトデータの保存を止める設定のときに起こります）。")
+        notes = ["スマホ・パソコン・タブレットなど、端末ごとに一度ずつ開いてください。同じ端末でも、Safari・Chrome など、ブラウザが違えば別に開きます。",
+                 "ブラウザの履歴やサイトのデータを消すと、この設定も消えます。そのときは、もう一度このページを開いてください。",
+                 "プライベートブラウズ（シークレットモード）では、ウィンドウを閉じると設定が消えます。",
+                 "これまでのアクセスの記録は、さかのぼっては変わりません。"]
+        back = '<a class="btn" href="/?notrack=0">元に戻す（ふつうに数える）</a><a class="pill" href="/">トップページへ</a>'
+        title, desc = f"アクセス数から外す（理事・関係者向け）｜{ORG_JA}", "理事・関係者向け：このページを開いたブラウザでは、ホームページの閲覧をアクセス解析に数えません。"
+        alt = "/en/notrack.html"
+    else:
+        cr = [("Home", "/en/"), ("Exclude this browser", "/en/notrack.html")]
+        body = H.phero("en", "For our team", "Exclude this browser from analytics",
+                       "A page for our board and staff. Once you open it, visits from this browser are no longer counted in the site’s analytics.",
+                       "c", "var(--c1)", "#EB5F0A", cr)
+        msg = dict(nojs="This page needs JavaScript. Please turn it on and reload.",
+                   ok="Done. Visits from this browser will not be counted.",
+                   ng="This browser could not save the setting (this happens in private browsing or when site data is blocked).")
+        notes = ["Open this page once on each device — phone, computer, tablet — and in each browser you use (Safari, Chrome and so on).",
+                 "Clearing your browser history or site data also clears this setting. If you do, open this page again.",
+                 "In private or incognito windows, the setting disappears when you close the window.",
+                 "Visits recorded before today stay as they are."]
+        back = '<a class="btn" href="/en/?notrack=0">Undo (count this browser again)</a><a class="pill" href="/en/">Back to home</a>'
+        title, desc = "Exclude this browser from analytics (for our team) | Learning Planning Institute", "For our board and staff: visits from a browser that opens this page are not counted in the site’s analytics."
+        alt = "/notrack.html"
+    status = (f'<div class="nt-status" id="nt-status" role="status"><p class="nt-msg">{H.esc(msg["nojs"])}</p></div>'
+              '<script>(function(){var b=document.getElementById("nt-status"),ok=false;'
+              'try{ok=localStorage.getItem("lpi-notrack")==="1"}catch(e){}'
+              f'b.className="nt-status "+(ok?"is-ok":"is-ng");b.querySelector(".nt-msg").textContent=ok?{json.dumps(msg["ok"], ensure_ascii=False)}:{json.dumps(msg["ng"], ensure_ascii=False)};'
+              '})();</script>')
+    lis = "".join(f"<li>{j(H.esc(n)) if ja else H.esc(n)}</li>" for n in notes)
+    body += (f'<section class="band"><div class="wrap"><div class="prose">{status}<ul class="nt-notes">{lis}</ul>'
+             f'<div class="btn-row">{back}</div></div></div></section>')
+    return dict(path="/notrack.html" if ja else "/en/notrack.html", alt=alt, title=title, desc=desc, body=body, crumbs=cr,
+                cta=False, sitemap=False, noindex=True)
+
+
 def _person_ld(m, lang):
     """役員1人分の構造化データ（schema.org Person）。名前・読み・所属で検索されたときの手がかりになる。"""
     page = UI[lang]["members"]
@@ -1256,6 +1305,7 @@ def PAGES_JA(H):
 
     # ---------------- members（役員紹介）
     out.append(_members_page("ja", H))
+    out.append(_notrack_page("ja", H))  # 理事・関係者向け（検索には出さない）
 
     # ---------------- projects
     def rec(title, k, v, rows):
@@ -1491,6 +1541,7 @@ def PAGES_EN(H):
 
     # ---------------- members (Our team)
     out.append(_members_page("en", H))
+    out.append(_notrack_page("en", H))  # for our team (not indexed)
 
     # ---------------- projects
     def rec(title, k, v, rows):
