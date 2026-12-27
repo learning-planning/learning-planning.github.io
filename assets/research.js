@@ -664,6 +664,7 @@
         var ws = kwPapers[n.id].slice().sort(function (a, b) { return b.kw[n.id] - a.kw[n.id]; });
         h += head('<i class="kw u"></i>', T.user);
         h += '<h3 class="rp-kw" style="--k:' + USERC + '">✦ ' + esc(n.label) + "</h3>";
+        h += '<p class="rp-go-row"><button type="button" class="rp-pick" data-pick="' + esc(n.id) + '">' + esc(picks.indexOf(n.id) >= 0 ? T.picked : T.pick) + "</button></p>";
         h += '<p class="rp-sec">' + esc(T.word_papers) + " <small>" + ws.length + esc(T.papers_unit) + "</small></p>";
         h += ws.length ? '<ul class="rp-links">' + ws.map(function (q) { return paperLi(q, dense ? esc(T.word_hit) : (JA ? q.kw[n.id] + T.times : T.times + q.kw[n.id])); }).join("") + "</ul>"
           : '<p class="rp-none">' + esc(T.word_none) + "</p>";
@@ -673,11 +674,23 @@
         var ps = kwPapers[n.id].slice().sort(function (a, b) { return b.kw[n.id] - a.kw[n.id]; });
         h += head('<i class="kw" style="--k:' + n.color + '"></i>', T.kwlab);
         h += '<h3 class="rp-kw" style="--k:' + n.color + '">' + esc(n.label) + "</h3>";
+        h += '<p class="rp-go-row"><button type="button" class="rp-pick" data-pick="' + esc(n.id) + '">' + esc(picks.indexOf(n.id) >= 0 ? T.picked : T.pick) + "</button></p>";
         h += '<p class="rp-sec">' + esc(T.appears) + " <small>" + ps.length + T.papers_unit + "</small></p>";
         h += '<ul class="rp-links">' + ps.map(function (q) {
           var note = dense ? (data.keywords[n.id].cat === "tb" ? T.m_src : (q.kw[n.id] >= 3 ? T.m_center : T.m_touch)) : (JA ? q.kw[n.id] + T.times : T.times + q.kw[n.id]);
           return paperLi(q, esc(note));
         }).join("") + "</ul>";
+      } else if (n.type === "cmp") {
+        var cs = cmpSets();
+        h += head('<i class="kw u"></i>', T.cmp_title);
+        h += '<h3 class="rp-kw" style="--k:#fff">' + picks.map(function (k) { return esc(kwById[k].label); }).join(" × ") + "</h3>";
+        h += '<p class="rp-sec">' + esc(T.cmp_and) + " <small>" + cs.and.length + esc(T.papers_unit) + "</small></p>";
+        h += cs.and.length ? '<ul class="rp-links">' + cs.and.map(function (q) { return paperLi(q, picks.map(function (k) { return esc(kwById[k].label); }).join(T.sep)); }).join("") + "</ul>" : '<p class="rp-none">' + esc(T.cmp_none) + "</p>";
+        if (cs.co.length) h += '<p class="rp-sec">' + esc(T.cmp_co) + '</p><p class="rp-chips">' + cs.co.map(function (k) {
+          return '<button type="button" class="rk" data-cok="' + esc(k) + '" style="--k:' + data.keywords[k].color + '">' + esc(data.keywords[k].label) + " <small>" + cs.coN[k] + "</small></button>"; }).join("") + "</p>";
+        if (cs.or.length) h += '<p class="rp-sec">' + esc(T.cmp_or) + " <small>" + cs.or.length + esc(T.papers_unit) + '</small></p><ul class="rp-links">' + cs.or.slice(0, 12).map(function (q) {
+          return paperLi(q, picks.filter(function (k) { return q.kw[k]; }).map(function (k) { return esc(kwById[k].label); }).join(T.sep)); }).join("") + "</ul>";
+        h += '<div class="rp-act"><button type="button" class="rp-pdf">' + esc(T.pdf_cmp) + "</button></div>";
       } else if (n.type === "grp") {
         var gr = groups[n.id], gk = gKws(n.id).sort(function (a, b) { return kwPapers[b].length - kwPapers[a].length; });
         h += head('<i class="kw" style="--k:' + gr.color + '"></i>', T.tab_lab);
@@ -722,6 +735,12 @@
       [].forEach.call(panel.querySelectorAll("[data-x]"), function (b) {
         b.addEventListener("click", function () { var x = exts.filter(function (e) { return e.id === b.dataset.x; })[0]; if (x) { camT = W; select(x); updateWarp(); } });
       });
+      [].forEach.call(panel.querySelectorAll("[data-pick]"), function (b) { b.addEventListener("click", function () { togglePick(b.dataset.pick); }); });
+      [].forEach.call(panel.querySelectorAll("[data-cok]"), function (b) {
+        b.addEventListener("click", function () { var k = b.dataset.cok, o = kwPapers[k].slice().sort(function (a, c) { return c.kw[k] - a.kw[k]; })[0]; reveal(k, o); select(kwById[k]); });
+      });
+      var pb = panel.querySelector(".rp-pdf");
+      if (pb) pb.addEventListener("click", function () { exportPdf("cmp"); });
       var sb = panel.querySelector(".rp-starbtn");
       if (sb) sb.addEventListener("click", function () { starUniverse(n); });
       var nb = panel.querySelector(".rp-next");
@@ -738,6 +757,254 @@
       selected = p;
       if (mode === "auto") discover(p);
       renderPanel();
+    }
+
+    /* ---------- ことばを2つ以上えらんで共通点をさがす・PDFで保存（12/27） ---------- */
+    var picks = [];
+    var picksEl = document.createElement("div");
+    picksEl.className = "rmap-picks"; picksEl.hidden = true;
+    stage.appendChild(picksEl);
+    var pdfBtn = document.createElement("button");
+    pdfBtn.type = "button"; pdfBtn.className = "rmap-pdfbtn"; pdfBtn.title = T.pdf; pdfBtn.setAttribute("aria-label", T.pdf);
+    pdfBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 13h6 M9 17h6"/></svg><span>PDF</span>';
+    stage.appendChild(pdfBtn);
+    pdfBtn.addEventListener("click", function () { exportPdf(selected && selected.type === "cmp" ? "cmp" : "all"); });
+    function togglePick(id) {
+      var i = picks.indexOf(id);
+      if (i >= 0) picks.splice(i, 1); else picks.push(id);
+      if (selected && selected.type === "cmp" && picks.length < 2) selected = null;
+      renderPicks(); renderPanel();
+    }
+    function renderPicks() {
+      picks = picks.filter(function (k) { return kwById[k]; });
+      picksEl.hidden = !picks.length;
+      picksEl.innerHTML = '<span class="pl">' + esc(T.picks_lab) + "</span>" + picks.map(function (k) {
+        var n = kwById[k];
+        return '<button type="button" class="rk' + (n.user ? " u" : "") + '" data-unpick="' + esc(k) + '" style="--k:' + (n.user ? USERC : n.color) + '">' + (n.user ? "✦ " : "") + esc(n.label) + " ×</button>";
+      }).join("") + '<button type="button" class="go"' + (picks.length < 2 ? " disabled" : "") + ">" + esc(T.picks_go) + "</button>";
+      [].forEach.call(picksEl.querySelectorAll("[data-unpick]"), function (b) { b.addEventListener("click", function () { togglePick(b.dataset.unpick); }); });
+      picksEl.querySelector(".go").addEventListener("click", function () { if (picks.length >= 2) select({ type: "cmp" }); });
+    }
+    function cmpSets() {
+      var and = [], or = [];
+      papers.forEach(function (p) {
+        var c = picks.filter(function (k) { return p.kw[k]; }).length;
+        if (c === picks.length) and.push(p); else if (c) or.push(p);
+      });
+      var sc = function (p) { return picks.reduce(function (a, k) { return a + Math.log2(1 + (p.kw[k] || 0)); }, 0); };
+      and.sort(function (a, b) { return sc(b) - sc(a); });
+      or.sort(function (a, b) { return picks.filter(function (k) { return b.kw[k]; }).length - picks.filter(function (k) { return a.kw[k]; }).length || sc(b) - sc(a); });
+      var co = {};
+      and.forEach(function (p) { Object.keys(p.kw).forEach(function (k) { if (idfK[k] != null && picks.indexOf(k) < 0) co[k] = (co[k] || 0) + 1; }); });
+      var cos = Object.keys(co).filter(function (k) { return co[k] >= Math.max(2, Math.ceil(and.length / 2)) || (and.length === 1); })
+        .sort(function (a, b) { return co[b] - co[a]; }).slice(0, 12);
+      return { and: and, or: or, co: cos, coN: co };
+    }
+    function who(p) { return p.who || p.author || p.org || ""; }
+    function where(p) { return p.journal || (p.who && p.org && p.org !== p.who ? p.org : "") || ""; }
+    var PS = JA ? { sl: " ／ ", co: "：", h1: "：", lq: "「", rq: "」", ls: "、", dot: "・", par: function (n) { return "（" + n + "）"; } }
+      : { sl: " / ", co: ": ", h1: " — ", lq: "“", rq: "”", ls: ", ", dot: ", ", par: function (n) { return " (" + n + ")"; } };
+    /* 記録の中身（印刷・PDF の両方で使う）：見出しと、論文ごとの題名・著者・URL */
+    function docItem(p, n, extra) {
+      return { k: "li", n: n, s: p.title, url: p.go && p.go.url || p.url || "",
+        m: [who(p), where(p), p.year].filter(Boolean).join(PS.sl) + (extra ? PS.sl + extra : "") };
+    }
+    function reportModel(kind) {
+      var d = new Date(), ds = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      var B = [{ k: "h1", s: document.title.split(/[｜|]/)[0].trim() + PS.h1 + (kind === "cmp" ? T.pdf_title_cmp : T.pdf_title_all) },
+        { k: "meta", s: T.pdf_made + " " + ds + PS.sl + location.href.split("#")[0] }];
+      var list = function (arr, f) { arr.forEach(function (x, i) { B.push(f(x, i + 1)); }); };
+      var cnt = function (p, k) { return p.kw[k] + (JA ? T.times : "×"); };
+      if (kind === "cmp") {
+        var cs = cmpSets();
+        B.push({ k: "h2", s: T.picks_lab + PS.co + picks.map(function (k) { return PS.lq + kwById[k].label + PS.rq; }).join(" × ") });
+        B.push({ k: "h3", s: T.cmp_and + PS.par(cs.and.length) });
+        if (cs.and.length) list(cs.and, function (p, i) {
+          return docItem(p, i, picks.map(function (k) { return kwById[k].label + (data.keywords[k].user || !dense ? " " + cnt(p, k) : ""); }).join(PS.dot));
+        });
+        else B.push({ k: "p", s: T.cmp_none });
+        if (cs.co.length) { B.push({ k: "h3", s: T.cmp_co }); B.push({ k: "p", s: cs.co.map(function (k) { return data.keywords[k].label + PS.par(cs.coN[k]); }).join(PS.ls) }); }
+        if (cs.or.length) {
+          B.push({ k: "h3", s: T.cmp_or + PS.par(cs.or.length) });
+          list(cs.or, function (p, i) { return docItem(p, i, picks.filter(function (k) { return p.kw[k]; }).map(function (k) { return kwById[k].label; }).join(PS.dot)); });
+        }
+      } else {
+        var ks = kwNodes.slice().sort(function (a, b) { return a.order - b.order; });
+        var sets = ks.map(function (n) { return (kwPapers[n.id] || []).slice().sort(function (a, b) { return b.kw[n.id] - a.kw[n.id]; }); });
+        if (!ks.length) B.push({ k: "p", s: T.pdf_none });
+        if (sets.reduce(function (a, ps) { return a + ps.length; }, 0) <= 80) {
+          ks.forEach(function (n, i) {
+            B.push({ k: "h2", s: (n.user ? "✦ " : "") + n.label + PS.par(sets[i].length) });
+            list(sets[i], function (p, j) { return docItem(p, j, !dense || n.user ? cnt(p, n.id) : ""); });
+          });
+          if (starList.length) {
+            B.push({ k: "h2", s: "★ " + String(T.m_star_h || T.star_badge).replace(/^★\s*/, "") });
+            list(starList, function (p, i) { return docItem(p, i, T.star_nb.replace("{n}", p.nb)); });
+          }
+        } else {  // 資料が多いとき：ことばごとには番号と短い題名だけを出し、題名・著者・URL は最後の一覧にまとめる（同じ資料をくり返さない）
+          var no = {}, order = [], ref = function (p) { if (!no[p.id]) { order.push(p); no[p.id] = order.length; } return no[p.id]; };
+          var tag = function (p) { return (JA ? "［" + ref(p) + "］" : "[" + ref(p) + "] ") + (p.short || p.title); };
+          if (starList.length) { B.push({ k: "h2", s: "★ " + String(T.m_star_h || T.star_badge).replace(/^★\s*/, "") }); B.push({ k: "p", s: starList.map(tag).join(PS.ls) }); }
+          ks.forEach(function (n, i) {
+            B.push({ k: "h3", s: (n.user ? "✦ " : "") + n.label + PS.par(sets[i].length) });
+            B.push({ k: "p", s: sets[i].map(tag).join(PS.ls) });
+          });
+          B.push({ k: "h2", s: T.pdf_list });
+          order.forEach(function (p) { B.push(docItem(p, no[p.id], p.nb && starList.indexOf(p) >= 0 ? "★" : "")); });
+        }
+      }
+      var xs = gates.filter(function (g) { return g.word.ext.items.length; });
+      if (xs.length) {
+        B.push({ k: "h2", s: T.pdf_ext });
+        xs.forEach(function (g) {
+          B.push({ k: "h3", s: (g.star ? "★ " : "✦ ") + g.label });
+          list(g.word.ext.items, function (x, i) { return { k: "li", n: i, s: x.it.title, url: x.it.url, m: [x.it.who, x.it.where, x.it.year].filter(Boolean).join(PS.sl) }; });
+        });
+      }
+      B.push({ k: "note", s: T.pdf_note });
+      B.forEach(function (b) { if (b.url && !/^https?:\/\//.test(b.url)) b.url = ""; });
+      return B;
+    }
+    function modelHtml(B) {
+      var h = '<div class="rp-doc">', ol = false;
+      B.forEach(function (b) {
+        if (b.k !== "li" && ol) { h += "</ol>"; ol = false; }
+        if (b.k === "li") {
+          if (!ol) { h += "<ol>"; ol = true; }
+          h += '<li><p class="rd-t">' + (b.url ? '<a href="' + esc(b.url) + '">' + esc(b.s) + "</a>" : esc(b.s)) + '</p><p class="rd-m">' + esc(b.m) + "</p>" +
+            (b.url ? '<p class="rd-u">' + esc(b.url) + "</p>" : "") + "</li>";
+        } else if (/^h[123]$/.test(b.k)) h += "<" + b.k + ">" + esc(b.s) + "</" + b.k + ">";
+        else h += '<p class="rd-' + b.k + '">' + esc(b.s) + "</p>";
+      });
+      return h + (ol ? "</ol>" : "") + "</div>";
+    }
+    /* PDF をページの中で作る（ライブラリを使わない）：各ページを絵にして、題名と URL の上にリンクを重ねる */
+    var PDF_FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif';
+    function makePdf(B) {
+      var S = 2, PW = 595.28, PH = 841.89, CW = Math.round(PW * S), CH = Math.round(PH * S), M = 42 * S, MW = CW - M * 2;
+      /* [太さ, 文字の大きさ(pt), 行の高さ, 後ろのあき(pt), 色] */
+      var st = { h1: [700, 17, 1.4, 4, "#111"], meta: [400, 8.5, 1.45, 10, "#555"], h2: [700, 13, 1.45, 5, "#111"], h3: [700, 11, 1.45, 4, "#222"],
+        p: [400, 10, 1.6, 8, "#222"], note: [400, 8.5, 1.5, 0, "#555"], t: [700, 10, 1.45, 1, "#0b4fb3"], m: [400, 8.5, 1.45, 0, "#444"], u: [400, 7.5, 1.4, 7, "#666"] };
+      var cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
+      var g = cv.getContext("2d"), pages = [], links = [], y = M;
+      var setF = function (s) { g.font = s[0] + " " + s[1] * S + "px " + PDF_FONT; };
+      var LH = function (s) { return s[1] * S * s[2]; };
+      var clear = function () { g.fillStyle = "#fff"; g.fillRect(0, 0, CW, CH); };
+      var flush = function () { pages.push({ img: cv.toDataURL("image/jpeg", 0.82), w: CW, h: CH, links: links }); links = []; clear(); y = M; };
+      var room = function (h) { if (y + h > CH - M && y > M) flush(); };
+      function wrap(s, s0, w) {
+        setF(s0);
+        var toks = String(s).match(/[A-Za-z0-9\u00C0-\u024F'’\-_.,:;!?\/#=&%~+@()[\]]+\s*|\s+|[\s\S]/gu) || [], lines = [], line = "";
+        toks.forEach(function (t) {
+          if (g.measureText(line + t).width <= w || (line && /^[、。，．）」』］】〕・：；！？)\]]/.test(t))) { line += t; return; }  // 閉じかっこ・句読点は行の頭に来ないように
+          if (line.trim()) {
+            var op = line.match(/[［「『（【〔(\[]+$/);  // 開きかっこは行の終わりに残さない
+            if (op && op[0].length < line.length) { line = line.slice(0, -op[0].length); t = op[0] + t; }
+            lines.push(line.replace(/\s+$/, "")); line = ""; t = t.replace(/^\s+/, "");
+          }
+          while (t && g.measureText(t).width > w) {  // 1語が1行より長いとき（URL など）は、文字の途中で折り返す
+            var i = 1;
+            while (i < t.length && g.measureText(t.slice(0, i + 1)).width <= w) i++;
+            lines.push(t.slice(0, i)); t = t.slice(i);
+          }
+          line = t;
+        });
+        if (line.trim()) lines.push(line.replace(/\s+$/, ""));
+        return lines.length ? lines : [""];
+      }
+      function draw(lines, s0, x, url) {
+        setF(s0); g.textBaseline = "top"; g.fillStyle = s0[4];
+        var lh = LH(s0), fs = s0[1] * S;
+        lines.forEach(function (l) {
+          var w = g.measureText(l).width;
+          g.fillText(l, x, y + (lh - fs) / 2);
+          if (url) { g.fillRect(x, y + (lh + fs) / 2 + S * 0.5, w, S * 0.6); links.push({ x: x, y: y, w: w, h: lh, url: url }); }
+          y += lh;
+        });
+      }
+      clear();
+      B.forEach(function (b) {
+        if (b.k === "li") {
+          var ind = 20 * S, tl = wrap(b.s, st.t, MW - ind), ml = wrap(b.m, st.m, MW - ind), ul = b.url ? wrap(b.url, st.u, MW - ind) : [];
+          room(tl.length * LH(st.t) + ml.length * LH(st.m) + ul.length * LH(st.u) + (st.t[3] + st.u[3]) * S);
+          var num = b.n + ".";
+          setF(st.t); g.textBaseline = "top"; g.fillStyle = "#333";
+          g.fillText(num, M + ind - 5 * S - g.measureText(num).width, y + (LH(st.t) - st.t[1] * S) / 2);
+          draw(tl, st.t, M + ind, b.url); y += st.t[3] * S;
+          draw(ml, st.m, M + ind); draw(ul, st.u, M + ind, b.url); y += st.u[3] * S;
+          return;
+        }
+        var s0 = st[b.k] || st.p, ls = wrap(b.s, s0, MW), h = LH(s0) * ls.length;
+        if (b.k === "h2" || b.k === "note") { room(h + 16 * S + (b.k === "h2" ? 56 * S : 0)); y += 6 * S; g.fillStyle = "#ccc"; g.fillRect(M, y, MW, S * 0.8); y += 9 * S; }
+        else if (b.k === "h3") { room(h + 48 * S); y += 5 * S; }
+        else room(h);
+        draw(ls, s0, M); y += s0[3] * S;
+      });
+      flush();
+      return pdfBlob(pages, PW, PH, 1 / S, B[0].s);
+    }
+    function pdfBlob(pages, PW, PH, k, title) {
+      var parts = [], off = 0, offs = [], enc = new TextEncoder();
+      var put = function (x) { var b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); off += b.length; };
+      var obj = function (n, body) { offs[n] = off; put(n + " 0 obj\n"); body(); put("\nendobj\n"); };
+      var f = function (v) { return String(Math.round(v * 100) / 100); };
+      var bytes = function (url) { var s = atob(url.split(",")[1]), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+      var pstr = function (s) { return "(" + String(s).replace(/[^\x20-\x7e]/g, function (c) { return encodeURIComponent(c); }).replace(/[\\()]/g, "\\$&") + ")"; };
+      var hex16 = function (s) { var h = "FEFF"; for (var i = 0; i < s.length; i++) h += ("000" + s.charCodeAt(i).toString(16)).slice(-4); return "<" + h.toUpperCase() + ">"; };
+      var np = pages.length, an = 4 + np * 3, ann = pages.map(function (pg) { return pg.links.map(function () { return an++; }); });
+      put("%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");
+      obj(1, function () { put("<< /Type /Catalog /Pages 2 0 R >>"); });
+      obj(2, function () { put("<< /Type /Pages /Count " + np + " /Kids [" + pages.map(function (_, i) { return 4 + i * 3 + " 0 R"; }).join(" ") + "] >>"); });
+      obj(3, function () { put("<< /Title " + hex16(title) + " /Producer (Learning Planning Institute research map) >>"); });
+      pages.forEach(function (pg, i) {
+        var p0 = 4 + i * 3, img = bytes(pg.img), cs = "q " + f(PW) + " 0 0 " + f(PH) + " 0 0 cm /Im0 Do Q";
+        obj(p0, function () {
+          put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + f(PW) + " " + f(PH) + "] /Resources << /XObject << /Im0 " + (p0 + 2) + " 0 R >> >> /Contents " + (p0 + 1) + " 0 R" +
+            (ann[i].length ? " /Annots [" + ann[i].map(function (a) { return a + " 0 R"; }).join(" ") + "]" : "") + " >>");
+        });
+        obj(p0 + 1, function () { put("<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream"); });
+        obj(p0 + 2, function () {
+          put("<< /Type /XObject /Subtype /Image /Width " + pg.w + " /Height " + pg.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + img.length + " >>\nstream\n");
+          put(img); put("\nendstream");
+        });
+      });
+      pages.forEach(function (pg, i) {
+        pg.links.forEach(function (l, j) {
+          obj(ann[i][j], function () {
+            put("<< /Type /Annot /Subtype /Link /Rect [" + [f(l.x * k), f(PH - (l.y + l.h) * k), f((l.x + l.w) * k), f(PH - l.y * k)].join(" ") + "] /Border [0 0 0] /A << /S /URI /URI " + pstr(l.url) + " >> >>");
+          });
+        });
+      });
+      var xref = off;
+      put("xref\n0 " + an + "\n0000000000 65535 f \n");
+      for (var i = 1; i < an; i++) put(("000000000" + offs[i]).slice(-10) + " 00000 n \n");
+      put("trailer\n<< /Size " + an + " /Root 1 0 R /Info 3 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+      return new Blob(parts, { type: "application/pdf" });
+    }
+    function exportPdf(kind) {
+      if (kind === "cmp" && picks.length < 2) { showToast(T.cmp_need); return; }
+      var B = reportModel(kind);
+      var fname = ((JA ? "つながりマップ_" : "research-map_") + (kind === "cmp" ? picks.map(function (k) { return kwById[k].label; }).join("_").slice(0, 40) : (JA ? "記録" : "links"))).replace(/[\\\/:*?"<>|]/g, "_") + ".pdf";
+      var inArtifact = !!(window.claude && typeof window.claude.use === "function");
+      if (!inArtifact) {  // サイト：印刷の画面から「PDFに保存」（文字をえらべて、リンクも生きる PDF になる）
+        var box = document.querySelector(".rmap-print") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "rmap-print" }));
+        box.innerHTML = modelHtml(B);
+        document.documentElement.classList.add("rmap-printing");
+        var done = function () { document.documentElement.classList.remove("rmap-printing"); window.removeEventListener("afterprint", done); };
+        window.addEventListener("afterprint", done);
+        showToast(T.pdf_print);
+        setTimeout(function () { try { window.print(); } catch (e) { done(); } setTimeout(done, 60000); }, 300);
+        return;
+      }
+      showToast(T.pdf_wait);  // アーティファクト：ページの中で PDF を作り、保存の確認を出す（downloads）
+      window.claude.use("downloads").then(function (dl) {
+        if (!dl) throw { code: "unavailable" };
+        return dl.save({ filename: fname, data: makePdf(B) });
+      }).then(function () { showToast(T.pdf_done); }).catch(function (e) {
+        var c = e && e.code;
+        if (c === "declined") return;
+        showToast(/unavailable|not_granted|capability_|host_unavailable/.test(c || "") ? T.pdf_unavail : T.pdf_fail);
+      });
     }
 
     /* ---------- 中心の星の一覧（マップの下） ---------- */
@@ -859,6 +1126,7 @@
       gates = []; exts = []; xEdges = []; camT = 0;
       papers.forEach(function (p) { delete p.starNode; });
       if (lens) setLens(null);
+      picks = []; renderPicks();
       papers.forEach(function (p) { p.found = []; p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; });
       if (logEl) logEl.innerHTML = '<li class="empty">' + (logEl.dataset.empty || "") + "</li>";
       closePanel(); updateCount(); updateWarp(); renderExtList();
@@ -1168,7 +1436,8 @@
         gg.addColorStop(0, "rgba(160,140,255,0)"); gg.addColorStop(0.5, "rgba(190,170,255," + pulse + ")"); gg.addColorStop(1, "rgba(160,140,255,0)");
         ctx.fillStyle = gg; ctx.fillRect(W - gw, 0, gw * 2, H);
       }
-      var focus = selected || hover, inB = cam > W / 2, f0grp = focus && focus.type === "grp";
+      var focus = selected || hover, inB = cam > W / 2, f0grp = focus && (focus.type === "grp" || focus.type === "cmp");
+      var cmpOn = selected && selected.type === "cmp", cmpAnd = cmpOn ? cmpSets().and : null;
       /* もとの宇宙 */
       if (cam < W) {
         edges.forEach(function (e) { drawEdge(e, inB || f0grp ? null : focus, dense); });
@@ -1176,6 +1445,7 @@
           var f = inB || f0grp ? null : focus;
           var dim = f && f !== p && !(f.type === "k" ? (kwPapers[f.id] || []).indexOf(p) >= 0 : sharesFound(f, p));
           if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
+          if (cmpOn) dim = cmpAnd.indexOf(p) < 0;
           var showLab = p.star || !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
           drawDot(p, dim, showLab ? p.short : "", dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
         });
@@ -1189,6 +1459,7 @@
           var big = inL ? (phone ? 1.02 + 0.3 * dfr : 1.12 + 0.5 * dfr) : 1;
           n.bg = (n.bg || 1) + (big - (n.bg || 1)) * 0.12;
           if (inL === false && !n.user) { hot = false; }
+          if (cmpOn) { hot = picks.indexOf(n.id) >= 0; if (hot) full = true; }
           drawPill(n, (n.user ? "✦ " : "") + n.label, n.user ? USERC : n.color, hot || inL === true, (f && !hot) || inL === false, b, n.user);
           if (n.user && n.ext && n.ext.state === "loading" && !reduce) {  // 別の宇宙を探しているあいだ、まわりを回る光
             var a = now * 0.004;
