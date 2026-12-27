@@ -248,10 +248,10 @@ DOCS = [
     q="「手品師」を例に、読み物教材を推論で読み解くモデルを示す（研究所の研究業績）",
     f=dict(usami=2, shinjou=1, giron=1, riyuu=1), author="宮本浩紀"),
   # ---------------- 研究会・研究所
-  D("seminar", "group", "総合初等教育研究所", "教育セミナー研究紀要 26巻 実践事例①（第6学年）", "一般財団法人 総合初等教育研究所",
+  D("seminar", "group", "小杉 2023 教育セミナー研究紀要", "児童が主体的に学習問題を解決することで、心の経験値を高められる道徳科授業（第6学年）", "一般財団法人 総合初等教育研究所",
     "https://www.jstage.jst.go.jp/article/kenkyukiyou/26/1/26_38/_pdf/-char/ja", 2023, "6年", "", kind="実践報告",
     q="誘いの電話のとき、手品師は何を考えていたか",
-    f=dict(jiga=2, kattou=2, ict=2, bansho=2, yokujitsu=2, setsuwa=1, jibun=2, tasha=1, yume=1, furikaeri=2), src="抜粋"),
+    f=dict(jiga=2, kattou=2, ict=2, bansho=2, yokujitsu=2, setsuwa=1, jibun=2, tasha=1, yume=1, furikaeri=2), src="抜粋", author="小杉純平"),
   D("jinken-kai", "group", "人権を大切にする道徳教育研究会", "光村図書 6年「手品師」の検討", "人権を大切にする道徳教育研究会",
     "https://www.doutoku.info/plan/view/404", 2018, "6年", "光村図書", kind="解説・コラム",
     q="自己実現か自己犠牲かの二択にせず、ほかの行動も考える",
@@ -379,4 +379,6 @@ N("nomura2018", "company", "文溪堂 野村 2018", "高学年 感動的活用 �
 N("nakashio2021", "company", "文溪堂 中塩 2021", "自己を見つめ、生き方についての考えを深める道徳授業：「手品師」の葛藤を通して", "道徳と特別活動（文溪堂）", C+"1520010381329902848", 2021, kind="雑誌記事", author="中塩絵美", f={"kattou":2}, src="題名")
 N("asami2022", "company", "文溪堂 浅見 2022", "よさを生かし共に学ぶ道徳教材活用術(第3回) 手品師 小学校高学年", "道徳と特別活動（文溪堂）", C+"1520011563874418304", 2022, kind="雑誌記事", author="浅見哲也", src="題名")
 
-ALL_DOCS = DOCS + NEW
+# 12/27：CiNii Research と J-STAGE を「手品師」で検索して足した論文（tejina_more.py）
+from tejina_more import MORE
+ALL_DOCS = DOCS + NEW + MORE

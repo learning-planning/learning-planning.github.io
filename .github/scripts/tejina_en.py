@@ -130,7 +130,7 @@ DOC_EN = {
     "yamagishi2023": ("Yamagishi et al. 2023, Kyushu Univ.", "What can moral education facing “moral problems without a single answer” be? On setting lesson aims", "Lessons with set aims are possible if students stay free to criticize his choice"),
     "kawano2017": ("Kawano 2017, Yamaguchi Gakugei", "A study of moral lessons based on reading materials (1): focusing on the value of sincerity", "Students should consider a third option, not an either-or"),
     "miyamoto2021": ("Miyamoto 2021, Rinri Dōtoku", "Building a model for reading moral materials based on cognitive linguistics: the potential of abductive reasoning", "A model for reading moral materials through inference, using “The Magician” (the institute’s own research)"),
-    "seminar": ("Inst. of Elementary Education", "Education seminar research bulletin vol. 26, practice case 1 (Grade 6)", "What was the magician thinking when the offer came by phone?"),
+    "seminar": ("Kosugi 2023, Inst. of Elementary Education", "A Grade 6 moral lesson where children solve their own learning problems and grow their “experience of the heart”", "What was the magician thinking when the offer came by phone?"),
     "jinken-kai": ("Human rights moral education group", "A study of Mitsumura Tosho Grade 6 “The Magician”", "Don’t frame it as self-fulfillment versus self-sacrifice; consider other actions too"),
     "saitama-2016": ("Saitama lesson plan 2016", "Grade 5 moral lesson plan, “Being true to my own heart” (material: “The Magician”)", "How could the magician feel at ease?"),
     "saitama-kokoro": ("Saitama heart number line", "Grade 5 moral education, material “The Magician” (honesty and sincerity)", "Does the magician who chose the promise have no regrets?"),
@@ -186,3 +186,10 @@ DOC_EN = {
     "nakashio2021": ("Bunkeido Nakashio 2021", "Moral lessons that deepen thinking about oneself and how to live: through the conflict in “The Magician”", ""),
     "asami2022": ("Bunkeido Asami 2022", "Using moral materials to learn together and build on strengths (3): The Magician, upper elementary", ""),
 }
+
+
+# 12/27：CiNii Research と J-STAGE から足した論文（tejina_more.py）
+from tejina_more import DOC_EN_MORE, ORG_EN_MORE, KIND_EN_MORE
+DOC_EN.update(DOC_EN_MORE)
+ORG_EN.update(ORG_EN_MORE)
+KIND_EN.update(KIND_EN_MORE)

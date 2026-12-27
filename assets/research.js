@@ -6,7 +6,40 @@
   var list = document.querySelector(".rs-list");
   if (list) initList(list);
   var map = document.getElementById("rmap");
-  if (map) initMap(map);
+  /* 期間で選ぶ（12/27 ご依頼。道徳教材マップ）：data.opts.yearFilter のとき、マップの上に「すべての年／年代を区切る」を出す。
+     期間を変えると、ページの中身をはじめの状態にもどして、選んだ期間の資料だけでマップを作りなおす（?from=1990&to=2010 でも開ける） */
+  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null;
+  if (map) bootMap(map);
+  function bootMap(m) {
+    var d0 = {};
+    try { d0 = JSON.parse(document.getElementById("rmap-data").textContent); } catch (e) { d0 = {}; }
+    if ((d0.opts || {}).yearFilter) {
+      MAPHOST = [document.querySelector("[data-rmap-host]"), m.closest("main")].filter(function (h) { return h && h.contains(m); })[0] || document.body;
+      MAPPRISTINE = MAPHOST.innerHTML;
+      YR = yearsFromUrl();
+    }
+    initMap(m);
+  }
+  function yearsFromUrl() {
+    try {
+      var q = new URLSearchParams(location.search), a = parseInt(q.get("from"), 10), b = parseInt(q.get("to"), 10);
+      return isNaN(a) && isNaN(b) ? null : { from: isNaN(a) ? 0 : a, to: isNaN(b) ? 0 : b };
+    } catch (e) { return null; }
+  }
+  function remap(yr) {
+    YR = yr; MAPGEN++;
+    var y = window.scrollY || 0;
+    MAPHOST.innerHTML = MAPPRISTINE;
+    try {
+      var u = new URL(location.href);
+      ["from", "to", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
+      if (yr) { if (yr.from) u.searchParams.set("from", yr.from); if (yr.to) u.searchParams.set("to", yr.to); }
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) { /* アーティファクトの中などでは URL を変えない */ }
+    var m = document.getElementById("rmap");
+    if (m) initMap(m);
+    window.scrollTo(0, y);
+  }
 
   /* ---------------------------------------------------------------- 並べ方 */
   function initList(list) {
@@ -60,8 +93,14 @@
      ・別の宇宙：入れたことばで、まだ読み込んでいない研究を外から探し、右どなりの宇宙に出す（data.opts.ext）
      ・同じ仕組みを、教材「手品師」の資料マップ（試作）でも使う（data.opts.dense） */
   function initMap(root) {
+    var GEN = MAPGEN;  // 期間を変えて作りなおしたら、前のマップの動き（くり返し・自動）は止まる
     var data = JSON.parse(document.getElementById("rmap-data").textContent);
     var T = data.ui, O = data.opts || {}, dense = !!O.dense, JA = data.lang !== "en";
+    var ALLP = data.papers;  // 期間で絞る前の資料
+    if (O.yearFilter && YR) data.papers = data.papers.filter(function (p) {
+      var y = +p.year;
+      return y && (!YR.from || y >= YR.from) && (!YR.to || y <= YR.to);
+    });
     var stage = root.querySelector(".rmap-stage");
     var canvas = root.querySelector("canvas");
     var ctx = canvas.getContext("2d");
@@ -125,6 +164,59 @@
       Object.keys(p.kw).forEach(function (k) { (kwPapers[k] = kwPapers[k] || []).push(p); });
     });
     var allKw = Object.keys(data.keywords).filter(function (k) { return (kwPapers[k] || []).length >= 2; });
+    if (O.yearFilter) { yearBar(); if (YR) syncLists(); }
+    function yearBar() {
+      var ys = ALLP.map(function (p) { return +p.year; }).filter(Boolean);
+      if (!ys.length) return;
+      var dLo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), lo = Math.min(O.yearMin || dLo, dLo);
+      var range = !!YR, f0 = YR && YR.from ? YR.from : lo, t0 = YR && YR.to ? YR.to : 0;
+      function opts(sel, latest) {
+        var h = latest ? '<option value=""' + (sel ? "" : " selected") + ">" + esc(T.yr_latest) + "</option>" : "";
+        for (var y = hi; y >= lo; y--) h += '<option value="' + y + '"' + (y === sel ? " selected" : "") + ">" + y + esc(T.yr_unit || "") + "</option>";
+        return h;
+      }
+      var st = !range ? T.yr_st_all.replace("{n}", ALLP.length).replace("{a}", dLo).replace("{b}", hi) :
+        (YR.to ? T.yr_st_range.replace("{b}", YR.to) : T.yr_st_from).replace("{a}", YR.from || lo).replace("{n}", data.papers.length).replace("{N}", ALLP.length);
+      var bar = document.createElement("div");
+      bar.className = "rmap-years";
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", T.yr_label);
+      bar.innerHTML = '<span class="lab">' + esc(T.yr_label) + "</span>" +
+        '<button type="button" data-ym="all" aria-pressed="' + !range + '">' + esc(T.yr_all) + "</button>" +
+        '<button type="button" data-ym="range" aria-pressed="' + range + '">' + esc(T.yr_range) + "</button>" +
+        '<span class="yr-sel"' + (range ? "" : " hidden") + '><label>' + esc(T.yr_pre0 || "") + '<select data-y0>' + opts(f0) + "</select>" + esc(T.yr_post0 || "") + "</label>" +
+        '<label>' + esc(T.yr_pre1 || "") + '<select data-y1>' + opts(t0, true) + "</select>" + esc(T.yr_post1 || "") + "</label>" +
+        '<button type="button" class="yr-go">' + esc(T.yr_apply) + "</button></span>" +
+        '<span class="yr-st">' + esc(st) + (range && ALLP.length > ys.length ? " " + esc(T.yr_unknown) : "") + (range && !data.papers.length ? " " + esc(T.yr_none) : "") + "</span>";
+      root.parentNode.insertBefore(bar, root);
+      var sel = bar.querySelector(".yr-sel");
+      bar.querySelector('[data-ym="all"]').addEventListener("click", function () { if (YR) remap(null); });
+      bar.querySelector('[data-ym="range"]').addEventListener("click", function () {
+        sel.hidden = false; this.setAttribute("aria-pressed", "true"); bar.querySelector('[data-ym="all"]').setAttribute("aria-pressed", "false");
+        bar.querySelector("[data-y0]").focus();
+      });
+      bar.querySelector(".yr-go").addEventListener("click", function () {
+        var a = parseInt(bar.querySelector("[data-y0]").value, 10) || lo, b = parseInt(bar.querySelector("[data-y1]").value, 10) || 0;
+        if (b && b < a) { var t = a; a = b; b = t; }
+        remap({ from: a, to: b });
+      });
+    }
+    function syncLists() {  // ページの下の一覧も、選んだ期間の資料だけにする
+      [].forEach.call(document.querySelectorAll(".tj-links li, .rmap-papers li"), function (li) {
+        var b = li.querySelector("[data-p]");
+        if (b) li.hidden = !byId[b.dataset.p];
+      });
+      [].forEach.call(document.querySelectorAll(".tj-g"), function (g) {
+        var n = [].filter.call(g.querySelectorAll(".tj-links li"), function (li) { return !li.hidden; }).length, sm = g.querySelector("h3 small");
+        if (sm) sm.textContent = n;
+        g.hidden = !n;
+      });
+      [].forEach.call(document.querySelectorAll(".rmap-kwlist [data-k]"), function (b) {
+        var n = (kwPapers[b.dataset.k] || []).length, sm = b.querySelector("small");
+        if (sm) sm.textContent = n;
+        b.disabled = n < 2;
+      });
+    }
     function pairKey(a, b) { return a.i < b.i ? a.id + "|" + b.id : b.id + "|" + a.id; }
     var allPairs = {};
     allKw.forEach(function (k) {
@@ -1348,6 +1440,7 @@
       autoBtn.setAttribute("aria-pressed", "false"); autoBtn.textContent = "▶ " + T.auto;
     }
     function autoStep() {
+      if (GEN !== MAPGEN) { clearInterval(autoTimer); return; }
       for (var t = 0; t < papers.length; t++) {
         var p = papers[(autoIdx + t) % papers.length];
         if (candidates(p).length) {
@@ -1769,12 +1862,13 @@
     /* ---------- くり返し ---------- */
     var visible = true, last = performance.now(), raf = 0;
     function frame(ts) {
+      if (GEN !== MAPGEN) return;
       raf = 0;
       var dt = Math.min(2, (ts - last) / 16.7); last = ts; now = ts;
       step(dt); draw(); placeGo();
       if (visible && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    function kick() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function kick() { if (GEN !== MAPGEN) return; if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }).observe(root);
     }

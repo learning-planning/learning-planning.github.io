@@ -40,7 +40,7 @@ ALIAS = {"monosashi": ["ネームプレート", "ポジショニング", "数直
          "tamen": ["多面的", "多角的"], "ebashi": ["江橋照雄", "文部省"], "usami": ["宇佐美"], "matsushita": ["松下良平"]}
 
 # 前提のことば（つながりに使わない）
-READ = [d for d in D.ALL_DOCS if d["src"] != "題名"]
+READ = [d for d in D.ALL_DOCS if d["src"] != "題名" and not d.get("bulk")]  # CiNii・J-STAGE からまとめて足した論文（tejina_more.py）は数えない
 DF_READ = Counter(k for d in READ for k in d["f"])
 TEIBAN = 0.7
 PREMISE_RULE = {"tamen": "目標の文言", "hyouka": "様式の欄"}
@@ -64,7 +64,7 @@ TX = {
                 "題名だけの資料は中心文献にしません。「さらに読む文献」で、その資料を中心にした宇宙に移り、CiNii Research で関連する研究を探します。"),
         list_h="集めた資料の一覧（{n}件）", list_note="題名を押すと元の資料が開きます。「マップで見る」で、マップの上のその資料を選べます。題名の前の番号は、マップの点の中の数字や、パネルの一覧の番号と同じです。",
         onmap="マップで見る", year_unknown="年不明", read="読み取り",
-        srcw={"本文": "本文", "抜粋": "抜粋", "題名": "題名のみ"},
+        srcw={"本文": "本文", "抜粋": "抜粋", "題名": "題名のみ"}, textw="（本文で「手品師」に言及）",
         ext_h="別の宇宙で見つかった研究",
         ext_lead="入れたことばと「手品師」で CiNii Research を検索して見つけた、このマップにまだ入っていない論文と図書です（J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。中身は読み取っていないので、つながりは引いていません。",
         kw_h="キーワードから探す", kw_note="押すと、そのキーワードでつながる資料がマップに出ます。数字は、そのキーワードが読み取れた資料の数です。",
@@ -87,7 +87,7 @@ TX = {
                 "Documents we could read only by title are never key documents. Use “More to read” to move to a universe centered on a document and search CiNii Research for related studies."),
         list_h="All documents ({n})", list_note="Tap a title to open the original (in Japanese). “See on the map” selects it on the map. The number before each title matches the number in its dot and in the panel lists.",
         onmap="See on the map", year_unknown="year unknown", read="Read from",
-        srcw={"本文": "full text", "抜粋": "excerpt", "題名": "title only"},
+        srcw={"本文": "full text", "抜粋": "excerpt", "題名": "title only"}, textw=" (mentions the story in its text)",
         ext_h="Found in the parallel universe",
         ext_lead="Papers and books found on CiNii Research with your words and “手品師” (The Magician) that are not on this map yet (it covers J-STAGE journals, university repositories and the National Diet Library’s article index; Wikipedia, note and personal blogs are left out). Their contents have not been read, so no links are drawn.",
         kw_h="Start from a keyword", kw_note="Tap a keyword to see the documents it links on the map. The number is how many documents it was found in.",
@@ -184,6 +184,12 @@ def build(lang):
         note = {"本文": ("資料の本文から読み取りました。", "Read from the full text."),
                 "抜粋": ("この資料は本文を読めなかったため、要旨・抄録や紹介文、検索結果の抜粋から読み取りました。", "We could not read the full text, so this was read from a summary, introduction or search excerpt."),
                 "題名": ("CiNii Research の論文情報（題名など）から読み取りました。本文は読んでいません。", "Read from the CiNii Research record (title and so on) only; the full text was not read.")}[d["src"]][0 if ja else 1]
+        if d.get("hit") == "text":  # J-STAGE の本文検索で見つかった論文
+            note = ("J-STAGE の本文検索で、本文に「手品師」が出てくる論文として見つかりました。題名などの論文情報だけから読み取っており、どのくらい「手品師」を扱っているかは確かめていません。" if ja else
+                    "Found by J-STAGE’s full-text search as a paper whose text mentions “The Magician.” Read from its record only; how much it discusses the story has not been checked.")
+        elif d.get("bulk"):
+            note = (f'{d.get("via", "CiNii Research")} の論文情報（題名・キーワード{"・抄録" if d["src"] == "抜粋" else ""}）から読み取りました。本文は読んでいません。' if ja else
+                    f'Read from the {d.get("via", "CiNii Research")} record (title, keywords{", abstract" if d["src"] == "抜粋" else ""}) only; the full text was not read.')
         docs.append(dict(id=d["id"], short=short, title=title, org=org, author=d["author"], who=d["author"] or org, year=d["year"], field=label,
                          color=color, kind=kind, grade=grade, tb=tb, q=q, kw=kw, url=d["url"], src=d["src"],
                          go=dict(kind="ext", url=d["url"], chip=("資料を開く" if ja else "Open"),
@@ -200,7 +206,8 @@ def build(lang):
                      alias=ALIAS.get(c, []) + ([_lab(c, "ja")] if not ja else [])) for c, l, cat in D.VOCAB if c in LINK}
     ui = dict(R.TXT[lang]["ui"], **(UI_JA if ja else UI_EN))
     opts = dict(dense=True, layout="ring", ext="cinii", extCount=12, extBooks=4, extPrefix="手品師", bridgeStars=False, kwStars=True,
-                fieldDisc0=["edu", "moral"])  # 「さらに読む文献」の分野：資料はどれも道徳教育
+                fieldDisc0=["edu", "moral"],  # 「さらに読む文献」の分野：資料はどれも道徳教育
+                yearFilter=True, yearMin=1958)  # 期間で選ぶ（すべての年／年代を区切る）。道徳の時間の特設（1958年）から
     fields = {k: dict(label=(v[0] if ja else E.TYPE_EN[k]), color=v[1]) for k, v in D.TYPES.items()}
     data = dict(lang=lang, papers=docs, keywords=vocab, fields=fields, ui=ui, opts=opts,
                 groups={g: dict(label=v["label"], color=v["color"], desc=v["desc"]) for g, v in G.items()})
@@ -212,6 +219,7 @@ def _findings(lang, docs, esc):
     ja = lang == "ja"
     allf = {d["id"]: d["f"] for d in D.ALL_DOCS}
     raw = {d["id"]: d for d in D.ALL_DOCS}
+    docs = [d for d in docs if not raw[d["id"]].get("bulk")]  # CiNii・J-STAGE からまとめて足した論文（題名だけ）は集計に入れない
 
     def has(d, k):
         return allf[d["id"]].get(k, 0) > 0
@@ -291,6 +299,7 @@ def _methods(lang, n_codes, n_link, n_ex, n_ti):
     if ja:
         items = [
             "<b>集め方</b>：2026年12月26日にウェブ検索で探し、27日に、47都道府県それぞれの教育委員会・教育センターのサイトと、学校のサイト（ed.jp）、大学（ac.jp）を絞り込んで検索しなおしました。あわせて CiNii Research（国立情報学研究所の論文検索）で「手品師」の論文・記事を探しました。教育委員会・教育センター・学校・大学（附属学校を含む）・教科書会社や教育出版社・研究会が公開しているものに絞り、Wikipedia、note、個人のブログやSNS、教材共有サイトは入れていません。",
+            "<b>論文の網羅（12/27）</b>：道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research（論文・紀要など）と J-STAGE（題名・抄録・キーワード・本文）を「手品師」で検索しました。題名・抄録・キーワードに「手品師」がある論文と、本文で「手品師」に触れている論文のうち題名・掲載誌から道徳教育の論文とわかるものを入れ、同じ名前の小説や手品の研究などは外しています（図書は入れていません）。それまでの資料と重なるものを除いて 22件を足しました。いちばん古いのは1991年です（教材「手品師」の初出は1976年の文部省資料）。これらは題名などの論文情報だけから読み取っているので、前提のことばの割合と「読み取りから見えること」の集計には入れていません。",
             f"<b>読み取り方</b>：それぞれの資料を AI が読み、あらかじめ決めた {n_codes} の特徴（5つの観点）があるかどうかを、「中心的に扱っている」「触れている」の2段階で記録しました。そのうち、前提のことば {n_codes - n_link} 語はつながりに使わず、{n_link} 語をつながりのキーワードにしています（「キーワードの選び方（一般論）」）。",
             f"<b>本文を読めなかった資料</b>：{n_ex}件は、サイトの設定や画像だけのPDFなどで本文を読めなかったため、要旨・抄録や紹介文、検索結果の抜粋から読み取りました（一覧に「抜粋」と表示）。CiNii Research で見つけた論文は、大学のリポジトリや J-STAGE で本文を開けたものは本文から読み取り、残りの論文・雑誌記事 {n_ti}件は、題名などの論文情報だけから読み取りました（「題名のみ」）。",
             "<b>ことばを入れる</b>：入れたことばを、資料の題名・発行元・要点と、読み取った特徴（キーワード）から探して、関わる資料とつなぎます。あわせて、入れたことばと「手品師」で CiNii Research を検索し、まだこのマップに入っていない研究を右どなりの「別の宇宙」に出します。",
@@ -299,6 +308,7 @@ def _methods(lang, n_codes, n_link, n_ex, n_ti):
     else:
         items = [
             "<b>How documents were gathered</b>: by web search on 26 December 2026, then on 27 December by searching the sites of boards of education and education centers in all 47 prefectures, school sites (ed.jp) and university sites (ac.jp), plus CiNii Research (Japan’s scholarly database) for papers and articles on “The Magician”. Only material published by boards of education, education centers, schools (including university-affiliated schools), universities, publishers and study groups is included; Wikipedia, note, personal blogs, social media and material-sharing sites are not.",
+            "<b>Covering the papers (27 December)</b>: we searched CiNii Research (papers and bulletins) and J-STAGE (titles, abstracts, keywords and full text) for “手品師” across every year since 1958, when moral education became a weekly lesson in Japanese schools. We included papers with the story in their title, abstract or keywords, and papers whose text mentions it if their title or journal shows they are about moral education; novels of the same name and studies of stage magic were left out, as were books. After removing overlaps, 22 papers were added. The oldest is from 1991 (the story first appeared in a Ministry of Education collection in 1976). These were read from their records only, so they are not counted in the premise-word shares or in “What the readings show.”",
             f"<b>How they were read</b>: AI read each document and recorded, for {n_codes} preset features (the five viewpoints), whether it treats each as a main topic or mentions it. Of these, {n_codes - n_link} premise words are not used for links, and {n_link} serve as linking keywords (see “How keywords are chosen”).",
             f"<b>Documents whose full text we could not read</b>: {n_ex} were read from a summary, introduction or search excerpt because of site settings or image-only PDFs (marked “excerpt”). Papers found on CiNii Research were read from the full text when it was open in a university repository or on J-STAGE; the other {n_ti} papers and articles were read from their records only (“title only”).",
             "<b>Type a word</b>: your word is searched in each document’s title, publisher, summary and recorded features, and linked to related documents. It is also searched together with “手品師” on CiNii Research, and studies not yet on this map appear in the parallel universe to the right.",
@@ -314,6 +324,7 @@ def _page(lang, H, C):
     j = H.jp if ja else H.esc
     data, order = build(lang)
     docs = data["papers"]
+    raw = {d["id"]: d for d in D.ALL_DOCS}
     vocab = data["keywords"]
     df = Counter(k for d in docs for k in d["kw"])
     linked = [c for c in vocab if df[c] >= 2]
@@ -332,7 +343,7 @@ def _page(lang, H, C):
         f'<div class="tj-g"><h3><i style="--k:{D.TYPES[k][1]}"></i>{esc(data["fields"][k]["label"])} <small>{len(v)}</small></h3><ol class="tj-links">' +
         "".join(f'<li><a href="{esc(d["url"])}" target="_blank" rel="noopener"><b class="tj-no">{d["no"]}</b>{esc(d["title"])}<span class="ar" aria-hidden="true">↗</span></a>'
                 f'<small>{esc(d["org"])}{(("（" + esc(d["author"]) + "）") if ja else (" (" + esc(d["author"]) + ")")) if d["author"] else ""} ・ {d["year"] or t["year_unknown"]} ・ {esc(d["kind"])}'
-                f'{(" ・ " + esc(d["tb"])) if d["tb"] else ""} ・ {t["read"]}{"：" if ja else ": "}{t["srcw"][d["src"]]}</small>'
+                f'{(" ・ " + esc(d["tb"])) if d["tb"] else ""} ・ {t["read"]}{"：" if ja else ": "}{t["srcw"][d["src"]]}{t["textw"] if raw[d["id"]].get("hit") == "text" else ""}</small>'
                 f'<button type="button" class="tj-onmap" data-p="{d["id"]}">{t["onmap"]}</button></li>' for d in v) + "</ol></div>"
         for k, v in by_type.items())
     G = data["groups"]
