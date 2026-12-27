@@ -1487,3 +1487,23 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-years .yr-go{background:var(--c3);border-color:var(--c3);color:#fff}
 .rmap-years .yr-st{flex-basis:100%;color:var(--muted);font-size:13px}
 @media (orientation:landscape) and (max-height:540px){.rmap-years{display:none}}
+
+/* 道徳教材マップ：次にマップにしてほしい教材のリクエスト（2026年12月27日）。
+   無記名の Google フォームを埋め込む。締め切り（data-until）を過ぎると .closed（main.js）で、フォームを隠して「締め切りました」を出す */
+.mm-req-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,36px);align-items:start}
+.mm-req-list{margin:0;padding-left:1.2em;display:grid;gap:10px;line-height:1.85}
+.mm-form{margin:0 0 8px}
+.mm-form iframe{height:1480px}
+.mm-req-closed{display:none;margin:8px 0 0;padding:16px 20px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-weight:700}
+.mm-req.closed .mm-req-form,.mm-req.closed .mm-req-lead{display:none}
+.mm-req.closed .mm-req-in{grid-template-columns:1fr}
+.mm-req.closed .mm-req-closed{display:block}
+.mm-chip{margin:16px 0 0}
+.mm-chip a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:14px 20px;border-radius:16px;
+  background:#EEF8E6;border:1.5px solid #9BD17A;color:#1f3a12;text-decoration:none}
+.mm-chip a:hover{background:#E2F3D5}
+.mm-chip b{font-weight:700;line-height:1.6}
+.mm-chip span{font-weight:700;color:#37790A;white-space:nowrap}
+.mm-chip.closed{display:none}
+@media (max-width:999px){.mm-req-in{grid-template-columns:1fr}.mm-form iframe{height:1520px}}
+@media (max-width:620px){.mm-form iframe{height:2150px}}

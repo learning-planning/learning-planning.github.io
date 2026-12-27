@@ -353,7 +353,7 @@ def _page(lang, H, C):
                 for c in GROUPS[g]["ids"] if c in vocab) + "</p></div>" for g, v in G.items())
     n_ex = sum(d["src"] == "抜粋" for d in docs)
     n_ti = sum(d["src"] == "題名" for d in docs)
-    body += f'''<section class="band tj-intro"><div class="wrap">{lead}{nums}</div></section>
+    body += f'''<section class="band tj-intro"><div class="wrap">{lead}{nums}{MM.request_chip(lang, H)}</div></section>
 <section class="rmap-band"><div class="wrap">
 <div class="rmap" id="rmap">
 <div class="rmap-stage"><canvas role="img" aria-label="{esc(t["canvas"])}"></canvas>

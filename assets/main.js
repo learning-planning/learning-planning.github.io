@@ -15,6 +15,16 @@
     window.addEventListener('resize', () => { if (window.innerWidth > 1320) close(); });
   }
 
+  // 期限のあるお知らせ（data-until＝締め切りの日時）。過ぎていたら .closed を付ける
+  // （道徳教材マップの「次にマップにしてほしい教材」の募集：フォームを隠して「締め切りました」を出し、お知らせは消す）
+  document.querySelectorAll('[data-until]').forEach(el => {
+    const t = Date.parse(el.dataset.until);
+    if (!isNaN(t) && Date.now() > t) {
+      el.classList.add('closed');
+      el.querySelectorAll('iframe').forEach(f => f.remove());
+    }
+  });
+
   // 画像が読み込めないときは、デザインされた代替表示（.fb）を見せる
   const fail = img => img.remove();
   document.querySelectorAll('img[data-fb]').forEach(img => {

@@ -14,6 +14,96 @@ NAME = {"ja": "道徳教材マップ", "en": "Moral Story Maps"}
 REDIRECTS = {"/tejina-map.html": "/moral-maps/tejina.html", "/en/tejina-map.html": "/en/moral-maps/tejina.html"}
 
 
+# 次にマップにしてほしい教材のリクエスト（2026年12月27日、ご依頼）。
+# 法人の Google アカウントの無記名の Google フォーム「道徳教材マップ 次の教材リクエスト（ホームページ）」
+# （メールアドレスを集めない・ログイン不要・日英併記）。回答はフォームの「回答」タブ。
+# 締め切り（日本時間 REQ_UNTIL の終わり）を過ぎると、ページはフォームを隠して「締め切りました」を出す
+# （ビルドのときと、ページを開いたときの JS＝main.js の [data-until] の両方）。フォーム自体の受付は、フォームの「回答」タブで止める。
+# 次の募集をするときは、REQ_FROM・REQ_UNTIL を変える（フォームの説明の期間も直す）。
+REQ_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfIx7M0DP3BWZFzN3cG-O-FdBsazxv4VEFfGt8mWMC3mv3bDA/viewform"
+REQ_FROM, REQ_UNTIL = "2026-12-27", "2027-01-10"
+REQ_ID = "request"
+
+
+def _req_until_iso():
+    return REQ_UNTIL + "T23:59:59+09:00"
+
+
+def req_open():
+    """ビルドした時点で募集中か（日本時間）。"""
+    import datetime
+    jst = datetime.timezone(datetime.timedelta(hours=9))
+    now = datetime.datetime.now(jst)
+    return now <= datetime.datetime.fromisoformat(_req_until_iso())
+
+
+def _req_dates(lang):
+    import datetime
+    a, b = (datetime.date.fromisoformat(x) for x in (REQ_FROM, REQ_UNTIL))
+    wd = "月火水木金土日"
+    if lang == "ja":
+        f = lambda d: f"{d.year}年{d.month}月{d.day}日（{wd[d.weekday()]}）"
+        return f(a), f(b), f"{b.month}月{b.day}日"
+    f = lambda d: d.strftime("%-d %B %Y")
+    return f(a), f(b), b.strftime("%-d %B")
+
+
+REQ_TX = {
+    "ja": dict(
+        en="Request", h="次にマップにしてほしい教材のリクエスト",
+        lead="「手品師」の次に、どの教材のつながりマップを見たいですか？　下のフォームから、教材名を教えてください。",
+        items=["無記名です。お名前やメールアドレスはうかがいません。",
+               "募集期間：{a}〜{b}（2週間）",
+               "期間が終わったら集計し、多く寄せられた教材から順に、研究所がマップのページを作ります。集計の結果は、このページでお知らせします。",
+               "1回の送信で1つの教材です。いくつもあるときは、くり返し送ってください。",
+               "学年・教科書・選んだ理由は、わかる範囲で大丈夫です。"],
+        tab="フォームを新しいタブで開く ↗", ftitle="次にマップにしてほしい教材のリクエスト（フォーム）",
+        closed="募集は締め切りました。ご協力ありがとうございました。集計の結果と新しいマップは、このページでお知らせします。",
+        chip="次にマップにしてほしい教材を募集中（{c}まで・無記名）", chip_go="リクエストする →"),
+    "en": dict(
+        en="Request", h="Request the next story map",
+        lead="Which moral education story would you like to see mapped after “The Magician”? Tell us with the form below.",
+        items=["The form is anonymous: we do not ask for your name or email address.",
+               "Requests are open from {a} to {b} (two weeks, Japan time).",
+               "When the period ends, we will count the requests and build maps for the most requested stories first. We will post the results on this page.",
+               "One story per response. If you have more than one, please send the form again.",
+               "Grade, textbook and your reason are optional. The form is in Japanese and English, and story titles can be in either."],
+        tab="Open the form in a new tab ↗", ftitle="Request form for the next story map",
+        closed="Requests are now closed. Thank you for taking part. We will post the results and the new maps on this page.",
+        chip="Which story should we map next? Requests open until {c} (anonymous)", chip_go="Make a request →"),
+}
+
+
+def request_band(lang, H):
+    """入口のページの「次にマップにしてほしい教材」の欄（フォームを埋め込む）。"""
+    ja = lang == "ja"
+    t = REQ_TX[lang]
+    j = H.jp if ja else H.esc
+    a, b, _c = _req_dates(lang)
+    lis = "".join(f"<li>{j(x.format(a=a, b=b))}</li>" for x in t["items"])
+    op = req_open()
+    form = (f'<div class="mm-req-form"><div class="formwrap mm-form"><iframe src="{REQ_FORM}?embedded=true" title="{H.esc(t["ftitle"])}" loading="lazy">'
+            f'{"読み込んでいます…" if ja else "Loading…"}</iframe></div>'
+            f'<p class="note"><a href="{REQ_FORM}" target="_blank" rel="noopener">{H.esc(t["tab"])}</a></p></div>') if op else ""
+    return f'''<section class="band white mm-req{"" if op else " closed"}" id="{REQ_ID}" data-until="{_req_until_iso()}" aria-labelledby="mm-req-h"><div class="wrap">
+<div class="sec-head"><span class="en">{t["en"]}</span><h2 id="mm-req-h">{j(t["h"])}</h2><p class="mm-req-lead">{j(t["lead"])}</p></div>
+<div class="mm-req-in"><ul class="mm-req-list">{lis}</ul>{form}</div>
+<p class="mm-req-closed">{j(t["closed"])}</p>
+</div></section>'''
+
+
+def request_chip(lang, H):
+    """教材のページ・トップの欄に出す、募集のお知らせ（募集中だけ。締め切りのあとは JS が隠す）。"""
+    if not req_open():
+        return ""
+    ja = lang == "ja"
+    t = REQ_TX[lang]
+    j = H.jp if ja else H.esc
+    _a, _b, c = _req_dates(lang)
+    return (f'<p class="mm-chip" data-until="{_req_until_iso()}"><a href="{HUB[lang]}#{REQ_ID}"><b>{j(t["chip"].format(c=c))}</b>'
+            f'<span>{H.esc(t["chip_go"])}</span></a></p>')
+
+
 def _materials():
     import tejina_map
     return [tejina_map]
@@ -105,7 +195,8 @@ def _hub(lang, H, C):
 <h2 class="mm-h">{j(t["pick_h"])}</h2>
 <div class="mm-list">{cards}</div>
 </div></section>
-<section class="band white"><div class="wrap mm-info">
+{request_band(lang, H)}
+<section class="band"><div class="wrap mm-info">
 <div><h2>{j(t["how_h"])}</h2><ul>{lis(t["how"])}</ul></div>
 <div><h2>{j(t["rule_h"])}</h2><ul>{lis(t["rule"])}</ul></div>
 <div><h2>{j(t["data_h"])}</h2><ul>{lis(t["data"])}</ul></div>
@@ -125,6 +216,7 @@ def home_band(lang, H):
     return f'''<section class="band white mm-home" aria-labelledby="mm-h"><div class="wrap">
 <div class="sec-head"><span class="en">Moral Story Maps</span><h2 id="mm-h">{j(t["h1"])}</h2><p>{j(t["home_p"])}</p></div>
 <div class="mm-list">{cards}</div>
+{request_chip(lang, H)}
 <p class="btn-row mm-more"><a class="btn" href="{HUB[lang]}">{H.esc(t["home_btn"])} →</a></p>
 </div></section>'''
 
