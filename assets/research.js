@@ -395,7 +395,9 @@
       updateWarp();
       var run = O.ext === "claude" ? askClaude : cinii;
       run(node.label).then(function (items) {
-        var keep = items.filter(function (it) { return it.title && !isHave(it); });
+        var keep = items.filter(function (it) {  // 雑誌の号そのもの（例：「道徳教育 1(1)」）や短すぎる題は除く
+          return it.title && it.title.length >= 6 && !/^\S{0,14}\s*\d+\s*[(（]\d+[)）]\s*$/.test(it.title) && !isHave(it);
+        });
         node.ext = { state: keep.length ? "done" : "none", items: [], total: items.total, more: items.more };
         if (keep.length) addGate(node, keep);
         showToast(keep.length ? T.ext_found.replace("{n}", keep.length) : T.ext_none);
