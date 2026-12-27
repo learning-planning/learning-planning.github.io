@@ -132,6 +132,24 @@
     var pt = root.querySelector('[data-n="pairtot"]');
     if (pt) pt.textContent = " / " + (dense ? linkable : totalPairs) + " " + T.pairs;
 
+    /* 中心の星：特徴的なことばを、ほかの多くの論文・資料と共有しているもの（まず読みたいもの）。資料が多いときは同じ種類から2件まで */
+    var idfK = {};
+    allKw.forEach(function (k) { idfK[k] = Math.log2(papers.length / kwPapers[k].length) + 0.3; });
+    papers.forEach(function (p) {
+      var sc = 0;
+      Object.keys(p.kw).forEach(function (k) { if (idfK[k] != null) sc += Math.log2(1 + p.kw[k]) * idfK[k] * (kwPapers[k].length - 1); });
+      p.cs = sc;
+      var nb = {};
+      Object.keys(p.kw).forEach(function (k) { if (idfK[k] != null) kwPapers[k].forEach(function (q) { if (q !== p) nb[q.id] = 1; }); });
+      p.nb = Object.keys(nb).length;
+    });
+    var STARN = O.stars != null ? O.stars : (papers.length > 30 ? 6 : 2), starList = [], perF = {};
+    papers.slice().sort(function (a, b) { return b.cs - a.cs; }).forEach(function (p) {
+      if (starList.length >= STARN || !p.cs) return;
+      if (dense && (perF[p.field] || 0) >= 2) return;
+      perF[p.field] = (perF[p.field] || 0) + 1; p.star = starList.length + 1; starList.push(p);
+    });
+    var STARC = "#FFD36E";
     var kwNodes = [], kwById = {}, edges = [], linked = {}, revealed = 0, autoCount = 0;
     var KEEP = 10;  // キーワードが多いときは、新しい10個と、選んでいる論文・キーワードに関わるものだけ名前を出し、ほかは小さな点にする
     var selected = null, hover = null, drag = null;
@@ -169,7 +187,7 @@
       if (topEl && topEl.offsetHeight) Z.top = Math.max(Z.top, topEl.offsetTop + topEl.offsetHeight + (dense ? 14 : 18) + Z.r * (dense ? 0.5 : 0));
       cx = (W - sideW) / 2 + (side ? 8 : 0);
       cy = dense || short ? Z.top + (H - Z.top - Z.botP) / 2 : H / 2 + 12 * S;
-      papers.forEach(function (p) { p.r = Z.r; });
+      papers.forEach(function (p) { p.r = p.star ? Z.r * 1.45 : Z.r; });
       exts.forEach(function (x) { x.r = Z.r * 0.72; });
       if (oldW && oldW !== W) {  // 別の宇宙の点は、幅が変わった分だけ動かす
         gates.concat(exts).forEach(function (n) { n.x += W - oldW; });
@@ -377,12 +395,12 @@
       ]).catch(function () { return null; }) : Promise.resolve(null);
       return samplerP;
     }
-    function askClaude(q) {  // Claude にウェブ検索で探してもらう（「手品師」マップ。アーティファクトの sample 機能）
+    function askClaude(q, isPrompt) {  // Claude にウェブ検索で探してもらう（「手品師」マップ。アーティファクトの sample 機能）
       return sampler().then(function (s) {
         if (!s) { var e = new Error("none"); e.code = "none"; throw e; }
         return Promise.resolve(s.limits ? s.limits() : {}).catch(function () { return {}; }).then(function (lim) {
           var have = haveUrls.filter(Boolean).map(function (u) { return u.replace(/^https?:\/\//, "").slice(0, 90); }).join("\n");
-          var prompt = O.extPrompt.split("{q}").join(q).replace("{have}", have);
+          var prompt = (isPrompt === false || q.length > 60 ? q : O.extPrompt.split("{q}").join(q)).replace("{have}", have);
           return s(prompt, { webSearch: !!(lim && lim.webSearch), modelTier: "default" });
         });
       }).then(function (res) {
@@ -412,16 +430,47 @@
       }).then(function () { updateWarp(); renderExtList(); if (selected === node || (selected && selected.gate === node)) renderPanel(); });
     }
     function addGate(node, items) {
-      var g = { type: "g", id: "g:" + node.id, label: node.label, color: USERC, word: node, x: W * 1.5, y: cy, vx: 0, vy: 0, born: now, phase: Math.random() * 6 };
-      gates.push(g); node.gate = g;
+      var g = node.gate;
+      if (!g) {
+        g = { type: "g", id: "g:" + node.id, label: node.label, color: node.star ? STARC : USERC, star: node.star || null, word: node, x: W * 1.5, y: cy, vx: 0, vy: 0, born: now, phase: Math.random() * 6 };
+        gates.push(g); node.gate = g;
+      }
+      var j0 = node.ext.items.length;
       items.forEach(function (it, j) {
-        var x = { type: "x", id: "x:" + node.id + ":" + j, it: it, gate: g, short: it.title, color: O.ext === "claude" ? "#8FE3B0" : "#8CC4FF",
-          x: g.x + Math.cos(j) * 40, y: g.y + Math.sin(j) * 40, vx: 0, vy: 0, r: Z.r * 0.72, phase: Math.random() * 6, j: j, m: items.length,
+        j += j0;
+        var x = { type: "x", id: "x:" + node.id + ":" + j, it: it, gate: g, short: it.title, color: node.star ? "#FFD9A0" : (O.ext === "claude" ? "#8FE3B0" : "#8CC4FF"),
+          x: g.x + Math.cos(j) * 40, y: g.y + Math.sin(j) * 40, vx: 0, vy: 0, r: Z.r * 0.72, phase: Math.random() * 6, j: j, m: j0 + items.length,
           go: { kind: "ext", url: it.url, chip: O.ext === "claude" ? T.ext_chip_web : T.ext_chip, label: (O.ext === "claude" ? T.ext_chip_web : T.ext_chip) } };
         exts.push(x); node.ext.items.push(x);
-        xEdges.push({ k: g, p: x, t0: now + 300 + j * 90, seed: Math.random() });
+        xEdges.push({ k: g, p: x, t0: now + 300 + (j - j0) * 90, seed: Math.random() });
       });
+      exts.forEach(function (x) { if (x.gate === g) x.m = node.ext.items.length; });
       layoutGates();
+    }
+    function starQuery(p) {  // その論文の主なことば（特徴的で、よく出てくるもの）2つ
+      var ks = Object.keys(p.kw).filter(function (k) { return idfK[k] != null; })
+        .sort(function (a, b) { return Math.log2(1 + p.kw[b]) * idfK[b] - Math.log2(1 + p.kw[a]) * idfK[a]; }).slice(0, 2);
+      return ks.map(function (k) { var kw = data.keywords[k]; return JA ? kw.label : ((kw.alias || [])[0] || kw.label); });
+    }
+    function starUniverse(p) {
+      var S = p.starNode;
+      if (!S) {
+        S = p.starNode = { type: "s", id: "s:" + p.id, label: p.short, star: p, ext: { state: "loading", items: [] } };
+        addGate(S, []);
+        var words = starQuery(p);
+        S.words = words;
+        var run = O.ext === "claude" ? askClaude(O.starPrompt.replace("{title}", p.title).replace("{org}", p.org || p.journal || "").replace("{year}", p.year || "").replace("{url}", p.url || (p.go && p.go.url) || ""))
+          : (words.length ? cinii(words.join(" ")).then(function (it) { return it.length >= 3 || words.length < 2 ? it : cinii(words[0]); }) : Promise.resolve([]));
+        run.then(function (items) {
+          var keep = items.filter(function (it) { return it.title && it.title.length >= 6 && !/^\S{0,14}\s*\d+\s*[(（]\d+[)）]\s*$/.test(it.title) && !isHave(it); }).slice(0, 12);
+          S.ext.state = keep.length ? "done" : "none"; S.ext.total = items.total; S.ext.more = items.more;
+          if (keep.length) addGate(S, keep);
+          showToast(keep.length ? T.star_found.replace("{n}", keep.length) : T.ext_none);
+        }).catch(function (e) { S.ext.state = e && e.code === "none" ? "unavail" : "error"; })
+          .then(function () { updateWarp(); renderExtList(); if (selected && (selected === S.gate || selected.gate === S.gate)) renderPanel(); });
+      }
+      stopAuto();
+      camT = W; selected = S.gate; renderPanel(); updateWarp(); scrollToMap();
     }
     function layoutGates() {
       var uw = W - sideW, n = gates.length, R = Math.min(uw, H) * (n > 1 ? 0.2 : 0);
@@ -440,11 +489,11 @@
     function warpTo(b) {
       camT = b ? W : 0;
       if (b && selected && selected.type === "k") selected = selected.gate || null;
-      if (!b && selected && (selected.type === "g" || selected.type === "x")) selected = (selected.word || selected.gate.word);
+      if (!b && selected && (selected.type === "g" || selected.type === "x")) { var w0 = selected.word || selected.gate.word; selected = w0.type === "s" ? w0.star : w0; }
       renderPanel(); updateWarp();
     }
     function extCount() { return exts.length; }
-    function loadingAny() { return kwNodes.some(function (n) { return n.ext && n.ext.state === "loading"; }); }
+    function loadingAny() { return kwNodes.some(function (n) { return n.ext && n.ext.state === "loading"; }) || papers.some(function (p) { return p.starNode && p.starNode.ext.state === "loading"; }); }
     function updateWarp() {
       if (!warpBtn) return;
       var n = extCount(), busy = loadingAny();
@@ -458,11 +507,12 @@
     if (warpBtn) warpBtn.addEventListener("click", function () { warpTo(camT === 0); });
     function renderExtList() {
       if (!extList) return;
-      var words = kwNodes.filter(function (n) { return n.user && n.ext && n.ext.items.length; });
+      var words = kwNodes.filter(function (n) { return n.user && n.ext && n.ext.items.length; })
+        .concat(papers.filter(function (p) { return p.starNode && p.starNode.ext.items.length; }).map(function (p) { return p.starNode; }));
       var box = extList.closest("[data-extbox]");
       if (box) box.hidden = !words.length;
       extList.innerHTML = words.map(function (n) {
-        return "<li><p class=\"rx-w\"><span class=\"rk u\">✦ " + esc(n.label) + "</span><small>" + n.ext.items.length + esc(T.papers_unit) + "</small></p><ul>" +
+        return "<li><p class=\"rx-w\"><span class=\"rk u\">" + (n.star ? "★ " : "✦ ") + esc(n.label) + "</span><small>" + n.ext.items.length + esc(T.papers_unit) + "</small></p><ul>" +
           n.ext.items.map(function (x) {
             return "<li><a href=\"" + esc(x.it.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(x.it.title) + "</a><small>" +
               esc([x.it.who, x.it.where, x.it.year].filter(Boolean).join(" ／ ")) + "</small></li>";
@@ -584,6 +634,8 @@
         });
         var ol = Object.keys(others).sort(function (a, b) { return others[b].length - others[a].length; });
         h += head('<i style="--k:' + n.color + '"></i>', f.label + (n.year ? " · " + n.year : ""));
+        if (n.star) h += '<p class="rp-star">' + esc(T.star_badge) + '</p><p class="rp-go-note">' + esc(T.star_why.replace("{n}", n.nb)) + "</p>";
+        if (n.star || O.ext) h += '<p class="rp-go-row"><button type="button" class="rp-starbtn' + (n.star ? "" : " sub") + '">' + esc(n.star ? T.star_btn : T.star_btn2) + " ▸</button></p>";
         if (dense) {
           h += "<h3>" + esc(n.title) + "</h3><p class=\"rp-j\">" + esc(n.org) + (n.author ? (JA ? "（" + esc(n.author) + "）" : " (" + esc(n.author) + ")") : "") + "</p>";
           h += '<dl class="rp-meta">' + [[T.m_kind, n.kind], [T.m_grade, n.grade], [T.m_tb, n.tb]].filter(function (r) { return r[1]; })
@@ -639,10 +691,13 @@
         }).join("") + "</ul>";
         h += '<p class="rp-go-note">' + esc(T.tab_how) + "</p>";
       } else if (n.type === "g") {
-        var it = n.word.ext.items;
-        h += head('<i class="kw u"></i>', T.ext_title);
-        h += '<h3 class="rp-kw" style="--k:' + USERC + '">✦ ' + esc(n.label) + "</h3>";
-        h += '<p class="rp-go-note">' + esc(T.ext_about.replace("{k}", n.label)) + "</p>";
+        var it = n.word.ext.items, st = n.word.ext.state;
+        h += head('<i class="kw u"></i>', n.star ? T.star_title : T.ext_title);
+        h += '<h3 class="rp-kw" style="--k:' + n.color + '">' + (n.star ? "★ " : "✦ ") + esc(n.label) + "</h3>";
+        h += '<p class="rp-go-note">' + esc(n.star ? T.star_about.replace("{k}", n.label).replace("{w}", (n.word.words || []).join("・")) : T.ext_about.replace("{k}", n.label)) + "</p>";
+        if (st === "loading") h += '<p class="rp-none rp-busy">' + esc(O.ext === "claude" ? T.ext_loading : T.star_loading) + "</p>";
+        if (st === "none" || st === "error" || st === "unavail") h += '<p class="rp-none">' + esc(st === "none" ? T.ext_none : st === "error" ? T.ext_err : T.ext_unavail) + "</p>";
+        if (n.star) h += '<p class="rp-go-row"><button type="button" class="rp-back">◂ ' + esc(T.star_back) + "</button></p>";
         h += '<p class="rp-sec">' + esc(T.ext_list) + " <small>" + it.length + esc(T.papers_unit) + "</small></p>";
         h += '<ul class="rp-links">' + it.map(extLi).join("") + "</ul>";
         if (n.word.ext.more) h += '<p class="rp-go-note"><a href="' + esc(n.word.ext.more) + '" target="_blank" rel="noopener">' + esc(T.ext_more.replace("{n}", n.word.ext.total)) + " ↗</a></p>";
@@ -667,12 +722,13 @@
       [].forEach.call(panel.querySelectorAll("[data-x]"), function (b) {
         b.addEventListener("click", function () { var x = exts.filter(function (e) { return e.id === b.dataset.x; })[0]; if (x) { camT = W; select(x); updateWarp(); } });
       });
+      var sb = panel.querySelector(".rp-starbtn");
+      if (sb) sb.addEventListener("click", function () { starUniverse(n); });
       var nb = panel.querySelector(".rp-next");
       if (nb) nb.addEventListener("click", function () { discover(n); renderPanel(); });
       var wb = panel.querySelector(".rp-warp");
       if (wb) wb.addEventListener("click", function () { camT = W; select(n.gate); updateWarp(); });
-      var bb = panel.querySelector(".rp-back");
-      if (bb) bb.addEventListener("click", function () { warpTo(false); });
+      [].forEach.call(panel.querySelectorAll(".rp-back"), function (bb) { bb.addEventListener("click", function () { warpTo(false); }); });
       var gb = panel.querySelector(".rp-gate");
       if (gb) gb.addEventListener("click", function () { select(n.gate); });
     }
@@ -682,6 +738,19 @@
       selected = p;
       if (mode === "auto") discover(p);
       renderPanel();
+    }
+
+    /* ---------- 中心の星の一覧（マップの下） ---------- */
+    var starBox = document.querySelector("[data-starbox]");
+    if (starBox && starList.length) {
+      starBox.hidden = false;
+      starBox.querySelector(".rmap-starlist").innerHTML = starList.map(function (p) {
+        return '<li><span class="no">★</span><div><a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a><small>" +
+          esc([p.org || p.journal, p.year].filter(Boolean).join(" ・ ")) + " ・ " + esc(T.star_nb.replace("{n}", p.nb)) + '</small></div><p><button type="button" data-star-map="' + p.id + '">' +
+          esc(T.star_onmap) + '</button><button type="button" data-star-go="' + p.id + '">' + esc(T.star_go) + "</button></p></li>";
+      }).join("");
+      [].forEach.call(starBox.querySelectorAll("[data-star-map]"), function (b) { b.addEventListener("click", function () { warpTo(false); select(byId[b.dataset.starMap]); scrollToMap(); }); });
+      [].forEach.call(starBox.querySelectorAll("[data-star-go]"), function (b) { b.addEventListener("click", function () { starUniverse(byId[b.dataset.starGo]); }); });
     }
 
     /* ---------- モード ---------- */
@@ -699,7 +768,7 @@
     if (groups && topEl) {
       tabsEl = document.createElement("div");
       tabsEl.className = "rmap-tabs"; tabsEl.setAttribute("role", "group"); tabsEl.setAttribute("aria-label", T.tabs);
-      tabsEl.innerHTML = '<button type="button" data-g="" aria-pressed="true">' + esc(T.tab_all) + "</button>" +
+      tabsEl.innerHTML = '<button type="button" data-g="" aria-pressed="true" style="--k:#fff">' + esc(T.tab_all) + "</button>" +
         Object.keys(groups).map(function (g) {
           return '<button type="button" data-g="' + esc(g) + '" aria-pressed="false" style="--k:' + groups[g].color + '"><i></i>' + esc(groups[g].label) + "<small>" + gKws(g).length + "</small></button>";
         }).join("");
@@ -788,6 +857,7 @@
       kwNodes.forEach(function (n) { if (n.user) { papers.forEach(function (p) { delete p.kw[n.id]; }); delete kwPapers[n.id]; delete data.keywords[n.id]; } });
       kwNodes = []; kwById = {}; edges = []; linked = {}; revealed = 0; autoCount = 0;
       gates = []; exts = []; xEdges = []; camT = 0;
+      papers.forEach(function (p) { delete p.starNode; });
       if (lens) setLens(null);
       papers.forEach(function (p) { p.found = []; p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; });
       if (logEl) logEl.innerHTML = '<li class="empty">' + (logEl.dataset.empty || "") + "</li>";
@@ -1023,6 +1093,16 @@
       ctx.restore();
     }
     function drawDot(p, dim, label, yearTxt) {
+      if (p.star) {  // 中心の星：金色の光と、回る十字の光
+        var gl = ctx.createRadialGradient(p.x, p.y, p.r, p.x, p.y, p.r * 3.6);
+        gl.addColorStop(0, rgba(STARC, dim ? 0.12 : 0.42)); gl.addColorStop(1, rgba(STARC, 0));
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.6, 0, 6.283); ctx.fill();
+        var ra = reduce ? 0 : now * 0.0006 + p.star, L1 = p.r * 2.3, L2 = p.r * 0.32;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ra); ctx.fillStyle = rgba(STARC, dim ? 0.3 : 0.85);
+        ctx.beginPath();
+        for (var si = 0; si < 8; si++) { var rr = si % 2 ? L2 : L1, aa = si * Math.PI / 4; ctx[si ? "lineTo" : "moveTo"](Math.cos(aa) * rr, Math.sin(aa) * rr); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
       var halo = ctx.createRadialGradient(p.x, p.y, p.r * 0.6, p.x, p.y, p.r * 2.6);
       halo.addColorStop(0, rgba(p.color, dim ? 0.10 : 0.34)); halo.addColorStop(1, rgba(p.color, 0));
       ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2.6, 0, 6.283); ctx.fill();
@@ -1038,6 +1118,7 @@
       ctx.fillStyle = p.type === "x" ? "#121428" : "#1c1612"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       ctx.strokeStyle = rgba(p.color, dim ? 0.45 : 1); ctx.lineWidth = (p.type === "x" ? 2.4 : 3.2) * S;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 1.6 * S, 0, 6.283); ctx.stroke();
+      if (p.star) { ctx.strokeStyle = rgba(STARC, dim ? 0.4 : 1); ctx.lineWidth = 2 * S; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3 * S, 0, 6.283); ctx.stroke(); }
       if (yearTxt) {
         setFont(Z.yr * (p.type === "x" ? 0.85 : 1), 700);
         ctx.fillStyle = dim ? "rgba(255,255,255,.45)" : "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -1045,13 +1126,14 @@
       }
       var lab = Z.lab;
       setFont(lab, 700);
-      var lines = label ? wrap(label, Z.wrap * (p.type === "x" ? 1.1 : 1), dense || p.type === "x" ? 1 : 2) : [];
+      if (p.star && label) label = "★" + label;
+      var lines = label ? wrap(label, Z.wrap * (p.type === "x" ? 1.1 : p.star ? 1.25 : 1), dense || p.type === "x" ? 1 : 2) : [];
       p.lb = p.y + p.r + 6 * S + lines.length * lab * 1.25;
       ctx.textAlign = "center"; ctx.textBaseline = "top";
       lines.forEach(function (l, li) {
         var y = p.y + p.r + 6 * S + li * lab * 1.25;
         ctx.lineWidth = 4; ctx.strokeStyle = "rgba(17,13,11,.85)"; ctx.strokeText(l, p.x, y);
-        ctx.fillStyle = dim ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.95)"; ctx.fillText(l, p.x, y);
+        ctx.fillStyle = p.star ? (dim ? rgba(STARC, 0.5) : STARC) : (dim ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.95)"); ctx.fillText(l, p.x, y);
       });
     }
     function drawEdge(e, focus, many) {
@@ -1059,7 +1141,7 @@
       if (pr <= 0) return;
       var x2 = e.k.x + (e.p.x - e.k.x) * pr, y2 = e.k.y + (e.p.y - e.k.y) * pr;
       var hot = isHot(e), user = e.k.user || e.k.type === "g";
-      var col = user ? USERC : e.k.color;
+      var col = e.k.type === "g" ? e.k.color : (user ? USERC : e.k.color);
       var base = many ? (focus ? 0.06 : (edges.length > 160 ? 0.13 : 0.28)) : (focus ? 0.18 : 0.42);
       var outL = lens && e.k.type === "k" && !e.k.user && data.keywords[e.k.id] && data.keywords[e.k.id].group !== lens;
       if (lens && !focus) base = outL ? 0.035 : base * 1.7;
@@ -1094,7 +1176,7 @@
           var f = inB || f0grp ? null : focus;
           var dim = f && f !== p && !(f.type === "k" ? (kwPapers[f.id] || []).indexOf(p) >= 0 : sharesFound(f, p));
           if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
-          var showLab = !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
+          var showLab = p.star || !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
           drawDot(p, dim, showLab ? p.short : "", dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
         });
         kwNodes.forEach(function (n) {
@@ -1129,12 +1211,12 @@
           var r0 = 26 * S, rot = now * 0.0012;  // 入口：回る光の輪
           ctx.save(); ctx.translate(g.x, g.y); ctx.globalAlpha = b;
           for (var i = 0; i < 3; i++) {
-            ctx.strokeStyle = rgba(i === 1 ? "#C9B8FF" : USERC, 0.5 - i * 0.12); ctx.lineWidth = 2 * S;
+            ctx.strokeStyle = rgba(i === 1 ? "#C9B8FF" : g.color, 0.5 - i * 0.12); ctx.lineWidth = 2 * S;
             ctx.setLineDash([10 * S, 7 * S]); ctx.lineDashOffset = -rot * 40 * (i % 2 ? -1 : 1);
             ctx.beginPath(); ctx.ellipse(0, 0, (r0 + i * 12 * S) * 1.9, r0 + i * 12 * S, 0, 0, 6.283); ctx.stroke();
           }
           ctx.setLineDash([]); ctx.restore();
-          drawPill(g, "✦ " + g.label, USERC, focus === g || (focus && focus.gate === g), false, b, true);
+          drawPill(g, (g.star ? "★ " : "✦ ") + g.label, g.color, focus === g || (focus && focus.gate === g), false, b, true);
         });
       }
     }

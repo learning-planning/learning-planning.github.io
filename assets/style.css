@@ -1191,6 +1191,22 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 .rmap-tabs button[aria-pressed=true] i{background:#17120e}
 .rmap-tabs button:focus-visible{outline:2px solid #FFE08A;outline-offset:2px}
 .rp-bars{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.rp-star{margin:4px 0 2px;color:#FFD36E;font-weight:700;font-size:13px}
+.rp-starbtn{background:#FFD36E;color:#2a1d05;border:0;border-radius:999px;padding:10px 16px;font:700 13.5px/1.3 var(--maru);cursor:pointer;box-shadow:0 0 18px rgba(255,211,110,.35)}
+.rp-starbtn:hover{background:#fff}
+.rp-starbtn.sub{background:rgba(255,211,110,.14);color:#FFD36E;border:1px solid rgba(255,211,110,.6);box-shadow:none}
+.rmap-stars{margin-bottom:clamp(24px,3vw,36px)}
+.rmap-stars[hidden]{display:none}
+.rmap-stars h2{font-size:clamp(20px,2.2vw,24px);margin:0 0 6px}
+.rmap-stars>p{margin:0 0 12px;color:var(--muted)}
+.rmap-starlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.rmap-starlist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;background:#fffaf0;border:1.5px solid #F2C75C;border-radius:16px;padding:12px 14px}
+.rmap-starlist .no{grid-row:1/3;color:#E0A21B;font-size:22px;line-height:1}
+.rmap-starlist a{font-weight:700;color:var(--ink);line-height:1.5}
+.rmap-starlist small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.rmap-starlist p{grid-column:2;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.rmap-starlist button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:700 12.5px/1.2 var(--maru);cursor:pointer;color:var(--ink)}
+.rmap-starlist button[data-star-go]{background:#FFD36E;border-color:#F2C75C}
 .rp-bars li{display:grid;grid-template-columns:minmax(0,1fr) 70px 3.2em;gap:8px;align-items:center}
 .rp-bars button{background:none;border:0;color:#fff;font:700 13px/1.4 var(--maru);text-align:left;padding:0;cursor:pointer}
 .rp-bars button:hover{text-decoration:underline}

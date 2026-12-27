@@ -272,6 +272,7 @@ TXT = {
                "マップの上の「ことばのグループ」（道徳の授業と教材、人格教育、いじめと子どもの権利など）を選ぶと、そのグループのことばがまとめて大きく出ます。行政の機関や学習指導要領、どの論文にも出てくる広いことば（アメリカの教育、日本への示唆）は、つながりのことばから外しています。",
                "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
+        m_star_h="まず読みたい「中心の星」", m_star_p="特徴的なことばを、ほかの多くの論文と共有している論文です。マップでは金色の星で光ります。「さらに読む文献」で、その論文を中心にした宇宙に移り、関連する先行研究を探せます。",
         m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文です（CiNii Research から）。",
         m_rotate="スマホを横向きにすると、マップを大きく見られます。", m_open="開く", m_modes="マップの使い方",
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
@@ -301,7 +302,12 @@ TXT = {
                 fs="全画面で見る", fs_exit="全画面を終わる",
                 tabs="ことばのグループ", tab_all="すべて", tab_lab="ことばのグループ", tab_words="このグループのことば（出てくる論文の数）",
                 tab_how="グループを選ぶと、そのグループのことばがマップに大きく出ます。もう一度押すか「すべて」で、もとにもどります。",
-                loglens="「{g}」のことば {n}個を大きく出しました")),
+                loglens="「{g}」のことば {n}個を大きく出しました",
+                star_badge="★ 中心の星：まず読みたい論文", star_why="特徴的なことばを、ほかの {n}本の論文と多く共有している、このマップの中心にある論文です。",
+                star_btn="この星を中心に、さらに読む文献を見る", star_btn2="この論文を中心に、関連する文献を見る", star_title="星を中心にした宇宙",
+                star_about="「{k}」を中心にした宇宙です。この論文の主なことば（{w}）で CiNii Research から探した、関連する先行研究を並べています。",
+                star_loading="CiNii Research で関連する文献を探しています…", star_found="関連する文献が {n}件見つかりました", star_back="もとの宇宙へ（この論文にもどる）",
+                star_nb="ほかの {n}本とつながる", star_onmap="マップで見る", star_go="さらに読む文献")),
     "en": dict(
         h1="Research", en="Papers & books",
         lead=["Papers and books by the institute’s directors and auditor.",
@@ -343,6 +349,7 @@ TXT = {
                "Choose a word group above the map (moral lessons, character education, bullying and more) to show all of its words large. Government bodies, the Course of Study and very broad words (education in the U.S., lessons for Japan) are not used as linking words.",
                "On a phone, turn it sideways and the map fills the screen.",
                "When a new paper is added, the links are recalculated."],
+        m_star_h="Start with the central stars", m_star_p="These papers share the most distinctive words with the others; they shine gold on the map. Use “More to read” to move to a universe centered on the paper and find related studies.",
         m_ext_h="Found in the parallel universe", m_ext_lead="Papers found with your words that are not on this map yet (from CiNii Research; mostly in Japanese).",
         m_rotate="Turn your phone sideways to see the map larger.", m_open="Open", m_modes="How to use the map",
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
@@ -372,7 +379,12 @@ TXT = {
                 fs="Full screen", fs_exit="Exit full screen",
                 tabs="Word groups", tab_all="All", tab_lab="Word group", tab_words="Words in this group (number of papers)",
                 tab_how="Choose a group to show its words large on the map. Tap it again, or “All,” to go back.",
-                loglens="Showing the {n} words in “{g}”")),
+                loglens="Showing the {n} words in “{g}”",
+                star_badge="★ Central star: a must-read", star_why="Shares many distinctive words with {n} other papers, so it sits at the center of this map.",
+                star_btn="Put this star at the center and find more to read", star_btn2="Center on this paper and find related studies", star_title="A universe around this star",
+                star_about="A universe centered on “{k}.” These are related studies found on CiNii Research with this paper’s main words ({w}); most are in Japanese.",
+                star_loading="Searching CiNii Research for related studies…", star_found="{n} related studies found", star_back="Back to the map (this paper)",
+                star_nb="linked to {n} other papers", star_onmap="See on the map", star_go="More to read")),
 }
 
 
@@ -698,6 +710,7 @@ def _map_page(lang, H, C):
 <div><h2>{j(t["m_papers_h"])}</h2><ul class="rmap-papers">{plist}</ul></div>
 <div><h2>{j(t["m_log_h"])}</h2><ol class="rmap-log" aria-live="polite"><li class="empty">{j(t["m_log_empty"])}</li></ol></div>
 </div>
+<div class="rmap-stars" data-starbox hidden><h2>{j(t["m_star_h"])}</h2><p>{j(t["m_star_p"])}</p><ol class="rmap-starlist"></ol></div>
 <div class="rmap-ext" data-extbox hidden><h2>{j(t["m_ext_h"])}</h2><p>{j(t["m_ext_lead"])}</p><ol class="rmap-extlist" aria-live="polite"></ol></div>
 <div class="rs-how"><h3>{j(t["m_how_h"])}</h3><ul>{how}</ul></div>
 <p class="xback"><a class="more" href="{PATHS[lang][0]}">{j(t["m_back"])}</a></p>
