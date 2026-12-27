@@ -1138,6 +1138,9 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 /* 資料の番号（マップの点の中の数字と同じ。資料が多いマップだけ。12/27） */
 .rp-no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;margin-right:7px;border-radius:999px;background:rgba(255,255,255,.92);color:#1c1612;font:800 11.5px/1 var(--maru);font-variant-numeric:tabular-nums;letter-spacing:0}
 .rp-head .rp-no{margin-right:6px}
+.rp-kstar{margin:10px 0 14px;padding:8px 10px 6px;border:1px solid rgba(255,211,110,.55);border-radius:14px;background:rgba(255,211,110,.10)}
+.rp-kstar .rp-sec{color:#FFD36E;margin-top:0}
+.rp-kstar .rp-links li{background:rgba(255,211,110,.12)}
 .rmap-starlist .rp-no{background:#2a221c;color:#fff;margin:0 8px 0 0;vertical-align:2px}
 .rp-links .rp-row button{flex:1;min-width:0}
 .rp-lk{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font:700 11.5px/1.2 var(--maru);text-decoration:none;white-space:nowrap}

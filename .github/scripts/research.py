@@ -723,7 +723,7 @@ STAR_REFS = [
 ]
 
 
-def star_method(lang="ja", unit="論文", all_full=True):
+def star_method(lang="ja", unit="論文", all_full=True, bridge=True, kwstar=False):
     """「中心の星」と「グループのおすすめ」の選び方と、その根拠の文献（研究業績マップと試作で共通）。12/27 の文献検討をふまえて書き直し"""
     ja = lang == "ja"
     if ja:
@@ -760,8 +760,17 @@ def star_method(lang="ja", unit="論文", all_full=True):
                 "Only ranks and counts are shown, with the reasons in the panel. The signals are hints for what to read first; the final judgment is the reader's (Leiden Manifesto 2015). "
                 "All papers on the research map are by one researcher, so “central” means central within that body of work.")
         refh = "Sources"
+    if not bridge:  # 試作：教材全体の入口（✧）は星にしない（12/27 ご依頼）
+        items = [x for x in items if "（✧）" not in x and "(✧)" not in x and "二つを混ぜない" not in x and "Kept separate" not in x]
+        tail = tail.replace("どちらの星も、", "星は、").replace("Both kinds of star are picked", "Stars are picked")
+    if kwstar:  # キーワードごとの中心の星（12/27 ご依頼）
+        items.append(
+            f"<b>ことばごとの中心の星</b>：キーワードを押すと、そのことばを中心的に扱っている{unit}の中から、そのことばでつながる{unit}の「重心」（いっしょに出てくるほかのことばの出方の平均）にいちばん近い{unit}を1つ選び、パネルとマップに ★ で示します。重心に近い文書を、そのまとまりの代表とみなす考え方です（Radev ほか 2004）。ことばは中心的に扱っていれば1、触れていれば0.5とし、特徴的かどうか（tf-idf）は使いません。重なりの割合（コサイン類似度）で比べるので、長い{unit}ほど有利にはなりません。題名だけの{unit}は使いません。"
+            if ja else
+            f"<b>A central star for each keyword</b>: when you open a keyword, the map picks, among the {unit}s that treat it as a main topic, the one closest to the “centroid” of all the {unit}s linked by that keyword (the average pattern of the other keywords found with it), and marks it ★ in the panel and on the map: the document nearest the centroid is taken as the most representative of the group (Radev et al. 2004). Keywords count 1 for a main topic and 0.5 for a mention, without tf-idf, and the comparison uses cosine similarity, so longer {unit}s gain no advantage. Title-only {unit}s are not used.")
+    refs_extra = [("Radev, D. R., Jing, H., Styś, M., &amp; Tam, D. (2004). Centroid-based summarization of multiple documents. <i>Information Processing &amp; Management</i>, 40(6), 919–938.", "https://doi.org/10.1016/j.ipm.2003.10.006")] if kwstar else []
     lis = "".join(f"<li>{x}</li>" for x in items)
-    refs = "".join(f'<li>{t} <a href="{u}" target="_blank" rel="noopener">{u.replace("https://", "")}</a></li>' for t, u in STAR_REFS)
+    refs = "".join(f'<li>{t} <a href="{u}" target="_blank" rel="noopener">{u.replace("https://", "")}</a></li>' for t, u in STAR_REFS + refs_extra)
     return (f'<details class="rmap-why"><summary>{sm}</summary><p>{lead}</p><ol>{lis}</ol><p>{tail}</p>'
             f'<p class="rh">{refh}</p><ul class="refs">{refs}</ul></details>')
 

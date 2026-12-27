@@ -187,7 +187,8 @@
     var MINT = dense ? 3 : 2;  // 特徴的なことばがこれより少ない資料は、星の候補にしない
     var eligible = papers.filter(function (p) { return p.src !== "題名" && p.str > 0 && p.nterm >= MINT; });
     var strMed = eligible.map(function (p) { return p.str; }).sort(function (a, b) { return a - b; })[Math.floor(eligible.length / 2)] || 0;
-    var bridgeCand = eligible.filter(function (p) { return gIds.length > 1 && p.gspan.length >= 2 && p.str >= strMed; });
+    var BRIDGE = O.bridgeStars !== false;  // 試作は false（12/27 ご依頼：教材全体の入口は星にしない）
+    var bridgeCand = !BRIDGE ? [] : eligible.filter(function (p) { return gIds.length > 1 && p.gspan.length >= 2 && p.str >= strMed; });
     bridgeCand.slice().sort(function (a, b) { return b.part - a.part || b.str - a.str; }).forEach(function (p, i) { p.partRank = i + 1; });
     /* 似たものを避けるのは、それぞれの上位の中だけ（上位から遠い順位の資料が「多くとつながる星」にならないように） */
     var SHORT = Math.ceil(STARN * 2.5);
@@ -196,7 +197,35 @@
       bridge: mmrPick(bridgeCand.slice().sort(function (a, b) { return b.part - a.part || b.str - a.str; }).slice(0, SHORT), function (p) { return p.part; }, STARN, 0.5)
     };
     var starMode = "hub", starList = [];
-    try { var sm = new URLSearchParams(location.search).get("stars"); if (sm === "bridge" || sm === "both") starMode = sm; } catch (e) {}
+    try { var sm = new URLSearchParams(location.search).get("stars"); if (BRIDGE && (sm === "bridge" || sm === "both")) starMode = sm; } catch (e) {}
+    /* キーワードごとの中心の星（12/27 ご依頼。opts.kwStars）：そのことばを中心的に扱う資料の中から、そのことばでつながる資料の「重心」
+       （いっしょに出てくるほかのことばの出方の平均）にいちばん近い資料（コサイン類似度。Radev ほか 2004 の重心にもとづく代表の選び方）。
+       特徴的かどうか（tf-idf）は使わず、中心的に扱っていれば1、触れていれば0.5。長い資料ほど有利にならない。題名だけの資料は使わない */
+    var kstarCache = {};
+    function kwStarFor(kid) {
+      if (!O.kwStars || !kid) return null;
+      if (kid in kstarCache) return kstarCache[kid];
+      var kd = data.keywords[kid], ps = kwPapers[kid] || [], res = null;
+      var cand = ps.filter(function (p) { return p.src !== "題名"; });
+      if (kd && !kd.user && kd.cat !== "tb" && cand.length >= 3) {
+        var ok = function (k) { var d = data.keywords[k]; return k !== kid && d && !d.user && d.cat !== "tb" && (kwPapers[k] || []).length >= 2; };
+        var vec = function (p) { var v = {}; Object.keys(p.kw).forEach(function (k) { if (ok(k)) v[k] = p.kw[k] >= 3 ? 1 : 0.5; }); return v; };
+        var vs = cand.map(vec), cen = {};
+        vs.forEach(function (v) { Object.keys(v).forEach(function (k) { cen[k] = (cen[k] || 0) + v[k] / vs.length; }); });
+        var nc = Math.sqrt(Object.keys(cen).reduce(function (a, k) { return a + cen[k] * cen[k]; }, 0));
+        var W = Object.keys(cen).filter(function (k) { return cen[k] * vs.length >= 2; });
+        cand.forEach(function (p, i) {
+          if (p.kw[kid] < 3 && cand.some(function (q) { return q.kw[kid] >= 3; })) return;  // そのことばを中心的に扱う資料から選ぶ（なければ全部から）
+          var v = vs[i], nv = Math.sqrt(Object.keys(v).reduce(function (a, k) { return a + v[k] * v[k]; }, 0));
+          var c = nv && nc ? Object.keys(v).reduce(function (a, k) { return a + v[k] * (cen[k] || 0); }, 0) / (nv * nc) : 0;
+          if (c > 0 && (!res || c > res.c || (c === res.c && (p.src === "本文") > (res.p.src === "本文")))) res = { p: p, c: c, m: W.filter(function (k) { return v[k]; }).length, n: W.length, center: p.kw[kid] >= 3, all: cand.length };
+        });
+      }
+      return (kstarCache[kid] = res);
+    }
+    function kstarWhy(ks) {
+      return T.kstar_why.replace("{c}", ks.center ? T.kstar_c : T.kstar_t).replace("{n}", ks.n).replace("{m}", ks.m).replace("{a}", ks.all);
+    }
     function applyStars(m) {
       starMode = m;
       papers.forEach(function (p) { p.star = 0; p.starKind = null; });
@@ -789,9 +818,16 @@
         h += head('<i class="kw" style="--k:' + n.color + '"></i>', T.kwlab);
         h += '<h3 class="rp-kw" style="--k:' + n.color + '">' + esc(n.label) + "</h3>";
         h += '<p class="rp-go-row"><button type="button" class="rp-pick" data-pick="' + esc(n.id) + '">' + esc(picks.indexOf(n.id) >= 0 ? T.picked : T.pick) + "</button></p>";
+        var ks = kwStarFor(n.id);
+        if (ks) {
+          ps.splice(ps.indexOf(ks.p), 1); ps.unshift(ks.p);
+          h += '<div class="rp-kstar"><p class="rp-sec">★ ' + esc(T.kstar_title) + "</p>" + '<ul class="rp-links">' + paperLi(ks.p, esc(kstarWhy(ks))) + "</ul>" +
+            '<p class="rp-go-note">' + esc(T.kstar_note) + "</p></div>";
+        }
         h += '<p class="rp-sec">' + esc(T.appears) + " <small>" + ps.length + T.papers_unit + "</small></p>";
         h += '<ul class="rp-links">' + ps.map(function (q) {
           var note = dense ? (data.keywords[n.id].cat === "tb" ? T.m_src : (q.kw[n.id] >= 3 ? T.m_center : T.m_touch)) : (JA ? q.kw[n.id] + T.times : T.times + q.kw[n.id]);
+          if (ks && q === ks.p) note = "★ " + T.kstar_title + T.sep + note;
           return paperLi(q, esc(note));
         }).join("") + "</ul>";
       } else if (n.type === "cmp") {
@@ -1133,15 +1169,16 @@
       if (!starSets.hub.length && !starSets.bridge.length) { starBox.hidden = true; return; }
       starBox.hidden = false;
       var sw = starBox.querySelector(".rmap-starmode");
-      if (!sw) {
+      if (!BRIDGE) { if (sw) sw.remove(); sw = null; }
+      else if (!sw) {
         sw = document.createElement("div"); sw.className = "rmap-starmode"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", T.star_mode_lab || "");
         var ol = starBox.querySelector(".rmap-starlist"); ol.parentNode.insertBefore(sw, ol);
       }
       var opts = [["hub", T.star_hub], ["bridge", T.star_bridge], ["both", T.star_both]].filter(function (o) { return o[0] !== "bridge" || starSets.bridge.length; });
-      sw.innerHTML = '<span class="lab">' + esc(T.star_mode_lab || "") + "</span>" + opts.map(function (o) {
+      if (sw) sw.innerHTML = '<span class="lab">' + esc(T.star_mode_lab || "") + "</span>" + opts.map(function (o) {
         return '<button type="button" data-starmode="' + o[0] + '" aria-pressed="' + (starMode === o[0]) + '">' + (o[0] === "bridge" ? "✧ " : o[0] === "hub" ? "★ " : "") + esc(o[1]) + "</button>";
       }).join("") + '<p class="about">' + esc(starMode === "bridge" ? T.star_bridge_about : starMode === "both" ? T.star_both_about : T.star_hub_about) + "</p>";
-      [].forEach.call(sw.querySelectorAll("[data-starmode]"), function (b) { b.addEventListener("click", function () { setStarMode(b.dataset.starmode); }); });
+      if (sw) [].forEach.call(sw.querySelectorAll("[data-starmode]"), function (b) { b.addEventListener("click", function () { setStarMode(b.dataset.starmode); }); });
       starBox.querySelector(".rmap-starlist").innerHTML = starList.map(function (p) {
         var br = p.starKind === "bridge";
         return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div>' + noTag(p) + '<a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a><small>" +
@@ -1498,12 +1535,14 @@
       }
       ctx.restore();
     }
+    var kstP = null;
     function drawDot(p, dim, label, yearTxt) {
-      if (p.star) {  // 中心の星：金色の光と、回る十字の光
+      var st = p.star || (p === kstP ? 7 : 0);
+      if (st) {  // 中心の星：金色の光と、回る十字の光
         var gl = ctx.createRadialGradient(p.x, p.y, p.r, p.x, p.y, p.r * 3.6);
         gl.addColorStop(0, rgba(starC(p), dim ? 0.12 : 0.42)); gl.addColorStop(1, rgba(starC(p), 0));
         ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.6, 0, 6.283); ctx.fill();
-        var ra = reduce ? 0 : now * 0.0006 + p.star, L1 = p.r * 2.3, L2 = p.r * 0.32;
+        var ra = reduce ? 0 : now * 0.0006 + st, L1 = p.r * 2.3, L2 = p.r * 0.32;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ra); ctx.fillStyle = rgba(starC(p), dim ? 0.3 : 0.85);
         ctx.beginPath();
         for (var si = 0; si < 8; si++) { var rr = si % 2 ? L2 : L1, aa = si * Math.PI / 4; ctx[si ? "lineTo" : "moveTo"](Math.cos(aa) * rr, Math.sin(aa) * rr); }
@@ -1524,7 +1563,7 @@
       ctx.fillStyle = p.type === "x" ? "#121428" : "#1c1612"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       ctx.strokeStyle = rgba(p.color, dim ? 0.45 : 1); ctx.lineWidth = (p.type === "x" ? 2.4 : 3.2) * S;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 1.6 * S, 0, 6.283); ctx.stroke();
-      if (p.star) { ctx.strokeStyle = rgba(starC(p), dim ? 0.4 : 1); ctx.lineWidth = 2 * S; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3 * S, 0, 6.283); ctx.stroke(); }
+      if (st) { ctx.strokeStyle = rgba(starC(p), dim ? 0.4 : 1); ctx.lineWidth = 2 * S; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3 * S, 0, 6.283); ctx.stroke(); }
       if (yearTxt) {
         setFont(Z.yr * (p.type === "x" ? 0.85 : 1) * (yearTxt.length >= 3 && yearTxt.length < 4 ? 0.8 : 1), 700);
         ctx.fillStyle = dim ? "rgba(255,255,255,.45)" : "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -1532,14 +1571,14 @@
       }
       var lab = Z.lab;
       setFont(lab, 700);
-      if (p.star && label) label = (p.starKind === "bridge" ? "✧" : "★") + label;
-      var lines = label ? wrap(label, Z.wrap * (p.type === "x" ? 1.1 : p.star ? 1.25 : 1), dense || p.type === "x" ? 1 : 2) : [];
+      if (st && label) label = (p.starKind === "bridge" ? "✧" : "★") + label;
+      var lines = label ? wrap(label, Z.wrap * (p.type === "x" ? 1.1 : st ? 1.25 : 1), dense || p.type === "x" ? 1 : 2) : [];
       p.lb = p.y + p.r + 6 * S + lines.length * lab * 1.25;
       ctx.textAlign = "center"; ctx.textBaseline = "top";
       lines.forEach(function (l, li) {
         var y = p.y + p.r + 6 * S + li * lab * 1.25;
         ctx.lineWidth = 4; ctx.strokeStyle = "rgba(17,13,11,.85)"; ctx.strokeText(l, p.x, y);
-        ctx.fillStyle = p.star ? (dim ? rgba(starC(p), 0.5) : starC(p)) : (dim ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.95)"); ctx.fillText(l, p.x, y);
+        ctx.fillStyle = st ? (dim ? rgba(starC(p), 0.5) : starC(p)) : (dim ? "rgba(255,255,255,.4)" : "rgba(255,255,255,.95)"); ctx.fillText(l, p.x, y);
       });
     }
     function drawEdge(e, focus, many) {
@@ -1579,12 +1618,14 @@
       /* もとの宇宙 */
       if (cam < W) {
         edges.forEach(function (e) { drawEdge(e, inB || f0grp ? null : focus, dense); });
+        var kf = !inB && focus && focus.type === "k" ? kwStarFor(focus.id) : null;
+        kstP = kf ? kf.p : null;
         papers.forEach(function (p) {
           var f = inB || f0grp ? null : focus;
           var dim = f && f !== p && !(f.type === "k" ? (kwPapers[f.id] || []).indexOf(p) >= 0 : sharesFound(f, p));
           if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
           if (cmpOn) dim = cmpAnd.indexOf(p) < 0;
-          var showLab = p.star || !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
+          var showLab = p.star || p === kstP || !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
           drawDot(p, dim, showLab ? p.short : "", NUM ? String(p.no) : dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
         });
         kwNodes.forEach(function (n) {
