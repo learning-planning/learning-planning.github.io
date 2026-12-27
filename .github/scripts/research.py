@@ -269,6 +269,7 @@ TXT = {
                "論文を押すと、点のすぐ下と右（スマホでは下）の欄に、論文を読むためのボタンが出ます。大学の紀要の論文は「PDFをダウンロード」、学会誌の論文は「J-STAGEで読む」（全文・無料）か「CiNiiで見る」（論文の情報・所蔵している図書館）です。",
                "「ことばを入れる」に切りかえて好きなことばを入れると、そのことばが各論文に何回出てくるかを数えて（論文の本文から作ったことばの索引を使います）、出てくる論文とつなぎます。",
                "入れたことばでは、CiNii Research（国立情報学研究所の論文検索）でも論文を探し、このマップにまだ入っていない研究を、右どなりの「別の宇宙」に出します。「別の宇宙へ」のボタンで行き来でき、見つかった研究は下の一覧からも開けます。",
+               "マップの上の「ことばのグループ」（道徳の授業と教材、人格教育、いじめと子どもの権利など）を選ぶと、そのグループのことばがまとめて大きく出ます。行政の機関や学習指導要領、どの論文にも出てくる広いことば（アメリカの教育、日本への示唆）は、つながりのことばから外しています。",
                "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
         m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文です（CiNii Research から）。",
@@ -297,7 +298,10 @@ TXT = {
                 ext_about="「{k}」で CiNii Research（国立情報学研究所の論文検索）から見つかった、このマップにはまだ入っていない論文です。",
                 ext_why="関わり", ext_note="このマップにはまだ読み込んでいない研究です（「{k}」で見つかりました）。中身は読んでいないので、論文とのつながりは引いていません。",
                 ext_chip="CiNiiで見る", ext_chip_web="資料を開く", ext_src_web="ウェブ検索", warp_go="別の宇宙へ", warp_back="もとの宇宙へ",
-                fs="全画面で見る", fs_exit="全画面を終わる")),
+                fs="全画面で見る", fs_exit="全画面を終わる",
+                tabs="ことばのグループ", tab_all="すべて", tab_lab="ことばのグループ", tab_words="このグループのことば（出てくる論文の数）",
+                tab_how="グループを選ぶと、そのグループのことばがマップに大きく出ます。もう一度押すか「すべて」で、もとにもどります。",
+                loglens="「{g}」のことば {n}個を大きく出しました")),
     "en": dict(
         h1="Research", en="Papers & books",
         lead=["Papers and books by the institute’s directors and auditor.",
@@ -336,6 +340,7 @@ TXT = {
                "Tapping a paper also shows a button for reading it, just below the dot and in the side panel (below the map on phones): “Download PDF” for university bulletin papers, and “Read on J-STAGE” (free full text) or “View on CiNii” (article record and library holdings) for journal papers. All papers are in Japanese.",
                "Switch to “Type a word” and enter any word: we count how often it appears in each paper (using an index of the words in each full text) and link it to those papers. English names of the keywords work too.",
                "Your word is also searched on CiNii Research, Japan’s national database of academic papers. Papers that are not on this map yet appear in a “parallel universe” next door; use the “Parallel universe” button to move between the two, or open them from the list below the map.",
+               "Choose a word group above the map (moral lessons, character education, bullying and more) to show all of its words large. Government bodies, the Course of Study and very broad words (education in the U.S., lessons for Japan) are not used as linking words.",
                "On a phone, turn it sideways and the map fills the screen.",
                "When a new paper is added, the links are recalculated."],
         m_ext_h="Found in the parallel universe", m_ext_lead="Papers found with your words that are not on this map yet (from CiNii Research; mostly in Japanese).",
@@ -364,7 +369,10 @@ TXT = {
                 ext_about="Papers found on CiNii Research (Japan’s national database of academic papers) with “{k}” that are not on this map yet.",
                 ext_why="Why it fits", ext_note="A study not on this map yet (found with “{k}”). We have not read it, so no links are drawn to the papers.",
                 ext_chip="View on CiNii", ext_chip_web="Open", ext_src_web="Web search", warp_go="Parallel universe", warp_back="Back to the map",
-                fs="Full screen", fs_exit="Exit full screen")),
+                fs="Full screen", fs_exit="Exit full screen",
+                tabs="Word groups", tab_all="All", tab_lab="Word group", tab_words="Words in this group (number of papers)",
+                tab_how="Choose a group to show its words large on the map. Tap it again, or “All,” to go back.",
+                loglens="Showing the {n} words in “{g}”")),
 }
 
 
@@ -372,13 +380,37 @@ def _papers():
     return sorted(PAPERS, key=lambda p: p["date"], reverse=True)
 
 
+# つながりのことばから外すもの（2026年12月27日、ご依頼）：行政の機関・学習指導要領や、どの論文にも出てくる広いことばは、
+# 「あまりにも共通する語」として、つながり（マップ・一覧のキーワード）に使わない
+NOT_LINKING = {"mext", "cos", "usdoe", "us_ed", "japan"}
+
+# マップの上のグループ（タブ）。選ぶと、そのグループのことばがまとめて大きく出る（2026年12月27日、ご依頼）
+KW_GROUPS = {
+    "lesson": dict(ja="道徳の授業と教材", en="Moral lessons & materials", color="#8FDB63",
+                   desc_ja="道徳科の授業づくりと、読み物教材の研究に関わることば。", desc_en="Words about planning moral lessons and studying reading materials.",
+                   ids=["moral_subject", "reading_mat", "characters", "magician", "usami", "self_inv", "critical", "problem_solving", "moral_value", "subjects"]),
+    "char": dict(ja="人格教育・アメリカの道徳教育", en="Character education in the U.S.", color="#B98AFF",
+                 desc_ja="アメリカの人格教育の考え方・方法・歴史に関わることば。", desc_en="Ideas, methods and history of character education in the U.S.",
+                 ids=["char_ed", "char_orgs", "lickona", "sl", "citizenship", "values_clar", "kohlberg", "indoctrination", "evidence", "hands_on", "history"]),
+    "bully": dict(ja="いじめと子どもの権利", en="Bullying & children’s rights", color="#FF7A7A",
+                  desc_ja="いじめへの対応と、子どもの権利に関わることば。", desc_en="Words about responding to bullying and children’s rights.",
+                  ids=["bullying", "cyber", "bully_law", "maryland", "rights"]),
+    "school": dict(ja="学校・家庭・地域", en="School, family & community", color="#F6C453",
+                   desc_ja="学校の環境と、家庭・地域とのつながりに関わることば。", desc_en="Words about the school climate and ties with families and communities.",
+                   ids=["family", "community", "school_climate"]),
+    "read": dict(ja="読むこと・ことばと認知", en="Reading, language & cognition", color="#FFA24D",
+                 desc_ja="文章を読んで理解するしくみに関わることば。", desc_en="Words about how we read and understand texts.",
+                 ids=["reading_models", "meaning", "knowledge_exp", "inference", "cognition"]),
+}
+
+
 def _connective(counts):
-    """2本以上の論文に出てくるキーワード（つながりになることば）。"""
+    """2本以上の論文に出てくるキーワード（つながりになることば）。NOT_LINKING は外す。"""
     seen = {}
     for d in counts.values():
         for k in d:
             seen[k] = seen.get(k, 0) + 1
-    return {k for k, n in seen.items() if n >= 2}
+    return {k for k, n in seen.items() if n >= 2 and k not in NOT_LINKING}
 
 
 def _date(d, lang):
@@ -602,13 +634,17 @@ def map_data(lang):
                            go=_go(p, lang),
                            kw={k: c for k, c in counts.get(p["id"], {}).items() if k in conn}))
     ids = [k["id"] for k in VOCAB if k["id"] in conn]
-    keywords = {kid: dict(label=_kw_label(kid, lang), color=MAP_COLORS[i % len(MAP_COLORS)], alias=[_kw_label(kid, "en" if ja else "ja")])
+    gof = {k: g for g, v in KW_GROUPS.items() for k in v["ids"]}
+    keywords = {kid: dict(label=_kw_label(kid, lang), color=KW_GROUPS[gof[kid]]["color"] if kid in gof else MAP_COLORS[i % len(MAP_COLORS)],
+                          alias=[_kw_label(kid, "en" if ja else "ja")], group=gof.get(kid))
                 for i, kid in enumerate(ids)}
+    groups = {g: dict(label=v["ja" if ja else "en"], color=v["color"], desc=v["desc_ja" if ja else "desc_en"])
+              for g, v in KW_GROUPS.items() if any(k in keywords for k in v["ids"])}
     fields = {fid: dict(label=f["ja"] if ja else f["en"], color=f["map"]) for fid, f in FIELDS.items()}
     # ことばを入れるモード：論文の本文のことばの索引（.github/scripts/paper_terms.py が作る assets/research-terms.json）
     # 別の宇宙：入れたことばで CiNii Research を検索（2026年12月27日）
     opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=14)
-    return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, ui=TXT[lang]["ui"], opts=opts)
+    return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, groups=groups, ui=TXT[lang]["ui"], opts=opts)
 
 
 _LK_ICON = {

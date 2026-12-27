@@ -138,6 +138,11 @@
     var stars = [], stars2 = [];
     /* 別の宇宙（右どなり）：入口（入れたことば）と、外で見つかった研究 */
     var gates = [], exts = [], xEdges = [], cam = 0, camT = 0, camV = 0;
+    /* グループ（タブ）：選ぶと、そのグループのことばをまとめて大きく出す（data.groups、キーワードの group） */
+    var groups = data.groups || null, lens = null, topEl = root.querySelector(".rmap-top"), tabsEl = null;
+    var dfMax = 1;
+    allKw.forEach(function (k) { dfMax = Math.max(dfMax, kwPapers[k].length); });
+    function gKws(g) { return allKw.filter(function (k) { return data.keywords[k].group === g; }); }
 
     /* ---------- 大きさ ---------- */
     function resize() {
@@ -161,6 +166,7 @@
                       botP: (W < 760 ? 104 : 104 * S), botK: (W < 760 ? 76 : 70 * S) };
       }
       if (short) { Z.top = Math.min(Z.top, 64); Z.botP = Math.min(Z.botP, 44); Z.botK = Math.min(Z.botK, 30); Z.pmin = Math.min(Z.pmin, 96 * S); }
+      if (topEl && topEl.offsetHeight) Z.top = Math.max(Z.top, topEl.offsetTop + topEl.offsetHeight + (dense ? 14 : 18) + Z.r * (dense ? 0.5 : 0));
       cx = (W - sideW) / 2 + (side ? 8 : 0);
       cy = dense || short ? Z.top + (H - Z.top - Z.botP) / 2 : H / 2 + 12 * S;
       papers.forEach(function (p) { p.r = Z.r; });
@@ -620,6 +626,18 @@
           var note = dense ? (data.keywords[n.id].cat === "tb" ? T.m_src : (q.kw[n.id] >= 3 ? T.m_center : T.m_touch)) : (JA ? q.kw[n.id] + T.times : T.times + q.kw[n.id]);
           return paperLi(q, esc(note));
         }).join("") + "</ul>";
+      } else if (n.type === "grp") {
+        var gr = groups[n.id], gk = gKws(n.id).sort(function (a, b) { return kwPapers[b].length - kwPapers[a].length; });
+        h += head('<i class="kw" style="--k:' + gr.color + '"></i>', T.tab_lab);
+        h += '<h3 class="rp-kw" style="--k:' + gr.color + '">' + esc(gr.label) + "</h3>";
+        if (gr.desc) h += '<p class="rp-go-note">' + esc(gr.desc) + "</p>";
+        h += '<p class="rp-sec">' + esc(T.tab_words) + " <small>" + gk.length + "</small></p>";
+        h += '<ul class="rp-bars">' + gk.map(function (k) {
+          var c = kwPapers[k].length;
+          return '<li><button type="button" data-k="' + esc(k) + '">' + esc(data.keywords[k].label) + '</button><span class="b"><b style="width:' +
+            Math.round(100 * c / papers.length) + '%;background:' + gr.color + '"></b></span><small>' + c + esc(T.papers_unit) + "</small></li>";
+        }).join("") + "</ul>";
+        h += '<p class="rp-go-note">' + esc(T.tab_how) + "</p>";
       } else if (n.type === "g") {
         var it = n.word.ext.items;
         h += head('<i class="kw u"></i>', T.ext_title);
@@ -678,6 +696,43 @@
       if (selected) renderPanel();
     }
     [].forEach.call(root.querySelectorAll("[data-mode]"), function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+    if (groups && topEl) {
+      tabsEl = document.createElement("div");
+      tabsEl.className = "rmap-tabs"; tabsEl.setAttribute("role", "group"); tabsEl.setAttribute("aria-label", T.tabs);
+      tabsEl.innerHTML = '<button type="button" data-g="" aria-pressed="true">' + esc(T.tab_all) + "</button>" +
+        Object.keys(groups).map(function (g) {
+          return '<button type="button" data-g="' + esc(g) + '" aria-pressed="false" style="--k:' + groups[g].color + '"><i></i>' + esc(groups[g].label) + "<small>" + gKws(g).length + "</small></button>";
+        }).join("");
+      topEl.appendChild(tabsEl);
+      [].forEach.call(tabsEl.querySelectorAll("button"), function (b) {
+        b.addEventListener("click", function () { setLens(b.dataset.g && b.dataset.g !== lens ? b.dataset.g : null); });
+      });
+    }
+    function setLens(g) {
+      lens = g || null;
+      if (tabsEl) [].forEach.call(tabsEl.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String((b.dataset.g || null) === lens)); });
+      root.classList.toggle("lens", !!lens);
+      if (!lens) { if (selected && selected.type === "grp") closePanel(); return; }
+      stopAuto(); if (camT > 0) warpTo(false);
+      var ks = gKws(lens), added = 0;
+      ks.forEach(function (k, i) {
+        if (kwById[k]) return;
+        added++;
+        var o = kwPapers[k].slice().sort(function (a, b) { return b.kw[k] - a.kw[k]; })[0];
+        setTimeout(function () { reveal(k, o, true); }, reduce ? 0 : i * 60);
+      });
+      if (added && logEl) {
+        var empty = logEl.querySelector(".empty");
+        if (empty) empty.remove();
+        var li = document.createElement("li");
+        li.innerHTML = '<button type="button" class="rk" style="--k:' + groups[lens].color + '">' + esc(groups[lens].label) + "</button><span>" +
+          esc(T.loglens.replace("{g}", groups[lens].label).replace("{n}", ks.length)) + "</span>";
+        var gid = lens;
+        li.querySelector("button").addEventListener("click", function () { setLens(gid); });
+        logEl.insertBefore(li, logEl.firstChild);
+      }
+      select({ type: "grp", id: lens });
+    }
     if (form) form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var v = qIn.value;
@@ -733,6 +788,7 @@
       kwNodes.forEach(function (n) { if (n.user) { papers.forEach(function (p) { delete p.kw[n.id]; }); delete kwPapers[n.id]; delete data.keywords[n.id]; } });
       kwNodes = []; kwById = {}; edges = []; linked = {}; revealed = 0; autoCount = 0;
       gates = []; exts = []; xEdges = []; camT = 0;
+      if (lens) setLens(null);
       papers.forEach(function (p) { p.found = []; p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; });
       if (logEl) logEl.innerHTML = '<li class="empty">' + (logEl.dataset.empty || "") + "</li>";
       closePanel(); updateCount(); updateWarp(); renderExtList();
@@ -859,6 +915,13 @@
             (ap ? a.r + pad : (a.w || 40) / 2 + (dense ? 6 : 8)) + (bp ? b.r + pad : (b.w || 40) / 2 + (dense ? 6 : 8));
           if (d < minD) f += (minD - d) * 0.05;
           a.fx += dx / d * f; a.fy += dy / d * f; b.fx -= dx / d * f; b.fy -= dy / d * f;
+          if (!ap && !bp && a.w && b.w) {  // ことばの札どうしは、四角が重ならないように（主に上下に）よける
+            var ox = (a.w + b.w) / 2 + 6 * S - Math.abs(dx), oy = (a.h + b.h) / 2 + 4 * S - Math.abs(dy);
+            if (ox > 0 && oy > 0) {
+              if (oy < ox) { var fy = oy * 0.22 * (dy < 0 ? -1 : 1); a.fy += fy; b.fy -= fy; }
+              else { var fx = ox * 0.12 * (dx < 0 ? -1 : 1); a.fx += fx; b.fx -= fx; }
+            }
+          }
         }
       }
     }
@@ -882,6 +945,7 @@
       });
       nodes.forEach(function (n) {
         var cp = dense && n.type === "k" ? 0.004 : 0.0007;
+        if (lens && n.type === "k" && data.keywords[n.id] && data.keywords[n.id].group === lens) cp = 0.0025;
         n.fx += (cx - n.x) * cp; n.fy += (cy - n.y) * cp;
         if (!reduce) { n.fx += Math.cos(t * 0.55 + n.phase) * 0.05 * S; n.fy += Math.sin(t * 0.47 + n.phase * 1.7) * 0.05 * S; }
         bound(n, 0, right, n.type === "p" ? Z.botP : Z.botK);
@@ -932,7 +996,7 @@
       });
     }
     function drawPill(n, label, color, hot, dim, b, user) {
-      var kf = Z.kf;
+      var kf = Z.kf * (n.bg || 1);
       setFont(kf, 700);
       var pw = ctx.measureText(label).width + 20 * S, ph = kf + 12 * S, dw = 12 * S;
       n.w = dw + (pw - dw) * n.sz; n.h = dw + (ph - dw) * n.sz;
@@ -997,13 +1061,15 @@
       var hot = isHot(e), user = e.k.user || e.k.type === "g";
       var col = user ? USERC : e.k.color;
       var base = many ? (focus ? 0.06 : (edges.length > 160 ? 0.13 : 0.28)) : (focus ? 0.18 : 0.42);
+      var outL = lens && e.k.type === "k" && !e.k.user && data.keywords[e.k.id] && data.keywords[e.k.id].group !== lens;
+      if (lens && !focus) base = outL ? 0.035 : base * 1.7;
       ctx.strokeStyle = rgba(col, hot ? 0.95 : (user ? base + 0.15 : base));
       var w = user && e.p.kw && e.p.kw[e.k.id] ? Math.min(3, 0.8 + Math.log2(1 + e.p.kw[e.k.id]) * 0.45) : 1;
       ctx.lineWidth = (hot ? (many ? 2 : 2.4) : (many ? 1 : 1.4) * w) * S;
       if (hot) { ctx.shadowColor = col; ctx.shadowBlur = 10; }
       ctx.beginPath(); ctx.moveTo(e.k.x, e.k.y); ctx.lineTo(x2, y2); ctx.stroke();
       ctx.shadowBlur = 0;
-      if (!reduce && pr >= 1 && (hot || !many || edges.length < 120)) {
+      if (!reduce && pr >= 1 && !outL && (hot || !many || edges.length < 120 || (lens && !focus))) {
         var u = (now * 0.00022 + e.seed) % 1;
         ctx.fillStyle = rgba(col, hot ? 1 : 0.75);
         ctx.beginPath(); ctx.arc(e.k.x + (e.p.x - e.k.x) * u, e.k.y + (e.p.y - e.k.y) * u, (hot ? 2.6 : 1.8) * S, 0, 6.283); ctx.fill();
@@ -1020,22 +1086,28 @@
         gg.addColorStop(0, "rgba(160,140,255,0)"); gg.addColorStop(0.5, "rgba(190,170,255," + pulse + ")"); gg.addColorStop(1, "rgba(160,140,255,0)");
         ctx.fillStyle = gg; ctx.fillRect(W - gw, 0, gw * 2, H);
       }
-      var focus = selected || hover, inB = cam > W / 2;
+      var focus = selected || hover, inB = cam > W / 2, f0grp = focus && focus.type === "grp";
       /* もとの宇宙 */
       if (cam < W) {
-        edges.forEach(function (e) { drawEdge(e, inB ? null : focus, dense); });
+        edges.forEach(function (e) { drawEdge(e, inB || f0grp ? null : focus, dense); });
         papers.forEach(function (p) {
-          var f = inB ? null : focus;
+          var f = inB || f0grp ? null : focus;
           var dim = f && f !== p && !(f.type === "k" ? (kwPapers[f.id] || []).indexOf(p) >= 0 : sharesFound(f, p));
+          if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
           var showLab = !(dense && (phone || papers.length > 60)) || selected === p || hover === p || (f && !dim);
           drawDot(p, dim, showLab ? p.short : "", dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
         });
         kwNodes.forEach(function (n) {
-          var b = ease((now - n.born) / 500), f = inB ? null : focus;
+          var b = ease((now - n.born) / 500), f = inB || (f0grp) ? null : focus;
+          var inL = lens ? data.keywords[n.id].group === lens : null;
           var hot = f === n || (f && f.type === "p" && f.found.indexOf(n.id) >= 0);
-          var full = hot || hover === n || n.user || n.order > revealed - KEEP || kwNodes.length <= KEEP + 2;
+          var full = inL === true || (inL === null && (hot || hover === n || n.user || n.order > revealed - KEEP || kwNodes.length <= KEEP + 2)) || (inL === false && (hover === n || n.user));
           n.sz += ((full ? 1 : 0) - n.sz) * 0.12;
-          drawPill(n, (n.user ? "✦ " : "") + n.label, n.user ? USERC : n.color, hot, f && !hot, b, n.user);
+          var dfr = (kwPapers[n.id] || []).length / dfMax;
+          var big = inL ? (phone ? 1.02 + 0.3 * dfr : 1.12 + 0.5 * dfr) : 1;
+          n.bg = (n.bg || 1) + (big - (n.bg || 1)) * 0.12;
+          if (inL === false && !n.user) { hot = false; }
+          drawPill(n, (n.user ? "✦ " : "") + n.label, n.user ? USERC : n.color, hot || inL === true, (f && !hot) || inL === false, b, n.user);
           if (n.user && n.ext && n.ext.state === "loading" && !reduce) {  // 別の宇宙を探しているあいだ、まわりを回る光
             var a = now * 0.004;
             ctx.fillStyle = rgba("#C9B8FF", 0.9);
