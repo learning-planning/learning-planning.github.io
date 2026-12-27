@@ -257,7 +257,7 @@ TXT = {
         # つながりマップ
         m_h1="論文のつながりマップ", m_en="Research Map",
         m_lead=["論文の点を押すたびに、その論文とほかの論文をつなぐキーワードがひとつ見つかります。",
-                "論文の本文に出てくることばを数えて、つながりを自動で判別しています。"],
+                "好きなことばを入れて論文とつなぐこともでき、そのことばで、まだ読み込んでいない研究を「別の宇宙」に探します。"],
         m_title="論文のつながりマップ｜研究業績｜一般社団法人ラーニング・プランニング研究所",
         m_desc=("理事・監事の論文どうしのつながりを、本文に出てくるキーワードから自動で見つけて描くマップ。論文を押すたびに、"
                 "論文と論文をつなぐキーワードが新しく見つかります。"),
@@ -267,7 +267,12 @@ TXT = {
         m_how=["それぞれの論文の本文で、キーワード（{k}語）が何回出てくるかを数えています。2本以上の論文に出てくるキーワードが、論文と論文をつなぎます。",
                "論文を押すと、その論文の中でよく出てきて、まだつながっていない論文と結びつくキーワードから順に見つかります。キーワードを押すと、そのことばが出てくる論文と回数がわかります。",
                "論文を押すと、点のすぐ下と右（スマホでは下）の欄に、論文を読むためのボタンが出ます。大学の紀要の論文は「PDFをダウンロード」、学会誌の論文は「J-STAGEで読む」（全文・無料）か「CiNiiで見る」（論文の情報・所蔵している図書館）です。",
+               "「ことばを入れる」に切りかえて好きなことばを入れると、そのことばが各論文に何回出てくるかを数えて（論文の本文から作ったことばの索引を使います）、出てくる論文とつなぎます。",
+               "入れたことばでは、CiNii Research（国立情報学研究所の論文検索）でも論文を探し、このマップにまだ入っていない研究を、右どなりの「別の宇宙」に出します。「別の宇宙へ」のボタンで行き来でき、見つかった研究は下の一覧からも開けます。",
+               "スマホでは、横向きにするとマップが画面いっぱいに大きく表示されます。",
                "論文を追加すると、マップのつながりも新しく計算されます。"],
+        m_ext_h="別の宇宙で見つかった研究", m_ext_lead="入れたことばで見つかった、このマップにまだ入っていない論文です（CiNii Research から）。",
+        m_rotate="スマホを横向きにすると、マップを大きく見られます。", m_open="開く", m_modes="マップの使い方",
         m_back="研究業績（論文の一覧）へ", m_canvas="論文とキーワードのつながりを描いたマップ。下の「論文から探す」からも操作できます。",
         noscript="このマップを見るには JavaScript を有効にしてください。論文の一覧は「研究業績」のページにあります。",
         ui=dict(hint="論文の点を押すと、つながりのキーワードが見つかります", kw="キーワード", pairs="つながった論文の組",
@@ -277,7 +282,22 @@ TXT = {
                 kwlab="キーワード", appears="このことばが出てくる論文", times="回", close="閉じる", papers_unit="本",
                 logfmt="「{k}」で {p} がつながりました", sep="・", conj="と", drag="ドラッグで動かせます",
                 newpair="新しくつながった組", via="つながりのことば",
-                go_pdf="PDFをダウンロード", go_jstage="J-STAGEで読む", go_cinii="CiNiiで見る")),
+                go_pdf="PDFをダウンロード", go_jstage="J-STAGEで読む", go_cinii="CiNiiで見る",
+                mode_auto="自動で拾う", mode_word="ことばを入れる", hint_word="ことばを入れると、そのことばが出てくる論文とつながります",
+                ph="例：いじめ、人格教育、読み物教材", submit="つなぐ", q_label="マップに入れることば", user="あなたのことば",
+                word_in="入れたことば", word_tip="「自動で拾う」に切りかえると、この論文からつながりのキーワードが見つかります。",
+                word_papers="このことばが出てくる論文", word_hit="出てくる", word_none="読み込んだ論文には出てきませんでした。",
+                word_none_toast="「{k}」は、読み込んだ論文には出てきませんでした", word_how="回数は、論文の本文のことばの索引で数えた目安です。",
+                logword="あなたのことば「{k}」は {n}本の論文に出てきます（{p}）", lognone="あなたのことば「{k}」は、読み込んだ論文には出てきませんでした",
+                more_n="ほか {n}本", etc=" ほか",
+                ext_title="別の宇宙：まだ読み込んでいない研究", ext_loading="CiNii Research で探しています…", ext_loading_short="別の宇宙を探索中",
+                ext_found="別の宇宙で {n}件の研究が見つかりました", ext_none="別の宇宙では見つかりませんでした",
+                ext_err="いまは別の宇宙を探せませんでした（通信を確かめてください）", ext_unavail="この画面では別の宇宙を探せません",
+                ext_see="別の宇宙で見る", ext_more="CiNii Research で {n}件をすべて見る", ext_list="見つかった研究",
+                ext_about="「{k}」で CiNii Research（国立情報学研究所の論文検索）から見つかった、このマップにはまだ入っていない論文です。",
+                ext_why="関わり", ext_note="このマップにはまだ読み込んでいない研究です（「{k}」で見つかりました）。中身は読んでいないので、論文とのつながりは引いていません。",
+                ext_chip="CiNiiで見る", ext_chip_web="資料を開く", ext_src_web="ウェブ検索", warp_go="別の宇宙へ", warp_back="もとの宇宙へ",
+                fs="全画面で見る", fs_exit="全画面を終わる")),
     "en": dict(
         h1="Research", en="Papers & books",
         lead=["Papers and books by the institute’s directors and auditor.",
@@ -304,7 +324,7 @@ TXT = {
         crumbs=[("Home", "/en/"), ("Research", "/en/research.html")],
         m_h1="Research map", m_en="How the papers connect",
         m_lead=["Each time you tap a paper, a new word appears that links it to other papers.",
-                "The links are found automatically by counting the words used in each paper."],
+                "You can also type your own word to link papers, and look for studies we have not read yet in a “parallel universe.”"],
         m_title="Research map: how the papers connect | Learning Planning Institute",
         m_desc=("An interactive map of how the board’s papers connect. Links are found automatically from the words in each paper; "
                 "every tap on a paper reveals a new linking word."),
@@ -314,7 +334,12 @@ TXT = {
         m_how=["We count how often each of {k} keywords appears in the full text of each paper. A keyword that appears in two or more papers links them.",
                "When you tap a paper, the next keyword is one that appears often in that paper and connects it to a paper it is not yet linked to. Tap a keyword to see which papers use it, and how often.",
                "Tapping a paper also shows a button for reading it, just below the dot and in the side panel (below the map on phones): “Download PDF” for university bulletin papers, and “Read on J-STAGE” (free full text) or “View on CiNii” (article record and library holdings) for journal papers. All papers are in Japanese.",
+               "Switch to “Type a word” and enter any word: we count how often it appears in each paper (using an index of the words in each full text) and link it to those papers. English names of the keywords work too.",
+               "Your word is also searched on CiNii Research, Japan’s national database of academic papers. Papers that are not on this map yet appear in a “parallel universe” next door; use the “Parallel universe” button to move between the two, or open them from the list below the map.",
+               "On a phone, turn it sideways and the map fills the screen.",
                "When a new paper is added, the links are recalculated."],
+        m_ext_h="Found in the parallel universe", m_ext_lead="Papers found with your words that are not on this map yet (from CiNii Research; mostly in Japanese).",
+        m_rotate="Turn your phone sideways to see the map larger.", m_open="Open", m_modes="How to use the map",
         m_back="Back to the list of papers", m_canvas="A map of papers and the keywords that link them. You can also use the list of papers below.",
         noscript="Please turn on JavaScript to use the map. The list of papers is on the Research page.",
         ui=dict(hint="Tap a paper to find a linking word", kw="keywords", pairs="linked pairs",
@@ -324,7 +349,22 @@ TXT = {
                 kwlab="Keyword", appears="Papers that use this word", times="×", close="Close", papers_unit="",
                 logfmt="“{k}” links {p}", sep=", ", conj=" and ", drag="Drag to move",
                 newpair="New links", via="Linking words",
-                go_pdf="Download PDF", go_jstage="Read on J-STAGE", go_cinii="View on CiNii")),
+                go_pdf="Download PDF", go_jstage="Read on J-STAGE", go_cinii="View on CiNii",
+                mode_auto="Discover", mode_word="Type a word", hint_word="Type a word to link it to the papers that use it",
+                ph="e.g. bullying, character education", submit="Link", q_label="A word to add to the map", user="Your word",
+                word_in="Your words", word_tip="Switch to “Discover” to find the keywords that link this paper.",
+                word_papers="Papers that use this word", word_hit="used", word_none="None of the papers on the map use this word.",
+                word_none_toast="None of the papers on the map use “{k}”", word_how="Counts are estimates from an index of the words in each paper.",
+                logword="Your word “{k}” appears in {n} papers ({p})", lognone="Your word “{k}” is not used in the papers on the map",
+                more_n="{n} more", etc=", and more",
+                ext_title="Parallel universe: studies not on the map", ext_loading="Searching CiNii Research…", ext_loading_short="Searching",
+                ext_found="{n} studies found in the parallel universe", ext_none="Nothing found in the parallel universe",
+                ext_err="Could not search the parallel universe right now (check your connection)", ext_unavail="The parallel universe is not available here",
+                ext_see="See the parallel universe", ext_more="See all {n} results on CiNii Research", ext_list="Studies found",
+                ext_about="Papers found on CiNii Research (Japan’s national database of academic papers) with “{k}” that are not on this map yet.",
+                ext_why="Why it fits", ext_note="A study not on this map yet (found with “{k}”). We have not read it, so no links are drawn to the papers.",
+                ext_chip="View on CiNii", ext_chip_web="Open", ext_src_web="Web search", warp_go="Parallel universe", warp_back="Back to the map",
+                fs="Full screen", fs_exit="Exit full screen")),
 }
 
 
@@ -562,9 +602,35 @@ def map_data(lang):
                            go=_go(p, lang),
                            kw={k: c for k, c in counts.get(p["id"], {}).items() if k in conn}))
     ids = [k["id"] for k in VOCAB if k["id"] in conn]
-    keywords = {kid: dict(label=_kw_label(kid, lang), color=MAP_COLORS[i % len(MAP_COLORS)]) for i, kid in enumerate(ids)}
+    keywords = {kid: dict(label=_kw_label(kid, lang), color=MAP_COLORS[i % len(MAP_COLORS)], alias=[_kw_label(kid, "en" if ja else "ja")])
+                for i, kid in enumerate(ids)}
     fields = {fid: dict(label=f["ja"] if ja else f["en"], color=f["map"]) for fid, f in FIELDS.items()}
-    return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, ui=TXT[lang]["ui"])
+    # ことばを入れるモード：論文の本文のことばの索引（.github/scripts/paper_terms.py が作る assets/research-terms.json）
+    # 別の宇宙：入れたことばで CiNii Research を検索（2026年12月27日）
+    opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=14)
+    return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, ui=TXT[lang]["ui"], opts=opts)
+
+
+_LK_ICON = {
+    "pdf": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11 M7.5 10.5L12 15l4.5-4.5 M5 19.5h14"/></svg>',
+    "jstage": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>',
+    "cinii": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>',
+    "ext": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>'}
+_FS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg>'
+
+
+def stage_controls(u, nkw, legend, modes_label, esc):
+    """マップの上の操作（モードの切りかえ・自動で見つける・ことばを入れる・別の宇宙・全画面）。「手品師」マップの試作でも使う"""
+    return f'''<div class="rmap-top"><div class="rmap-modes" role="group" aria-label="{esc(modes_label)}"><button type="button" data-mode="auto" aria-pressed="true">{esc(u["mode_auto"])}</button><button type="button" data-mode="word" aria-pressed="false">{esc(u["mode_word"])}</button></div>
+<p class="rmap-hint">{esc(u["hint"])}</p><p class="rmap-count"><b data-n="kw">0</b><span> / {nkw} {esc(u["kw"])}</span><span class="sep">・</span><b data-n="pair">0</b><span data-n="pairtot"> {esc(u["pairs"])}</span></p></div>
+<div class="rmap-ctrl"><button type="button" data-act="auto" aria-pressed="false">▶ {esc(u["auto"])}</button><button type="button" data-act="all">{esc(u["all"])}</button><button type="button" data-act="reset">{esc(u["reset"])}</button></div>
+<form class="rmap-word" hidden><label class="rmap-vh" for="rmap-q">{esc(u["q_label"])}</label><input id="rmap-q" name="q" type="search" enterkeyhint="go" autocomplete="off" maxlength="40" placeholder="{esc(u["ph"])}"><button type="submit">{esc(u["submit"])}</button><button type="button" data-act="reset" class="sub">{esc(u["reset"])}</button></form>
+<ul class="rmap-legend">{legend}</ul>
+<a class="rmap-go" hidden target="_blank" rel="noopener"></a>
+<button type="button" class="rmap-warp" hidden></button>
+<button type="button" class="rmap-fs" hidden aria-label="{esc(u["fs"])}" title="{esc(u["fs"])}" aria-pressed="false">{_FS_ICON}</button>
+<p class="rmap-toast" aria-hidden="true"></p></div>
+<aside class="rmap-panel" hidden></aside>'''
 
 
 def _map_page(lang, H, C):
@@ -577,20 +643,18 @@ def _map_page(lang, H, C):
     lead = "<br>".join(j(x) for x in t["m_lead"])
     body = H.phero(lang, t["m_en"], j(t["m_h1"]), lead, *MARK, t["m_crumbs"])
     legend = "".join(f'<li><i style="--k:{f["color"]}"></i>{H.esc(f["label"])}</li>' for f in data["fields"].values())
-    plist = "".join(f'<li><button type="button" data-p="{p["id"]}"><i style="--k:{p["color"]}"></i><b>{H.esc(p["short"])}</b><small>{p["year"]}</small></button></li>'
+    plist = "".join(f'<li><button type="button" data-p="{p["id"]}"><i style="--k:{p["color"]}"></i><b>{H.esc(p["short"])}</b><small>{p["year"]}</small></button>'
+                    f'<a class="lk" href="{H.esc(p["go"]["url"])}" target="_blank" rel="noopener" title="{H.esc(p["go"]["label"])}" aria-label="{H.esc(p["go"]["label"])}（{H.esc(p["short"])}）">'
+                    f'{_LK_ICON[p["go"]["kind"]]}<span>{H.esc(p["go"]["chip"])}</span></a></li>'
                     for p in data["papers"])
     how = "".join(f"<li>{j(x.format(k=len(data['keywords'])))}</li>" for x in t["m_how"])
     u = t["ui"]
     body += f'''<section class="rmap-band"><div class="wrap">
 <div class="rmap" id="rmap">
 <div class="rmap-stage"><canvas role="img" aria-label="{H.esc(t["m_canvas"])}"></canvas>
-<div class="rmap-top"><p class="rmap-hint">{H.esc(u["hint"])}</p><p class="rmap-count"><b data-n="kw">0</b><span> / {len(data["keywords"])} {H.esc(u["kw"])}</span><span class="sep">・</span><b data-n="pair">0</b><span data-n="pairtot"> {H.esc(u["pairs"])}</span></p></div>
-<div class="rmap-ctrl"><button type="button" data-act="auto" aria-pressed="false">▶ {H.esc(u["auto"])}</button><button type="button" data-act="all">{H.esc(u["all"])}</button><button type="button" data-act="reset">{H.esc(u["reset"])}</button></div>
-<ul class="rmap-legend">{legend}</ul>
-<a class="rmap-go" hidden target="_blank" rel="noopener"></a>
-<p class="rmap-toast" aria-hidden="true"></p></div>
-<aside class="rmap-panel" hidden></aside>
+{stage_controls(u, len(data["keywords"]), legend, t["m_modes"], H.esc)}
 </div>
+<p class="rmap-rotate">{j(t["m_rotate"])}</p>
 <noscript><p class="rmap-nos">{j(t["noscript"])}</p></noscript>
 </div></section>
 <section class="band rmap-below-band"><div class="wrap">
@@ -598,6 +662,7 @@ def _map_page(lang, H, C):
 <div><h2>{j(t["m_papers_h"])}</h2><ul class="rmap-papers">{plist}</ul></div>
 <div><h2>{j(t["m_log_h"])}</h2><ol class="rmap-log" aria-live="polite"><li class="empty">{j(t["m_log_empty"])}</li></ol></div>
 </div>
+<div class="rmap-ext" data-extbox hidden><h2>{j(t["m_ext_h"])}</h2><p>{j(t["m_ext_lead"])}</p><ol class="rmap-extlist" aria-live="polite"></ol></div>
 <div class="rs-how"><h3>{j(t["m_how_h"])}</h3><ul>{how}</ul></div>
 <p class="xback"><a class="more" href="{PATHS[lang][0]}">{j(t["m_back"])}</a></p>
 </div></section>
