@@ -94,6 +94,7 @@ TX = {
 }
 
 UI_JA = {
+    "xf_orig": "もとの資料の分野：{d}。",
     "hint": "資料の点を押すと、つながりのキーワードが見つかります", "pairs": "件の資料がつながりました",
     "done": "この資料から見つかるつながりは、ぜんぶ見つかりました。", "linked": "つながっている資料", "detail": "",
     "appears": "このキーワードがある資料", "papers_unit": "件", "logfmt": "「{k}」で {n}件の資料がつながりました（{p}）",
@@ -121,6 +122,7 @@ UI_JA = {
     "no_online": "", "ext_chip": "資料を開く",
 }
 UI_EN = {
+    "xf_orig": "Field of the original document: {d}.",
     "hint": "Tap a document to find the keywords that link it", "pairs": "documents linked",
     "done": "All the links from this document have been found.", "linked": "Linked documents", "detail": "",
     "appears": "Documents with this keyword", "papers_unit": "", "logfmt": "“{k}” links {n} documents ({p})",
@@ -194,7 +196,8 @@ def build(lang):
     vocab = {c: dict(label=_lab(c, lang), color=GROUPS[GOF[c]]["color"], cat=cat, group=GOF[c],
                      alias=ALIAS.get(c, []) + ([_lab(c, "ja")] if not ja else [])) for c, l, cat in D.VOCAB if c in LINK}
     ui = dict(R.TXT[lang]["ui"], **(UI_JA if ja else UI_EN))
-    opts = dict(dense=True, layout="ring", ext="cinii", extCount=12, extBooks=4, extPrefix="手品師", bridgeStars=False, kwStars=True)
+    opts = dict(dense=True, layout="ring", ext="cinii", extCount=12, extBooks=4, extPrefix="手品師", bridgeStars=False, kwStars=True,
+                fieldDisc0=["edu", "moral"])  # 「さらに読む文献」の分野：資料はどれも道徳教育
     fields = {k: dict(label=(v[0] if ja else E.TYPE_EN[k]), color=v[1]) for k, v in D.TYPES.items()}
     data = dict(lang=lang, papers=docs, keywords=vocab, fields=fields, ui=ui, opts=opts,
                 groups={g: dict(label=v["label"], color=v["color"], desc=v["desc"]) for g, v in G.items()})

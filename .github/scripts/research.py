@@ -370,6 +370,9 @@ TXT = {
                 star_badge="★ 中心文献：まず読みたい論文", star_why="特徴的なことばを、ほかの {n}本の論文と多く共有している、このマップの中心にある論文です。",
                 star_btn="この文献を中心に、さらに読む文献を見る", star_btn2="この論文を中心に、関連する文献を見る", star_title="この文献を中心にした宇宙",
                 star_about="「{k}」を中心にした宇宙です。この論文の主なことば（{w}）で CiNii Research から探した、関連する先行研究を並べています。",
+                xf_title="分野で分ける（線の色）", xf_all="両方", xf_same="同じ分野", xf_cross="分野をまたぐ",
+                xf_same_h="同じ分野の研究", xf_cross_h="分野をまたぐ研究", xf_orig="もとの論文の分野：{d}。", xf_unclear="分野の手がかりなし",
+                xf_how="題名・掲載誌・キーワードのことばから自動で分けた目安です。金色の実線は、もとの分野のことばだけが出てくる研究。桃色の点線は、ほかの分野のことばが出てくる研究と、分野の手がかりがない研究です。",
                 star_loading="CiNii Research で関連する文献を探しています…", star_found="関連する文献が {n}件見つかりました", star_back="もとの宇宙へ（この論文にもどる）",
                 star_nb="ほかの {n}本とつながる", star_onmap="マップで見る", star_go="さらに読む文献")),
     "en": dict(
@@ -474,6 +477,9 @@ TXT = {
                 star_badge="★ Key paper: a must-read", star_why="Shares many distinctive words with {n} other papers, so it sits at the center of this map.",
                 star_btn="Put this paper at the center and find more to read", star_btn2="Center on this paper and find related studies", star_title="A universe around this paper",
                 star_about="A universe centered on “{k}.” These are related studies found on CiNii Research with this paper’s main words ({w}); most are in Japanese.",
+                xf_title="Split by field (line color)", xf_all="Both", xf_same="Same field", xf_cross="Across fields",
+                xf_same_h="Studies in the same field", xf_cross_h="Studies across fields", xf_orig="Field of the original paper: {d}.", xf_unclear="field unclear",
+                xf_how="A rough guide, sorted automatically from the words in each title, journal name and keywords. Solid gold lines: studies whose words belong only to the original field. Dotted pink lines: studies with words from other fields, or with no clue to their field.",
                 star_loading="Searching CiNii Research for related studies…", star_found="{n} related studies found", star_back="Back to the map (this paper)",
                 star_nb="linked to {n} other papers", star_onmap="See on the map", star_go="More to read")),
 }
@@ -779,6 +785,9 @@ def map_data(lang):
     # ことばを入れるモード：論文の本文のことばの索引（.github/scripts/paper_terms.py が作る assets/research-terms.json）
     # 別の宇宙：入れたことばで CiNii Research を検索（2026年12月27日）
     opts = dict(terms="/assets/research-terms.json", ext="cinii", extCount=12, extBooks=4,
+                # 「さらに読む文献」の分野（12/27）：論文の分野ごとに「同じ分野」とみなす分野（research.js の DISC の記号）
+                fieldDisc=dict(moral=["edu", "moral"], us=["edu", "moral"], bully=["edu", "law"], read=["edu", "lang", "psy"],
+                               learn=["edu", "psy"], teach=["edu"], history=["edu", "hist", "phil"]),
                 # 12/27 ご依頼：手品師のつながりマップと同じ方針（論文が多いときの並べ方・番号、✧ は出さない、ことばごとの中心文献）
                 dense=True, layout="ring", numbers=True, bridgeStars=False, kwStars=True)
     return dict(lang=lang, papers=papers, keywords=keywords, fields=fields, groups=groups, ui=TXT[lang]["ui"], opts=opts)
