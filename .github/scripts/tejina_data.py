@@ -198,7 +198,7 @@ DOCS = [
     q="手品師は本当に誠実といえるか（約束したときの気持ちも問う）",
     f=dict(jiga=1, nisha=1, kattou=2, riyuu=2, yokujitsu=1, jibun=2, tasha=2, yume=1, shinjou=2, furikaeri=2)),
   D("loilo", "company", "ロイロノート授業案", "小6 道徳科 手品師「明るく生きる」【授業案】（四国中央市立三島小学校）", "LoiLo「ロイロノート・スクール」",
-    "https://help.loilonote.app/%E5%B0%8F%EF%BC%96%20%E9%81%93%E5%BE%B3%E7%A7%91%20%E6%89%8B%E5%93%81%E5%B8%AB%20%20%E6%98%8E%E3%82%8B%E3%81%8F%E7%94%9F%E3%81%8D%E3%82%8B%20%20%E3%80%90%E6%8E%88%E6%A5%AD%E6%A1%88%E3%80%91%E5%9B%9B%E5%9B%BD%E4%B8%AD%E5%A4%AE%E5%B8%82%E7%AB%8B%E4%B8%89%E5%B3%B6%E5%B0%8F%E5%AD%A6%E6%A0%A1%E7%9F%B3%E6%9D%91%E3%80%80%E5%93%B2%E4%B9%9F-6274bee7e3a71f001f9ad2ed",
+    "https://help.loilonote.app/--6274bee7e3a71f001f9ad2ed",
     None, "6年", "東京書籍", q="座標軸で自分ならどうするかを示し、誠実を話し合う",
     f=dict(anketo=1, kattou=2, monosashi=2, bunkatsu=2, hanashiai=2, tasha=2, jiga=2, ict=2, tamen=1, furikaeri=1), author="石村哲也"),
   # ---------------- 大学・研究者
@@ -380,5 +380,5 @@ N("nakashio2021", "company", "文溪堂 中塩 2021", "自己を見つめ、生�
 N("asami2022", "company", "文溪堂 浅見 2022", "よさを生かし共に学ぶ道徳教材活用術(第3回) 手品師 小学校高学年", "道徳と特別活動（文溪堂）", C+"1520011563874418304", 2022, kind="雑誌記事", author="浅見哲也", src="題名")
 
 # 12/27：CiNii Research と J-STAGE を「手品師」で検索して足した論文（tejina_more.py）
-from tejina_more import MORE
-ALL_DOCS = DOCS + NEW + MORE
+from tejina_more import MORE, REMOVED  # REMOVED：12/27 ご依頼で外した資料（学校の授業紹介・開けないページ）
+ALL_DOCS = [d for d in DOCS + NEW + MORE if d["id"] not in REMOVED]
