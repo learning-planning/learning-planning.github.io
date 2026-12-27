@@ -208,6 +208,7 @@ UI = {
              ("/projects.html", "プロジェクト・社会貢献活動", "プロジェクト", "t", "var(--c3)"),
              ("/publications.html", "出版情報", "出版情報", "h", "var(--c4)"),
              ("/research.html", "研究業績", "研究業績", "s", "var(--c4)"),  # 2026年12月25日追加（research.py）。紫の四角
+             ("/moral-maps/", "道徳教材マップ", "道徳教材マップ", "c", "var(--c3)"),  # 2026年12月27日追加（moral_maps.py）。緑の円
              ("/blog/", "ブログ", "ブログ", "c", "#9A6B3F")],
         contact="/contact.html", contact_label="お問い合わせ", policy="/policy.html", policy_label="サイトポリシー・プライバシーポリシー",
         blog="/blog/", blog_label="ブログ", blog_title="ブログ｜一般社団法人ラーニング・プランニング研究所",
@@ -221,7 +222,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
         foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
         foot_addr="茨城県潮来市｜2026年4月18日設立",
-        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問", maps="/moral-maps/", maps_label="道徳教材マップ",
+        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問",
         foot_team="役員：代表理事 打越正貴／理事 宮本浩紀・成井紀英／監事 今泉友里",
         award_post="/blog/" + AWARD_SLUG + ".html", award_short="茨城大学発ベンチャー（2026年11月 称号授与）",
         foot_tag="「色と形」の学び｜イメージでアタマの中が見える化プロジェクト",
@@ -238,6 +239,7 @@ UI = {
              ("/en/projects.html", "Projects", "Projects", "t", "var(--c3)"),
              ("/en/publications.html", "Books", "Books", "h", "var(--c4)"),
              ("/en/research.html", "Research", "Research", "s", "var(--c4)"),
+             ("/en/moral-maps/", "Moral Story Maps", "Story maps", "c", "var(--c3)"),
              ("/en/blog/", "Blog", "Blog", "c", "#9A6B3F")],
         contact="/en/contact.html", contact_label="Get in touch", policy="/en/policy.html", policy_label="Privacy & site policy",
         blog="/en/blog/", blog_label="Blog", blog_title="Blog | Learning Planning Institute",
@@ -251,7 +253,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
-        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ", maps="/en/moral-maps/", maps_label="Moral Story Maps",
+        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ",
         foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, 成井紀英, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
@@ -988,7 +990,7 @@ def _qnav(lang, H):
     L = UI[lang]
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
     items.append((L["faq"], L["faq_label"], *FAQ_MARK, False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
-    # お問い合わせ（オレンジのボタン）は、3列×3行の下に横いっぱい（12/25：研究業績を足してメニューのページが9つになったため）
+    # 12/27：道徳教材マップを足してメニューのページが9つ＋よくある質問に。3列×3行の下の段に、よくある質問（1列）とお問い合わせ（2列ぶん）
     items.append((L["contact"], L["contact_label"], CONTACT_MARK[0], "#fff", True))
     # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
     split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}
