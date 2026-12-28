@@ -932,7 +932,7 @@ body.home .head{background:rgba(243,238,232,.94)}
 body.home .hero.home{padding:clamp(10px,1.8vh,22px) 0 7px}
 body.home .hero.home .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}
 /* 茶色のタイル */
-body.home .hh{--artw:clamp(200px,29vw,400px);position:relative;overflow:hidden;background:#2a221c;color:#fff;border-radius:28px;
+body.home .hh{--artw:clamp(200px,27vw,380px);position:relative;overflow:hidden;background:#2a221c;color:#fff;border-radius:28px;
  padding:clamp(22px,3.4vh,34px) clamp(24px,3.6vw,48px) clamp(24px,3.6vh,36px)}
 body.home .hh .hero-main,body.home .hh .lead{position:relative;z-index:1;max-width:calc(100% - var(--artw) - 20px)}
 body.home .hh .award{margin-bottom:clamp(8px,1.6vh,16px)}
@@ -942,14 +942,26 @@ html[lang=en] body.home .hero.home .hh h1{font-size:clamp(30px,min(3.6vw,6.8vh),
 body.home .hh h1 .u{color:#F2A06A}
 body.home .hh h1 .ib{display:inline-block}
 body.home .hero.home .hh .lead{color:#e6dacd;margin:clamp(8px,1.6vh,14px) 0 0;font-size:clamp(14px,min(1.2vw,2.3vh),16px);line-height:1.85;max-width:min(40em,calc(100% - var(--artw) - 20px))}
-/* 右の飾り（400×280 の箱の中の位置を % で） */
-body.home .hh-art{position:absolute;right:clamp(14px,2.6vw,40px);top:50%;transform:translateY(-50%);width:var(--artw);aspect-ratio:400/280;pointer-events:none}
-body.home .hh-art i{position:absolute;display:block}
-body.home .hh-c{left:12.5%;top:7.9%;width:37.5%;aspect-ratio:1;border-radius:50%;background:var(--c1)}
-body.home .hh-t{left:43.5%;top:0;width:44%;aspect-ratio:176/160;background:var(--c3);clip-path:polygon(50% 0,100% 100%,0 100%)}
-body.home .hh-s{left:14%;top:60%;width:23%;aspect-ratio:1;background:var(--c2);transform:rotate(-10deg)}
-body.home .hh-h{left:46%;top:64.3%;width:44%;aspect-ratio:2;border-radius:999px 999px 0 0;background:var(--c4)}
-body.home .hh-word{position:absolute;right:0;top:45%;background:#fff;color:var(--ink);border-radius:20px;padding:3px 13px;font:700 clamp(12px,1.15vw,16px)/1.4 var(--mincho)}
+/* 右の絵（12/28 作り直し）：ぼんやりした色の光（色＝気持ち）と、手で描いたような線の形（形）とオノマトペ */
+body.home .hh-art{position:absolute;right:clamp(14px,2.6vw,40px);top:50%;transform:translateY(-50%);width:min(var(--artw),calc((100% - 24px) * 1.18));height:calc(100% - clamp(28px,4vh,44px));max-height:330px;aspect-ratio:400/330;pointer-events:none}
+body.home .hh-glow{position:absolute;inset:6% 6% 16%;filter:blur(clamp(18px,2.4vw,34px));opacity:.62}
+body.home .hh-glow i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:hhdrift 18s ease-in-out infinite alternate}
+body.home .hh-glow i:nth-child(1){left:6%;top:4%;width:46%;height:52%;background:#EB5F0A}
+body.home .hh-glow i:nth-child(2){right:4%;top:2%;width:40%;height:48%;background:#D9A21B;animation-duration:22s;animation-delay:-6s}
+body.home .hh-glow i:nth-child(3){left:10%;bottom:0;width:42%;height:48%;background:#1E9C8F;animation-duration:20s;animation-delay:-3s}
+body.home .hh-glow i:nth-child(4){right:6%;bottom:2%;width:44%;height:46%;background:#7B3FC4;animation-duration:24s;animation-delay:-9s}
+@keyframes hhdrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,-5%) scale(1.08)}100%{transform:translate(-5%,4%) scale(.94)}}
+body.home .hh-art svg{position:absolute;left:0;right:0;top:0;bottom:12%;width:100%;height:88%;overflow:visible}
+body.home .hl{fill:none;stroke:#FBF3E8;stroke-opacity:.9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:hldraw 1.6s cubic-bezier(.5,0,.3,1) forwards}
+body.home .hl-toge{animation-delay:.35s}body.home .hl-guru{animation-delay:.7s;animation-duration:2s}body.home .hl-zun{animation-delay:1.05s}
+@keyframes hldraw{to{stroke-dashoffset:0}}
+body.home .ht{font:500 14px/1 var(--mincho);fill:#F2D9BF;letter-spacing:.14em;text-anchor:middle;opacity:0;animation:htin .7s ease forwards}
+html[lang=en] body.home .ht{font:italic 500 15px/1 Fraunces,Georgia,serif;letter-spacing:.04em}
+body.home .ht0{animation-delay:1.2s}body.home .ht1{animation-delay:1.45s}body.home .ht2{animation-delay:1.7s}body.home .ht3{animation-delay:1.95s}
+@keyframes htin{from{opacity:0}to{opacity:.95}}
+body.home .hh-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding-top:6px;border-top:1px solid rgba(242,217,191,.22);text-align:center;color:#d9c9b8;font:500 clamp(10.5px,.95vw,13px)/1.4 var(--mincho);letter-spacing:.18em}
+html[lang=en] body.home .hh-cap{letter-spacing:.06em;font-style:italic}
+@media (prefers-reduced-motion:reduce){body.home .hh-glow i{animation:none}body.home .hl{animation:none;stroke-dashoffset:0}body.home .ht{animation:none;opacity:.9}}
 /* ブログ・note・X */
 body.home .hero-panel{align-self:stretch;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
 body.home .hp-box{background:#fff;border:0;border-radius:24px;box-shadow:none;padding:16px 18px 10px;display:flex;flex-direction:column}
@@ -1012,8 +1024,9 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 @media (max-width:620px){
  body.home .hh{padding:20px 20px 70px;border-radius:24px}
  body.home .hh .hero-main,body.home .hero.home .hh .lead{max-width:none}
- body.home .hh-art{--artw:150px;top:auto;bottom:-46px;right:6px;transform:none}
- body.home .hh-word{display:none}
+ body.home .hh{padding-bottom:96px}
+ body.home .hh-art{width:116px;height:auto;top:auto;bottom:8px;right:12px;transform:none}
+ body.home .ht,body.home .hh-cap{display:none}
  body.home .hero.home .hh h1{font-size:clamp(27px,7.8vw,32px)}
  html[lang=en] body.home .hero.home .hh h1{font-size:clamp(28px,8vw,34px)}
  body.home .hero-panel{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -1588,3 +1601,93 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
   .yt-chan{flex-direction:column;gap:14px}
   .yt-chan-mark{width:72px;height:72px}.yt-chan-mark img,.yt-chan-mark svg{width:52px;height:52px}
 }
+/* ===== トップの「Explore」（2026年12月28日ご依頼）：宇宙のような暗いタイルに、くるっと前に出てくる立体のカード。content.py の _explore() ===== */
+body.home main>section.band.exp>.wrap{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 80% 60% at 50% 115%,#4a3526 0%,#2a1f17 45%,#16100c 100%);
+ padding:clamp(22px,3vw,38px) clamp(14px,3vw,40px) clamp(16px,2.4vw,26px)}
+.ex-sky{position:absolute;inset:0;pointer-events:none;animation:extw 5s ease-in-out infinite alternate}
+@keyframes extw{from{opacity:.5}to{opacity:1}}
+.ex-head{position:relative;text-align:center;max-width:42em;margin:0 auto}
+.ex-head .en{color:#F2A06A}
+.ex-head h2{color:#fff;font-size:clamp(21px,2.3vw,29px);margin:.15em 0 .25em}
+.ex-head p{color:#d9c9b8;margin:0;font-size:13.5px;line-height:1.6}
+.ex-stage{position:relative;height:clamp(350px,28vw,390px);perspective:1600px;margin:10px 0 2px;touch-action:pan-y;user-select:none}
+.ex-orbit{position:absolute;left:6%;right:6%;top:62%;height:34%;transform:translateY(-50%);border-radius:50%;border:1px solid rgba(242,217,191,.16);
+ box-shadow:0 0 60px rgba(235,95,10,.08) inset}
+.ex-ring{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
+.ex-card{--w:clamp(232px,23vw,292px);--sx:.84;position:absolute;left:50%;top:50%;width:var(--w);margin-left:calc(var(--w) / -2);
+ transform:translateY(-50%) translateX(calc(var(--d,0) * var(--w) * var(--sx))) translateZ(calc(var(--ad,0) * -230px)) rotateY(calc(var(--d,0) * -32deg));
+ opacity:calc(1 - var(--ad,0) * .26);z-index:calc(10 - var(--ad,0));filter:brightness(calc(1 - var(--ad,0) * .3)) saturate(calc(1 - var(--ad,0) * .2));
+ transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s,box-shadow .4s;
+ background:#FBF6EF;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.5);cursor:pointer}
+.ex-card.is-front{cursor:default;box-shadow:0 26px 70px rgba(0,0,0,.6),0 0 0 2px var(--k),0 0 46px color-mix(in srgb,var(--k) 45%,transparent)}
+.ex-card.is-far{opacity:0;pointer-events:none}
+.ex-card:not(.is-front) .ex-btns{pointer-events:none}
+.ex-card:not(.is-front) .ex-txt p,.ex-card:not(.is-front) .ex-btns{opacity:.35;transition:opacity .5s}
+.ex-vis{height:clamp(112px,9.6vw,136px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 62%,#000))}
+.ex-vis>svg{width:100%;height:100%}
+.ex-card[data-id=iro-katachi] .ex-vis,.ex-card[data-id=how] .ex-vis{background:#F4E9DA}
+.ex-card[data-id=iro-katachi] .ex-vis svg,.ex-card[data-id=how] .ex-vis svg{height:118%;margin-top:6%}
+.ex-card[data-id=works] .ex-vis{background:#F6EEE3}
+.ex-card[data-id=moral-maps] .ex-vis{background:radial-gradient(ellipse at 50% 50%,#1d2440,#0d1020)}
+.ex-num{text-align:center;color:#fff;padding:0 18px}
+.ex-num>b{display:block;font:600 clamp(40px,4vw,52px)/1 Fraunces,Georgia,serif;letter-spacing:.01em}
+.ex-num>span{display:block;font-size:12px;line-height:1.5;margin-top:6px;opacity:.92;word-break:keep-all}
+.ex-icons{display:flex;gap:14px}
+.ex-icons svg{width:30px;height:30px}
+.ex-covers{position:relative;width:100%;height:100%}
+.ex-covers .cover{position:absolute;top:14%;width:26%;margin:0;box-shadow:0 8px 20px rgba(0,0,0,.35);border-radius:3px;overflow:hidden}
+.ex-covers .cover img{display:block;width:100%;height:auto}
+.ex-covers .cover .fb{display:none}
+.ex-covers .cover:nth-child(1){left:14%;transform:rotate(-9deg)}
+.ex-covers .cover:nth-child(2){left:37%;top:8%;z-index:1}
+.ex-covers .cover:nth-child(3){left:60%;transform:rotate(9deg)}
+.ex-covers.one .cover{left:37%;top:8%;transform:none}
+.ex-txt{padding:13px 18px 16px}
+.ex-en{font:italic 500 12.5px/1 Fraunces,Georgia,serif;color:color-mix(in srgb,var(--k) 80%,#000);letter-spacing:.03em}
+.ex-txt h3{font-size:18px;line-height:1.35;margin:6px 0 5px;text-wrap:wrap}
+.ex-txt p{font-size:13px;line-height:1.65;margin:0 0 11px;color:#54473d}
+.ex-btns{display:flex;gap:8px;flex-wrap:wrap}
+.ex-btns a{display:inline-flex;align-items:center;min-height:34px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1}
+.ex-open{background:var(--ink);color:#fff}
+.ex-open:hover{background:var(--k)}
+.ex-page{border:1.5px solid #d9cbbd;color:var(--ink)}
+.ex-page:hover{border-color:var(--ink)}
+.ex-ctrl{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px}
+.ex-ctrl>button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(242,217,191,.35);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ex-ctrl>button:hover{background:rgba(255,255,255,.16)}
+.ex-ctrl svg{width:18px;height:18px}
+.ex-auto .i-play,.ex-auto.paused .i-pause{display:none}.ex-auto.paused .i-play{display:block}
+.ex-chips{list-style:none;margin:0 6px;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ex-chips button{border:1px solid rgba(242,217,191,.28);background:transparent;color:#e9dccd;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;line-height:1.3;cursor:pointer}
+.ex-chips button:hover{border-color:#fff;color:#fff}
+.ex-chips button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+/* ひらいた中身（dialog）。JS がないときは、カードの下にふつうに並ぶ */
+html.js .ex-panels{display:none}
+.ex-panels .ex-panel{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:var(--tp,24px);margin-top:14px}
+.ex-dlg{border:0;padding:0;background:transparent;width:min(1120px,94vw);max-width:none;max-height:92vh;margin:auto;overflow:visible}
+.ex-dlg::backdrop{background:rgba(18,12,8,.74);backdrop-filter:blur(4px)}
+.ex-dlg-in{position:relative;background:#fff;color:var(--ink);border-radius:26px;max-height:92vh;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,3vw,40px)}
+.ex-dlg[open] .ex-dlg-in{animation:exzoom .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes exzoom{from{opacity:0;transform:perspective(1400px) translateZ(-260px) rotateY(-14deg)}to{opacity:1;transform:none}}
+.ex-x{position:sticky;top:0;float:right;margin:-6px -6px 0 12px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:3}
+.ex-x:hover{background:var(--c1)}
+.ex-panel>section.band,.ex-body section.band{padding:0;background:none;border:0}
+.ex-panel .wrap,.ex-body .wrap{width:auto;max-width:none;margin:0;padding:0}
+.ex-body .ex-panel{background:none;padding:0;margin:0;border-radius:0}
+.ex-body .ex-panel>section+section{margin-top:clamp(24px,4vw,44px)}
+html.ex-lock{overflow:hidden}
+@media (max-width:999px){.ex-card{--sx:.66}}
+@media (max-width:620px){
+ body.home main>section.band.exp>.wrap{padding:20px 0 16px}
+ .ex-head{padding:0 18px}
+ .ex-stage{height:420px}
+ .ex-card{--w:min(74vw,290px);--sx:.56}
+ .ex-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;max-width:calc(100vw - 150px)}
+ .ex-chips::-webkit-scrollbar{display:none}
+ .ex-chips li{flex:none}
+ .ex-chips button{white-space:nowrap}
+ .ex-dlg{width:100vw;max-height:100dvh;margin:auto 0 0}
+ .ex-dlg-in{border-radius:22px 22px 0 0;max-height:94dvh}
+}
+@media (prefers-reduced-motion:reduce){.ex-card{transition:opacity .3s}.ex-sky{animation:none}.ex-dlg[open] .ex-dlg-in{animation:none}}

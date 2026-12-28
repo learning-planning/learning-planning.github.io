@@ -243,3 +243,88 @@
     }
   });
 }
+
+// トップの「Explore」（2026年12月28日）：くるっと前に出てくる立体のカードと、ひらいた中身（dialog）
+document.querySelectorAll('.exp').forEach(root => {
+  const cards = [...root.querySelectorAll('.ex-card')], n = cards.length;
+  if (!n) return;
+  const chips = [...root.querySelectorAll('.ex-chips button')], autoBtn = root.querySelector('.ex-auto');
+  const stage = root.querySelector('.ex-stage'), dlg = root.querySelector('.ex-dlg'), body = dlg.querySelector('.ex-body');
+  const home = root.querySelector('.ex-panels');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null, hover = false, panel = null, opener = null;
+  const lay = () => {
+    cards.forEach((c, i) => {
+      let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n;
+      const ad = Math.abs(d);
+      c.style.setProperty('--d', d); c.style.setProperty('--ad', Math.min(ad, 2));
+      c.classList.toggle('is-front', d === 0); c.classList.toggle('is-far', ad > 2);
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      c.querySelectorAll('a').forEach(a => { a.tabIndex = d === 0 ? 0 : -1; });
+    });
+    chips.forEach((b, i) => b.setAttribute('aria-pressed', i === cur ? 'true' : 'false'));
+    const ul = chips[cur] && chips[cur].closest('ul'), li = chips[cur] && chips[cur].parentElement;
+    if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  const go = i => { cur = ((i % n) + n) % n; lay(); };
+  const stop = () => { clearInterval(timer); timer = null; autoBtn.classList.add('paused'); autoBtn.setAttribute('aria-label', autoBtn.dataset.play); };
+  const start = () => {
+    clearInterval(timer); autoBtn.classList.remove('paused'); autoBtn.setAttribute('aria-label', autoBtn.dataset.pause);
+    timer = setInterval(() => { if (!hover && !panel && !document.hidden) go(cur + 1); }, 5200);
+  };
+  autoBtn.addEventListener('click', () => timer ? stop() : start());
+  root.querySelector('.ex-prev').addEventListener('click', () => { stop(); go(cur - 1); });
+  root.querySelector('.ex-next').addEventListener('click', () => { stop(); go(cur + 1); });
+  chips.forEach((b, i) => b.addEventListener('click', () => { stop(); go(i); }));
+  stage.addEventListener('mouseenter', () => { hover = true; });
+  stage.addEventListener('mouseleave', () => { hover = false; });
+  root.addEventListener('focusin', () => { hover = true; });
+  root.addEventListener('focusout', () => { hover = false; });
+  root.addEventListener('keydown', e => {
+    if (panel || !/^Arrow(Left|Right)$/.test(e.key) || e.target.closest('input,textarea')) return;
+    e.preventDefault(); stop(); go(cur + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  // 横になぞって回す（スマホ）。少し動いただけなら押したことにする
+  let x0 = null, moved = false;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+  stage.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 10) moved = true; });
+  stage.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { stop(); go(cur + (dx < 0 ? 1 : -1)); }
+  });
+  const open = (id, from) => {
+    const p = document.getElementById(id);
+    if (!p || !p.classList.contains('ex-panel')) return false;
+    panel = p; opener = from || null; body.appendChild(p);
+    dlg.setAttribute('aria-label', p.dataset.title || '');
+    document.documentElement.classList.add('ex-lock');
+    dlg.showModal(); dlg.querySelector('.ex-dlg-in').scrollTop = 0; stop();
+    return true;
+  };
+  dlg.addEventListener('close', () => {
+    if (panel) home.appendChild(panel);
+    panel = null; document.documentElement.classList.remove('ex-lock');
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  dlg.querySelector('.ex-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  cards.forEach((c, i) => c.addEventListener('click', e => {
+    if (moved) { e.preventDefault(); return; }
+    if (!c.classList.contains('is-front')) { e.preventDefault(); stop(); go(i); return; }
+    const a = e.target.closest('.ex-open');
+    if (a && open(a.dataset.ex, a)) e.preventDefault();
+  }));
+  // /#iro-katachi などで来たときは、そのカードを前に出して中身をひらく
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const k = cards.findIndex(c => c.dataset.id === id);
+    if (k >= 0) { go(k); open(id); }
+  };
+  root.classList.add('ex-on');
+  lay();
+  if (location.hash) fromHash();
+  if (!calm && !panel) start(); else stop();
+  window.addEventListener('hashchange', fromHash);
+});

@@ -842,11 +842,64 @@ def _members_page(lang, H):
     return dict(path=UI[lang]["members"], alt=alt, title=title, desc=desc, body=body, crumbs=cr, ld=ld)
 
 
-def _hero_shapes(word):
-    """トップの最初の画面（茶色のタイル）の右側の飾り：円・三角・四角・半円と吹き出し。読み上げない（aria-hidden）。
-    2026年12月17日、案C（デザイン案）をサイトに反映。"""
-    return (f'<div class="hh-art" aria-hidden="true"><i class="hh-c"></i><i class="hh-t"></i><i class="hh-s"></i><i class="hh-h"></i>'
-            f'<span class="hh-word">{word}</span></div>')
+def _hand(pts, close=False):
+    """点の列を、手で描いたような、なめらかな線（Catmull-Rom を3次ベジェに）にする。"""
+    P = pts + pts[:3] if close else [pts[0]] + pts + [pts[-1]]
+    d = f"M{P[1][0]:.1f} {P[1][1]:.1f}"
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+    return d
+
+
+def _hero_lines():
+    """右の絵の線：ふわふわ（雲）・とげとげ（星）・ぐるぐる（うず）・ずーん（重い山）。400×300 の箱を4つに分けて置く。
+    毎回同じ形になるよう、ゆらぎは決まった値。"""
+    import math
+    import random
+    rnd = random.Random(1218)
+    j = lambda a: rnd.uniform(-a, a)
+    cloud = []  # ふわふわ：小さな弧をつなげた雲
+    cx, cy, rx, ry, n = 100, 66, 54, 30, 8
+    for i in range(n):
+        a0 = math.pi * 2 * i / n
+        for k in range(5):
+            a = a0 + (math.pi * 2 / n) * k / 5
+            bump = 1 + 0.17 * math.sin(math.pi * k / 5)
+            cloud.append((cx + rx * bump * math.cos(a) + j(.6), cy + ry * bump * math.sin(a) + j(.6)))
+    star = []  # とげとげ：とがった星
+    for i in range(22):
+        a = math.pi * 2 * i / 22 - math.pi / 2
+        r = (44 if i % 2 == 0 else 19) + j(4)
+        star.append((300 + r * math.cos(a), 66 + r * math.sin(a)))
+    star_d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in star) + "Z"
+    sp = []  # ぐるぐる：うず
+    for i in range(64):
+        t = i / 63 * math.pi * 2 * 2.7
+        r = 2 + 2.45 * t
+        sp.append((100 + r * math.cos(t) + j(.5), 190 + r * .8 * math.sin(t) + j(.5)))
+    mound = [(240, 214), (247, 196), (266, 180), (300, 173), (334, 180), (353, 196), (360, 214)]  # ずーん：低く重い山と、下へのびる線
+    hatch = "".join(f"M{x} 222V{236 + (i % 2) * 7}" for i, x in enumerate((262, 286, 314, 338)))
+    return [("fuwa", _hand(cloud, True)), ("toge", star_d), ("guru", _hand(sp)),
+            ("zun", _hand(mound) + "M234 215H366" + hatch)]
+
+
+HERO_TAGS = {"ja": (("ふわふわ", 100, 128), ("とげとげ", 300, 134), ("ぐるぐる", 100, 256), ("ずーん", 300, 262), "色は気持ち、形は知識や経験"),
+             "en": (("fluffy", 100, 128), ("spiky", 300, 134), ("swirly", 100, 256), ("heavy", 300, 262), "Color for feelings, shape for knowledge")}
+
+
+def _hero_shapes(lang):
+    """トップの最初の画面（茶色のタイル）の右側の絵。読み上げない（aria-hidden）。
+    2026年12月28日ご依頼で作り直し：「意味のわからない円・三角・四角・半円と吹き出し」をやめ、
+    ぼんやりした色の光（色＝気持ち）の上に、手で描いたような線の形（形＝知識や経験）とオノマトペ（ふわふわ・とげとげ・ぐるぐる・ずーん）。
+    「形」を絵で見せるときはロゴの●▲■◗ではなく手描きの線とオノマトペで、というご意見（YouTube の作り方）にもそろえた。"""
+    t = HERO_TAGS[lang]
+    paths = "".join(f'<path class="hl hl-{k}" d="{d}" pathLength="1"/>' for k, d in _hero_lines())
+    tags = "".join(f'<text class="ht ht{i}" x="{x}" y="{y}">{w}</text>' for i, (w, x, y) in enumerate(t[:4]))
+    return (f'<div class="hh-art" aria-hidden="true"><div class="hh-glow"><i></i><i></i><i></i><i></i></div>'
+            f'<svg viewBox="0 0 400 300">{paths}{tags}</svg><p class="hh-cap">{t[4]}</p></div>')
 
 
 def _award_badge(lang, H):
@@ -953,6 +1006,89 @@ def _pickup(lang, H):
 {head}
 <div class="pk-grid">{cards_html}</div>
 </div></section>'''
+
+
+def _xp_constellation():
+    """道徳教材マップのカードの絵：資料の点（発行元の6色）と、つながりの線。毎回同じ形。"""
+    import math
+    import random
+    rnd = random.Random(108)
+    cols = ["#FFA24D", "#8FDB63", "#3FD0C4", "#5AA2FF", "#B98AFF", "#FF7A7A"]
+    pts = []
+    for i in range(26):
+        a = rnd.uniform(0, math.pi * 2)
+        r = 18 + 80 * math.sqrt(rnd.random())
+        pts.append((160 + r * 1.5 * math.cos(a), 100 + r * .8 * math.sin(a), cols[i % 6], rnd.uniform(2.2, 4.6)))
+    lines = []
+    for i, (x, y, *_r) in enumerate(pts):
+        near = sorted(range(len(pts)), key=lambda k: (pts[k][0] - x) ** 2 + (pts[k][1] - y) ** 2)[1:3]
+        lines += [f'<path d="M{x:.0f} {y:.0f}L{pts[k][0]:.0f} {pts[k][1]:.0f}"/>' for k in near if k > i]
+    dots = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="{c}"/>' for x, y, c, r in pts)
+    return (f'<svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="#cfe0ff" stroke-opacity=".35" stroke-width="1">{"".join(lines)}</g>'
+            f'<g>{dots}</g></svg>')
+
+
+def _xp_pencils():
+    """作品のカードの絵：色えんぴつで塗ったような線（作品の画像そのものは、ひらいた中の作品カードで、出典の本へリンクして見せる）。"""
+    cols = ["#EB5F0A", "#D9A21B", "#37790A", "#1E9C8F", "#3B6FD8", "#660AAA", "#C8336B"]
+    strokes = "".join(f'<path d="M{34 + i * 40} 178C{46 + i * 40} 124 {36 + i * 40} 84 {64 + i * 40} 26" stroke="{c}" stroke-width="14" '
+                      f'stroke-linecap="round" fill="none" opacity=".88"/>' for i, c in enumerate(cols))
+    return f'<svg viewBox="0 0 320 200" aria-hidden="true">{strokes}</svg>'
+
+
+XP_TX = {
+    "ja": dict(en="Explore", h="「色と形」の世界を、ひとつずつ", p="カードを回して、気になるものをひらいてください。", open="ひらく", page="ページへ",
+               prev="前のカード", next="次のカード", pause="自動で回るのを止める", play="自動で回す", close="閉じる", list="コンテンツの一覧"),
+    "en": dict(en="Explore", h="Explore Color & Shape, one card at a time", p="Turn the cards and open the one you want.", open="Open", page="Go to page",
+               prev="Previous card", next="Next card", pause="Stop turning", play="Turn automatically", close="Close", list="Contents"),
+}
+
+
+def _xp_stars():
+    """暗いタイルの星（小さな光の点）。CSS の背景に置く。毎回同じ並び。"""
+    import random
+    rnd = random.Random(2026)
+    g = []
+    for _ in range(46):
+        x, y, r, a = rnd.uniform(0, 100), rnd.uniform(0, 100), rnd.choice([1, 1, 1, 1.4, 2]), rnd.uniform(.35, .9)
+        g.append(f"radial-gradient({r}px {r}px at {x:.1f}% {y:.1f}%,rgba(255,244,228,{a:.2f}),transparent)")
+    return "background-image:" + ",".join(g)
+
+
+def _explore(lang, H, cards):
+    """トップページの「Explore」（2026年12月28日ご依頼）：
+    ブログ・note・X と称号のお知らせ以外の欄（なぜ、いまイメージか／ピックアップ／道徳教材マップ／子どもたちの作品／「色と形」とは など）を、
+    宇宙のような暗いタイルの上で、くるっと前に出てくる立体のカード（6枚）にまとめた。カードの「ひらく」で、もとの欄の中身が前に大きく出る（dialog）。
+    中身はページの中にあるので、検索や AI の読み取りにもそのまま残る。JS がないときは、カードの下に中身がふつうに並ぶ。
+    cards = [(id, 英字の小見出し, 見出し, 説明, 色, 絵のHTML, 中身のHTML または None, (ページのURL, ボタンの文字) または None)]"""
+    t = XP_TX[lang]
+    j = H.jp if lang == "ja" else H.esc
+    items, panels, chips = [], [], []
+    for i, (cid, en, title, desc, col, art, panel, page) in enumerate(cards):
+        btns = ""
+        if panel:
+            btns += f'<a class="ex-open" href="#{cid}" data-ex="{cid}">{t["open"]}</a>'
+            panels.append(f'<div class="ex-panel" id="{cid}" data-title="{H.esc(title)}">{panel}</div>')
+        if page:
+            btns += f'<a class="ex-page" href="{page[0]}">{H.esc(page[1])} →</a>'
+        items.append(f'<li class="ex-card" style="--k:{col}" data-i="{i}" data-id="{cid}"><div class="ex-vis">{art}</div>'
+                     f'<div class="ex-txt"><span class="ex-en">{en}</span><h3>{j(title)}</h3><p>{j(desc)}</p>'
+                     f'<div class="ex-btns">{btns}</div></div></li>')
+        chip = title if lang == "ja" else en.replace("&amp;", "&")  # 英語版は短い小見出しのほう（1行に収めるため）
+        chips.append(f'<li><button type="button" data-i="{i}" style="--k:{col}">{H.esc(chip)}</button></li>')
+    x = "\u00d7"
+    return (f'<section class="band exp" aria-labelledby="exp-h"><div class="wrap ex-wrap">'
+            f'<div class="ex-sky" aria-hidden="true" style="{_xp_stars()}"></div>'
+            f'<div class="ex-head"><span class="en">{t["en"]}</span><h2 id="exp-h">{j(t["h"])}</h2><p>{j(t["p"])}</p></div>'
+            f'<div class="ex-stage"><div class="ex-orbit" aria-hidden="true"></div><ul class="ex-ring">{"".join(items)}</ul></div>'
+            f'<div class="ex-ctrl"><button type="button" class="ex-prev" aria-label="{t["prev"]}">{ICON_PREV}</button>'
+            f'<ul class="ex-chips" aria-label="{t["list"]}">{"".join(chips)}</ul>'
+            f'<button type="button" class="ex-next" aria-label="{t["next"]}">{ICON_NEXT}</button>'
+            f'<button type="button" class="ex-auto" aria-label="{t["pause"]}" data-pause="{t["pause"]}" data-play="{t["play"]}">{ICON_PAUSE}{ICON_PLAY}</button></div>'
+            f'<div class="ex-panels">{"".join(panels)}</div>'
+            f'<dialog class="ex-dlg"><div class="ex-dlg-in"><button type="button" class="ex-x" aria-label="{t["close"]}">{x}</button>'
+            f'<div class="ex-body"></div></div></dialog>'
+            f'</div></section>')
 
 
 def _maps_home(lang, H):
@@ -1196,9 +1332,34 @@ def PAGES_JA(H):
     legend = [("pencil", "var(--c1)", "表す", "自分の思いや考えが表せた"), ("chat", "var(--c3)", "伝え合う", "思いや考えを伝え合えた"),
               ("bulb", "var(--c2)", "気づく", "新たな気づきが生まれた"), ("question", "var(--c4)", "悩む", "なぜ？　どういうこと？")]
     legend_html = "".join(f'<div><b>{H.icon(k, v)}{t}</b><p>{j(d)}</p></div>' for k, v, t, d in legend)
+    intro_html = f'''<section class="band ex-intro"><div class="wrap intro">
+<div class="intro-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
+<div><div class="sec-head"><span class="en">Color &amp; Shape</span><h2>「色と形」とは</h2></div>
+<p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
+<p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばにするのが難しいときでも、自分の内面を表し、他者と分かち合うことができます。")}</p>
+<p class="note">開発：<a href="/members.html#uchikoshi">打越正貴</a>・<a href="/members.html#miyamoto">宮本浩紀</a>（茨城大学／日本学術振興会 科学研究費による研究成果）</p>
+<div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a><a class="btn" href="/faq.html">よくある質問</a></div></div>
+<div class="intro-legend"><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
+{_works_row("intro", "ja", H, "英語の授業で「speech」を描いた、中学生の作品から", "")}
+</div></section>'''
+    why_t = why._content("ja")["home"]["tiles"]
+    xp_cards = [  # トップの「Explore」のカード（2026年12月28日）。中身は、それまでトップに並べていた欄
+        ("iro-katachi", "Color &amp; Shape", "「色と形」とは", "【色】で感情を、【形】で知識や経験を。頭の中のイメージを描いて、ことばにする学びです。",
+         "#EB5F0A", hero_art("ことば", "").replace('role="img" aria-label=""', 'aria-hidden="true"'), intro_html, ("/howto.html", "使い方")),
+        ("now", "Why now", "なぜ、いまイメージか", "気持ちを分かち合うことが、生きる力になる。数字で見る、いまの社会と学校。",
+         "#8B0000", f'<div class="ex-num"><b>{why_t[0][3]}</b><span>{j(why_t[0][4])}</span></div>', why.home_section("ja", H), ("/why-image.html", "くわしく")),
+        ("works", "Student works", "子どもたちの「色と形」", "同じ問いでも、選ぶ色と形は一人ひとり違う。書籍に載った小・中学生の作品です。",
+         "#1E9C8F", _xp_pencils(), _works_home("ja", H), ("/publications.html", "作品が載っている本")),
+        ("moral-maps", "Moral Story Maps", "道徳教材マップ", "道徳の教材「手品師」の指導案・研究108件を、ことばでつなぐマップです。",
+         "#37790A", _xp_constellation(), _maps_home("ja", H), ("/moral-maps/", "マップを見る")),
+        ("pickup", "Pick up", "ピックアップ", "大学やメディアでの紹介、受賞、研究論文。「色と形」のこれまでの歩みです。",
+         "#660AAA", f'<div class="ex-icons">{"".join(H.icon(k, "#fff") for k in ("mic", "trophy", "news", "series", "cap"))}</div>', _pickup("ja", H), None),
+        ("books", "Books", "「色と形」の本", "授業の実践と子どもの作品をまとめた本。英語版『Color & Shape』もあります。",
+         "#D9A21B", f'<div class="ex-covers">{"".join(cover(b, "ja", H, 240, 353) for b in BOOKS[:3])}</div>', None, ("/publications.html", "出版情報")),
+    ]
     # 最初の画面（2026年12月17日、ご依頼でデザイン案Cに）：茶色のタイルに見出しを横いっぱい → ブログ・note・X（PC は横に3つ、スマホは縦）→ ページ案内（3列×3行）
     body = f'''<section class="hero home"><div class="wrap">
-<div class="hh">{_hero_shapes("ことば")}
+<div class="hh">{_hero_shapes("ja")}
 <div class="hero-main">{_award_badge("ja", H)}<p class="kicker en">Visualize Thoughts, Connect Minds</p>
 <h1><span class="ib">ことばにならない</span><span class="ib">想いを、</span><br><span class="ib">見える<span class="u">かたち</span>に。</span></h1></div>
 <p class="lead">{j("頭の中の“ぼんやりとしたイメージ”を、色と形で描いて伝える。科研費研究で実証されたこの学びの手法「色と形」を、学校・企業・福祉の現場へ届けています。")}</p>
@@ -1209,24 +1370,7 @@ def PAGES_JA(H):
 
 {_award_news("ja", H)}
 
-{why.home_section("ja", H)}
-
-{_pickup("ja", H)}
-
-{_maps_home("ja", H)}
-
-{_works_home("ja", H)}
-
-<section class="band" id="iro-katachi"><div class="wrap intro">
-<div class="intro-art">{hero_art("ことば", "横顔の中に、円・三角・四角・半円が色とりどりに浮かび、「ことば」の吹き出しへとつながっていくイラスト")}</div>
-<div><div class="sec-head"><span class="en">Color &amp; Shape</span><h2>「色と形」とは</h2></div>
-<p class="quote">【色】で感情を、<br>【形】で知識や経験を表す。</p>
-<p>{j("「色と形」は、ことばになる前の頭の中のイメージを色と形で描き、表現することで、思考を見えるかたちにする学びの手法です。描いたものをことばで説明し、互いに見せ合う。ことばにするのが難しいときでも、自分の内面を表し、他者と分かち合うことができます。")}</p>
-<p class="note">開発：<a href="/members.html#uchikoshi">打越正貴</a>・<a href="/members.html#miyamoto">宮本浩紀</a>（茨城大学／日本学術振興会 科学研究費による研究成果）</p>
-<div class="btn-row"><a class="btn" href="/why-image.html">どうして、いまイメージなのか？</a><a class="btn" href="/faq.html">よくある質問</a></div></div>
-<div class="intro-legend"><p class="quote small">{j("「色と形」の学びで生まれる、4つの姿")}</p><div class="legend">{legend_html}</div></div>
-{_works_row("intro", "ja", H, "英語の授業で「speech」を描いた、中学生の作品から", "")}
-</div></section>'''
+{_explore("ja", H, xp_cards)}'''
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_JA, "url": SITE_URL + "/", "inLanguage": "ja"}
     ld_org = H.ld_org
     # 検索対策（12/5 ご依頼）：「色と形」「イメージ」で検索されたときに見つかるよう、タイトルの先頭に置く
@@ -1439,8 +1583,41 @@ def PAGES_EN(H):
            ("Care settings", "A gentle way for older adults, and for anyone at a moment when words are hard to find, to express what is inside.")]
     who_html = "".join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in who)
     b4 = book_by("book4")
+    how_html = f'''<section class="band ex-intro"><div class="wrap">
+<div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
+<ol class="steps">{steps_html}</ol>
+{_works_row("intro", "en", H, "", "What it looks like: junior-high students draw the English word speech")}
+<div class="btn-row center"><a class="btn" href="/en/howto.html">How to try it</a><a class="btn" href="/en/faq.html">FAQ</a></div>
+</div></section>
+<section class="band"><div class="wrap split">
+<div><div class="sec-head"><span class="en">Who it’s for</span><h2>Made for classrooms, useful everywhere</h2><p>Developed by <a href="/en/members.html#uchikoshi">Masaki Uchikoshi</a> and <a href="/en/members.html#miyamoto">Hiroki Miyamoto</a> at Ibaraki University and validated through JSPS KAKENHI research, Color &amp; Shape needs no shared first language: the picture is the bridge.</p></div>
+<div class="split-art">{hero_art("words", "A profile of a head filled with colorful circles, triangles, squares and half-circles, linked to a speech bubble that says words")}</div></div>
+<div class="who">{who_html}</div>
+</div></section>'''
+    book_html = f'''<section class="band sand" style="--k:var(--c4)"><div class="wrap feature">
+<a href="/en/publications.html#book-4">{cover(b4, "en", H, 366, 538)}</a>
+<div><span class="en">The English edition</span><h2>Color &amp; Shape: Making Images Visible to Find the Words</h2>
+<p>{e(b4["desc_en"])}</p>
+<p class="by">Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto · Suigo Lesson Study Network, Japan · 2026 · ISBN {b4["isbn"]}</p>
+<div class="btn-row">{amazon_buttons(b4, "en")}<a class="btn" href="/en/publications.html">All books</a></div>{amazon_more_html(b4, "en")}</div>
+</div></section>'''
+    why_t = why._content("en")["home"]["tiles"]
+    xp_cards = [  # トップの「Explore」のカード（2026年12月28日）。日本語版とそろえる（6枚目は英語版の本）
+        ("how", "How it works", "Three simple steps", "Draw the image in your head, explain it in words, then share. Color carries feeling; shape carries knowledge.",
+         "#EB5F0A", hero_art("words", "").replace('role="img" aria-label=""', 'aria-hidden="true"'), how_html, ("/en/howto.html", "How to try it")),
+        ("now", "Why now", "Why images, why now", "Sharing what we feel helps us live well. The numbers behind it, in society and in schools.",
+         "#8B0000", f'<div class="ex-num"><b>{why_t[0][3]}</b><span>{e(why_t[0][4])}</span></div>', why.home_section("en", H), ("/en/why-image.html", "Read more")),
+        ("works", "Student work", "What students draw", "Given the same question, every student picks different colors and shapes. Works from our books.",
+         "#1E9C8F", _xp_pencils(), _works_home("en", H), ("/en/publications.html", "The books")),
+        ("moral-maps", "Moral Story Maps", "Moral Story Maps", "108 lesson plans and studies on the Japanese moral story “The Magician,” linked by shared words.",
+         "#37790A", _xp_constellation(), _maps_home("en", H), ("/en/moral-maps/", "See the maps")),
+        ("pickup", "Highlights", "Features, awards and papers", "Where Color & Shape has been recognized and written about in Japan.",
+         "#660AAA", f'<div class="ex-icons">{"".join(H.icon(k, "#fff") for k in ("mic", "trophy", "news", "series", "cap"))}</div>', _pickup("en", H), None),
+        ("book", "The English edition", "Color & Shape, the book", "Making Images Visible to Find the Words: lessons and student work, in English.",
+         "#D9A21B", f'<div class="ex-covers one">{cover(b4, "en", H, 240, 353)}</div>', book_html, ("/en/publications.html", "All books")),
+    ]
     body = f'''<section class="hero home"><div class="wrap">
-<div class="hh">{_hero_shapes("words")}
+<div class="hh">{_hero_shapes("en")}
 <div class="hero-main">{_award_badge("en", H)}<p class="kicker en">Visualize thoughts, connect minds</p>
 <h1>Help every learner show what’s in their <span class="u">head</span>.</h1></div>
 <p class="lead">Color &amp; Shape is a research-based learning method from Japan. Students draw their thinking in color and shape first, then explain it in words. Ideas that were stuck become visible.</p>
@@ -1451,34 +1628,7 @@ def PAGES_EN(H):
 
 {_award_news("en", H)}
 
-{why.home_section("en", H)}
-
-{_pickup("en", H)}
-
-{_maps_home("en", H)}
-
-{_works_home("en", H)}
-
-<section class="band white" id="how"><div class="wrap">
-<div class="sec-head center"><span class="en">How it works</span><h2>Three simple steps</h2><p>Ten minutes, a word, and a box of colored pencils. That is all you need to start.</p></div>
-<ol class="steps">{steps_html}</ol>
-{_works_row("intro", "en", H, "", "What it looks like: junior-high students draw the English word speech")}
-<div class="btn-row center"><a class="btn" href="/en/howto.html">How to try it</a><a class="btn" href="/en/faq.html">FAQ</a></div>
-</div></section>
-
-<section class="band"><div class="wrap split">
-<div><div class="sec-head"><span class="en">Who it’s for</span><h2>Made for classrooms, useful everywhere</h2><p>Developed by <a href="/en/members.html#uchikoshi">Masaki Uchikoshi</a> and <a href="/en/members.html#miyamoto">Hiroki Miyamoto</a> at Ibaraki University and validated through JSPS KAKENHI research, Color &amp; Shape needs no shared first language: the picture is the bridge.</p></div>
-<div class="split-art">{hero_art("words", "A profile of a head filled with colorful circles, triangles, squares and half-circles, linked to a speech bubble that says words")}</div></div>
-<div class="who">{who_html}</div>
-</div></section>
-
-<section class="band sand" style="--k:var(--c4)"><div class="wrap feature">
-<a href="/en/publications.html#book-4">{cover(b4, "en", H, 366, 538)}</a>
-<div><span class="en">The English edition</span><h2>Color &amp; Shape: Making Images Visible to Find the Words</h2>
-<p>{e(b4["desc_en"])}</p>
-<p class="by">Edited by Masaki Uchikoshi &amp; Hiroki Miyamoto · Suigo Lesson Study Network, Japan · 2026 · ISBN {b4["isbn"]}</p>
-<div class="btn-row">{amazon_buttons(b4, "en")}<a class="btn" href="/en/publications.html">All books</a></div>{amazon_more_html(b4, "en")}</div>
-</div></section>'''
+{_explore("en", H, xp_cards)}'''
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": ORG_EN, "url": SITE_URL + "/en/", "inLanguage": "en"}
     out.append(dict(path="/en/", alt="/", title="Learning Planning Institute | Color & Shape, an image-first learning method from Japan",
                     desc="Color & Shape helps students draw what is in their heads, then put it into words. A research-based learning method from Japan for any subject and any grade. An Ibaraki University Venture.",
