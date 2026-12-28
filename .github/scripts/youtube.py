@@ -1,6 +1,7 @@
 """YouTube チャンネルの紹介（2026年12月28日、ご依頼「ホームページに YouTube チャンネルの紹介コーナーを。YouTube のコンテンツも入れて」）。
 
-- ページ：/videos.html・/en/videos.html（チャンネルの紹介と、分野ごとの動画）。トップページにも欄（home_band）。フッターのサイトマップからリンク。
+- ページ：/videos.html・/en/videos.html（チャンネルの紹介と、分野ごとの動画）。メニュー（ヘッダー・トップのページ案内・フッター）に「YouTube」。
+  （12/28 にトップページにも欄を置いたが、同日ご依頼で外し、メニューに入れた）
 - 動画の一覧：ビルドのときにチャンネルの RSS（公開中の新しい15本までが載る。限定公開・非公開は載らない）を読み、
   content/youtube.json（分野・日英のペア・英語版の題と説明・長さ・関連ページ、RSS が読めないときの控え）と合わせる。
   新しく公開した動画は、何もしなくても日本語版に出る（分野は題・説明のことばから決める）。英語の動画は英語版にも出る。
@@ -50,7 +51,6 @@ TX = {
                open="チャンネルを見る", sub="チャンネル登録", all="動画の一覧へ", new="新着の動画", longs="動画", shorts="ショート",
                short="ショート", play="再生", en_ver="English version", map="この教材のつながりマップ",
                how="サムネイルを押すと、このページの中で再生します（YouTube のプライバシー強化モード）。YouTube で見るときは題名を押してください。",
-               home_h="動画で見る「色と形」", home_p="授業の様子、子どもの作品、note の記事の解説。YouTube チャンネルで、ショート動画と長い動画を公開しています。",
                crumbs=[("ホーム", "/"), ("YouTube チャンネル", "/videos.html")], foot="YouTube チャンネル"),
     "en": dict(title="YouTube: The Image Visualization Project | Color & Shape, moral education lessons and essays | Learning Planning Institute",
                desc="Videos from the Learning Planning Institute’s YouTube channel, The Image Visualization Project: Color & Shape in Japanese classrooms, moral education lessons, and essays on education, philosophy and AI. Watch them right here.",
@@ -61,7 +61,6 @@ TX = {
                open="Visit the channel", sub="Subscribe", all="See all videos", new="Latest videos", longs="Videos", shorts="Shorts",
                short="Short", play="Play", en_ver="", map="Story map for this lesson",
                how="Press a thumbnail to play the video on this page (YouTube’s privacy-enhanced mode). Press the title to watch on YouTube.",
-               home_h="Watch Color & Shape", home_p="Classroom footage, student work and short explainers. Shorts and longer videos on our YouTube channel.",
                crumbs=[("Home", "/en/"), ("YouTube", "/en/videos.html")], foot="YouTube channel"),
 }
 
@@ -284,30 +283,14 @@ def pages(lang, H, C):
     return [page(lang, H, C)]
 
 
-def home_band(lang, H):
-    """トップページの欄：チャンネルの紹介と、新しいショート4本。"""
-    ja = lang == "ja"
-    t = TX[lang]
-    j = H.jp if ja else H.esc
-    shorts = [v for v in for_lang(lang) if v["kind"] == "short"][:4]
-    if not shorts:
-        return ""
-    return (f'<section class="band white yt-home" aria-labelledby="yt-h"><div class="wrap"><div class="yt-hw">'
-            f'<div class="sec-head"><span class="en">YouTube</span><h2 id="yt-h">{j(t["home_h"])}</h2><p>{j(t["home_p"])}</p>'
-            f'<p class="yt-chan-n sm">{j(t["chan"])}</p>'
-            f'<p class="btn-row"><a class="btn" href="{PATHS[lang]}">{H.esc(t["all"])} →</a>'
-            f'<a class="btn btn-sub" href="{SUBSCRIBE}" target="_blank" rel="noopener">{H.esc(t["sub"])} ↗</a></p></div>'
-            f'<div class="yt-grid yt-shorts">' + "".join(card(v, lang, H) for v in shorts) + "</div></div></div></section>")
-
-
 def policy(lang):
     """サイトポリシーの「YouTube の動画について」。"""
     if lang == "ja":
         return ('<h3>YouTube の動画について</h3>'
-                '<p>本サイトの一部のページ（YouTube チャンネルのページ・トップページなど）では、本法人の YouTube チャンネルの動画を紹介しています。'
+                '<p>本サイトの一部のページ（YouTube チャンネルのページなど）では、本法人の YouTube チャンネルの動画を紹介しています。'
                 '動画のサムネイル画像は YouTube（Google LLC）の画像サーバーから読み込みます。動画のプレーヤーは、サムネイルを押したときにだけ、'
                 'YouTube のプライバシー強化モード（youtube-nocookie.com）で読み込みます。再生した動画の視聴については、Google のプライバシーポリシーが適用されます。</p>')
     return ('<h3>YouTube videos</h3>'
-            '<p>Some pages on this site (such as the YouTube page and the home page) show videos from our YouTube channel. '
+            '<p>Some pages on this site (such as our YouTube page) show videos from our YouTube channel. '
             'Thumbnail images are loaded from YouTube’s (Google LLC) image servers. The video player loads only when you press a thumbnail, '
             'using YouTube’s privacy-enhanced mode (youtube-nocookie.com). Google’s privacy policy applies to videos you play.</p>')

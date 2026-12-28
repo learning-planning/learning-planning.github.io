@@ -209,7 +209,8 @@ UI = {
              ("/publications.html", "出版情報", "出版情報", "h", "var(--c4)"),
              ("/research.html", "研究業績", "研究業績", "s", "var(--c4)"),  # 2026年12月25日追加（research.py）。紫の四角
              ("/moral-maps/", "道徳教材マップ", "道徳教材マップ", "c", "var(--c3)"),  # 2026年12月27日追加（moral_maps.py）。緑の円
-             ("/blog/", "ブログ", "ブログ", "c", "#9A6B3F")],
+             ("/blog/", "ブログ", "ブログ", "c", "#9A6B3F"),
+             ("/videos.html", "YouTube チャンネル", "YouTube", "t", "var(--c1)")],  # 2026年12月28日追加（youtube.py）。オレンジの三角
         contact="/contact.html", contact_label="お問い合わせ", policy="/policy.html", policy_label="サイトポリシー・プライバシーポリシー",
         blog="/blog/", blog_label="ブログ", blog_title="ブログ｜一般社団法人ラーニング・プランニング研究所",
         blog_h1="ブログ", blog_lead="「色と形」の学びを、毎日すこしずつ。授業のエピソードや考え方、書籍の読みどころをお届けします。",
@@ -240,7 +241,8 @@ UI = {
              ("/en/publications.html", "Books", "Books", "h", "var(--c4)"),
              ("/en/research.html", "Research", "Research", "s", "var(--c4)"),
              ("/en/moral-maps/", "Moral Story Maps", "Story maps", "c", "var(--c3)"),
-             ("/en/blog/", "Blog", "Blog", "c", "#9A6B3F")],
+             ("/en/blog/", "Blog", "Blog", "c", "#9A6B3F"),
+             ("/en/videos.html", "Our YouTube channel", "YouTube", "t", "var(--c1)")],
         contact="/en/contact.html", contact_label="Get in touch", policy="/en/policy.html", policy_label="Privacy & site policy",
         blog="/en/blog/", blog_label="Blog", blog_title="Blog | Learning Planning Institute",
         blog_h1="The Color & Shape blog", blog_lead="Short reads on helping learners show what is in their heads: classroom stories, the ideas behind the method, and notes from our books.",
@@ -954,10 +956,10 @@ def _pickup(lang, H):
 
 
 def _maps_home(lang, H):
-    """トップページの「道徳教材マップ」の欄（ピックアップのあと。2026年12月27日）と、YouTube チャンネルの欄（2026年12月28日）。"""
+    """トップページの「道徳教材マップ」の欄（ピックアップのあと。2026年12月27日）。
+    （12/28 に YouTube の欄も置いたが、同日ご依頼で外し、メニューに「YouTube」を足した）"""
     import moral_maps
-    import youtube
-    return moral_maps.home_band(lang, H) + youtube.home_band(lang, H)
+    return moral_maps.home_band(lang, H)
 
 
 def _latest(lang, H, n=6):
@@ -992,7 +994,7 @@ def _qnav(lang, H):
     L = UI[lang]
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
     items.append((L["faq"], L["faq_label"], *FAQ_MARK, False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
-    # 12/27：道徳教材マップを足してメニューのページが9つ＋よくある質問に。3列×3行の下の段に、よくある質問（1列）とお問い合わせ（2列ぶん）
+    # 12/28：YouTube を足してメニューのページが10＋よくある質問＋お問い合わせ＝12。3列×4行で、どの枠も同じ大きさ
     items.append((L["contact"], L["contact_label"], CONTACT_MARK[0], "#fff", True))
     # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
     split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}
