@@ -160,6 +160,7 @@ https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.gith
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/ibaraki-university-venture.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/idea-image-project.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/image-expression-for-all-ages.html	2026-12-28
+https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/industry-lesson-six-colors.html	2026-12-29
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/lessons-become-routine.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/meiji-chocolate.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/meiji-era-light-and-shadow.html	2026-12-28
@@ -191,6 +192,7 @@ https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.gith
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/ibaraki-university-venture.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/idea-image-project.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/image-expression-for-all-ages.html	2026-12-28
+https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/industry-lesson-six-colors.html	2026-12-29
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/lessons-become-routine.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/meiji-chocolate.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/meiji-era-light-and-shadow.html	2026-12-28
@@ -266,6 +268,7 @@ https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/ibaraki-university-venture.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/idea-image-project.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/image-expression-for-all-ages.html	2026-12-28
+https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/industry-lesson-six-colors.html	2026-12-29
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/lessons-become-routine.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/meiji-chocolate.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/meiji-era-light-and-shadow.html	2026-12-28
@@ -297,6 +300,7 @@ https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/ibaraki-university-venture.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/idea-image-project.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/image-expression-for-all-ages.html	2026-12-28
+https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/industry-lesson-six-colors.html	2026-12-29
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/lessons-become-routine.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/meiji-chocolate.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/meiji-era-light-and-shadow.html	2026-12-28
@@ -377,7 +381,18 @@ https://www.weforum.org/publications/the-future-of-jobs-report-2025/	2026-12-28
 https://www.who.int/europe/publications/i/item/9789289054553	2026-12-28
 https://www.youtube.com/@image-visualize-project	2026-12-28
 https://www.youtube.com/@image-visualize-project?sub_confirmation=1	2026-12-28
+https://www.youtube.com/shorts/Hm3Aek7grw8	2026-12-29
+https://www.youtube.com/shorts/Uwz1kD2Eq0M	2026-12-29
+https://www.youtube.com/shorts/gTApOToonQE	2026-12-29
+https://www.youtube.com/shorts/iWansot5gYc	2026-12-29
+https://www.youtube.com/shorts/kWv50f43BQY	2026-12-29
+https://www.youtube.com/shorts/kmtlp_k1T1U	2026-12-29
+https://www.youtube.com/shorts/lhKa88WlN_M	2026-12-29
+https://www.youtube.com/shorts/pW_ZTcHzodU	2026-12-29
+https://www.youtube.com/shorts/t4OzmE_YqKI	2026-12-29
+https://www.youtube.com/watch?v=NETM0b6pdJY	2026-12-29
 https://www.youtube.com/watch?v=Pa7TzrirWRc	2026-12-28
+https://www.youtube.com/watch?v=kmVsSdPHHIU	2026-12-29
 https://x.com/Suigoujugyo/status/1726941566978458026	2026-12-28
 https://x.com/Suigoujugyo/status/1818957233797173439	2026-12-28
 https://x.com/Suigoujugyo/status/1818957774207812086	2026-12-28
@@ -446,6 +461,7 @@ https://x.com/intent/post?text=%E3%83%91%E3%83%B3%E3%83%88%E3%83%B32027%E5%B9%B4
 https://x.com/intent/post?text=%E4%BA%BA%E3%81%AF%E3%81%BE%E3%81%9A%E3%80%81%E9%A0%AD%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%E6%89%8B%E3%81%A7%E8%80%83%E3%81%88%E3%82%8B%E2%80%95%E2%80%95%E3%80%8C%E8%89%B2%E3%81%A8%E5%BD%A2%E3%80%8D%E3%81%8C%E6%94%AF%E3%81%88%E3%82%8B%E2%80%9C%E8%80%83%E3%81%88%E3%81%A6%E3%81%84%E3%82%8B%E9%80%94%E4%B8%AD%E2%80%9D&url=https%3A//learning-planning.github.io/blog/think-with-your-hands.html	2026-12-28
 https://x.com/intent/post?text=%E5%9B%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E6%B3%95%E4%BA%BA%E8%8C%A8%E5%9F%8E%E5%A4%A7%E5%AD%A6%E3%81%8B%E3%82%89%E3%80%8C%E8%8C%A8%E5%9F%8E%E5%A4%A7%E5%AD%A6%E7%99%BA%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC%E3%80%8D%E3%81%AE%E7%A7%B0%E5%8F%B7%E3%82%92%E3%81%84%E3%81%9F%E3%81%A0%E3%81%8D%E3%81%BE%E3%81%97%E3%81%9F&url=https%3A//learning-planning.github.io/blog/ibaraki-university-venture.html	2026-12-28
 https://x.com/intent/post?text=%E5%A4%A7%E4%BA%BA%E3%82%82%E5%AD%90%E3%81%A9%E3%82%82%E3%82%82%E3%80%81%E6%B0%97%E6%8C%81%E3%81%A1%E3%82%92%E3%80%8C%E8%A6%8B%E3%81%88%E3%82%8B%E5%8C%96%E3%80%8D%E3%81%99%E3%82%8B%E6%99%82%E4%BB%A3%E3%81%B8%E2%80%95%E2%80%95%E6%84%9F%E6%83%85%E3%81%AB%E5%90%8D%E5%89%8D%E3%82%92%E3%81%A4%E3%81%91%E3%82%8B%E3%81%A8%E3%80%81%E4%BD%95%E3%81%8C%E5%A4%89%E3%82%8F%E3%82%8B%E3%81%AE%E3%81%8B&url=https%3A//learning-planning.github.io/blog/why-visualize-emotions.html	2026-12-28
+https://x.com/intent/post?text=%E5%B0%8F5%E7%A4%BE%E4%BC%9A%E3%80%80%E5%B7%A5%E6%A5%AD%E3%81%AE%E6%8E%88%E6%A5%AD%E2%80%95%E2%80%95%E3%80%8C%E5%B7%A5%E5%A0%B4%EF%BC%9D%E9%87%8D%E3%81%8F%E3%81%A6%E7%A1%AC%E3%81%84%E3%80%8D%E3%81%8C%E3%80%81%E5%85%AD%E3%81%A4%E3%81%AE%E8%89%B2%E3%81%AB%E5%A4%89%E3%82%8F%E3%82%8B%E3%81%BE%E3%81%A7&url=https%3A//learning-planning.github.io/blog/industry-lesson-six-colors.html	2026-12-29
 https://x.com/intent/post?text=%E5%B0%8F6%E7%A4%BE%E4%BC%9A%E3%80%80%E6%88%A6%E5%9B%BD%E6%99%82%E4%BB%A3%E3%81%AE%E6%8E%88%E6%A5%AD%E2%80%95%E2%80%95%E4%BD%9C%E5%93%81%E3%82%92%E8%A6%8B%E3%81%9B%E5%90%88%E3%81%84%E3%80%81%E8%87%AA%E5%88%86%E3%81%AE%E7%9F%A5%E8%AD%98%E3%81%AE%E3%81%8B%E3%81%9F%E3%82%88%E3%82%8A%E3%81%AB%E6%B0%97%E3%81%A5%E3%81%8F&url=https%3A//learning-planning.github.io/blog/sengoku-period-sharing-work.html	2026-12-28
 https://x.com/intent/post?text=%E5%B0%8F6%E7%A4%BE%E4%BC%9A%E3%80%80%E6%98%8E%E6%B2%BB%E6%99%82%E4%BB%A3%E3%81%AE%E6%8E%88%E6%A5%AD%E2%80%95%E2%80%95%E3%80%8C%E6%98%8E%E3%82%8B%E3%81%84%E6%94%BF%E6%B2%BB%E3%82%92%E8%A1%8C%E3%81%86%E2%80%A6%E3%81%AF%E3%81%9A%E3%81%A0%E3%81%A3%E3%81%9F%E3%80%8D%E3%81%A8%E6%8F%8F%E3%81%84%E3%81%9F%E5%AD%90&url=https%3A//learning-planning.github.io/blog/meiji-era-light-and-shadow.html	2026-12-28
 https://x.com/intent/post?text=%E5%B0%8F6%E7%A4%BE%E4%BC%9A%E3%80%80%E6%B1%9F%E6%88%B8%E6%99%82%E4%BB%A3%E3%81%AE%E6%8E%88%E6%A5%AD%E2%80%95%E2%80%95%E4%B8%B8%E3%81%84%E3%80%8Ce%E3%80%8D%E3%81%A8%E3%82%AB%E3%82%AF%E3%82%AB%E3%82%AF%E3%81%97%E3%81%9F%E3%80%8C%E6%88%B8%E3%80%8D%E3%81%8C%E8%AA%9E%E3%82%8B%E3%82%82%E3%81%AE&url=https%3A//learning-planning.github.io/blog/edo-period-letter-shapes.html	2026-12-28
@@ -477,6 +493,7 @@ https://x.com/intent/post?text=Pantone%20Color%20of%20the%20Year%202027%2C%20Aqu
 https://x.com/intent/post?text=Putting%20feelings%20into%20words%3A%20Japan%E2%80%99s%20gengoka%20boom%20and%20the%20step%20before&url=https%3A//learning-planning.github.io/en/blog/gengoka-before-words.html	2026-12-28
 https://x.com/intent/post?text=Teaching%20Japan%E2%80%99s%20Meiji%20era%3A%20bright%20colors%2C%20and%20a%20shadow%20behind%20them&url=https%3A//learning-planning.github.io/en/blog/meiji-era-light-and-shadow.html	2026-12-28
 https://x.com/intent/post?text=Teaching%20Japan%E2%80%99s%20Warring%20States%20period%3A%20a%20cross%20with%20two%20meanings&url=https%3A//learning-planning.github.io/en/blog/sengoku-period-sharing-work.html	2026-12-28
+https://x.com/intent/post?text=Teaching%20industry%20in%20Grade%205%3A%20from%20%E2%80%9Cheavy%20machines%E2%80%9D%20to%20six%20colors&url=https%3A//learning-planning.github.io/en/blog/industry-lesson-six-colors.html	2026-12-29
 https://x.com/intent/post?text=Teaching%20the%20Edo%20period%3A%20a%20round%20%E2%80%9Ce%E2%80%9D%20and%20an%20angular%20%E6%88%B8&url=https%3A//learning-planning.github.io/en/blog/edo-period-letter-shapes.html	2026-12-28
 https://x.com/intent/post?text=The%20new%20Cracking%20Face%20emoji%3A%20two%20feelings%20in%20one%20picture&url=https%3A//learning-planning.github.io/en/blog/cracking-face-emoji-mixed-feelings.html	2026-12-28
 https://x.com/intent/post?text=To%20understand%20is%20to%20connect%20yourself%20with%20words%2C%20even%20in%20the%20age%20of%20AI&url=https%3A//learning-planning.github.io/en/blog/what-understanding-means.html	2026-12-28
