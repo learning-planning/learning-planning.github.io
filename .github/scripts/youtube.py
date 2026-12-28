@@ -28,17 +28,14 @@ MAPS = {"tejina": {"ja": "/moral-maps/tejina.html", "en": "/en/moral-maps/tejina
 JST = timezone(timedelta(hours=9))
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 
-# 分野（チャンネルのバナーのタグと同じ3つ・同じ色）
+# 分野（12/28 ご依頼で2つに：道徳科の授業づくりは「色と形」を使った授業なので、「色と形」の紹介にまとめた）
 THEMES = {
     "iro": dict(ja="「色と形」の紹介", en="Color & Shape", color="#EB5F0A",
-                p_ja="頭の中のイメージを色と形で描き、ことばにしていく学び「色と形」を、授業の様子や子どもの作品で紹介します。",
-                p_en="See Color & Shape in action: classroom footage and student work, showing how images become words."),
+                p_ja="頭の中のイメージを色と形で描き、ことばにしていく学び「色と形」を、授業の様子や子どもの作品、道徳科の授業づくりで紹介します。教材ごとの指導案・研究のつながりは「道徳教材マップ」で。",
+                p_en="See Color & Shape in action: classroom footage, student work and moral education lessons, showing how images become words. For lesson plans and studies on each story, see Moral Story Maps."),
     "note": dict(ja="note の記事の解説", en="Essays from note", color="#16807A",
                  p_ja="理事の宮本浩紀が note に書いた、教育・哲学・AI・仕事・生きることについての記事を、動画で解説します。",
                  p_en="Hiroki Miyamoto talks through his essays on education, philosophy, AI, work and life, first written on note (in Japanese)."),
-    "moral": dict(ja="道徳科の授業づくり", en="Moral education lessons", color="#660AAA",
-                  p_ja="道徳の読み物教材と「色と形」を使った授業を紹介します。教材ごとの指導案・研究のつながりは「道徳教材マップ」で。",
-                  p_en="Moral education lessons using Japanese reading materials and Color & Shape. For lesson plans and studies on each story, see Moral Story Maps."),
 }
 
 TX = {
@@ -82,8 +79,6 @@ def _clean(title):
 
 def _theme_of(title, desc):
     t = (title or "") + " " + (desc or "")
-    if re.search(r"道徳|moral", title or "", re.I):
-        return "moral"
     if re.search(r"note\.com/mild_rue1780|noteの記事|note essay", t, re.I):
         return "note"
     return "iro"
