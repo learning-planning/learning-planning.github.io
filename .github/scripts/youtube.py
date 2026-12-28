@@ -287,10 +287,11 @@ def policy(lang):
     """サイトポリシーの「YouTube の動画について」。"""
     if lang == "ja":
         return ('<h3>YouTube の動画について</h3>'
-                '<p>本サイトの一部のページ（YouTube チャンネルのページなど）では、本法人の YouTube チャンネルの動画を紹介しています。'
-                '動画のサムネイル画像は YouTube（Google LLC）の画像サーバーから読み込みます。動画のプレーヤーは、サムネイルを押したときにだけ、'
-                'YouTube のプライバシー強化モード（youtube-nocookie.com）で読み込みます。再生した動画の視聴については、Google のプライバシーポリシーが適用されます。</p>')
+                '<p>本サイトの一部のページでは、本法人の YouTube チャンネルの動画を紹介しています。'
+                'YouTube チャンネルのページでは、動画のサムネイル画像を YouTube（Google LLC）の画像サーバーから読み込み、動画のプレーヤーはサムネイルを押したときにだけ読み込みます。'
+                '「色と形」の使い方のページでは、動画のプレーヤーをページの中に埋め込んでいます。どちらも YouTube のプライバシー強化モード（youtube-nocookie.com）を使っています。'
+                '動画の視聴については、Google のプライバシーポリシーが適用されます。</p>')
     return ('<h3>YouTube videos</h3>'
-            '<p>Some pages on this site (such as our YouTube page) show videos from our YouTube channel. '
-            'Thumbnail images are loaded from YouTube’s (Google LLC) image servers. The video player loads only when you press a thumbnail, '
-            'using YouTube’s privacy-enhanced mode (youtube-nocookie.com). Google’s privacy policy applies to videos you play.</p>')
+            '<p>Some pages on this site show videos from our YouTube channel. On our YouTube page, thumbnail images are loaded from YouTube’s (Google LLC) image servers, '
+            'and the video player loads only when you press a thumbnail. The “How to try it” page embeds the video player in the page. '
+            'Both use YouTube’s privacy-enhanced mode (youtube-nocookie.com). Google’s privacy policy applies to videos you watch.</p>')
