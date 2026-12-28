@@ -687,7 +687,8 @@ def pages(lang, H):
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
     import moral_maps  # 道徳教材マップ（入口と教材ごとのマップ。1つ目は「手品師」。2026年12月27日、研究業績とは別のコンテンツに）
-    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + moral_maps.pages(lang, H, me)
+    import youtube  # YouTube チャンネルの紹介（/videos.html。2026年12月28日）
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + moral_maps.pages(lang, H, me) + youtube.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):
@@ -953,9 +954,10 @@ def _pickup(lang, H):
 
 
 def _maps_home(lang, H):
-    """トップページの「道徳教材マップ」の欄（ピックアップのあと。2026年12月27日）。"""
+    """トップページの「道徳教材マップ」の欄（ピックアップのあと。2026年12月27日）と、YouTube チャンネルの欄（2026年12月28日）。"""
     import moral_maps
-    return moral_maps.home_band(lang, H)
+    import youtube
+    return moral_maps.home_band(lang, H) + youtube.home_band(lang, H)
 
 
 def _latest(lang, H, n=6):
@@ -1407,6 +1409,7 @@ def PAGES_JA(H):
 <p>ご本人から個人情報の開示・訂正・削除等のご依頼があった場合は、ご本人であることを確認のうえ、速やかに対応します。<a href="/contact.html">お問い合わせページ</a>よりご連絡ください。</p>
 {analytics_policy("ja")}
 {send_color_policy("ja")}
+{__import__("youtube").policy("ja")}
 <h2>著作権について</h2>
 <p>本サイトに掲載している文章・画像・図などの著作権は、本法人または正当な権利を有する第三者に帰属します。私的利用など法令で認められた範囲を超えて、無断で転載・複製することはご遠慮ください。授業や研修での活用をご希望の場合は、お問い合わせください。</p>
 <h2>リンクについて</h2>
@@ -1648,6 +1651,7 @@ def PAGES_EN(H):
 <p>To ask us to show, correct or delete your information, please <a href="/en/contact.html">contact us</a>. We will confirm your identity and respond promptly.</p>
 ''' + analytics_policy("en") + '''
 ''' + send_color_policy("en") + '''
+''' + __import__("youtube").policy("en") + '''
 <h2>Copyright</h2>
 <p>Text, images and figures on this site belong to the Learning Planning Institute or to their rightful owners. Please do not copy or republish them beyond what the law allows. If you would like to use them for teaching or training, just ask.</p>
 <h2>Links</h2>

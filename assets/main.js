@@ -25,6 +25,26 @@
     }
   });
 
+  // YouTube の動画（2026年12月28日）：サムネイルを押したときにだけ、プライバシー強化モードのプレーヤーをその場に読み込む。
+  // ctrl・⌘・shift を押しながら押したとき（新しいタブで開くなど）は、ふつうのリンクのまま YouTube を開く。
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.yt-play[data-yt]');
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const id = a.dataset.yt;
+    if (!/^[\w-]{6,20}$/.test(id)) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    f.title = a.getAttribute('aria-label') || 'YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    const box = a.parentNode;
+    box.classList.add('playing');
+    box.replaceChildren(f);
+    f.focus();
+  });
+
   // 引用のしかたの「閲覧日」：ページを開いた日を入れる（data-today="ja" / "en"）
   document.querySelectorAll('[data-today]').forEach(el => {
     const d = new Date();

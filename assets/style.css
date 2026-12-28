@@ -1537,3 +1537,57 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-pubs .pf-reset{margin-left:6px;padding:4px 10px;font-size:12px;background:var(--c3,#37790A);border-color:var(--c3,#37790A);color:#fff}
 @media (max-width:620px){.rmap-pubs .lab{min-width:0;flex-basis:100%}.rmap-pubs .pf-all{margin-left:0}}
 @media (orientation:landscape) and (max-height:540px){.rmap-pubs{display:none}}
+
+/* YouTube チャンネルの紹介（/videos.html とトップの欄。2026年12月28日）。サムネイルを押すとその場で再生（main.js の [data-yt]） */
+.yt{position:relative;border-radius:16px;overflow:hidden;background:#1d1714;aspect-ratio:16/9}
+.ytc-short .yt{aspect-ratio:9/16}
+.yt-play{position:absolute;inset:0;display:block;color:#fff}
+.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.yt-play:hover img{transform:scale(1.03)}
+.yt .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(20,14,10,.62);display:grid;place-items:center;transition:transform .2s,background .2s}
+.yt-play:hover .play,.yt-play:focus-visible .play{transform:scale(1.08);background:var(--k,var(--c1))}
+.yt .play svg{width:24px;height:24px;fill:#fff;margin-left:4px}
+.yt-badge{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.74);color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 7px;border-radius:6px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-grid{display:grid;gap:22px 18px}
+/* 12/28：狭い列の中の見出し（h3）に text-wrap:balance がかかると、Chrome（158）でページが落ちた。.ytc-t で balance を外し、列の数も画面の幅ごとに決める */
+.yt-longs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.yt-shorts{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* 分野ごとの行：6列。長い動画は3列ぶん（16:9）、ショートは1列（9:16）で、高さがほぼそろう */
+.yt-row{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+.yt-row .ytc-long{grid-column:span 3}
+.ytc-t{margin:10px 0 4px;font-size:15px;line-height:1.55;font-family:var(--maru);text-wrap:wrap}
+.ytc-t a{color:var(--ink);text-decoration:none}
+.ytc-t a:hover{text-decoration:underline}
+.ytc-short .ytc-t{font-size:14px}
+.ytc-m{margin:0;font-size:12.5px;color:var(--muted)}
+.ytc-m::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:6px;vertical-align:1px}
+.ytc-d{margin:6px 0 0;font-size:13.5px;line-height:1.7;text-wrap:wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ytc-l{margin:6px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.ytc-l a{color:var(--k);font-weight:700}
+.yt-sub{margin:26px 0 12px;font-size:16px;color:var(--muted)}
+.yt-sub:first-of-type{margin-top:6px}
+.yt-how{font-size:13.5px;color:var(--muted);margin:22px 0 0}
+.yt-chan{display:flex;gap:24px;align-items:flex-start}
+.yt-chan-mark{flex:none;width:96px;height:96px;border-radius:50%;background:#2a221c;display:grid;place-items:center}
+.yt-chan-mark img,.yt-chan-mark svg{width:70px;height:70px}
+.yt-chan-n{margin:0;font-family:var(--mincho);font-weight:700;font-size:clamp(19px,2.2vw,24px);line-height:1.45}
+.yt-chan-n.sm{font-size:15px;color:var(--muted);margin:10px 0 0}
+.yt-chan-h{margin:2px 0 8px;color:var(--muted);font-size:13.5px}
+.yt-chan-p{margin:10px 0 0;line-height:1.85}
+.yt-tags{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.yt-tags li{background:var(--k);color:#fff;font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.btn.btn-sub{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.yt-theme .sec-head .en{color:var(--k)}
+.yt-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px;align-items:center}
+.yt-hw .yt-shorts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.yt-home .ytc-d,.yt-home .ytc-l{display:none}
+@media (max-width:999px){.yt-hw{grid-template-columns:1fr}.yt-longs{grid-template-columns:repeat(2,minmax(0,1fr))}.yt-shorts,.yt-row{grid-template-columns:repeat(4,minmax(0,1fr))}.yt-row .ytc-long{grid-column:span 4}}
+@media (max-width:620px){
+  .yt-shorts,.yt-hw .yt-shorts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .yt-shorts>*{scroll-snap-align:start}
+  .yt-longs{grid-template-columns:1fr}
+  .yt-row{grid-template-columns:repeat(2,minmax(0,1fr))}.yt-row .ytc-long{grid-column:span 2}
+  .yt-chan{flex-direction:column;gap:14px}
+  .yt-chan-mark{width:72px;height:72px}.yt-chan-mark img,.yt-chan-mark svg{width:52px;height:52px}
+}

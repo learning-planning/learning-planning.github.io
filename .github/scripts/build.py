@@ -335,7 +335,7 @@ def footer(lang, alt=None):
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
-<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{__import__("youtube").PATHS[lang]}">{esc(__import__("youtube").TX[lang]["foot"])}</a></li><li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
 <div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
