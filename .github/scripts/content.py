@@ -501,10 +501,11 @@ def _work(wk, lang, H, h="h3", cls="work", spot=None):
     (first_label, first_url), rest = links[0], links[1:]
     title = (f'『{H.esc(b["short_ja"])}』' if lang == "ja"
              else f'<i>{H.esc(b["gloss_en"] if b["key"] != "book4" else b["title_en"])}</i>')
-    name = H.esc(b["short_ja"] if lang == "ja" else b["title_en"])
-    go = f'{first_label}で見る：『{name}』' if lang == "ja" else f'View on {first_label}: {name}'
+    raw_name = b["short_ja"] if lang == "ja" else b["title_en"]
+    name = H.esc(raw_name)
+    go = f'{first_label}で見る：『{raw_name}』' if lang == "ja" else f'View on {first_label}: {raw_name}'  # go は下で H.esc するので、ここではエスケープしない（二重エスケープで「&amp;amp;」になっていた）
     ext = ' target="_blank" rel="noopener"'
-    more = "".join(f'<a class="buy" href="{u}"{ext} aria-label="{lb}：{name}">{lb} ↗</a>' for lb, u in rest)
+    more = "".join(f'<a class="buy" href="{u}"{ext} aria-label="{lb}{"：" if lang == "ja" else ": "}{name}">{lb} ↗</a>' for lb, u in rest)
     src = (f'{"出典：" if lang == "ja" else "From "}<a class="srcbook" href="{first_url}"{ext} aria-label="{H.esc(go)}">{title}'
            f'<span class="via">{first_label} ↗</span></a>{more}')
     img = f'/assets/img/works/{wk["img"]}'

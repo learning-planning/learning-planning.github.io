@@ -203,7 +203,7 @@ def card(v, lang, H, heading="h3"):
     badge_html = f'<span class="yt-badge">{H.esc(badge)}</span>' if badge else ""
     return (f'<article class="ytc ytc-{v["kind"]}" style="--k:{th["color"]}">'
             f'<div class="yt"><a class="yt-play" href="{watch_url(v)}" data-yt="{v["id"]}" target="_blank" rel="noopener" '
-            f'aria-label="{H.esc(t["play"])}：{H.esc(title)}">'
+            f'aria-label="{H.esc(t["play"])}{"：" if ja else ": "}{H.esc(title)}">'
             f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">'
             f'{PLAY}{badge_html}</a></div>'
             f'<{heading} class="ytc-t"><a href="{watch_url(v)}" target="_blank" rel="noopener">{j(title)}</a></{heading}>'
