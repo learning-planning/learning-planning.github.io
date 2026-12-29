@@ -217,7 +217,7 @@ UI = {
         blog_desc="「色と形」を使った授業のエピソード、イメージとことばの関係、書籍の読みどころを毎日紹介するブログです。",
         all="すべて", cats_label="カテゴリ", newer="新しい記事", older="以前の記事", prev_post="前の記事", next_post="次の記事",
         related="あわせて読みたい", share="この記事をシェア", back_blog="ブログ一覧へ",
-        cta_en="Contact", cta_h="研究所の事業について、お気軽にご相談ください",
+        cta_en="Contact", cta_h="本研究所の事業について、お気軽にご相談ください",
         cta_p="学校教育の支援（授業づくり・校内研修）、ワークショップの運営、認定資格講座、講演のご依頼など、どうぞお気軽にお声がけください。",
         cta_btn="お問い合わせ", sitemap="サイトマップ", follow="お問い合わせ・SNS", menu_more="SNS・その他", rss="ブログのRSS",
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
