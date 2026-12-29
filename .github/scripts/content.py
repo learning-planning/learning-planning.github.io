@@ -256,7 +256,7 @@ UI = {
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
         members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ",
-        foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, 成井紀英, Yuri Imaizumi",
+        foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, Narui Norihide, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
         org_desc="A Japanese nonprofit general incorporated association that brings Color & Shape, a research-based, image-first learning method, to schools, companies and care settings. An Ibaraki University Venture.",
