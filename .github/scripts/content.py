@@ -217,8 +217,8 @@ UI = {
         blog_desc="「色と形」を使った授業のエピソード、イメージとことばの関係、書籍の読みどころを毎日紹介するブログです。",
         all="すべて", cats_label="カテゴリ", newer="新しい記事", older="以前の記事", prev_post="前の記事", next_post="次の記事",
         related="あわせて読みたい", share="この記事をシェア", back_blog="ブログ一覧へ",
-        cta_en="Contact", cta_h="「色と形」について、お気軽にご相談ください",
-        cta_p="授業づくり、校内研修、ワークショップ、講演のご依頼など、どうぞお気軽にお声がけください。",
+        cta_en="Contact", cta_h="研究所の事業について、お気軽にご相談ください",
+        cta_p="学校教育の支援（授業づくり・校内研修）、ワークショップの運営、認定資格講座、講演のご依頼など、どうぞお気軽にお声がけください。",
         cta_btn="お問い合わせ", sitemap="サイトマップ", follow="お問い合わせ・SNS", menu_more="SNS・その他", rss="ブログのRSS",
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
         foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
@@ -249,8 +249,8 @@ UI = {
         blog_desc="Classroom stories and ideas from Color & Shape, an image-based learning method from Japan that helps students put their thinking into words.",
         all="All posts", cats_label="Categories", newer="Newer", older="Older", prev_post="Previous", next_post="Next",
         related="Keep reading", share="Share", back_blog="All posts",
-        cta_en="Get in touch", cta_h="Bring Color & Shape to your classroom",
-        cta_p="Teacher training, workshops, talks, or a question about the book — we would love to hear from you.",
+        cta_en="Get in touch", cta_h="Let’s work together",
+        cta_p="Support for schools (lesson design, teacher training), workshops, certification courses, talks, or a question about the book — we would love to hear from you.",
         cta_btn="Contact us", sitemap="Explore", follow="Connect", menu_more="Connect", rss="Blog RSS feed",
         ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
@@ -1038,9 +1038,9 @@ def _xp_pencils():
 
 
 XP_TX = {
-    "ja": dict(en="Explore", h="「色と形」の世界を、ひとつずつ", p="カードを回して、気になるものをひらいてください。", open="ひらく", page="ページへ",
+    "ja": dict(en="Explore", h="思考の可視化を、ひとつずつ", p="カードを回して、気になるものをひらいてください。", open="ひらく", page="ページへ",
                prev="前のカード", next="次のカード", pause="自動で回るのを止める", play="自動で回す", close="閉じる", list="コンテンツの一覧"),
-    "en": dict(en="Explore", h="Explore Color & Shape, one card at a time", p="Turn the cards and open the one you want.", open="Open", page="Go to page",
+    "en": dict(en="Explore", h="Making thinking visible, one card at a time", p="Turn the cards and open the one you want.", open="Open", page="Go to page",
                prev="Previous card", next="Next card", pause="Stop turning", play="Turn automatically", close="Close", list="Contents"),
 }
 

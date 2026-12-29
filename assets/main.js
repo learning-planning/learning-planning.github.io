@@ -254,11 +254,16 @@ document.querySelectorAll('.exp').forEach(root => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, timer = null, hover = false, panel = null, opener = null;
   const lay = () => {
+    // カードを輪の上に並べる：前の1枚がいちばん下・手前、奥へ行くほど小さく上へ。真後ろのカードも前のカードの上からのぞく
+    const w = cards[0].offsetWidth || 280, narrow = innerWidth <= 620, mid = innerWidth <= 999;
+    const RX = w * (narrow ? .7 : mid ? .82 : .98), RZ = narrow ? 170 : 230, LIFT = narrow ? 74 : 96;
     cards.forEach((c, i) => {
       let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n;
-      const ad = Math.abs(d);
-      c.style.setProperty('--d', d); c.style.setProperty('--ad', Math.min(ad, 2));
-      c.classList.toggle('is-front', d === 0); c.classList.toggle('is-far', ad > 2);
+      const ad = Math.abs(d), th = d * 2 * Math.PI / n, back = (1 - Math.cos(th)) / 2;  // back：0＝前、1＝真後ろ
+      const v = { '--x': Math.sin(th) * RX + 'px', '--z': -back * 2 * RZ + 'px', '--y': Math.pow(back, .8) * LIFT + 'px',
+        '--r': -Math.sin(th) * 30 + 'deg', '--o': (1 - back * .45).toFixed(3), '--b': (1 - back * .42).toFixed(3), '--zi': Math.round(10 - back * 8) };
+      for (const k in v) c.style.setProperty(k, v[k]);
+      c.classList.toggle('is-front', d === 0); c.classList.remove('is-far');
       c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
       c.querySelectorAll('a').forEach(a => { a.tabIndex = d === 0 ? 0 : -1; });
     });
@@ -324,6 +329,7 @@ document.querySelectorAll('.exp').forEach(root => {
   };
   root.classList.add('ex-on');
   lay();
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(lay, 150); });
   if (location.hash) fromHash();
   if (!calm && !panel) start(); else stop();
   window.addEventListener('hashchange', fromHash);
