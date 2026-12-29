@@ -103,7 +103,7 @@ def _groups(lang, C):
                 "Masaki Uchikoshi is the institute’s Representative Director and a Specially Appointed Researcher at Ibaraki University (education). He was principal investigator of the KAKENHI project “Visualization of Thinking Process through Iro to Katachi (Colors and Shapes), which Combine Language and Image” (2021–2023).",
                 "Hiroki Miyamoto is a Director of the institute and a Lecturer at Ibaraki University (Graduate School of Education, Teaching Methods Development course). Working mainly in moral education, he studies how images and words connect, drawing on psychology and cognitive science."]),
             ("Who is on the board?", [
-                "Representative Director [[Masaki Uchikoshi|/en/members.html#uchikoshi]] (Ibaraki University); Directors [[Hiroki Miyamoto|/en/members.html#miyamoto]] (Ibaraki University) and [[成井紀英|/en/members.html#narui]] (Rokko Education Office, Ibaraki Prefectural Board of Education); and Auditor [[Yuri Imaizumi|/en/members.html#imaizumi]] (Lecturer, Ibaraki University). See [[Our team|/en/members.html]]."]),
+                "Representative Director [[Masaki Uchikoshi|/en/members.html#uchikoshi]] (Ibaraki University); Directors [[Hiroki Miyamoto|/en/members.html#miyamoto]] (Ibaraki University) and [[Norihide Narui|/en/members.html#narui]] (Rokko Education Office, Ibaraki Prefectural Board of Education); and Auditor [[Yuri Imaizumi|/en/members.html#imaizumi]] (Lecturer, Ibaraki University). See [[Our team|/en/members.html]]."]),
         ]),
         ("more", "Books, videos and news", "c", "#9A6B3F", [
             ("Is there a book in English?", [

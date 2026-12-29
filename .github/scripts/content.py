@@ -55,14 +55,14 @@ REDIRECTS = {k: v for k, v in REDIRECTS.items() if v}
 OFFICERS = {
     "ja": [("代表理事", "打越正貴"), ("理事", "宮本浩紀"), ("理事", "成井紀英"), ("監事", "今泉友里")],
     "en": [("Representative Director", "Masaki Uchikoshi (打越正貴)"), ("Director", "Hiroki Miyamoto (宮本浩紀)"),
-           ("Director", "成井紀英"), ("Auditor", "Yuri Imaizumi (今泉友里)")],
+           ("Director", "Norihide Narui (成井紀英)"), ("Auditor", "Yuri Imaizumi (今泉友里)")],
 }
 
 # 役員紹介ページ（/members.html・/en/members.html）。名前で検索したときにこのサイトが出るように、
 # フルネーム・読み・所属をページ本文・タイトル・構造化データ（Person）に入れている（2026年12月5日、ご依頼）。
 # 所属は KAKEN（科研費データベース）・researchmap（2026年12月確認）と、ご本人からのお知らせによる。変わったらここを直す。
 # 2026年12月5日ご依頼：打越正貴＝茨城大学 教育学野 特命研究員、成井紀英＝茨城県教育庁 鹿行教育事務所。
-# 成井紀英の読み・ローマ字は未確認のため空欄（わかったら kana・en に入れる）。
+# 成井紀英の読み・ローマ字は 2026年12月30日ご依頼で「Norihide Narui」（英語版はすべてこの表記。読みはそこから「なるい のりひで」）。
 IBADAI = {"@type": "CollegeOrUniversity", "name": "茨城大学", "alternateName": "Ibaraki University", "url": "https://www.ibaraki.ac.jp/"}
 MEMBERS = [
     dict(id="uchikoshi", name="打越正貴", kana="うちこし まさき", en="Masaki Uchikoshi", shape=("c", "#EB5F0A"),
@@ -89,7 +89,7 @@ MEMBERS = [
          knows=["色と形", "イメージ", "道徳教育", "教育方法", "思考の可視化"],
          org={"@type": "EducationalOrganization", "name": "茨城大学 大学院教育学研究科 教育実践高度化専攻 教育方法開発コース",
               "parentOrganization": IBADAI}),
-    dict(id="narui", name="成井紀英", kana="", en="", shape=("s", "#8B0000"),
+    dict(id="narui", name="成井紀英", kana="なるい のりひで", en="Norihide Narui", shape=("s", "#8B0000"),
          role_ja="理事", role_en="Director",
          aff_ja="茨城県教育庁 鹿行教育事務所", aff_en="Rokko Education Office, Ibaraki Prefectural Board of Education",
          bio_ja=["小学校の教室での実践をもとに、「色と形」を使った授業の研究に取り組んでいます。",
@@ -256,7 +256,7 @@ UI = {
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
         members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ",
-        foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, Narui Norihide, Yuri Imaizumi",
+        foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, Norihide Narui, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
         org_desc="A Japanese nonprofit general incorporated association that brings Color & Shape, a research-based, image-first learning method, to schools, companies and care settings. An Ibaraki University Venture.",
@@ -835,7 +835,7 @@ def _members_page(lang, H):
                 '<a href="/en/publications.html">Books</a>　<a href="/en/about.html">About us</a>　<a href="/en/faq.html">FAQ</a></p>')
         title = "Our team: Masaki Uchikoshi, Hiroki Miyamoto and the board | Learning Planning Institute"
         desc = ("The board of the Learning Planning Institute: Representative Director Masaki Uchikoshi (Ibaraki University), "
-                "Director Hiroki Miyamoto (Ibaraki University), Director 成井紀英 (Ibaraki Prefectural Board of Education) and Auditor Yuri Imaizumi (Ibaraki University). "
+                "Director Hiroki Miyamoto (Ibaraki University), Director Norihide Narui (Ibaraki Prefectural Board of Education) and Auditor Yuri Imaizumi (Ibaraki University). "
                 "They research and teach Color & Shape, an image-first learning method from Japan.")
         alt = "/members.html"
     body += f'<section class="band"><div class="wrap"><div class="members">{"".join(cards)}</div>{foot}</div></section>'
