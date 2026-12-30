@@ -1790,3 +1790,21 @@ body.home .qnav .go .arr{margin-left:6px}
 .ct-note{margin-top:clamp(24px,3vw,36px)}
 @media (max-width:1000px){.ct-flow{grid-template-columns:1fr 1fr}.ct-about,.ct-two{grid-template-columns:1fr}}
 @media (max-width:560px){.ct-flow{grid-template-columns:1fr}}
+
+/* ワークショップ／研修：3つのステップは、ワークショップと研修に共通するコンセプト（12/30 ご依頼で、プログラムの一覧と見せ方を分けた）。
+   暗い帯に、番号つきの3つを矢印でつないで並べる。プログラムのカードには「3つのステップでの進め方」の小見出し */
+.wk-concept .wk-levels{gap:clamp(34px,4vw,56px)}
+.wk-concept .wk-lv{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-top:5px solid var(--lv);color:#fff}
+.wk-concept .wk-lv p{color:rgba(255,255,255,.86)}
+.wk-concept .wk-lv .wk-lvname{color:var(--lv)}
+.wk-concept .wk-lv .wk-lven{color:rgba(255,255,255,.62)}
+.wk-concept .wk-lv .wk-scope{border-top-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7)}
+.wk-concept .wk-lv .wk-scope b{color:#fff}
+.wk-no{position:absolute;top:-22px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--lv);color:#2a221c;display:grid;place-items:center;font:700 20px/1 var(--en)}
+.wk-concept .wk-lv+.wk-lv::before{content:"";position:absolute;left:calc(-1 * clamp(34px,4vw,56px) / 2 - 9px);top:50%;width:18px;height:18px;border-top:3px solid rgba(255,255,255,.55);border-right:3px solid rgba(255,255,255,.55);transform:translateY(-50%) rotate(45deg)}
+.wk-concept .wk-base{background:rgba(255,255,255,.08);color:#fff}
+.wk-concept .wk-base p{color:rgba(255,255,255,.86)}
+.wk-concept .wk-base .btn{color:#fff;border-color:rgba(255,255,255,.7)}
+.wk-concept .wk-base .btn:hover{background:#fff;color:#2a221c}
+.wk-vh{margin:6px 0 0 !important;font-size:13.5px !important;font-weight:700;color:var(--muted)}
+@media (max-width:1000px){.wk-concept .wk-lv+.wk-lv::before{left:50%;top:calc(-1 * clamp(34px,4vw,56px) / 2 - 12px);transform:translateX(-50%) rotate(135deg)}}

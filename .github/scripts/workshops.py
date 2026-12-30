@@ -15,6 +15,8 @@ PATHS = {"ja": "/workshops.html", "en": "/en/workshops.html"}
 
 # ステップの色（チップ・カードの線）。メニューの印（.mk）とは別の飾り。
 LV_COL = {"mise": "#EB5F0A", "yori": "#37790A", "tsuku": "#660AAA"}
+# 暗い背景（コンセプトの帯）で読みやすい明るめの色（2026年12月30日）
+LV_LIGHT = {"mise": "#F7A26A", "yori": "#9BD07A", "tsuku": "#C79BF0"}
 
 TX = {
     "ja": dict(
@@ -28,8 +30,9 @@ TX = {
         toc=[("steps", "3つのステップ"), ("workshops", "ワークショップ"), ("training", "研修"), ("start", "どれから始める？"),
              ("course", "認定資格講座"), ("record", "これまでの実施")],
         toc_label="このページの内容",
-        lv_en="Three steps", lv_h="3つのステップ",
-        lv_p="どのプログラムも、参加者どうしの交流のしかたで3つのステップに分けています。どのステップでも、色と形の両方を使います。",
+        lv_en="Concept", lv_h="ワークショップと研修に共通する、3つのステップ",
+        lv_p="ワークショップも研修も、この3つのステップに沿って組み立てます。どのステップでも色と形の両方を使い、参加者どうしの交流のしかたで分けています。",
+        vers_h="3つのステップでの進め方",
         scope="見つめる範囲",
         levels=[
             ("mise", "picture", "〈じぶんをしる〉", "Step 1 · Know yourself",
@@ -116,8 +119,9 @@ TX = {
         toc=[("steps", "Three steps"), ("workshops", "Workshops"), ("training", "Training"), ("start", "Where to start"),
              ("course", "Certification"), ("record", "Past workshops")],
         toc_label="On this page",
-        lv_en="Three steps", lv_h="Three steps",
-        lv_p="Every program moves through three steps, set by how participants engage with one another. Every step uses both color and shape.",
+        lv_en="Our approach", lv_h="Three steps behind every workshop and training",
+        lv_p="All our workshops and training follow these three steps. Every step uses both color and shape; what changes is how participants engage with one another.",
+        vers_h="How it runs through the three steps",
         scope="Focus",
         levels=[
             ("mise", "picture", "Know yourself", "Step 1",
@@ -240,7 +244,7 @@ def _program(lang, H, T, d):
     vers = "".join(f'<li>{_chip(lang, H, lv, T)}<span>{t(name)}</span>{f"<em>{t(tm)}</em>" if tm else ""}</li>' for lv, name, tm in d["vers"])
     meta = "".join(f'<div><dt>{t(k)}</dt><dd>{t(v)}</dd></div>' for k, v in d["meta"])
     return (f'<article class="wk-prog" style="--k:{d["col"]}"><div class="wk-ph">{H.icon(d["icon"], d["col"])}<span class="en">{d["en"]}</span></div>'
-            f'<h3>{t(d["h"])}</h3><p>{t(d["p"])}</p><ul class="wk-vers">{vers}</ul><dl class="wk-meta">{meta}</dl></article>')
+            f'<h3>{t(d["h"])}</h3><p>{t(d["p"])}</p><p class="wk-vh">{t(T["vers_h"])}</p><ul class="wk-vers">{vers}</ul><dl class="wk-meta">{meta}</dl></article>')
 
 
 def pages(lang, H, C):
@@ -253,9 +257,10 @@ def pages(lang, H, C):
     lead = "<br>".join(t(x) for x in T["lead"])
     head = H.phero(lang, T["en"], T["h1"], lead, k, col, hexcol, T["crumbs"])
     toc = "".join(f'<li><a href="#{i}">{t(x)}</a></li>' for i, x in T["toc"])
-    lv = "".join(f'<li class="wk-lv" style="--lv:{LV_COL[key]}">{H.icon(ic, LV_COL[key])}<p class="wk-lvname">{t(name) if ja else name}</p>'
+    # 3つのステップ＝ワークショップと研修に共通する考え方（コンセプト）。2026年12月30日ご依頼で、プログラムの一覧と見せ方を分けた
+    lv = "".join(f'<li class="wk-lv" style="--lv:{LV_LIGHT[key]}"><span class="wk-no" aria-hidden="true">{i}</span>{H.icon(ic, LV_LIGHT[key])}<p class="wk-lvname">{t(name) if ja else name}</p>'
                  f'<p class="wk-lven">{sub}</p><p>{t(p)}</p><p class="wk-scope"><b>{t(T["scope"])}</b>{t(scope)}</p></li>'
-                 for key, ic, name, sub, p, scope in T["levels"])
+                 for i, (key, ic, name, sub, p, scope) in enumerate(T["levels"], 1))
     base = "".join(f"<p>{t(x)}</p>" for x in T["base_p"])
     ws = "".join(_program(lang, H, T, d) for d in T["ws"])
     tr = "".join(_program(lang, H, T, d) for d in T["tr"])
@@ -263,8 +268,8 @@ def pages(lang, H, C):
     bl, bh = T["base_btn"]
     rl, rh = T["rec_more"]
     body = head + f'''<nav class="band tight faq-toc-band" aria-label="{T["toc_label"]}"><div class="wrap"><ul class="faq-toc wk-toc">{toc}</ul></div></nav>
-<section class="band white" id="steps" aria-labelledby="steps-h"><div class="wrap">
-<div class="sec-head" style="--k:var(--c2)"><span class="en">{T["lv_en"]}</span><h2 id="steps-h">{t(T["lv_h"])}</h2><p>{t(T["lv_p"])}</p></div>
+<section class="band dark wk-concept" id="steps" aria-labelledby="steps-h"><div class="wrap">
+<div class="sec-head" style="--k:#F7B98E"><span class="en">{T["lv_en"]}</span><h2 id="steps-h">{t(T["lv_h"])}</h2><p>{t(T["lv_p"])}</p></div>
 <ol class="wk-levels">{lv}</ol>
 <div class="wk-base"><h3>{t(T["base_h"])}</h3>{base}<a class="btn" href="{bh}">{btn(bl)} →</a></div>
 </div></section>
