@@ -297,8 +297,11 @@ def header(lang, cur, alt):
                                          or (href.endswith(".html") and cur.startswith(href[:-5] + "-"))) else ""  # 下の階層（why-image-〇〇・research-map）も
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
-    items.append(f'<li class="only-sp"><a href="{L["workshops"]}"' + (' aria-current="page"' if cur == L["workshops"] else "") +
-                 f'><span class="mk {C.WORKSHOP_MARK[0]}" style="--k:{C.WORKSHOP_MARK[1]}"></span>{esc(L["workshops_label"])}</a></li>')  # 2026年12月30日
+    # ワークショップ／研修：PC幅のヘッダーのメニューにも出す（2026年12月30日ご依頼「トップの一番上の選べるところ・各ページにも」）。
+    # 認定資格講座（/certification.html）を開いているときは、PC幅のメニューでだけ選ばれた表示にする（スマホのメニューには認定資格講座が別にあるため）
+    ws_ac = ' aria-current="page"' if cur == L["workshops"] else (' class="parent"' if cur == L["cert"] else "")
+    items.append(f'<li class="ws"><a href="{L["workshops"]}"{ws_ac}><span class="mk {C.WORKSHOP_MARK[0]}" style="--k:{C.WORKSHOP_MARK[1]}"></span>'
+                 f'<span class="short">{esc(L["workshops_short"])}</span><span class="full">{esc(L["workshops_label"])}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["cert"]}"' + (' aria-current="page"' if cur == L["cert"] else "") +
                  f'><span class="mk {C.CERT_MARK[0]}" style="--k:{C.CERT_MARK[1]}"></span>{esc(L["cert_label"])}</a></li>')  # 2026年12月30日
     items.append(f'<li class="only-sp"><a href="{L["faq"]}"' + (' aria-current="page"' if cur == L["faq"] else "") +

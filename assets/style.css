@@ -1487,6 +1487,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
  .head .gnav a{padding:9px 10px;gap:6px;font-size:13.5px}
  html[lang=en] .head .gnav a{font-size:14.5px}
  .head .brand b{font-size:18px}
+ .head .gnav a.parent{background:var(--sand);font-weight:700}  /* 認定資格講座のページでは「ワークショップ／研修」を選ばれた表示に（12/30） */
 }
 
 /* 期間で選ぶ（12/27 ご依頼。道徳教材マップ）：マップの上の「すべての年／年代を区切る」 */
