@@ -12,9 +12,9 @@ JA = [
     ("2024年3月31日", "『ことばをひきだす授業論［改訂版］』を刊行", "/publications.html#book-2", "出版情報", 0),
     ("2024年", "前身の組織として、笠間市でワークショップを実施", "/workshops.html", "ワークショップ／研修", 0),
     ("2024年8月〜2025年7月", "小学館「みんなの教育技術」で「色と形」の連載（全5回）", "/#pickup", "ピックアップ", 0),
-    ("2026年4月18日", "一般社団法人ラーニング・プランニング研究所を設立", "/about.html", "設立の主旨", 1),
-    ("2026年11月16日", "茨城大学から「茨城大学発ベンチャー」の称号を授与される", "/blog/ibaraki-university-venture.html", "お知らせ", 1),
-    ("2026年12月4日", "いまのホームページを公開。英語版も用意", "/", "ホーム", 1),
+    ("2026年4月18日", "一般社団法人ラーニング・プランニング研究所を設立", "/about.html", "設立の主旨", 0),
+    ("2026年11月16日", "茨城大学から「茨城大学発ベンチャー」の称号を授与される", "/blog/ibaraki-university-venture.html", "お知らせ", 0),
+    ("2026年12月4日", "いまのホームページを公開。英語版も用意", "/", "ホーム", 0),
     ("2026年12月24日", "noteの記事を解説する動画を公開", "/videos.html", "動画", 0),
     ("2026年12月25日", "「研究業績」と、論文のつながりマップを公開", "/research.html", "研究業績", 0),
     ("2026年12月27日", "「道徳教材マップ」を公開。1つ目の教材は「手品師」", "/moral-maps/", "道徳教材マップ", 0),
@@ -27,9 +27,9 @@ EN = [
     ("March 31, 2024", "Revised edition of our second book published", "/en/publications.html", "Books", 0),
     ("2024", "Workshops in Kasama City, held as our predecessor group", "/en/workshops.html", "Workshops", 0),
     ("August 2024 – July 2025", "Five-part series on Color &amp; Shape for a Japanese teachers’ website", "/en/#pickup", "Highlights", 0),
-    ("April 18, 2026", "Learning Planning Institute founded", "/en/about.html", "About us", 1),
-    ("November 16, 2026", "Named an Ibaraki University Venture", "/en/blog/ibaraki-university-venture.html", "News", 1),
-    ("December 4, 2026", "This website opens, with an English edition", "/en/", "Home", 1),
+    ("April 18, 2026", "Learning Planning Institute founded", "/en/about.html", "About us", 0),
+    ("November 16, 2026", "Named an Ibaraki University Venture", "/en/blog/ibaraki-university-venture.html", "News", 0),
+    ("December 4, 2026", "This website opens, with an English edition", "/en/", "Home", 0),
     ("December 24, 2026", "First video talking through one of our essays", "/en/videos.html", "Videos", 0),
     ("December 25, 2026", "Research page and map of connected papers published", "/en/research.html", "Research", 0),
     ("December 27, 2026", "Moral Story Maps open, starting with “The Magician”", "/en/moral-maps/", "Story maps", 0),
@@ -87,8 +87,6 @@ CSS = """<style>
 .hs-tl b{font-family:var(--mincho);font-size:17px}
 .hs-tl p{margin:0}
 .hs-tl a{font-size:14px;color:var(--muted);white-space:nowrap}
-.hs-tl .on{background:var(--sand);padding-inline:16px;margin-inline:-16px}
-.hs-tl .on p{font-weight:700}
 .hs-w{border-top:1px solid var(--line);padding:clamp(34px,5vw,56px) 0}
 .hs-w:first-of-type{border-top:0;padding-top:0}
 .hs-w .nm{display:flex;align-items:center;gap:10px;color:var(--k);font-weight:700;margin:0}
