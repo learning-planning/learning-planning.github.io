@@ -243,13 +243,13 @@ def project_section(lang, H):
 # ボタン（details）を開くと、YouTube のプライバシー強化モードのプレーヤーをその場で読み込む（assets/main.js の details.wk-video）。
 # 英語版ページには英語版の動画（できるまでは日本語版に「in Japanese」）。
 VIDEOS = {
-    "ws": {"ja": "uzQK9G7L390", "en": None},
-    "tr": {"ja": "t0HFb6D9xzk", "en": None},
+    "ws": {"ja": "uzQK9G7L390", "en": "t-UpiFf2bNk"},
+    "tr": {"ja": "t0HFb6D9xzk", "en": "p-atIjq0Iqg"},
 }
 VTX = {
     "ja": dict(btn="動画で雰囲気を見る", len="約2分・音声あり", yt="YouTube で見る",
                cap={"ws": "「色と形」のワークショップ（ワークショップA）の進み方", "tr": "3つの研修の進み方"}),
-    "en": dict(btn="Watch a short video", len="about 2 minutes, with narration", yt="Watch on YouTube", ja_note=" (in Japanese)",
+    "en": dict(btn="Watch a short video", len="about 1 minute, with narration", ja_len="about 2 minutes, with narration", yt="Watch on YouTube", ja_note=" (in Japanese)",
                cap={"ws": "How a Color & Shape workshop (Workshop A) runs", "tr": "How the three trainings run"}),
 }
 
@@ -263,7 +263,7 @@ def _video(lang, H, key):
     url = f"https://youtu.be/{vid}"
     t = (lambda s: H.esc(s)) if lang == "en" else (lambda s: H.jp(s))
     return (f'<details class="wk-video"><summary><span class="wk-vbtn">{YT.PLAY}<span>{H.esc(T["btn"])}</span></span>'
-            f'<span class="wk-vlen">{H.esc(T["len"] + note)}</span></summary>'
+            f'<span class="wk-vlen">{H.esc((T.get("ja_len", T["len"]) if note else T["len"]) + note)}</span></summary>'
             f'<div class="wk-vbox"><div class="yt"><a class="yt-play" href="{url}" data-yt="{vid}" target="_blank" rel="noopener" aria-label="{H.esc(cap)}">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">{YT.PLAY}</a></div>'
             f'<p class="wk-vcap">{t(cap)}<a href="{url}" target="_blank" rel="noopener">{H.esc(T["yt"])} ↗</a></p></div></details>')
