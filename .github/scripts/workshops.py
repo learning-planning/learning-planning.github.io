@@ -1,7 +1,7 @@
 """ワークショップ／研修のページ（/workshops.html・/en/workshops.html）。content.py の pages() から読み込まれます。
 
 2026年12月30日、ご依頼により追加。素案（Claude のドキュメント「研修・ワークショップ・資格講座の素案」）をもとにした公開用のページ。
-- どのプログラムも、参加者どうしの交流のさせ方で3つのレベルに分ける：〈じぶんをしる〉〈ともによりそう〉〈いきるをつくる〉（どのレベルも色と形の両方を使う）。
+- どのプログラムも、参加者どうしの交流のさせ方で3つのステップに分ける：〈じぶんをしる〉〈ともによりそう〉〈いきるをつくる〉（どのステップも色と形の両方を使う）。
 - 認定資格講座の段階は ベーシック〈じぶんをしる〉→ アドバンスト〈ともによりそう〉→ エキスパート〈いきるをつくる〉（12/30 ご本人が決定）。
 - トップのページ案内では「よくある質問」の前に置く（お問い合わせは横いっぱいで大きめ）。ヘッダーのメニューには入れていない
   （スマホのメニューとフッターのサイトマップには「よくある質問」と同じく入れる）。印は WORKSHOP_MARK（content.py）。
@@ -13,7 +13,7 @@
 
 PATHS = {"ja": "/workshops.html", "en": "/en/workshops.html"}
 
-# レベルの色（チップ・カードの線）。メニューの印（.mk）とは別の飾り。
+# ステップの色（チップ・カードの線）。メニューの印（.mk）とは別の飾り。
 LV_COL = {"mise": "#EB5F0A", "yori": "#37790A", "tsuku": "#660AAA"}
 
 TX = {
@@ -21,24 +21,24 @@ TX = {
         title="ワークショップ／研修｜「色と形」のワークショップ・教員研修・組織づくり・認定資格講座｜一般社団法人ラーニング・プランニング研究所",
         desc=("「色と形」で気持ちと考えを見えるかたちにするワークショップ、教員研修（子どもの気持ちの変化・思考の可視化）、"
               "同僚どうしの意思疎通の研修、校長経験者と考える学校の働き方、認定ファシリテーター講座。"
-              "どのプログラムも〈じぶんをしる〉〈ともによりそう〉〈いきるをつくる〉の3つのレベルで組み立てます。"),
+              "どのプログラムも〈じぶんをしる〉〈ともによりそう〉〈いきるをつくる〉の3つのステップで組み立てます。"),
         en="Workshops &amp; Training", h1="ワークショップ／研修",
         lead=["「色と形」で、気持ちと考えを見えるかたちに。", "学校・地域・会社・自治体の目的に合わせて、ワークショップ・研修・認定資格講座を行います。"],
         crumbs=[("ホーム", "/"), ("ワークショップ／研修", "/workshops.html")],
-        toc=[("levels", "3つのレベル"), ("workshops", "ワークショップ"), ("training", "研修"), ("start", "どれから始める？"),
+        toc=[("steps", "3つのステップ"), ("workshops", "ワークショップ"), ("training", "研修"), ("start", "どれから始める？"),
              ("course", "認定資格講座"), ("record", "これまでの実施")],
         toc_label="このページの内容",
-        lv_en="Three levels", lv_h="3つのレベル",
-        lv_p="どのプログラムも、参加者どうしの交流のさせ方で3つのレベルに分けています。どのレベルでも、色と形の両方を使います。",
+        lv_en="Three steps", lv_h="3つのステップ",
+        lv_p="どのプログラムも、参加者どうしの交流のさせ方で3つのステップに分けています。どのステップでも、色と形の両方を使います。",
         scope="見つめる範囲",
         levels=[
-            ("mise", "picture", "〈じぶんをしる〉", "Know yourself",
+            ("mise", "picture", "〈じぶんをしる〉", "Step 1 · Know yourself",
              "描いたものを見せ合い、参加者どうしや組織の中の交流を生みます。同じことばなのに、人によって表し方が違う。その違いから、自分の見方や感じ方に気づき、仲間の一面に出会います。",
              "自分と、目の前の仲間"),
-            ("yori", "chat", "〈ともによりそう〉", "Stand together",
+            ("yori", "chat", "〈ともによりそう〉", "Step 2 · Stand together",
              "相手の気持ちに寄り添う力を養い、組織の中に寄り添いを育てます。ほかの人の作品をどう受けとめるかを一人ひとりが決め、問いで相手のことばを引き出し、自分の作品と照らし合わせて、自分の経験や知識、思いを振り返ります。",
              "相手と自分"),
-            ("tsuku", "sprout", "〈いきるをつくる〉", "Shape our lives",
+            ("tsuku", "sprout", "〈いきるをつくる〉", "Step 3 · Shape our lives",
              "交流と対話を経て、組織の共通の理念や課題を見極め、地域や社会をどうつくっていくか、どう生きていくかを考えます。自分が生きる地域や国、地球のこと、組織が社会の中で果たす意味、そこで働くやりがいを、みんなで探し、つくりあげます。",
              "地域・社会・組織"),
         ],
@@ -83,7 +83,7 @@ TX = {
                        ("対象", "学校の管理職・主任、会社の部長・課長・チームリーダー、自治体の課長・係長など")]),
         ],
         start_en="Where to start", start_h="どれから始める？",
-        start_p="ご相談の内容に合わせて、どのレベルから始めるかを一緒に決め、〈じぶんをしる〉→〈ともによりそう〉→〈いきるをつくる〉の順に積み上げていきます。",
+        start_p="ご相談の内容に合わせて、どのステップから始めるかを一緒に決め、〈じぶんをしる〉→〈ともによりそう〉→〈いきるをつくる〉の順に積み上げていきます。",
         start_th=("ご相談の例", "おすすめ"),
         start=[("学校の校内研修で「色と形」を知りたい", "ワークショップA〈じぶんをしる〉→ 研修2（基礎編から）"),
                ("子どもの気持ちの変化に早く気づきたい", "研修1"),
@@ -117,25 +117,25 @@ TX = {
     "en": dict(
         title="Workshops & training: Color & Shape workshops, teacher training, team building and facilitator certification | Learning Planning Institute",
         desc=("Workshops that make feelings and thinking visible with Color & Shape, teacher training (noticing how students feel, making thinking visible), "
-              "team communication training, a school-leadership workshop with former principals, and facilitator certification, all built on three levels: Know yourself, Stand together and Shape our lives."),
+              "team communication training, a school-leadership workshop with former principals, and facilitator certification, all built on three steps: Know yourself, Stand together and Shape our lives."),
         en="Workshops &amp; Training", h1="Workshops &amp; training",
         lead=["Make feelings and thinking visible with Color &amp; Shape.",
               "We run workshops, training and a facilitator certification for schools, communities, companies and local governments."],
         crumbs=[("Home", "/en/"), ("Workshops & training", "/en/workshops.html")],
-        toc=[("levels", "Three levels"), ("workshops", "Workshops"), ("training", "Training"), ("start", "Where to start"),
+        toc=[("steps", "Three steps"), ("workshops", "Workshops"), ("training", "Training"), ("start", "Where to start"),
              ("course", "Certification"), ("record", "Past workshops")],
         toc_label="On this page",
-        lv_en="Three levels", lv_h="Three levels",
-        lv_p="Every program has three levels, set by how participants engage with one another. Every level uses both color and shape.",
+        lv_en="Three steps", lv_h="Three steps",
+        lv_p="Every program moves through three steps, set by how participants engage with one another. Every step uses both color and shape.",
         scope="Focus",
         levels=[
-            ("mise", "picture", "Know yourself", "Level 1",
+            ("mise", "picture", "Know yourself", "Step 1",
              "Participants show one another what they drew, and conversation starts, within the group and across the organization. One word, many ways of showing it: the differences reveal how you yourself see and feel, and let you meet a new side of the people around you.",
              "Yourself and the people around you"),
-            ("yori", "chat", "Stand together", "Level 2",
+            ("yori", "chat", "Stand together", "Step 2",
              "Participants practice standing alongside another person’s feelings, and the organization grows more caring. Each person decides how they will receive others’ work, asks questions that draw out the other person’s words, then holds their own work up against it to look back on their own experience, knowledge and feelings.",
              "The other person, and yourself"),
-            ("tsuku", "sprout", "Shape our lives", "Level 3",
+            ("tsuku", "sprout", "Shape our lives", "Step 3",
              "Through conversation, participants find the shared values and challenges of their organization and think about the community and society they want to build, and how they want to live: their town, their country, the planet, what their organization means to society, and what makes the work worth doing.",
              "Community, society and organization"),
         ],
@@ -147,7 +147,7 @@ TX = {
         ws_p="Hands-on sessions: participants draw, talk and take new insights home the same day.",
         ws=[
             dict(icon="pencil", col="#EB5F0A", en="Workshop A", h="Color &amp; Shape workshop",
-                 p="Everyone draws the same keyword in color and shape, then notices how their thinking and feelings move, through the differences between people and the change between their own drawings. There are three versions, one for each level.",
+                 p="Everyone draws the same keyword in color and shape, then notices how their thinking and feelings move, through the differences between people and the change between their own drawings. There are three versions, one for each step.",
                  vers=[("mise", "Draw and share", "90 min"), ("yori", "Receive, ask and compare", "120 min"),
                        ("tsuku", "Draw our future together", "Half a day, or 2 × 90 min")],
                  meta=[("Who", "Teachers, parents, community members and company staff. There are also versions for children, for parents with young children, for parents raising children, and for older adults"),
@@ -183,7 +183,7 @@ TX = {
                        ("Who", "School leaders, managers and team leaders at companies, section heads in local government")]),
         ],
         start_en="Where to start", start_h="Where to start",
-        start_p="We decide together which level to start from, then build up from Know yourself to Stand together to Shape our lives.",
+        start_p="We decide together which step to start from, then build up from Know yourself to Stand together to Shape our lives.",
         start_th=("If you want to…", "We suggest"),
         start=[("Introduce Color &amp; Shape at your school", "Workshop A (Know yourself), then Training 2 (basics)"),
                ("Notice sooner how students are feeling", "Training 1"),
@@ -277,8 +277,8 @@ def pages(lang, H, C):
     bl, bh = T["base_btn"]
     rl, rh = T["rec_more"]
     body = head + f'''<nav class="band tight faq-toc-band" aria-label="{T["toc_label"]}"><div class="wrap"><ul class="faq-toc wk-toc">{toc}</ul></div></nav>
-<section class="band white" id="levels" aria-labelledby="levels-h"><div class="wrap">
-<div class="sec-head" style="--k:var(--c2)"><span class="en">{T["lv_en"]}</span><h2 id="levels-h">{t(T["lv_h"])}</h2><p>{t(T["lv_p"])}</p></div>
+<section class="band white" id="steps" aria-labelledby="steps-h"><div class="wrap">
+<div class="sec-head" style="--k:var(--c2)"><span class="en">{T["lv_en"]}</span><h2 id="steps-h">{t(T["lv_h"])}</h2><p>{t(T["lv_p"])}</p></div>
 <ol class="wk-levels">{lv}</ol>
 <div class="wk-base"><h3>{t(T["base_h"])}</h3>{base}<a class="btn" href="{bh}">{t(bl)} →</a></div>
 </div></section>
