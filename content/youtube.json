@@ -1,6 +1,18 @@
 {
   "_note": "YouTube チャンネル「イメージでアタマの中が見える化プロジェクト」の動画（2026年12月28日、公開中の12本）。ビルドのときにチャンネルの RSS（公開中の動画だけが載る）を読み、新しい動画は自動で足す。ここには、RSS にない情報（分野 theme、日英のペア pair、英語版ページ用の題 title_en・説明 blurb_en、長さ duration、関連ページ map）と、RSS が読めないときの控えを書く。限定公開・非公開の動画は書かない。説明 blurb は YouTube の説明欄の書き出し（チャンネルの持ち主の文）を短くしたもの。",
   "videos": [
+    {"id": "luCqfegak8I", "kind": "short", "lang": "ja", "theme": "iro", "duration": "0:29",
+     "title": "毎日3分の「色ぬり」で小さな変化に気づく｜「色と形」の教員研修",
+     "blurb": "白抜きの曜日のことばに、毎日3分ほど色をぬる。その小さな変化に気づいて、寄り添って声をかけ、校内のチームにつなぐまでを学ぶ教員研修です。",
+     "title_en": "Three minutes of coloring a day, to notice small changes: a Color & Shape teacher training",
+     "blurb_en": "Students color in the name of the day for about three minutes each school day. Teachers learn to notice small changes, check in with care, and connect with the school team.",
+     "published": "2026-12-30T14:09:00+00:00"},
+    {"id": "Oc2TEnhYUqE", "kind": "short", "lang": "ja", "theme": "iro", "duration": "0:41",
+     "title": "同じことばなのに、表し方はみんな違う｜「色と形」のワークショップ",
+     "blurb": "白抜きの同じことばに、それぞれが色をぬって見せ合うと、表し方は一人ひとり違います。上手に描けるかどうかは、関係ありません。",
+     "title_en": "Same word, different ways to show it: a Color & Shape workshop",
+     "blurb_en": "Everyone colors in the same outlined word and shares it. Each way of showing it is different, and drawing skill does not matter.",
+     "published": "2026-12-30T14:08:00+00:00"},
     {"id": "uzQK9G7L390", "kind": "long", "lang": "ja", "theme": "iro", "duration": "1:58",
      "title": "「色と形」ワークショップの進め方｜白抜きのことばに色をぬって、見せ合い・対話する",
      "blurb": "「色と形」のワークショップが、どんなふうに進むのかを約2分で紹介します。全員に同じことばを示し、白抜きの文字に色をぬったり、形を変えたり描き足したりして、思いを見えるかたちにします。",
