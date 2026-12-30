@@ -152,6 +152,7 @@ https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.gith
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/color-in-hearts-and-balloons.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/cracking-face-emoji-mixed-feelings.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/doodled-notes-origin-story.html	2026-12-28
+https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/drawing-effect-memory-research.html	2026-12-31
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/drawing-the-word-speech.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/edo-period-letter-shapes.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/blog/emotion-tracking-devices.html	2026-12-28
@@ -185,6 +186,7 @@ https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.gith
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/color-in-hearts-and-balloons.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/cracking-face-emoji-mixed-feelings.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/doodled-notes-origin-story.html	2026-12-28
+https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/drawing-effect-memory-research.html	2026-12-31
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/drawing-the-word-speech.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/edo-period-letter-shapes.html	2026-12-28
 https://social-plugins.line.me/lineit/share?url=https%3A//learning-planning.github.io/en/blog/emotion-tracking-devices.html	2026-12-28
@@ -262,6 +264,7 @@ https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/color-in-hearts-and-balloons.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/cracking-face-emoji-mixed-feelings.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/doodled-notes-origin-story.html	2026-12-28
+https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/drawing-effect-memory-research.html	2026-12-31
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/drawing-the-word-speech.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/edo-period-letter-shapes.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/blog/emotion-tracking-devices.html	2026-12-28
@@ -295,6 +298,7 @@ https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/color-in-hearts-and-balloons.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/cracking-face-emoji-mixed-feelings.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/doodled-notes-origin-story.html	2026-12-28
+https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/drawing-effect-memory-research.html	2026-12-31
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/drawing-the-word-speech.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/edo-period-letter-shapes.html	2026-12-28
 https://www.facebook.com/sharer/sharer.php?u=https%3A//learning-planning.github.io/en/blog/emotion-tracking-devices.html	2026-12-28
@@ -373,6 +377,7 @@ https://www.pref.saitama.lg.jp/documents/232237/tejina5nen-30shinwa.pdf	2026-12-
 https://www.pref.saitama.lg.jp/documents/69973/sidou5kuro.pdf	2026-12-28
 https://www.pref.yamanashi.jp/documents/124560/r3-11doutoku-jirei01.pdf	2026-12-28
 https://www.psychologicalscience.org/journals/current-directions/0963721414550708/	2026-12-28
+https://www.psychologicalscience.org/publications/observer/obsonline/for-learning-drawing-a-picture-may-really-be-worth-a-thousand-words.html	2026-12-31
 https://www.samsung.com/ph/support/mobile-devices/samsung-health-features-on-galaxy-watch/	2026-12-28
 https://www.sayama-stm.ed.jp/e_kasi/index/doutokuken/06siryou/1nenme_6nen_sidouan.pdf	2026-12-28
 https://www.shobara-shobara-e.hiroshima-c.ed.jp/doutokusidouann.pdf	2026-12-28
@@ -387,17 +392,23 @@ https://www.who.int/europe/publications/i/item/9789289054553	2026-12-28
 https://www.youtube.com/@image-visualize-project	2026-12-28
 https://www.youtube.com/@image-visualize-project?sub_confirmation=1	2026-12-28
 https://www.youtube.com/shorts/Hm3Aek7grw8	2026-12-29
+https://www.youtube.com/shorts/Oc2TEnhYUqE	2026-12-31
 https://www.youtube.com/shorts/Uwz1kD2Eq0M	2026-12-29
 https://www.youtube.com/shorts/gTApOToonQE	2026-12-29
 https://www.youtube.com/shorts/iWansot5gYc	2026-12-29
 https://www.youtube.com/shorts/kWv50f43BQY	2026-12-29
 https://www.youtube.com/shorts/kmtlp_k1T1U	2026-12-29
 https://www.youtube.com/shorts/lhKa88WlN_M	2026-12-29
+https://www.youtube.com/shorts/luCqfegak8I	2026-12-31
 https://www.youtube.com/shorts/pW_ZTcHzodU	2026-12-29
 https://www.youtube.com/shorts/t4OzmE_YqKI	2026-12-29
 https://www.youtube.com/watch?v=NETM0b6pdJY	2026-12-29
 https://www.youtube.com/watch?v=Pa7TzrirWRc	2026-12-28
 https://www.youtube.com/watch?v=kmVsSdPHHIU	2026-12-29
+https://www.youtube.com/watch?v=p-atIjq0Iqg	2026-12-31
+https://www.youtube.com/watch?v=t-UpiFf2bNk	2026-12-31
+https://www.youtube.com/watch?v=t0HFb6D9xzk	2026-12-31
+https://www.youtube.com/watch?v=uzQK9G7L390	2026-12-31
 https://x.com/Suigoujugyo/status/1726941566978458026	2026-12-28
 https://x.com/Suigoujugyo/status/1818957233797173439	2026-12-28
 https://x.com/Suigoujugyo/status/1818957774207812086	2026-12-28
@@ -451,6 +462,7 @@ https://x.com/Suigoujugyo/status/2136364731434975293	2026-12-28
 https://x.com/intent/post?text=%E2%80%9CMeiji%E2%80%9D%E2%80%A6%20as%20a%20chocolate%20bar%3F%20What%20one%20student%20taught%20us&url=https%3A//learning-planning.github.io/en/blog/meiji-chocolate.html	2026-12-28
 https://x.com/intent/post?text=%E3%80%8C%E3%82%8F%E3%81%8B%E3%81%A3%E3%81%9F%EF%BC%81%E3%80%8D%E3%81%A8%E3%81%AF%E3%80%81%E8%87%AA%E5%88%86%E3%81%A8%E8%A8%80%E8%91%89%E3%81%8C%E3%81%A4%E3%81%AA%E3%81%8C%E3%82%8B%E3%81%93%E3%81%A8%E2%80%95%E2%80%95AI%E3%81%AE%E6%99%82%E4%BB%A3%E3%81%AB%E3%80%81%E5%AD%A6%E3%81%B6%E6%84%8F%E5%91%B3%E3%82%92%E8%80%83%E3%81%88%E3%82%8B&url=https%3A//learning-planning.github.io/blog/what-understanding-means.html	2026-12-28
 https://x.com/intent/post?text=%E3%80%8C%E5%AE%89%E5%9C%9F%E6%A1%83%E5%B1%B1%E6%99%82%E4%BB%A3%E3%80%8D%E3%82%92%E6%8F%8F%E3%81%84%E3%81%9F%E4%B8%80%E6%9E%9A%E3%81%AF%E3%80%81%E3%81%BE%E3%82%8B%E3%81%A7%E2%80%9C%E8%AC%8E%E8%A7%A3%E3%81%8D%E2%80%9D%E3%81%A0%E3%81%A3%E3%81%9F&url=https%3A//learning-planning.github.io/blog/azuchi-momoyama-riddle.html	2026-12-28
+https://x.com/intent/post?text=%E3%80%8C%E6%8F%8F%E7%94%BB%E5%8A%B9%E6%9E%9C%E3%80%8D%E3%81%A8%E3%81%AF%EF%BC%9F%E2%80%95%E2%80%95%E6%9B%B8%E3%81%8F%E3%82%88%E3%82%8A%E6%8F%8F%E3%81%8F%E3%81%BB%E3%81%86%E3%81%8C%E8%A6%9A%E3%81%88%E3%81%A6%E3%81%84%E3%82%8B%E3%81%A8%E3%81%84%E3%81%86%E7%A0%94%E7%A9%B6%E3%81%A8%E3%80%81%E6%8E%88%E6%A5%AD%E3%81%AE%E3%83%92%E3%83%B3%E3%83%88&url=https%3A//learning-planning.github.io/blog/drawing-effect-memory-research.html	2026-12-31
 https://x.com/intent/post?text=%E3%80%8C%E6%98%8E%E6%B2%BB%E3%80%8D%E3%81%AE%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%AF%E3%80%81%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%21%3F%E2%80%95%E2%80%95%E3%81%82%E3%82%8B%E7%94%B7%E5%AD%90%E7%94%9F%E5%BE%92%E3%81%8C%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%82%8C%E3%81%9F%E3%81%93%E3%81%A8&url=https%3A//learning-planning.github.io/blog/meiji-chocolate.html	2026-12-28
 https://x.com/intent/post?text=%E3%80%8C%E8%89%B2%E3%81%A8%E5%BD%A2%E3%80%8D%E3%81%A3%E3%81%A6%E3%81%AA%E3%81%AB%EF%BC%9F%E2%80%95%E2%80%95%E2%80%9C%E8%89%B2%E2%80%9D%E3%81%A7%E6%B0%97%E6%8C%81%E3%81%A1%E3%82%92%E3%80%81%E2%80%9C%E5%BD%A2%E2%80%9D%E3%81%A7%E7%9F%A5%E8%AD%98%E3%82%84%E7%B5%8C%E9%A8%93%E3%82%92&url=https%3A//learning-planning.github.io/blog/what-is-iro-to-katachi.html	2026-12-28
 https://x.com/intent/post?text=%E3%80%8C%E8%89%B2%E3%81%A8%E5%BD%A2%E3%80%8D%E3%81%AE%E3%82%B3%E3%83%84%E2%91%A0%E3%80%80%E5%BF%83%E6%83%85%E3%82%92%E8%A1%A8%E3%81%99%E3%81%AE%E3%81%AF%E3%83%8F%E3%83%BC%E3%83%88%E3%81%A0%E3%81%91%EF%BC%9F%E2%80%95%E2%80%95%E8%A1%A8%E7%8F%BE%E6%96%B9%E6%B3%95%E3%81%AF%E8%87%AA%E7%94%B1%E8%87%AA%E5%9C%A8&url=https%3A//learning-planning.github.io/blog/beyond-the-heart-shape.html	2026-12-28
@@ -501,6 +513,7 @@ https://x.com/intent/post?text=Teaching%20Japan%E2%80%99s%20Meiji%20era%3A%20bri
 https://x.com/intent/post?text=Teaching%20Japan%E2%80%99s%20Warring%20States%20period%3A%20a%20cross%20with%20two%20meanings&url=https%3A//learning-planning.github.io/en/blog/sengoku-period-sharing-work.html	2026-12-28
 https://x.com/intent/post?text=Teaching%20industry%20in%20Grade%205%3A%20from%20%E2%80%9Cheavy%20machines%E2%80%9D%20to%20six%20colors&url=https%3A//learning-planning.github.io/en/blog/industry-lesson-six-colors.html	2026-12-29
 https://x.com/intent/post?text=Teaching%20the%20Edo%20period%3A%20a%20round%20%E2%80%9Ce%E2%80%9D%20and%20an%20angular%20%E6%88%B8&url=https%3A//learning-planning.github.io/en/blog/edo-period-letter-shapes.html	2026-12-28
+https://x.com/intent/post?text=The%20drawing%20effect%3A%20drawing%20helps%20memory%20more%20than%20writing%20does&url=https%3A//learning-planning.github.io/en/blog/drawing-effect-memory-research.html	2026-12-31
 https://x.com/intent/post?text=The%20new%20Cracking%20Face%20emoji%3A%20two%20feelings%20in%20one%20picture&url=https%3A//learning-planning.github.io/en/blog/cracking-face-emoji-mixed-feelings.html	2026-12-28
 https://x.com/intent/post?text=To%20understand%20is%20to%20connect%20yourself%20with%20words%2C%20even%20in%20the%20age%20of%20AI&url=https%3A//learning-planning.github.io/en/blog/what-understanding-means.html	2026-12-28
 https://x.com/intent/post?text=Tracking%20feelings%20on%20your%20wrist%3A%20what%20Apple%2C%20Google%20and%20Samsung%20devices%20can%20and%20can%E2%80%99t%20do&url=https%3A//learning-planning.github.io/en/blog/emotion-tracking-devices.html	2026-12-28
@@ -516,5 +529,9 @@ https://x.com/intent/post?text=Why%20don%27t%20students%20talk%20more%3F%20What%
 https://x.com/intent/post?text=Why%20learning%20with%20color%20and%20shape%20works&url=https%3A//learning-planning.github.io/en/blog/color-and-shape-learning.html	2026-12-28
 https://x.com/suigoujugyo	2026-12-28
 https://yamanashi.repo.nii.ac.jp/records/465	2026-12-28
+https://youtu.be/p-atIjq0Iqg	2026-12-31
+https://youtu.be/t-UpiFf2bNk	2026-12-31
+https://youtu.be/t0HFb6D9xzk	2026-12-31
+https://youtu.be/uzQK9G7L390	2026-12-31
 https://ypir.lib.yamaguchi-u.ac.jp/yg/139/files/143361	2026-12-28
 https://zonesofregulation.com/	2026-12-28
