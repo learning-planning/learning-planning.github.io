@@ -45,6 +45,21 @@
     f.focus();
   });
 
+  // ワークショップ／研修の雰囲気動画（2026年12月30日）：ボタン（details）を開いたら、そのままプレーヤーを読み込む
+  document.addEventListener('toggle', e => {
+    const d = e.target;
+    if (!(d instanceof HTMLDetailsElement) || !d.matches('details.wk-video')) return;
+    const box = d.querySelector('.yt');
+    if (!box) return;
+    if (d.open) {
+      if (!box.dataset.orig) box.dataset.orig = box.innerHTML;
+      const a = box.querySelector('a.yt-play[data-yt]');
+      if (a) a.click();
+    } else if (box.dataset.orig && box.querySelector('iframe')) {
+      box.innerHTML = box.dataset.orig; box.classList.remove('playing');  // 閉じたら止める
+    }
+  }, true);
+
   // 引用のしかたの「閲覧日」：ページを開いた日を入れる（data-today="ja" / "en"）
   document.querySelectorAll('[data-today]').forEach(el => {
     const d = new Date();

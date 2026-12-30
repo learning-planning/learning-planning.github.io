@@ -239,6 +239,36 @@ def project_section(lang, H):
             f'<div class="btn-row"><a class="btn" href="{href}">{_btn(lang, H, label)} →</a></div>')
 
 
+# 雰囲気動画（2026年12月30日、ご依頼「ボタンを押せば雰囲気動画を確認できるように埋め込む」）。
+# ボタン（details）を開くと、YouTube のプライバシー強化モードのプレーヤーをその場で読み込む（assets/main.js の details.wk-video）。
+# 英語版ページには英語版の動画（できるまでは日本語版に「in Japanese」）。
+VIDEOS = {
+    "ws": {"ja": "uzQK9G7L390", "en": None},
+    "tr": {"ja": "t0HFb6D9xzk", "en": None},
+}
+VTX = {
+    "ja": dict(btn="動画で雰囲気を見る", len="約2分・音声あり", yt="YouTube で見る",
+               cap={"ws": "「色と形」のワークショップ（ワークショップA）の進み方", "tr": "3つの研修の進み方"}),
+    "en": dict(btn="Watch a short video", len="about 2 minutes, with narration", yt="Watch on YouTube", ja_note=" (in Japanese)",
+               cap={"ws": "How a Color & Shape workshop (Workshop A) runs", "tr": "How the three trainings run"}),
+}
+
+
+def _video(lang, H, key):
+    import youtube as YT
+    T = VTX[lang]
+    vid = VIDEOS[key].get(lang) or VIDEOS[key]["ja"]
+    note = T.get("ja_note", "") if (lang == "en" and not VIDEOS[key].get("en")) else ""
+    cap = T["cap"][key] + note
+    url = f"https://youtu.be/{vid}"
+    t = (lambda s: H.esc(s)) if lang == "en" else (lambda s: H.jp(s))
+    return (f'<details class="wk-video"><summary><span class="wk-vbtn">{YT.PLAY}<span>{H.esc(T["btn"])}</span></span>'
+            f'<span class="wk-vlen">{H.esc(T["len"] + note)}</span></summary>'
+            f'<div class="wk-vbox"><div class="yt"><a class="yt-play" href="{url}" data-yt="{vid}" target="_blank" rel="noopener" aria-label="{H.esc(cap)}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">{YT.PLAY}</a></div>'
+            f'<p class="wk-vcap">{t(cap)}<a href="{url}" target="_blank" rel="noopener">{H.esc(T["yt"])} ↗</a></p></div></details>')
+
+
 def _program(lang, H, T, d):
     t = lambda s: _t(lang, H, s)
     vers = "".join(f'<li>{_chip(lang, H, lv, T)}<span>{t(name)}</span>{f"<em>{t(tm)}</em>" if tm else ""}</li>' for lv, name, tm in d["vers"])
@@ -275,10 +305,12 @@ def pages(lang, H, C):
 </div></section>
 <section class="band" id="workshops" aria-labelledby="ws-h"><div class="wrap">
 <div class="sec-head" style="--k:var(--c1)"><span class="en">{T["ws_en"]}</span><h2 id="ws-h">{t(T["ws_h"])}</h2><p>{t(T["ws_p"])}</p></div>
+{_video(lang, H, "ws")}
 <div class="wk-progs">{ws}</div>
 </div></section>
 <section class="band white" id="training" aria-labelledby="tr-h"><div class="wrap">
 <div class="sec-head" style="--k:var(--c3)"><span class="en">{T["tr_en"]}</span><h2 id="tr-h">{t(T["tr_h"])}</h2><p>{t(T["tr_p"])}</p></div>
+{_video(lang, H, "tr")}
 <div class="wk-progs three">{tr}</div>
 </div></section>
 <section class="band" id="start" aria-labelledby="st-h"><div class="wrap">

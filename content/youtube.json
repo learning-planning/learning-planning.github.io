@@ -1,6 +1,18 @@
 {
   "_note": "YouTube チャンネル「イメージでアタマの中が見える化プロジェクト」の動画（2026年12月28日、公開中の12本）。ビルドのときにチャンネルの RSS（公開中の動画だけが載る）を読み、新しい動画は自動で足す。ここには、RSS にない情報（分野 theme、日英のペア pair、英語版ページ用の題 title_en・説明 blurb_en、長さ duration、関連ページ map）と、RSS が読めないときの控えを書く。限定公開・非公開の動画は書かない。説明 blurb は YouTube の説明欄の書き出し（チャンネルの持ち主の文）を短くしたもの。",
   "videos": [
+    {"id": "uzQK9G7L390", "kind": "long", "lang": "ja", "theme": "iro", "duration": "1:58",
+     "title": "「色と形」ワークショップの進め方｜白抜きのことばに色をぬって、見せ合い・対話する",
+     "blurb": "「色と形」のワークショップが、どんなふうに進むのかを約2分で紹介します。全員に同じことばを示し、白抜きの文字に色をぬったり、形を変えたり描き足したりして、思いを見えるかたちにします。",
+     "title_en": "How a Color & Shape workshop runs: coloring in a shared word, then sharing and talking",
+     "blurb_en": "A two-minute look at how a Color & Shape workshop runs. Everyone gets the same word, colors in the outlined letters, and changes or adds shapes to show what they think and feel.",
+     "published": "2026-12-30T13:03:00+00:00"},
+    {"id": "t0HFb6D9xzk", "kind": "long", "lang": "ja", "theme": "iro", "duration": "1:49",
+     "title": "「色と形」の教員研修の進め方｜子どもの気持ちの変化・学習の思考を見えるかたちに",
+     "blurb": "「色と形」を使った教員研修が、どんなふうに進むのかを約2分で紹介します。体験して、現場で試して、ふりかえる流れで、目的に合わせた3つの研修があります。",
+     "title_en": "How Color & Shape teacher training runs: noticing how children feel and making thinking visible",
+     "blurb_en": "A two-minute look at Color & Shape training for teachers: try it yourself, use it in class or at work, then look back together. There are three trainings for different goals.",
+     "published": "2026-12-30T13:05:00+00:00"},
     {"id": "iWansot5gYc", "kind": "short", "lang": "en", "theme": "note", "pair": "t4OzmE_YqKI",
      "title": "Why could the Major face life again? Ghost in the Shell and thinking in the age of AI",
      "blurb": "In an age when AI can think for us, is there still meaning in thinking for ourselves? English narration: AI voice (Adobe Firefly).",
