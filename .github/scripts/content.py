@@ -223,7 +223,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X（旧Twitter）", XURL), ("note（理事 宮本浩紀）", NOTE)],
         foot_desc="ことばになる前のイメージを「色と形」で描き、考えや想いを見えるかたちに。科研費研究の成果を、学校・企業・福祉の現場へ届けています。",
         foot_addr="茨城県潮来市｜2026年4月18日設立",
-        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問",
+        members="/members.html", members_label="役員紹介", faq="/faq.html", faq_label="よくある質問", workshops="/workshops.html", workshops_label="ワークショップ／研修",
         foot_team="役員：代表理事 打越正貴／理事 宮本浩紀・成井紀英／監事 今泉友里",
         award_post="/blog/" + AWARD_SLUG + ".html", award_short="茨城大学発ベンチャー（2026年11月 称号授与）",
         foot_tag="「色と形」の学び｜イメージでアタマの中が見える化プロジェクト",
@@ -255,7 +255,7 @@ UI = {
         ext_links=[("YouTube", YT), ("X (Twitter)", XURL), ("note (Japanese)", NOTE)],
         foot_desc="Color & Shape helps learners draw the images in their heads, then find the words. Research-based, from Ibaraki, Japan.",
         foot_addr="Itako, Ibaraki, Japan · Founded April 18, 2026",
-        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ",
+        members="/en/members.html", members_label="Our team", faq="/en/faq.html", faq_label="FAQ", workshops="/en/workshops.html", workshops_label="Workshops & training",
         foot_team="Board: Masaki Uchikoshi (Representative Director), Hiroki Miyamoto, Norihide Narui, Yuri Imaizumi",
         award_post="/en/blog/" + AWARD_SLUG + ".html", award_short="Ibaraki University Venture (recognized Nov 2026)",
         foot_tag="Color & Shape — making images visible to find the words",
@@ -691,7 +691,8 @@ def pages(lang, H):
     me = sys.modules[__name__]
     import moral_maps  # 道徳教材マップ（入口と教材ごとのマップ。1つ目は「手品師」。2026年12月27日、研究業績とは別のコンテンツに）
     import youtube  # YouTube チャンネルの紹介（/videos.html。2026年12月28日）
-    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + moral_maps.pages(lang, H, me) + youtube.pages(lang, H, me)
+    import workshops  # ワークショップ／研修（/workshops.html。2026年12月30日）
+    return base + howto.pages(lang, H, me) + faq.pages(lang, H, me) + why.pages(lang, H, me) + research.pages(lang, H, me) + moral_maps.pages(lang, H, me) + youtube.pages(lang, H, me) + workshops.pages(lang, H, me)
 
 
 def _officers_rows(lang, H):
@@ -1114,6 +1115,7 @@ ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d=
 # メニューの形と色（ページの見出しのロゴの中央にも同じものを出す。12/5 ご依頼で、ずれをなくすため1か所にまとめた）
 # 上の7つは UI の nav、残りはここ。ヘッダーのメニュー（build.py の header）・トップのページ案内（_qnav）・各ページの見出し（build.py の phero）が使う
 FAQ_MARK = ("c", "var(--c4)")      # よくある質問：紫の円
+WORKSHOP_MARK = ("c", "var(--c2)")  # ワークショップ／研修：赤の円（2026年12月30日追加。workshops.py）
 CONTACT_MARK = ("h", "var(--c1)")  # お問い合わせ：オレンジの半円（12/6：使い方のオレンジの四角と重なっていたので変更。トップのページ案内は黒いボタンなので白で表示）
 
 
@@ -1123,18 +1125,20 @@ def menu_mark(lang, path):
     for href, _full, _short, k, col in L["nav"]:
         if href == path:
             return k, col
-    return {L["faq"]: FAQ_MARK, L["contact"]: CONTACT_MARK}.get(path)
+    return {L["faq"]: FAQ_MARK, L["contact"]: CONTACT_MARK, L["workshops"]: WORKSHOP_MARK}.get(path)
 
 
 def _qnav(lang, H):
     """トップページ上部のページ案内ボタン（右上メニューと同じ行き先）。"""
     L = UI[lang]
     items = [(href, short, k, col, False) for href, full, short, k, col in L["nav"]]
+    items.append((L["workshops"], L["workshops_label"], *WORKSHOP_MARK, False))  # 2026年12月30日：「ワークショップ／研修」を「よくある質問」の前に
     items.append((L["faq"], L["faq_label"], *FAQ_MARK, False))  # 2026年12月5日：スマホの3列×3行がそろうように9つ目として追加
-    # 12/28：YouTube を足してメニューのページが10＋よくある質問＋お問い合わせ＝12。3列×4行で、どの枠も同じ大きさ
+    # 12/28：YouTube を足してメニューのページが10。12/30：ワークショップ／研修を足して、10＋ワークショップ／研修＋よくある質問＝12枠（3列×4行、どの枠も同じ大きさ）。
+    # お問い合わせは13番目で、横いっぱい（3列ぶん）に大きめに表示する（CSS の .qnav li.go）
     items.append((L["contact"], L["contact_label"], CONTACT_MARK[0], "#fff", True))
     # スマホで2行になるボタンは、改行する位置を決めておく（「なぜ、/いま/イメージか」の3行にならないように。2026年12月5日）
-    split = {"/why-image.html": ("なぜ、いま", "イメージか")} if lang == "ja" else {}
+    split = {"/why-image.html": ("なぜ、いま", "イメージか"), "/workshops.html": ("ワークショップ", "／研修")} if lang == "ja" else {}
 
     def label(href, t):
         if href in split:
@@ -1487,6 +1491,7 @@ def PAGES_JA(H):
 {rec("小学校", "c", "var(--c1)", elem)}
 {rec("中学校", "t", "var(--c3)", jhs)}
 <p class="note">※以上は、その一例です。</p>
+{__import__("workshops").project_section("ja", H)}
 </div></section>
 <section class="band white"><div class="wrap">
 <div class="sec-head" style="--k:var(--c1)"><span class="en">Movie</span><h2>{j("動画で見る「色と形」")}</h2></div>
@@ -1732,6 +1737,7 @@ def PAGES_EN(H):
 <div class="sec-head" style="--k:var(--c3)"><span class="en">Track record</span><h2>Where it has been used</h2><p>A sample of lessons taught with Color &amp; Shape. Titles are Japanese textbook units.</p></div>
 {rec("Elementary school", "c", "var(--c1)", elem)}
 {rec("Junior high school", "t", "var(--c3)", jhs)}
+{__import__("workshops").project_section("en", H)}
 </div></section>
 <section class="band white"><div class="wrap">
 <div class="sec-head" style="--k:var(--c1)"><span class="en">Video</span><h2>See it in action</h2></div>
