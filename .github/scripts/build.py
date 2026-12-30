@@ -299,6 +299,8 @@ def header(lang, cur, alt):
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
     items.append(f'<li class="only-sp"><a href="{L["workshops"]}"' + (' aria-current="page"' if cur == L["workshops"] else "") +
                  f'><span class="mk {C.WORKSHOP_MARK[0]}" style="--k:{C.WORKSHOP_MARK[1]}"></span>{esc(L["workshops_label"])}</a></li>')  # 2026年12月30日
+    items.append(f'<li class="only-sp"><a href="{L["cert"]}"' + (' aria-current="page"' if cur == L["cert"] else "") +
+                 f'><span class="mk {C.CERT_MARK[0]}" style="--k:{C.CERT_MARK[1]}"></span>{esc(L["cert_label"])}</a></li>')  # 2026年12月30日
     items.append(f'<li class="only-sp"><a href="{L["faq"]}"' + (' aria-current="page"' if cur == L["faq"] else "") +
                  f'><span class="mk {C.FAQ_MARK[0]}" style="--k:{C.FAQ_MARK[1]}"></span>{esc(L["faq_label"])}</a></li>')
     items.append(f'<li class="only-sp"><a href="{L["contact"]}"><span class="mk {C.CONTACT_MARK[0]}" style="--k:{C.CONTACT_MARK[1]}"></span>{esc(L["contact_label"])}</a></li>')
@@ -337,7 +339,7 @@ def footer(lang, alt=None):
 <p class="desc">{T(lang, L["foot_desc"])}</p>
 <p class="desc"><a class="award-mini" href="{L["award_post"]}">{shape("c", "#EB5F0A")}{esc(L["award_short"])}</a></p>
 <p class="desc"><a href="{L["members"]}">{esc(L["foot_team"])}</a><br>{esc(L["foot_addr"])}</p></div>
-<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["workshops"]}">{esc(L["workshops_label"])}</a></li><li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
+<div><h2>{esc(L["sitemap"])}</h2><ul><li><a href="{L["home"]}">{esc(L["home_label"])}</a></li>{links}<li><a href="{L["workshops"]}">{esc(L["workshops_label"])}</a></li><li><a href="{L["cert"]}">{esc(L["cert_label"])}</a></li><li><a href="{L["faq"]}">{esc(L["faq_label"])}</a></li><li><a href="{L["contact"]}">{esc(L["contact_label"])}</a></li></ul></div>
 <div><h2>{esc(L["follow"])}</h2><ul>{ext}<li><a href="{L["policy"]}">{esc(L["policy_label"])}</a></li></ul></div>
 </div>
 <div class="copy"><span>© {esc(L["org"])}</span><span>{esc(L["foot_tag"])}</span></div>
