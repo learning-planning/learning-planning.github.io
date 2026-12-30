@@ -68,7 +68,7 @@ TX = {
         tr_p="学んだ方法を、教室や職場で続けて使えるように。演習と実践の計画、後日のふりかえりまでを含めます。",
         tr=[
             dict(icon="clock", col="#EB5F0A", en="Step 1", h="「きょうの色と形」で、子どもの気持ちの変化に気づく",
-                 p="毎日同じ短いことば（たとえば「きょう」）に、1日3分で色と形を描く記録を学級で続けます。小さな変化に気づいて声をかけ、校内のチームにつなぐまでを学びます。文部科学省の「心の健康観察」と組み合わせて使えます。描いたものだけで子どもの状態を判断することはしません。",
+                 p="その日の曜日のことば（「月曜日」〜「金曜日」）を白抜きの文字にして、1日3分ほど色をぬったり描き足したりする記録を学級で続けます。小さな変化に気づいて声をかけ、校内のチームにつなぐまでを学びます。文部科学省の「心の健康観察」と組み合わせて使えます。描いたものだけで子どもの状態を判断することはしません。",
                  vers=[("mise", "学級で毎日描き、週に一度見せ合う", ""), ("yori", "研修の中心：先生が変化に気づき、寄り添って声をかけ、チームにつなぐ", ""),
                        ("tsuku", "学期の終わりに、子どもが自分で選んだ1枚を持ち寄り、学級で大事にしたいことを話し合う", "")],
                  meta=[("研修の形態", "90分の研修を2回。そのあいだに4〜6週間、学級で実践します"),
@@ -158,7 +158,7 @@ TX = {
         tr_p="So the method keeps working in the classroom and the workplace: practice, a plan for putting it to use, and a follow-up session.",
         tr=[
             dict(icon="clock", col="#EB5F0A", en="Step 1", h="“Today in color &amp; shape”: noticing how students feel",
-                 p="Each day, the class spends three minutes drawing the same short word, such as “today,” in color and shape. Teachers learn to notice small changes, talk with the student about their drawing, and bring in the school team when needed. It works alongside the student well-being checks many Japanese schools now run on tablets. A drawing alone is never used to judge how a child is doing.",
+                 p="Each school day, students spend about three minutes coloring in the name of the day, “Monday” through “Friday,” printed in outline letters, and adding shapes around it. Teachers learn to notice small changes, talk with the student about their drawing, and bring in the school team when needed. It works alongside the student well-being checks many Japanese schools now run on tablets. A drawing alone is never used to judge how a child is doing.",
                  vers=[("mise", "The class draws every day and shares once a week", ""),
                        ("yori", "The core of the training: teachers notice changes, check in with care, and connect with the school team", ""),
                        ("tsuku", "At the end of term, students bring one drawing of their choice and talk about what matters to the class", "")],
