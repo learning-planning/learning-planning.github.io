@@ -1,6 +1,12 @@
 {
   "_note": "YouTube チャンネル「イメージでアタマの中が見える化プロジェクト」の動画（2026年12月28日、公開中の12本）。ビルドのときにチャンネルの RSS（公開中の動画だけが載る）を読み、新しい動画は自動で足す。ここには、RSS にない情報（分野 theme、日英のペア pair、英語版ページ用の題 title_en・説明 blurb_en、長さ duration、関連ページ map）と、RSS が読めないときの控えを書く。限定公開・非公開の動画は書かない。説明 blurb は YouTube の説明欄の書き出し（チャンネルの持ち主の文）を短くしたもの。",
   "videos": [
+    {"id": "BgGHz4RTMGo", "kind": "short", "lang": "ja", "theme": "iro", "duration": "0:48",
+     "title": "「いま、どんな気持ち？」ことばより先に「色と形」｜ステップ1〈じぶんをしる〉",
+     "blurb": "ことばになる前の気持ちも、色と形なら紙の上に出せます。ステップ1〈じぶんをしる〉には、安心して自分を出せるための「しかけ」があります。その中身は、ワークショップ・研修で。",
+     "title_en": "How do you feel right now? Color and shape come before words: Step 1, Know yourself (in Japanese)",
+     "blurb_en": "Even feelings that are not yet words can go on paper as colors and shapes. Step 1 of our workshops has ways to help people feel safe to show themselves, which you can learn in our workshops and training.",
+     "published": "2026-12-31T01:05:00+00:00"},
     {"id": "Z34VVZyfsVs", "kind": "long", "lang": "ja", "theme": "iro", "duration": "2:25",
      "title": "気持ちは、ことばより先に「色と形」になる｜ステップ1〈じぶんをしる〉①",
      "blurb": "「いま、どんな気持ち？」と聞かれて、すぐに答えられますか。ことばになる前の気持ちも、色と形なら紙の上に出せます。心理学の研究を手がかりに、ワークショップのステップ1〈じぶんをしる〉で大切にしていることを紹介します。",
