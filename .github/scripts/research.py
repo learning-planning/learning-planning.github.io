@@ -22,6 +22,7 @@
   新しい分野のことばが出てきたら、VOCAB に足してから数え直す（スクリプトが候補を表示する）。
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -805,6 +806,16 @@ _LK_ICON = {
     "jstage": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>',
     "cinii": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>',
     "ext": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5 M19 5l-8 8 M17 13.5V19H5V7h5.5"/></svg>'}
+def _lk_chip(chip, esc):
+    """一覧の「CiNiiで見る」などのボタン。幅がせまいときは「で見る」などを隠し、題名の場所を広げる（CSS の .lk-x）。"""
+    m = re.match(r"^(.*?)(PDF|J-STAGE|CiNii)(.*)$", chip)
+    if not m:
+        return esc(chip)
+    a, k, b = m.groups()
+    x = lambda t: f'<span class="lk-x">{esc(t)}</span>' if t else ""
+    return x(a) + esc(k) + x(b)
+
+
 _FS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg>'
 
 
@@ -931,7 +942,7 @@ def _map_page(lang, H, C):
     legend = "".join(f'<li><i style="--k:{f["color"]}"></i>{H.esc(f["label"])}</li>' for f in data["fields"].values())
     plist = "".join(f'<li><button type="button" data-p="{p["id"]}"><b class="rp-no">{p["no"]}</b><i style="--k:{p["color"]}"></i><b>{H.esc(p["short"])}</b><small>{p["year"]}</small></button>'
                     + (f'<a class="lk" href="{H.esc(p["go"]["url"])}" target="_blank" rel="noopener" title="{H.esc(p["go"]["label"])}" aria-label="{H.esc(p["go"]["label"])}（{H.esc(p["short"])}）">'
-                       f'{_LK_ICON[p["go"]["kind"]]}<span>{H.esc(p["go"]["chip"])}</span></a>' if p["go"] else "") + '</li>'
+                       f'{_LK_ICON[p["go"]["kind"]]}<span>{_lk_chip(p["go"]["chip"], H.esc)}</span></a>' if p["go"] else "") + '</li>'
                     for p in data["papers"])
     how = "".join(f"<li>{j(x.format(k=len(data['keywords'])))}</li>" for x in t["m_how"])
     u = t["ui"]

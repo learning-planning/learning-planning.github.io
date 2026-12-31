@@ -44,6 +44,9 @@ KANJI = re.compile(r"[一-鿿々〆]")
 OPEN = "「『（〈《【〔(“"
 CLOSE = "、。，．・：！？!?）」』】〕〉》”"
 NOSTART = "、。，．・：！？!?）」』】〕〉》”―—…‥ー々"
+PARTICLE = "のをにがはでとへもやかてなるうたば"  # 漢字＋ひらがな1字＋漢字で、このひらがなのときだけ区切る（ほかは送りがな：「使い方」「受け取り」「問い合わせ」を切らない。12/31）
+BRACKET_CLOSE = "）」』】〕〉》”"
+PREFIX = "おご"  # ていねいの「お」「ご」（サイトの文では、漢字の前の「お」「ご」はすべてこの使い方。2026年12月31日に確かめた）
 PROTECT = ["一般社団法人", "ラーニング・プランニング研究所", "茨城大学発ベンチャー", "茨大発ベンチャー", "色と形",
            "打越正貴", "宮本浩紀", "成井紀英", "今泉友里", "佐川泰弘", "見える化", "主体的・対話的で深い学び",
            "国立大学法人", "茨城大学", "安土桃山", "代表理事", "授業づくり", "思い描く", "思い起こ"]
@@ -63,10 +66,20 @@ def jp(s):
         if i:
             a = s[i - 1]
             brk = False
-            if a in CLOSE and ch not in CLOSE:
+            if a in BRACKET_CLOSE and HIRA.match(ch):
+                brk = False  # 「表す」へ・「色と形」の：閉じかっこと、続く助詞の間では改行しない（2026年12月31日）
+            elif a in CLOSE and ch not in CLOSE:
                 brk = True
             elif ch in OPEN and a not in OPEN:
                 brk = True
+            elif a == "を" and (HIRA.match(ch) or KATA.match(ch) or KANJI.match(ch)):
+                brk = True   # 「ことばを｜ひきだす」：「を」のあとはいつも区切れる（2026年12月31日）
+            elif a in PREFIX and KANJI.match(ch):
+                brk = False  # 「お気軽」「ご相談」：ていねいの「お」「ご」と、続く漢字の間では改行しない（2026年12月31日、ご依頼「お｜気軽に」）
+            elif HIRA.match(a) and ch in PREFIX and i + 1 < len(s) and KANJI.match(s[i + 1]):
+                brk = True   # 「どうぞ｜お気軽に」「に｜ご相談」：助詞などのひらがなと「お」「ご」の間で区切る
+            elif HIRA.match(a) and KANJI.match(ch) and i >= 2 and KANJI.match(s[i - 2]) and a not in PARTICLE:
+                brk = False  # 送りがな（「使い｜方」「受け｜取り」「問い｜合わせ」を切らない。2026年12月31日）
             elif HIRA.match(a) and (KANJI.match(ch) or KATA.match(ch) or ch in marks or ch.isascii() and ch.isalnum()):
                 brk = True
             elif KANJI.match(a) and KATA.match(ch):
@@ -93,6 +106,389 @@ def jp(s):
     # <span class="nw"> を入れたときは全体を1つの <span> で包む。ボタンなど display:flex の中で、
     # 文の切れ端がばらばらの要素として並び、すき間が空くのを防ぐ（2026年12月5日）
     return f'<span class="jt">{out}</span>' if "\x01" in s else out
+
+
+# ------------------------------------------------------------------ 日本語の行の区切り（2026年12月31日、ご依頼）
+# 「お｜気軽に」のように1文字だけ行末に残る・ことばの途中で切れる、を人の目で見て自然な位置に直す。
+# 日本語ページの <main> の文字に、仕上げとして次の3つを入れる（見た目の文字は変えない）：
+#  1. 文節の切れ目に <wbr>（jp() と同じ決まり。見出しなど word-break:keep-all の所では、ここでだけ改行される）
+#  2. 切れると変なことばを <jp-n>（折り返さない）で包む：人名・法人名などの PROTECT、「お気軽」「ご相談」のような「お」「ご」＋漢字
+#  3. 段落・見出し・表のマスなどの最後の4文字を <jp-n> で包み、最後の行が1〜2文字だけにならないようにする
+# 文字を変えたテキストは <jp-t> で包む（ボタンなど display:flex の中で、文字の切れ端がばらばらに並ばないように）。
+# <jp-t>・<jp-n> は CSS のどの span 向けの指定にも当たらない独自の要素名。検索や AI が読む文字は変わらない。
+JT_SKIP = {"script", "style", "svg", "textarea", "pre", "code", "template", "noscript", "title", "math", "select", "option", "jp-n"}
+JT_BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "dd", "dt", "td", "th", "figcaption", "blockquote", "summary", "caption", "small", "label"}
+JT_TAG = re.compile(r"(<!--.*?-->|<[^>]+>)", re.S)
+JT_CJK = re.compile(r"[ぁ-ゟ゠-ヿ一-鿿々〆]")
+JT_TRAIL = "、。，．・：！？!?）」』】〕〉》”―—…‥→↗←›»"
+
+
+def _jt_glue_ranges(s):
+    """折り返さないで包む文字の範囲 [(a, b)]：PROTECT のことば（長いものは「・」のあとで分ける）と「お」「ご」＋漢字。"""
+    r = []
+    for w in PROTECT:
+        for part in (w.split("・") if len(w) > 9 else [w]):
+            if len(part) < 2:
+                continue
+            start = 0
+            while True:
+                k = s.find(part, start)
+                if k < 0:
+                    break
+                r.append((k, k + len(part)))
+                start = k + len(part)
+    for m in re.finditer(r"(?<![ぁ-ゟ])[おご][一-鿿々]{1,3}|(?<=[ぁ-ゟ])[おご][一-鿿々]{1,3}", s):
+        r.append((m.start(), m.end()))
+    # 数と単位・範囲（「3〜4回」「11分」「2026年」「約2時間」）
+    for m in re.finditer(r"[0-9０-９]+(?:[.,．][0-9]+)?(?:\s?[〜～\-–－]\s?[0-9０-９]+)?(?:[年月日回件人分秒歳色本枚字冊号頁点か所種類%％]|時間|か月|ヶ月|週間|学年|年生|年代|割)", s):
+        if m.end() - m.start() <= 10:
+            r.append((m.start(), m.end()))
+    return r
+
+
+def _jt_brk(s, i):
+    """s の i 文字目の前で区切ってよいか（文節の切れ目。jp() と同じ決まり）。"""
+    a, ch = s[i - 1], s[i]
+    if a.isspace() or ch.isspace():
+        return False
+    brk = False
+    if a in BRACKET_CLOSE and HIRA.match(ch):
+        brk = False
+    elif a in CLOSE and ch not in CLOSE:
+        brk = True
+    elif ch in OPEN and a not in OPEN:
+        brk = True
+    elif a in PREFIX and KANJI.match(ch):
+        brk = False
+    elif a == "を" and (HIRA.match(ch) or KATA.match(ch) or KANJI.match(ch)):
+        brk = True   # 「ことばを｜ひきだす」：「を」のあとはいつも区切れる
+    elif HIRA.match(a) and ch in PREFIX and i + 1 < len(s) and KANJI.match(s[i + 1]):
+        brk = True
+    elif HIRA.match(a) and KANJI.match(ch) and i >= 2 and KANJI.match(s[i - 2]) and a not in PARTICLE:
+        brk = False
+    elif HIRA.match(a) and (KANJI.match(ch) or KATA.match(ch) or ch.isascii() and ch.isalnum()):
+        brk = True
+    elif KANJI.match(a) and KATA.match(ch):
+        brk = True
+    return brk and ch not in NOSTART
+
+
+def _jt_tail_start(v, glued=(), has_before=False):
+    """文の最後の「文節」の始まり。最後の文節が短い（日本語の文字が3字未満）ときは、1つ前の文節から。
+    包む長さは8字まで（それより長くなるなら包まない＝None）。glued：もともと折り返さない範囲（人名など）。"""
+    end = len(v.rstrip())
+    while end > 0 and (v[end - 1] in JT_TRAIL or v[end - 1].isspace()):
+        end -= 1  # 最後の句読点・かっこ・矢印は、前の文節といっしょに包む
+    if end == 0 or not JT_CJK.search(v[max(0, end - 8):end]):
+        return None
+    tail = v[max(0, end - 12):end]
+    if re.search(r"[A-Za-z0-9]\s|\s[A-Za-z0-9]", tail):
+        return None  # 英語の文の終わり
+    bps = [i for i in range(1, end) if (_jt_brk(v, i) or (v[i - 1].isspace() and not v[i].isspace()))
+           and not any(a < i < b for a, b in glued)]
+    letters = lambda a: sum(1 for c in v[a:end] if JT_CJK.match(c))
+    cand = [i for i in reversed(bps)]
+    if (not cand and (end > 8 or not has_before)) or (cand and end - cand[0] > 8):
+        # 最後の文節が長い（ふつうの文の終わり）：最後の4文字だけ包む（漢字・カタカナのことばの途中からは始めない。6字まで）
+        k, n = end, 0
+        while k > 0 and (v[k - 1] in JT_TRAIL or v[k - 1] in OPEN) and n == 0:
+            k -= 1
+        while k > 0 and n < 4:
+            c = v[k - 1]
+            if JT_CJK.match(c):
+                n += 1
+            elif not (c in JT_TRAIL or c in OPEN):
+                break
+            k -= 1
+        if n < 2:
+            return None
+        back = 0
+        while 0 < k < end and back < 3 and end - (k - 1) <= 6 and ((KANJI.match(v[k - 1]) and KANJI.match(v[k])) or (KATA.match(v[k - 1]) and KATA.match(v[k]) and v[k - 1] != "・")):
+            k -= 1
+            back += 1
+        return k if (0 < k or has_before) and end - k <= 6 else None
+    if has_before and end <= 8 and sum(1 for c in v[:end] if JT_CJK.match(c)) >= 2 and (not cand or sum(1 for c in v[cand[0]:end] if JT_CJK.match(c)) < 3):
+        return 0  # 前に別の要素（太字・リンクなど）があり、この文字だけが最後に残るとき：全部を包む
+    if not cand:
+        return None
+    last = cand[0]
+    for i in cand:
+        if end - i > 8:
+            break
+        if letters(i) >= 3:
+            return i
+    return last if letters(last) >= 2 else None
+
+
+def _jt_text(raw, widow_from=None, wrap=True):
+    """1つのテキスト（HTML の文字参照のまま）を、<wbr> と <jp-n> を入れた HTML にして返す。
+    widow_from：その位置から最後までを折り返さないで包む（段落などの最後の数文字）。"""
+    if widow_from == -1:
+        return raw  # 外側の <jp-n> の中（区切りも包みも入れない）
+    s = html.unescape(raw)
+    if not JT_CJK.search(s):
+        return raw
+    glue = _jt_glue_ranges(s)
+    if widow_from is not None and 0 <= widow_from < len(s.rstrip()):
+        w = (widow_from, len(s.rstrip()))
+        lo, hi = w
+        for a, b in glue:
+            if a <= hi and b >= lo:
+                lo, hi = min(lo, a), max(hi, b)
+        if hi - lo <= 10:  # 人名などとつながって長くなりすぎるときは包まない（狭いマスで「「｜色と形」の開発」とならないように）
+            glue.append(w)
+    inside = [False] * (len(s) + 1)   # その文字の前で切れないか
+    spans = []
+    for a, b in sorted(glue):
+        if spans and a < spans[-1][1]:  # 重なるときだけひとつに（となりあう人名・法人名の間では区切れるように）
+            spans[-1] = (spans[-1][0], max(spans[-1][1], b))
+        else:
+            spans.append((a, b))
+    for a, b in spans:
+        for q in range(a + 1, b):
+            inside[q] = True
+    out, open_at = [], {a: b for a, b in spans}
+    close_at = {b for a, b in spans}
+    changed = bool(spans)
+    for i, ch in enumerate(s):
+        if i in close_at:
+            out.append("</jp-n>")
+        if i and not inside[i] and _jt_brk(s, i):
+                out.append("<wbr>")
+                changed = True
+        if i in open_at:
+            out.append("<jp-n>")
+        out.append(esc(ch) if ch not in "\"'" else ch)
+    if len(s) in close_at:
+        out.append("</jp-n>")
+    if not wrap:
+        return "".join(out) if changed else raw
+    return "<jp-t>" + "".join(out) + "</jp-t>" if changed else raw
+
+
+JT_VOID = {"br", "wbr", "img", "input", "hr", "meta", "link", "source", "col", "area"}
+
+
+def _jt_runnable(x):
+    return x[0] == "T" or x[1] == "<wbr>" or x[1].startswith('<span class="nw"') or x[1] in ("</span>", "<jp-n>", "</jp-n>")
+
+
+def _jt_widow(out, start):
+    """out[start:]（1つのブロックの中身）の最後の文節を <jp-n> で包み、最後の行が1〜2文字だけにならないようにする。
+    最後の文字がつながっているテキストを（<wbr>・<span class="nw"> などをまたいで）1つの文にしてから位置を決め、
+    同じテキストの中なら ("T", text, 位置)、テキストをまたぐときは <jp-n> を入れる（入れ子の深さをそろえる）。"""
+    # 1. 後ろから、つながっているテキストを集める
+    idx, stack, i, nlet = [], [], len(out) - 1, 0
+    while i >= start:
+        it = out[i]
+        if it[1] == "</jp-n>" or (it[0] == "T" and it[2] is not None):
+            if not any(JT_CJK.search(html.unescape(out[j][1])) for j in idx):
+                return  # 最後の文字は、内側の要素（リンクなど）の終わりで、もう包んである
+            break       # その後ろの文字だけで考える
+        if it[0] == "H":
+            m = re.match(r"<(/?)([a-zA-Z][\w-]*)", it[1])
+            if m and m.group(2).lower() not in JT_VOID and not it[1].endswith("/>"):
+                if m.group(1):
+                    stack.append(i)
+                elif stack:
+                    stack.pop()
+                else:
+                    break
+            elif m and m.group(2).lower() in ("br", "img"):
+                break
+        else:
+            idx.append(i)
+            nlet += len(JT_CJK.findall(html.unescape(it[1])))
+            if nlet >= 14:
+                break
+        i -= 1
+    if not idx:
+        return
+    idx.reverse()
+    texts = [html.unescape(out[j][1]) for j in idx]
+    v = "".join(texts)
+    k = _jt_tail_start(v, _jt_glue_ranges(v), has_before=idx[0] > start)
+    if k is None:
+        return
+    # 2. 位置 k を、どのテキストの何文字目かにもどす
+    pos = 0
+    for j, t in zip(idx, texts):
+        if k < pos + len(t):
+            ti, off = j, k - pos
+            break
+        pos += len(t)
+    else:
+        return
+    # 3. その位置からブロックの終わりまでの入れ子を調べる
+    def unmatched_close(frm):
+        st = []
+        for q in range(frm, len(out)):
+            x = out[q]
+            if x[0] == "H":
+                m = re.match(r"<(/?)([a-zA-Z][\w-]*)", x[1])
+                if m and m.group(2).lower() not in JT_VOID and not x[1].endswith("/>"):
+                    if m.group(1):
+                        if st:
+                            st.pop()
+                        else:
+                            return q
+                    else:
+                        st.append(q)
+        return None
+    later = out[ti + 1:]
+    if all(x[0] == "H" or not JT_CJK.search(html.unescape(x[1])) for x in later):
+        out[ti] = ("T", out[ti][1], off)  # 同じテキストの中で包む
+        return
+    close_at = unmatched_close(ti + 1)
+    begin, split = ti, True
+    if close_at is not None:
+        # 包みはじめが jp() の <span class="nw">（折り返さない短い組）の中なら、その組ごと包む
+        depth, j = 0, ti - 1
+        while j >= start:
+            x = out[j]
+            if x[0] == "H":
+                m = re.match(r"<(/?)([a-zA-Z][\w-]*)", x[1])
+                if m and m.group(2).lower() not in JT_VOID:
+                    depth += 1 if m.group(1) else -1
+                    if depth < 0:
+                        break
+            j -= 1
+        if j >= start and 'class="nw"' in out[j][1]:
+            begin, split = j, False
+            close_at = unmatched_close(close_at + 1)
+    if close_at is None:
+        if not all(_jt_runnable(x) for x in out[begin + 1:]):
+            return
+        close_at = len(out)
+    elif not all(_jt_runnable(x) or x[0] == "H" and x[1].startswith("<") for x in out[begin + 1:close_at]):
+        return
+    mid = [x for x in out[begin + 1:close_at] if not (x[0] == "H" and x[1] == "<wbr>")]
+    mid = [("T", x[1], -1) if x[0] == "T" else x for x in mid]
+    if split:
+        t = html.unescape(out[ti][1])
+        head = [("T", esc(t[:off]), None)] if t[:off] else []
+        out[begin:close_at] = head + [("H", "<jp-n>")] + ([("T", esc(t[off:]), -1)] if t[off:] else []) + mid + [("H", "</jp-n>")]
+    else:
+        out[begin:close_at] = [("H", "<jp-n>")] + [out[begin]] + mid + [("H", "</jp-n>")]
+
+
+JT_WIDOW_AT = JT_BLOCK | {"a", "div", "figure", "button", "b", "strong", "section", "article", "aside"}
+JT_BOUNDARY = JT_BLOCK | {"div", "section", "article", "ul", "ol", "table", "tr", "dl", "figure", "nav", "aside", "header", "footer",
+                          "details", "img", "button", "main"}
+JT_BLOCK_SPAN = {"rs-sub", "fb"}  # 見た目はブロックの <span>（その前で段落が終わったとみなす）
+
+
+def _jt_render(out):
+    """out を HTML に。jp() の出力のように、<wbr>・<span class="nw">・<jp-n> だけでつながった文字のまとまりは、
+    まとめて1つの <jp-t> で包む（display:flex の見出しなどで、文字の切れ端が別々の箱にならないように）。"""
+    res, i, n = [], 0, len(out)
+
+    def runnable(it):
+        if it[0] == "T":
+            return True
+        t = it[1]
+        return t == "<wbr>" or t.startswith('<span class="nw"') or t in ("</span>", "<jp-n>", "</jp-n>")
+    while i < n:
+        if not runnable(out[i]) or out[i][1] in ("</span>", "</jp-n>"):
+            it = out[i]
+            res.append(it[1] if it[0] == "H" else _jt_text(it[1], it[2]))
+            i += 1
+            continue
+        # まとまりを集める（入れ子がつりあうところまで）
+        j, stack, last_ok = i, [], i
+        while j < n and runnable(out[j]):
+            t = out[j][1] if out[j][0] == "H" else None
+            if t and t.startswith('<span class="nw"'):
+                stack.append("nw")
+            elif t == "<jp-n>":
+                stack.append("jn")
+            elif t == "</span>":
+                if not stack or stack[-1] != "nw":
+                    break
+                stack.pop()
+            elif t == "</jp-n>":
+                if not stack or stack[-1] != "jn":
+                    break
+                stack.pop()
+            j += 1
+            if not stack:
+                last_ok = j
+        j = last_ok
+        run = out[i:j]
+        if j <= i:
+            it = out[i]
+            res.append(it[1] if it[0] == "H" else _jt_text(it[1], it[2]))
+            i += 1
+            continue
+        texts = sum(1 for x in run if x[0] == "T")
+        if texts >= 2 or (texts == 1 and len(run) > 1):
+            inner = "".join(x[1] if x[0] == "H" else _jt_text(x[1], x[2], wrap=False) for x in run)
+            res.append("<jp-t>" + inner + "</jp-t>" if JT_CJK.search(html.unescape("".join(x[1] for x in run if x[0] == "T"))) else inner)
+        else:
+            res.extend(x[1] if x[0] == "H" else _jt_text(x[1], x[2]) for x in run)
+        i = j
+    return "".join(res)
+
+
+def typeset_ja(doc):
+    """日本語ページの <main> とお問い合わせの帯の文字に、行の区切りの仕上げ（上の説明）を入れる。"""
+    a = doc.find('<main id="main">')
+    b = doc.find("<footer", a)  # 本文と、その下のお問い合わせの帯まで（ヘッダー・フッターのメニューはさわらない）
+    if b < 0:
+        b = doc.rfind("</main>")
+    if a < 0 or b < 0:
+        return doc
+    parts = JT_TAG.split(doc[a:b])
+    skip, out, block_start, opened, raw = 0, [], 0, [], None
+    for tok in parts:
+        if not tok:
+            continue
+        if raw:  # <script>・<style> などの中身（JSON の中の "<svg" などをタグとみなさない）
+            out.append(("H", tok))
+            if tok.lower().startswith("</" + raw):
+                raw = None
+            continue
+        if tok.startswith("<"):
+            mm = re.match(r"<(script|style|textarea|title|template)\b", tok, re.I)
+            if mm and not tok.endswith("/>"):
+                raw = mm.group(1).lower()
+                out.append(("H", tok))
+                continue
+            m = re.match(r"<(/?)([a-zA-Z][\w-]*)", tok)
+            if m:
+                name = m.group(2).lower()
+                closing = m.group(1) == "/"
+                selfclose = tok.endswith("/>") or name in JT_VOID
+                cls = re.search(r'class="([^"]*)"', tok)
+                cls = set(cls.group(1).split()) if cls else set()
+                if name in JT_SKIP:
+                    if closing:
+                        skip = max(0, skip - 1)
+                    elif not selfclose:
+                        skip += 1
+                ended = False
+                if not skip:
+                    if closing:
+                        top = opened.pop() if opened else (name, set())
+                        if name in JT_WIDOW_AT or (name == "span" and top[1] and "nw" not in top[1]):
+                            _jt_widow(out, block_start)
+                            ended = name in JT_BOUNDARY or (name == "span" and top[1] & JT_BLOCK_SPAN)
+                    elif not selfclose:
+                        if name == "span" and cls & JT_BLOCK_SPAN:
+                            _jt_widow(out, block_start)
+                            ended = True
+                        opened.append((name, cls))
+                    if name == "br":
+                        _jt_widow(out, block_start)
+                        ended = True
+                if ended or (name in JT_BOUNDARY):
+                    out.append(("H", tok))
+                    block_start = len(out)
+                    continue
+            out.append(("H", tok))
+        else:
+            out.append(("H", tok) if skip or not tok.strip() else ("T", tok, None))
+    return doc[:a] + _jt_render(out) + doc[b:]
 
 
 LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
@@ -476,6 +872,8 @@ def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="we
     body_tag = f'<body class="{bodyclass}">' if bodyclass else "<body>"
     doc = (head(lang, path, title, desc, alt, ogtype, lds, image, noindex=noindex) + "\n" + body_tag + "\n" + header(lang, path, alt) +
            f'\n<main id="main">\n{body}\n</main>\n' + (cta_band(lang) if cta else "") + "\n" + footer(lang, alt) + "\n</body>\n</html>\n")
+    if lang == "ja":
+        doc = typeset_ja(doc)  # 日本語の行の区切りの仕上げ（2026年12月31日）
     write(path, doc)
     if sitemap:
         SITEMAP.append((path, alt, lastmod.isoformat() if lastmod else None))
@@ -483,7 +881,7 @@ def page(lang, path, title, desc, body, alt=None, ld=(), crumbs=None, ogtype="we
 
 def crumb_nav(lang, crumbs):
     parts = [f'<a href="{u}">{esc(n)}</a><span aria-hidden="true">›</span>' for n, u in crumbs[:-1]]
-    parts.append(f'<span aria-current="page">{esc(crumbs[-1][0])}</span>')
+    parts.append(f'<span class="cur" aria-current="page">{esc(crumbs[-1][0])}</span>')
     return f'<nav class="crumb" aria-label="{"パンくずリスト" if lang == "ja" else "Breadcrumb"}">{"".join(parts)}</nav>'
 
 
@@ -950,12 +1348,12 @@ def main():
             write(path, text)
 
     # 404
-    write("/404.html", head("ja", "/404.html", "ページが見つかりません / Page not found", "", None) +
+    write("/404.html", typeset_ja(head("ja", "/404.html", "ページが見つかりません / Page not found", "", None) +
           '<body>' + header("ja", "/404.html", None) + '<main id="main">' +
           phero("ja", "Not Found", "ページが見つかりません", "お探しのページは移動または削除された可能性があります。<br>The page you are looking for could not be found.",
                 "c", "var(--c1)", "#EB5F0A", [("ホーム", "/"), ("404", "/404.html")]) +
           '<section class="band"><div class="wrap btn-row"><a class="pill" href="/">トップページへ</a><a class="btn" href="/en/">English home</a></div></section>'
-          '</main>' + footer("ja") + '</body></html>')
+          '</main>' + footer("ja") + '</body></html>'))
 
     # sitemap & robots
     rows = []

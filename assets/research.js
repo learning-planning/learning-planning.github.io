@@ -873,6 +873,20 @@
 
     /* ---------- 表示（パネル・記録・数） ---------- */
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    // 日本語の題名の最後の4文字を <jp-n>（折り返さない）で包み、最後の行が1〜2文字だけにならないようにする（2026年12月31日。build.py の typeset_ja と同じ考え方）
+    function escT(s) {
+      s = String(s || "");
+      if (document.documentElement.lang !== "ja") return esc(s);
+      var CJK = /[ぁ-ゟ゠-ヿ一-鿿々〆]/, TR = /[、。，．・：！？!?）」』】〕〉》”―—…‥→↗「『（〈《【〔“\s]/, KJ = /[一-鿿々〆]/, KT = /[゠-ヿ]/;
+      var k = s.length, n = 0;
+      while (k > 0 && TR.test(s[k - 1])) k--;
+      while (k > 0 && n < 4) { var c = s[k - 1]; if (CJK.test(c)) n++; else if (!TR.test(c)) break; k--; }
+      if (n < 2 || k <= 0) return esc(s);
+      var back = 0;
+      while (k > 0 && back < 4 && ((KJ.test(s[k - 1]) && KJ.test(s[k])) || (KT.test(s[k - 1]) && KT.test(s[k]) && s[k - 1] !== "・"))) { k--; back++; }
+      if (k <= 0 || s.length - k > 10) return esc(s);
+      return esc(s.slice(0, k)) + "<jp-n>" + esc(s.slice(k)) + "</jp-n>";
+    }
     function updateCount() {
       root.querySelector('[data-n="kw"]').textContent = autoCount;
       var v;
@@ -1110,7 +1124,7 @@
       } else if (n.type === "x") {
         var x = n.it;
         h += head('<i style="--k:' + n.color + '"></i>', x.src + (x.year ? " · " + x.year : ""));
-        h += "<h3>" + esc(x.title) + "</h3><p class=\"rp-j\">" + esc([x.who, x.where].filter(Boolean).join(" ／ ")) + "</p>";
+        h += "<h3>" + escT(x.title) + "</h3><p class=\"rp-j\">" + esc([x.who, x.where].filter(Boolean).join(" ／ ")) + "</p>";
         if (n.fcat) h += '<p class="rp-xf-one"><i class="ln ' + n.fcat + '"></i>' + esc(n.fcat === "same" ? T.xf_same_h : T.xf_cross_h) +
           (n.fcat === "cross" ? "：" + esc(n.fother.length ? discLabels(n.fother) : T.xf_unclear) : "") + "</p>";
         if (x.why) h += '<p class="rp-q"><b>' + esc(T.ext_why) + "</b>" + esc(x.why) + "</p>";
@@ -1422,7 +1436,7 @@
       if (sw) [].forEach.call(sw.querySelectorAll("[data-starmode]"), function (b) { b.addEventListener("click", function () { setStarMode(b.dataset.starmode); }); });
       starBox.querySelector(".rmap-starlist").innerHTML = starList.map(function (p) {
         var br = p.starKind === "bridge";
-        return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div>' + noTag(p) + (p.go ? '<a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a>" : "<b>" + esc(p.title) + "</b>") + "<small>" +
+        return '<li class="' + (br ? "br" : p.starKind === "both" ? "both" : "") + '"><span class="no">' + (br ? "✧" : "★") + '</span><div>' + noTag(p) + (p.go ? '<a href="' + esc(p.go.url) + '" target="_blank" rel="noopener">' + escT(p.title) + "</a>" : "<b>" + escT(p.title) + "</b>") + "<small>" +
           esc([p.org || p.journal, p.year].filter(Boolean).join(" ・ ")) + '</small><small class="kind">' + esc(starBadge(p)) + '</small><small class="why">' + esc(starWhy(p).join(JA ? " ／ " : " · ")) + '</small></div><p><button type="button" data-star-map="' + p.id + '">' +
           esc(T.star_onmap) + '</button><button type="button" data-star-go="' + p.id + '">' + esc(T.star_go) + "</button></p></li>";
       }).join("");

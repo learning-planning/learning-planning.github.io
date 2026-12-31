@@ -1823,3 +1823,16 @@ body.home .qnav .go .arr{margin-left:6px}
 .wk-vbox .yt{position:relative}
 .wk-vcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:10px 2px 0;font-size:14px;color:var(--muted,#6f6259)}
 .wk-vcap a{white-space:nowrap}
+
+/* 日本語の行の区切り（2026年12月31日、ご依頼「お｜気軽に」）：build.py の typeset_ja() が、文節の切れ目に <wbr>、
+   切れると変なことば（人名、「お気軽」「ご相談」、段落の最後の4文字）に <jp-n> を入れる。
+   見出し・表のマス・題名など短い文は、文節の切れ目（<wbr>）でだけ改行する */
+jp-n{white-space:nowrap}
+html[lang=ja] :is(h4,h5,h6,th,td,dt,summary,caption,figcaption,label,small,blockquote,.fb,.rs-title,.rs-sub,.mm-st,.ytc-t,.tj-list a,.tj-links a,.nr-title){word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){html[lang=ja] :is(h4,h5,h6,th,td,dt,summary,caption,figcaption,label,blockquote,.rs-title,.rs-sub,.ytc-t,.tj-list a,.tj-links a){word-break:auto-phrase}}
+/* 論文・資料の一覧のボタン：年が「202｜6」と切れないように。題名は文節の切れ目で改行（12/31） */
+.rmap-papers small{white-space:nowrap}
+html[lang=ja] .rmap-papers button b,html[lang=ja] .rmap-papers button>span{word-break:keep-all;overflow-wrap:anywhere}
+.rmap-papers{container-type:inline-size}
+@container (max-width:440px){.rmap-papers .lk-x{display:none}.rmap-papers .lk{padding:0 10px;gap:4px}.rmap-papers button{padding:10px 11px}}
+html[lang=ja] .crumb .cur{word-break:keep-all;overflow-wrap:anywhere}
