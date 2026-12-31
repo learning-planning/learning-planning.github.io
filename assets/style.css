@@ -1836,3 +1836,16 @@ html[lang=ja] .rmap-papers button b,html[lang=ja] .rmap-papers button>span{word-
 .rmap-papers{container-type:inline-size}
 @container (max-width:440px){.rmap-papers .lk-x{display:none}.rmap-papers .lk{padding:0 10px;gap:4px}.rmap-papers button{padding:10px 11px}}
 html[lang=ja] .crumb .cur{word-break:keep-all;overflow-wrap:anywhere}
+/* 役員紹介：経歴・学歴・主な受賞（12/31） */
+.member .mhist{margin-top:4px;padding-top:16px;border-top:1px dashed var(--line)}
+.member .mhist h3{margin:16px 0 8px;font-size:14px;line-height:1.5;letter-spacing:.08em;color:var(--k);font-weight:700;text-wrap:wrap}
+.member .mhist h3:first-child{margin-top:0}
+.member .tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid color-mix(in srgb,var(--k) 30%,transparent);display:grid;gap:10px}
+.member .tl li{position:relative;font-size:14.5px;line-height:1.75}
+.member .tl li::before{content:"";position:absolute;box-sizing:border-box;left:-25px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--k)}
+.member .tl.aw li::before{background:var(--k)}
+.member .tl b{display:block;font-size:13px;line-height:1.5;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.member .edu{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.8;display:grid;gap:4px}
+html[lang=ja] .member .tl span,html[lang=ja] .member .edu li{word-break:keep-all;overflow-wrap:anywhere}
+/* 読みと英語名が2行に分かれるとき、行頭に「・」が残らないように（スマホは別々の行に） */
+@media (max-width:760px){.member .yomi span{display:block}.member .yomi span+span::before{content:none}}

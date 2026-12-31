@@ -62,6 +62,9 @@ OFFICERS = {
 # フルネーム・読み・所属をページ本文・タイトル・構造化データ（Person）に入れている（2026年12月5日、ご依頼）。
 # 所属は KAKEN（科研費データベース）・researchmap（2026年12月確認）と、ご本人からのお知らせによる。変わったらここを直す。
 # 2026年12月5日ご依頼：打越正貴＝茨城大学 教育学野 特命研究員、成井紀英＝茨城県教育庁 鹿行教育事務所。
+# 2026年12月31日ご依頼：打越・宮本・今泉に、茨城大学より前の経歴を加えた（career_*・edu_*・awards_*）。打越＝書籍の編著者紹介
+# （『思考が深まる！対話が生まれる！』『ことばをひきだす授業論［改訂版］』）と researchmap（学歴・受賞・委員歴）、宮本・今泉＝researchmap の経歴・学歴。
+# 宮本の所属は researchmap の「2026年4月〜 教育方法開発コース 講師」に合わせた（全学教職センター 講師は 2026年4月まで）。
 # 成井紀英の読み・ローマ字は 2026年12月30日ご依頼で「Norihide Narui」（英語版はすべてこの表記。読みはそこから「なるい のりひで」）。
 IBADAI = {"@type": "CollegeOrUniversity", "name": "茨城大学", "alternateName": "Ibaraki University", "url": "https://www.ibaraki.ac.jp/"}
 MEMBERS = [
@@ -69,20 +72,59 @@ MEMBERS = [
          role_ja="代表理事", role_en="Representative Director",
          aff_ja="茨城大学 教育学野 特命研究員", aff_en="Specially Appointed Researcher, Ibaraki University (education)",
          bio_ja=["宮本浩紀とともに、ことばになる前の頭の中のイメージを色と形で描いて表す学びの手法「色と形」を開発しました。小・中学校の先生方と授業実践を重ねながら、日本学術振興会 科学研究費（科研費）による研究を続けています。",
-                 "科研費 挑戦的研究（萌芽）「言語とイメージの統合を促す学習方略“色と形”を活用した思考過程の可視化と質的分析」（2021〜2023年度）研究代表者。「色と形」シリーズの書籍の編著者。"],
+                 "民間企業を経て教職に就き、小・中学校の教諭、教頭、指導主事、中学校の校長として学校教育に携わったのち、茨城大学で、先生をめざす学生や現職の先生の学びを支えてきました。「色と形」は、社会科の教諭だったころの授業から生まれました。",
+                 "科研費 挑戦的研究（萌芽）「言語とイメージの統合を促す学習方略“色と形”を活用した思考過程の可視化と質的分析」（2021〜2023年度）研究代表者。「色と形」シリーズの書籍の編著者。水郷授業研究会の会長、鹿嶋市子ども子育て会議の委員長、茨城県教育研究連盟の幹事も務めています。"],
          bio_en=["Co-developer, with Hiroki Miyamoto, of Color & Shape, a learning method in which learners draw the image in their head in color and shape before putting it into words. He works with elementary and junior-high teachers on classroom practice and leads research funded by JSPS KAKENHI.",
-                 "Principal investigator of the KAKENHI project “Visualization of Thinking Process through Iro to Katachi (Colors and Shapes), which Combine Language and Image” (2021–2023). Co-editor of the Color & Shape books."],
-         links=[("KAKEN（科研費データベース）", "KAKEN researcher page (Japanese)", "https://nrid.nii.ac.jp/ja/nrid/1000010764970")],
+                 "He came to teaching from the private sector and served in schools as a teacher, vice-principal, board-of-education supervisor and junior-high principal before moving to Ibaraki University, where he has worked with student teachers and practicing teachers. Color & Shape grew out of his own social-studies lessons as a teacher.",
+                 "Principal investigator of the KAKENHI project “Visualization of Thinking Process through Iro to Katachi (Colors and Shapes), which Combine Language and Image” (2021–2023). Co-editor of the Color & Shape books. He also chairs the Suigo Lesson Study Group and the Kashima City Council on Children and Child-Rearing, and serves as a secretary of the Ibaraki Prefectural Federation of Education Research."],
+         career_ja=[("", "民間企業に勤務"), ("", "公立小学校・中学校の教諭、小学校の教頭"), ("", "教育委員会の指導主事"),
+                    ("", "公立中学校の校長"), ("", "茨城大学 教育学部 准教授"),
+                    ("", "茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）教授"), ("現在", "茨城大学 教育学野 特命研究員")],
+         career_en=[("", "Worked in the private sector"), ("", "Teacher at public elementary and junior-high schools; elementary-school vice-principal"),
+                    ("", "Supervisor at a board of education"), ("", "Principal of a public junior-high school"),
+                    ("", "Associate Professor, Faculty of Education, Ibaraki University"),
+                    ("", "Professor, Professional Graduate School of Teacher Education, Ibaraki University"),
+                    ("Now", "Specially Appointed Researcher, Ibaraki University")],
+         edu_ja=["茨城大学大学院 教育学研究科（学校教育専攻）修了（1999年）。修士（教育学）"],
+         edu_en=["Graduate School of Education, Ibaraki University (school education), 1999. Master’s degree in education."],
+         awards_ja=[("1998年", "茨城県教育研究会 第32回教育論文 優良賞（社会科の授業で「色と形」の絵文字表現を生かした学習指導の研究）"),
+                    ("2003年", "茨城県教育弘済会 第27回研究論文 最優秀賞（総合的な学習の時間の授業改善の研究）"),
+                    ("2003年", "第10回全国小学校中学校環境教育賞 優秀賞（小学館。地域の教育資源を生かした環境学習）"),
+                    ("2023年", "ネクパブPODアワード2023 優秀賞（『思考が深まる！対話が生まれる！』、宮本浩紀と共同）")],
+         awards_en=[("1998", "Merit Award, 32nd Education Paper Awards, Ibaraki Prefectural Education Research Society, for a study of social-studies teaching built on Color & Shape pictograph drawing"),
+                    ("2003", "Grand Prize, 27th Research Paper Awards, Ibaraki Kyoiku Kosaikai, for a study of integrated-studies lessons"),
+                    ("2003", "Excellence Award, 10th National Environmental Education Awards for Elementary and Junior-High Schools (Shogakukan)"),
+                    ("2023", "NextPublishing POD Award 2023, Excellence Prize, with Hiroki Miyamoto")],
+         links=[("researchmap", "researchmap", "https://researchmap.jp/uchikoshi-"),
+                ("KAKEN（科研費データベース）", "KAKEN researcher page (Japanese)", "https://nrid.nii.ac.jp/ja/nrid/1000010764970")],
          knows=["色と形", "イメージ", "思考の可視化", "社会科教育", "教師教育"],
-         org=dict(IBADAI)),
+         org=dict(IBADAI), alumni=[dict(IBADAI)]),
     dict(id="miyamoto", name="宮本浩紀", kana="みやもと ひろき", en="Hiroki Miyamoto", shape=("t", "#37790A"),
          role_ja="理事", role_en="Director",
-         aff_ja="茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）教育方法開発コース 所属／全学教職センター 講師",
+         aff_ja="茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）教育方法開発コース 講師",
          aff_en="Lecturer, Ibaraki University (Graduate School of Education, Teaching Methods Development course)",
-         bio_ja=["打越正貴とともに「色と形」を開発。道徳教育を中心に、イメージとことばの関係を心理学・認知科学の知見から研究しています。修士（教育学、早稲田大学）。",
+         bio_ja=["打越正貴とともに「色と形」を開発。道徳教育を中心に、イメージとことばの関係を心理学・認知科学の知見から研究しています。",
                  "科研費 基盤研究（C）「文章理解の認知科学的研究に基づく道徳教材モデルの開発と授業実践を通じた効果検証」（2021〜2023年度）研究代表者。論文に「心理学におけるイメージ概念活用の前史 ― イメージは知覚か概念か経験か？ ―」（宮本浩紀・打越正貴、茨城大学教育学部紀要（教育科学）73号、2024年）など。noteでも発信しています。"],
-         bio_en=["Co-developer of Color & Shape with Masaki Uchikoshi. Working mainly in moral education, he studies how images and words connect, drawing on psychology and cognitive science. M.A. in Education, Waseda University.",
+         bio_en=["Co-developer of Color & Shape with Masaki Uchikoshi. Working mainly in moral education, he studies how images and words connect, drawing on psychology and cognitive science.",
                  "Principal investigator of the KAKENHI project on moral-education materials grounded in the cognitive science of text comprehension (2021–2023). Author of a paper on the history of the concept of the image in psychology (with Masaki Uchikoshi, 2024). He also writes on note (in Japanese)."],
+         career_ja=[("2013年", "信州豊南短期大学 幼児教育学科 助教"), ("2017年", "信州豊南短期大学 幼児教育学科 専任講師"),
+                    ("2019年", "茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）助教"),
+                    ("2025年", "茨城大学 全学教職センター 講師"),
+                    ("2026年〜", "茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）教育方法開発コース 講師")],
+         career_en=[("2013", "Assistant Professor, Department of Early Childhood Education, Shinshu Honan Junior College"),
+                    ("2017", "Lecturer, Department of Early Childhood Education, Shinshu Honan Junior College"),
+                    ("2019", "Assistant Professor, Professional Graduate School of Teacher Education, Ibaraki University"),
+                    ("2025", "Lecturer, Center for Teacher Education, Ibaraki University"),
+                    ("2026–", "Lecturer, Teaching Methods Development course, Professional Graduate School of Teacher Education, Ibaraki University")],
+         edu_ja=["早稲田大学大学院 教育学研究科 修士課程（学校教育専攻）修了（2011年）。修士（教育学）",
+                 "早稲田大学大学院 教育学研究科 博士後期課程（教育基礎学専攻）単位取得退学（2016年）"],
+         edu_en=["Master’s program in school education, Graduate School of Education, Waseda University, 2011. Master’s degree in education.",
+                 "Doctoral program in educational foundations, Graduate School of Education, Waseda University; completed the coursework in 2016."],
+         awards_ja=[("2023年", "ネクパブPODアワード2023 優秀賞（『思考が深まる！対話が生まれる！』、打越正貴と共同）"),
+                    ("2025年", "道徳と特別活動の教育研究賞 敢闘賞（一般財団法人 総合初等教育研究所。成井紀英・打越正貴と共同）")],
+         awards_en=[("2023", "NextPublishing POD Award 2023, Excellence Prize, with Masaki Uchikoshi"),
+                    ("2025", "Encouragement Award, Moral Education and Special Activities Research Awards, with Norihide Narui and Masaki Uchikoshi")],
+         alumni=[{"@type": "CollegeOrUniversity", "name": "早稲田大学", "alternateName": "Waseda University", "url": "https://www.waseda.jp/"}],
          links=[("researchmap", "researchmap", "https://researchmap.jp/airu"),
                 ("KAKEN（科研費データベース）", "KAKEN researcher page (Japanese)", "https://nrid.nii.ac.jp/ja/nrid/1000000737918/"),
                 ("note", "note (Japanese)", NOTE)],
@@ -102,10 +144,24 @@ MEMBERS = [
     dict(id="imaizumi", name="今泉友里", kana="いまいずみ ゆり", en="Yuri Imaizumi", shape=("h", "#660AAA"),
          role_ja="監事", role_en="Auditor",
          aff_ja="茨城大学 教育学野 講師", aff_en="Lecturer, Ibaraki University (education)",
-         bio_ja=["教師教育・教職大学院・教職専門開発学校（PDS）を研究テーマに、学校と大学をつなぐ授業研究や校内研修に取り組んでいます。",
+         bio_ja=["教師教育と教師教育史を専門に、教職大学院や教職専門開発学校（PDS）の研究、学校と大学をつなぐ授業研究や校内研修に取り組んでいます。",
                  "論文に「視点を設定した授業研究中心の校内研修の成果と課題 ― 教員アンケート結果の経時的変化の分析を通して ―」（今泉友里・打越正貴・宮本浩紀、茨城大学教育学部紀要（教育科学）73号、2024年）など。"],
-         bio_en=["She researches teacher education, professional graduate schools for teachers, and professional development schools (PDS), and works on lesson study and in-school training that link schools and universities.",
+         bio_en=["Specializing in teacher education and its history, she researches professional graduate schools for teachers and professional development schools (PDS), and works on lesson study and in-school training that link schools and universities.",
                  "Lead author of a 2024 paper on lesson-study-centered in-school training (with Masaki Uchikoshi and Hiroki Miyamoto)."],
+         career_ja=[("2013〜2017年", "神奈川大学 経営学部 非常勤講師"),
+                    ("2016〜2018年", "東京大学 高大接続研究開発センター 特任研究員"),
+                    ("2016〜2018年", "横浜国立大学 教育人間科学部・和光大学 非常勤講師"),
+                    ("2018年", "茨城大学 教育学部 学校教育教員養成課程 助教"),
+                    ("2025年〜", "茨城大学 教育学部 学校教育教員養成課程 講師（大学院教育学研究科 教育実践高度化専攻 講師を兼任）")],
+         career_en=[("2013–2017", "Part-time Lecturer, Faculty of Business Administration, Kanagawa University"),
+                    ("2016–2018", "Project Researcher, Center for Research and Development on Transition from Secondary to Higher Education, The University of Tokyo"),
+                    ("2016–2018", "Part-time Lecturer, College of Education and Human Sciences, Yokohama National University, and Wako University"),
+                    ("2018", "Assistant Professor, teacher-education program, Faculty of Education, Ibaraki University"),
+                    ("2025–", "Lecturer, teacher-education program, Faculty of Education, Ibaraki University (also teaching in the Professional Graduate School of Teacher Education)")],
+         edu_ja=["東京大学 教育学部 卒業（2006年）", "東京大学大学院 教育学研究科 学校教育高度化専攻（2006〜2016年）。修士（教育学）"],
+         edu_en=["Faculty of Education, The University of Tokyo, 2006.",
+                 "Graduate School of Education, The University of Tokyo (advanced program in school education), 2006–2016. Master’s degree in education."],
+         alumni=[{"@type": "CollegeOrUniversity", "name": "東京大学", "alternateName": "The University of Tokyo", "url": "https://www.u-tokyo.ac.jp/"}],
          links=[("researchmap", "researchmap", "https://researchmap.jp/7000024280")],
          knows=["教師教育", "授業研究", "校内研修", "教職大学院"], org=dict(IBADAI)),
 ]
@@ -783,6 +839,11 @@ def _person_ld(m, lang):
          "knowsAbout": m["knows"]}
     if m["org"]:
         d["affiliation"] = m["org"]
+    if m.get("alumni"):
+        d["alumniOf"] = m["alumni"]
+    aw = m.get("awards_ja" if lang == "ja" else "awards_en")
+    if aw:
+        d["award"] = [f"{t}（{y}）" if lang == "ja" else f"{t} ({y})" for y, t in aw]
     if m["links"]:
         d["sameAs"] = [u for *_, u in m["links"]]
     return d
@@ -807,13 +868,23 @@ def _members_page(lang, H):
             name = f'<h2 lang="ja">{H.esc(m["name"])}</h2>'
             sub = ""
         bio = "".join(f"<p>{j(p)}</p>" for p in (m["bio_ja"] if ja else m["bio_en"]))
+        # 経歴・学歴・主な受賞（12/31 ご依頼：茨城大学より前の経歴も）。年のない項目は年を出さない
+        def _tl(items, cls):
+            li = "".join(f'<li>{"<b>" + H.esc(y) + "</b>" if y else ""}<span>{j(t)}</span></li>' for y, t in items)
+            return f'<ol class="{cls}">{li}</ol>'
+        hl = ("経歴", "学歴・学位", "主な受賞") if ja else ("Career", "Education", "Selected awards")
+        car, edu, aw = (m.get(k + ("_ja" if ja else "_en")) or [] for k in ("career", "edu", "awards"))
+        hist = ((f'<h3>{hl[0]}</h3>' + _tl(car, "tl") if car else "")
+                + (f'<h3>{hl[1]}</h3><ul class="edu">' + "".join(f"<li>{j(e)}</li>" for e in edu) + "</ul>" if edu else "")
+                + (f'<h3>{hl[2]}</h3>' + _tl(aw, "tl aw") if aw else ""))
+        hist = f'<div class="mhist">{hist}</div>' if hist else ""
         links = "".join(f'<a href="{u}" target="_blank" rel="noopener">{H.esc(lj if ja else le)} ↗</a>' for lj, le, u in m["links"])
         if research.member_papers(m["id"]):  # 研究業績のページに論文があれば、そこへのリンク（12/25）
             links = f'<a href="{research.PATHS[lang][0]}">{"研究業績（論文・著書）" if ja else "Research (papers & books)"}</a>' + links
         links = f'<p class="mlinks">{links}</p>' if links else ""
         cards.append(f'<article class="member" id="{m["id"]}" style="--k:{col}">'
                      f'<div class="mhead">{H.shape(k, col)}<div><p class="role">{H.esc(role)}</p>{name}{sub}</div></div>'
-                     f'<p class="aff">{j(m["aff_ja"] if ja else m["aff_en"])}</p>{bio}{links}</article>')
+                     f'<p class="aff">{j(m["aff_ja"] if ja else m["aff_en"])}</p>{bio}{hist}{links}</article>')
     names = "・".join(m["name"] for m in MEMBERS)
     if ja:
         cr = [("ホーム", "/"), ("本法人設立の主旨", "/about.html"), ("役員紹介", "/members.html")]
