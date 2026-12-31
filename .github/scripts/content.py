@@ -65,6 +65,7 @@ OFFICERS = {
 # 2026年12月31日ご依頼：打越・宮本・今泉に、茨城大学より前の経歴を加えた（career_*・edu_*・awards_*）。打越＝書籍の編著者紹介
 # （『思考が深まる！対話が生まれる！』『ことばをひきだす授業論［改訂版］』）と researchmap（学歴・受賞・委員歴）、宮本・今泉＝researchmap の経歴・学歴。
 # 宮本の所属は researchmap の「2026年4月〜 教育方法開発コース 講師」に合わせた（全学教職センター 講師は 2026年4月まで）。
+# 同日ご本人から：打越の最後の学校＝鹿嶋市立平井中学校の校長。成井＝公立小学校の教諭から、潮来市立津知小学校の校長を経て鹿行教育事務所。
 # 成井紀英の読み・ローマ字は 2026年12月30日ご依頼で「Norihide Narui」（英語版はすべてこの表記。読みはそこから「なるい のりひで」）。
 IBADAI = {"@type": "CollegeOrUniversity", "name": "茨城大学", "alternateName": "Ibaraki University", "url": "https://www.ibaraki.ac.jp/"}
 MEMBERS = [
@@ -78,10 +79,10 @@ MEMBERS = [
                  "He came to teaching from the private sector and served in schools as a teacher, vice-principal, board-of-education supervisor and junior-high principal before moving to Ibaraki University, where he has worked with student teachers and practicing teachers. Color & Shape grew out of his own social-studies lessons as a teacher.",
                  "Principal investigator of the KAKENHI project “Visualization of Thinking Process through Iro to Katachi (Colors and Shapes), which Combine Language and Image” (2021–2023). Co-editor of the Color & Shape books. He also chairs the Suigo Lesson Study Group and the Kashima City Council on Children and Child-Rearing, and serves as a secretary of the Ibaraki Prefectural Federation of Education Research."],
          career_ja=[("", "民間企業に勤務"), ("", "公立小学校・中学校の教諭、小学校の教頭"), ("", "教育委員会の指導主事"),
-                    ("", "公立中学校の校長"), ("", "茨城大学 教育学部 准教授"),
+                    ("", "鹿嶋市立平井中学校の校長"), ("", "茨城大学 教育学部 准教授"),
                     ("", "茨城大学 大学院教育学研究科 教育実践高度化専攻（教職大学院）教授"), ("現在", "茨城大学 教育学野 特命研究員")],
          career_en=[("", "Worked in the private sector"), ("", "Teacher at public elementary and junior-high schools; elementary-school vice-principal"),
-                    ("", "Supervisor at a board of education"), ("", "Principal of a public junior-high school"),
+                    ("", "Supervisor at a board of education"), ("", "Principal, Hirai Junior High School, Kashima City"),
                     ("", "Associate Professor, Faculty of Education, Ibaraki University"),
                     ("", "Professor, Professional Graduate School of Teacher Education, Ibaraki University"),
                     ("Now", "Specially Appointed Researcher, Ibaraki University")],
@@ -89,7 +90,7 @@ MEMBERS = [
          edu_en=["Graduate School of Education, Ibaraki University (school education), 1999. Master’s degree in education."],
          awards_ja=[("1998年", "茨城県教育研究会 第32回教育論文 優良賞（社会科の授業で「色と形」の絵文字表現を生かした学習指導の研究）"),
                     ("2003年", "茨城県教育弘済会 第27回研究論文 最優秀賞（総合的な学習の時間の授業改善の研究）"),
-                    ("2003年", "第10回全国小学校中学校環境教育賞 優秀賞（小学館。地域の教育資源を生かした環境学習）"),
+                    ("2003年", "第10回全国小学校・中学校環境教育賞 優秀賞（小学館。地域の教育資源を生かした環境学習）"),
                     ("2023年", "ネクパブPODアワード2023 優秀賞（『思考が深まる！対話が生まれる！』、宮本浩紀と共同）")],
          awards_en=[("1998", "Merit Award, 32nd Education Paper Awards, Ibaraki Prefectural Education Research Society, for a study of social-studies teaching built on Color & Shape pictograph drawing"),
                     ("2003", "Grand Prize, 27th Research Paper Awards, Ibaraki Kyoiku Kosaikai, for a study of integrated-studies lessons"),
@@ -134,10 +135,13 @@ MEMBERS = [
     dict(id="narui", name="成井紀英", kana="なるい のりひで", en="Norihide Narui", shape=("s", "#8B0000"),
          role_ja="理事", role_en="Director",
          aff_ja="茨城県教育庁 鹿行教育事務所", aff_en="Rokko Education Office, Ibaraki Prefectural Board of Education",
-         bio_ja=["小学校の教室での実践をもとに、「色と形」を使った授業の研究に取り組んでいます。",
+         bio_ja=["公立小学校の教諭から教職を歩み始め、潮来市立津知小学校の校長を務めたのち、現在は茨城県教育庁 鹿行教育事務所に勤めています。小学校の教室での実践をもとに、「色と形」を使った授業の研究に取り組んでいます。",
                  "論文「思考内容の可視化・言語化・共有化を促す指導方法（教具）の開発 ―児童が頭の中のイメージを「色と形」で表す道徳科の授業実践―」（成井紀英・打越正貴・宮本浩紀）で、道徳と特別活動の教育研究賞 敢闘賞（2025年2月、一般財団法人 総合初等教育研究所）。論文に「困っている子どもへの教育的支援の在り方 ―適切な学びの場の検討を通して―」（成井紀英・打越正貴、茨城大学教育学部紀要（教育科学）74号、2025年）など。"],
-         bio_en=["Drawing on classroom practice in elementary schools, researches Color & Shape lessons and what the method brings out in children.",
+         bio_en=["He began his career as a public elementary-school teacher and served as principal of Tsuchi Elementary School in Itako before joining the Rokko Education Office of the Ibaraki Prefectural Board of Education. Drawing on classroom practice in elementary schools, he researches Color & Shape lessons and what the method brings out in children.",
                  "Lead author of a paper on moral-education lessons in which children show the images in their heads in color and shape (with Masaki Uchikoshi and Hiroki Miyamoto), which received an Encouragement Award in Japan’s Moral Education and Special Activities Research Awards in February 2025."],
+         career_ja=[("", "公立小学校の教諭"), ("", "潮来市立津知小学校の校長"), ("現在", "茨城県教育庁 鹿行教育事務所")],
+         career_en=[("", "Teacher at public elementary schools"), ("", "Principal, Tsuchi Elementary School, Itako City"),
+                    ("Now", "Rokko Education Office, Ibaraki Prefectural Board of Education")],
          links=[], knows=["色と形", "イメージ", "道徳教育", "小学校教育"],
          org={"@type": "GovernmentOrganization", "name": "茨城県教育庁 鹿行教育事務所",
               "alternateName": "Rokko Education Office, Ibaraki Prefectural Board of Education"}),
