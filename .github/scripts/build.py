@@ -94,7 +94,14 @@ def jp(s):
                 # 行頭に来てはいけない記号（、。・ー など）は、直前の1文字と一緒に <span class="nw">（折り返さない）で包む。
                 # 以前は見えない文字 U+2060 を入れていたが、検索エンジンや AI が読む文字に混ざる（「イメ」と「ージ」の間に入る）ため
                 # 2026年12月5日にやめた。CSS の line-break:strict だけでは、見出しの word-break:auto-phrase で「・」が行頭に来ることがあった。
-                out.insert(len(out) - 1, "\x01")
+                k = len(out) - 1
+                # 「74号、」「60分。」：数字と単位のあとに記号が来るときは、数字ごとまとめる（「74｜号、」と切れないように。12/31）
+                j = k if out[k].isdigit() else (k - 1 if out[k] in "年月日回件人分秒歳色本枚字冊号頁点種割%％" else -1)
+                if j >= 0 and out[j].isdigit():
+                    while j > 0 and k - j < 8 and (out[j - 1].isdigit() or out[j - 1] in ",.，．"):
+                        j -= 1
+                    k = j
+                out.insert(k, "\x01")
                 out.append(ch)
                 out.append("\x02")
                 continue
