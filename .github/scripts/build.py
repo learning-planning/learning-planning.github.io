@@ -74,6 +74,11 @@ def jp(s):
                 brk = True
             elif a == "を" and (HIRA.match(ch) or KATA.match(ch) or KANJI.match(ch)):
                 brk = True   # 「ことばを｜ひきだす」：「を」のあとはいつも区切れる（2026年12月31日）
+            elif a == "は" and HIRA.match(ch) and i >= 2 and KANJI.match(s[i - 2]):
+                brk = True   # 「命は｜いろんな」：漢字＋「は」のあとのひらがなの前で区切る（2027年1月1日）
+            elif a in "―—" and ch not in "―—" and ch not in NOSTART and not ch.isspace():
+                brk = True   # 「――｜丸い形」：ダッシュのあとで区切れる（2027年1月1日）
+                # 空白の前には入れない（「― 」の空白の前に <wbr> を入れると、Chrome 158 で見出しの text-wrap:balance がページごと落ちた）
             elif a in PREFIX and KANJI.match(ch):
                 brk = False  # 「お気軽」「ご相談」：ていねいの「お」「ご」と、続く漢字の間では改行しない（2026年12月31日、ご依頼「お｜気軽に」）
             elif HIRA.match(a) and ch in PREFIX and i + 1 < len(s) and KANJI.match(s[i + 1]):
@@ -90,6 +95,14 @@ def jp(s):
                 brk = False  # 「・」「ー」はカタカナの範囲にも入るため、漢字のあとでも改行位置を作らない（2026年12月5日修正）
             if brk:
                 out.append("\x00")
+            elif (a in OPEN and ch not in OPEN and ch not in NOSTART and not ch.isspace()
+                  and (i + 1 >= len(s) or s[i + 1] not in NOSTART)):
+                # 開きかっこ「（ が行末に1つだけ残らないように、次の1文字と <span class="nw"> で結ぶ（2027年1月1日、
+                # ご依頼「最初の鍵括弧だけが残ってる」。スマホの Safari で、切れ目のない長い語句が途中で折り返されたとき）
+                out.insert(len(out) - 1, "\x01")
+                out.append(ch)
+                out.append("\x02")
+                continue
             elif ch in NOSTART and a not in NOSTART:
                 # 行頭に来てはいけない記号（、。・ー など）は、直前の1文字と一緒に <span class="nw">（折り返さない）で包む。
                 # 以前は見えない文字 U+2060 を入れていたが、検索エンジンや AI が読む文字に混ざる（「イメ」と「ージ」の間に入る）ため
@@ -101,6 +114,8 @@ def jp(s):
                     while j > 0 and k - j < 8 and (out[j - 1].isdigit() or out[j - 1] in ",.，．"):
                         j -= 1
                     k = j
+                if k > 0 and out[k - 1] in OPEN:
+                    k -= 1  # 「（例）」「「色と形」」：開きかっこも同じまとまりに（2027年1月1日）
                 out.insert(k, "\x01")
                 out.append(ch)
                 out.append("\x02")
@@ -169,6 +184,10 @@ def _jt_brk(s, i):
         brk = False
     elif a == "を" and (HIRA.match(ch) or KATA.match(ch) or KANJI.match(ch)):
         brk = True   # 「ことばを｜ひきだす」：「を」のあとはいつも区切れる
+    elif a == "は" and HIRA.match(ch) and i >= 2 and KANJI.match(s[i - 2]):
+        brk = True   # 「命は｜いろんな」
+    elif a in "―—" and ch not in "―—":
+        brk = True   # 「――｜丸い形」
     elif HIRA.match(a) and ch in PREFIX and i + 1 < len(s) and KANJI.match(s[i + 1]):
         brk = True
     elif HIRA.match(a) and KANJI.match(ch) and i >= 2 and KANJI.match(s[i - 2]) and a not in PARTICLE:
