@@ -1,0 +1,2472 @@
+{
+"http://edu.fuku-c.ed.jp/edudb/shidouandata/h20-ken100.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error [Errno -2] Name or service not known>"
+},
+"http://edu.fuku-c.ed.jp/edudb/shidouandata/h21-ken58.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error [Errno -2] Name or service not known>"
+},
+"http://fusho.pd.saga-u.ac.jp/research/meeting/file/2024/11-1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://hdl.handle.net/20.500.12176/5983": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error [Errno 111] Connection refused>"
+},
+"http://www.ako-hyg.ed.jp/~akohigashi-j/new/d_t.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.edu.pref.kagoshima.jp/curriculum/sidouan/tagamisho/h28/pdf/doutoku1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.edu.town.sera.hiroshima.jp/seranishi-es/1_r6_1gakunenn_hashinouenoookami_hp.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.harima29.sakura.ne.jp/img/file20.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.ikedanet.jp/ibikyouiku/5%20library/menu2/h30doutoku-e3-naitaaka.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.kunitachi.ed.jp/el03/vcms_lf/doutoku/doutoku6.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.ogori-mii.ed.jp/~ed-rc/sidouan/syo/s1_doutoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.ogori-mii.ed.jp/~ed-rc/sidouan/tyu/t2_doutoku2.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.sakae.obihiro.ed.jp/_userdata/6%E5%B9%B4%E9%81%93%E5%BE%B3%E3%80%80%E7%A5%9E%E8%B0%B7.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.shiwahigashi.shiwacho.ed.jp/wp-content/uploads/2024/10/%E5%B0%8F%E5%AD%A6%E6%A0%A1%EF%BC%96%E5%B9%B4%E3%83%BB%E9%81%93%E5%BE%B3%EF%BC%88HP%E7%89%88%EF%BC%89.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"http://www.sorachi-ed.jp/sec-cms/wp-content/uploads/efc33e4804e0f0eb836bef9f803f32e5.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 403"
+},
+"http://www.tennoji-e.oku.ed.jp/research/173467/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://asahi-u.repo.nii.ac.jp/records/9276": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/10700424": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/10810215": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/18242451?tm=20260220132540": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/456893": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/456912": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/456940": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/456957": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/457234": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://asp.schoolweb.ne.jp/2340010/download/document/457237": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://assets.mitsumura-tosho.co.jp/5817/4400/8856/07cd_nenkei3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://aue.repo.nii.ac.jp/records/3843": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://bunkyo-tky.ed.jp/sekidai-ps/index.cfm/10,58,c,html/58/01doutoku2.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "ページの題が「市立小中学校・幼保園ホームページの公開停止について」"
+},
+"https://catalog.lib.kyushu-u.ac.jp/opac_download_md/6786354/20_p035.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 403"
+},
+"https://center.edu.ibaraki.ac.jp/doc/kiyou/39_2020/2020-305-318.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://center.edu.ibaraki.ac.jp/doc/kiyou/39_2020/2020-333-345.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://center.edu.ibaraki.ac.jp/doc/rep_kenkyu/ronbun_2025_03_140-154.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://center.edu.ibaraki.ac.jp/doc/rep_kenkyu/ronbun_2025_03_155-169.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://center.gsn.ed.jp/wysiwyg/file/download/1/2583": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://center.gsn.ed.jp/wysiwyg/file/download/1/698": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://cir.nii.ac.jp/crid/1050282813269814784": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "202"
+},
+"https://cms.miyazaki-c.ed.jp/ssc083/wysiwyg/file/download/1/43": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error timed out>"
+},
+"https://cms.oklab.ed.jp/gensyokukensyu/index.cfm/1,4534,c,html/4534/20230328-093720.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "ページの題が「市立小中学校ホームページの公開停止について」"
+},
+"https://dai1-es.koganei.ed.jp/wp-content/uploads/2022/09/1nen_r03.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/10312409/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/10313339/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11040301/1/248": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11040304/1/26": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11338794/1/13": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11338794/1/14": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11338794/1/17": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11338794/1/5": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11338795/1/6": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11338795/1/9": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11379408/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11379524/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11379526/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11379590/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11505167/1/4": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11505172/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11535283/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11549934/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11549935/1/3": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/11549969/1/3": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/13012932/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/13932214/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/14125059/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/14130100/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/14563033/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/15110577/1/3": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/15110578/1/2": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/15111984/1/1": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://dl.ndl.go.jp/pid/15112340/1/3": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://doi.org/10.14926/jsise.43.125": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 502"
+},
+"https://doi.org/10.18929/00000290": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://doi.org/10.20576/bojase.c3504": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "RemoteDisconnected Remote end closed connection without response"
+},
+"https://doi.org/10.34346/doutokutokyouiku.340.0_87": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://doutoku.mext.go.jp/pdf/guidedocument_117.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://doutoku.mext.go.jp/pdf/practicalcase_146.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ds.cc.yamaguchi-u.ac.jp/~yamasyo/04-kennkyuu/02-jugyou-syoukai/jugyougazou/171201morisige.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ds.cc.yamaguchi-u.ac.jp/~yamasyo/04-kennkyuu/03-kyouka/10doutoku/morishige/R1morishigeamenobasu.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://edogawa.schoolweb.ne.jp/1310054/download/document/31499": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://fgu.repo.nii.ac.jp/records/2000071": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://fukuoka-u.repo.nii.ac.jp/records/2000112": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gakkokyoiku.gakken.co.jp/manabi/assets/download/doutoku/R7cdoutoku_shidousyo.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gimu.fku.ed.jp/wp-content/uploads/gimu/2024/01/24105324/%E9%81%93%E5%BE%B3%E6%95%99%E8%82%B2%E5%AE%9F%E8%B7%B5%E3%83%8F%E3%83%B3%E3%83%89%E3%83%96%E3%83%83%E3%82%AFvol.2.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gunma-boe.gsn.ed.jp/wysiwyg/file/download/506/1905": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gunma-boe.gsn.ed.jp/wysiwyg/file/download/506/1955": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gunma-boe.gsn.ed.jp/wysiwyg/file/download/506/1980": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gunma-boe.gsn.ed.jp/wysiwyg/file/download/506/5176": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://gunma-boe.gsn.ed.jp/wysiwyg/file/download/506/717": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://h-bunkyo.repo.nii.ac.jp/records/946": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://hachimanngi-jh.edumap.jp/files/download/2351": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://hcu.repo.nii.ac.jp/records/2000005": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://hdl.handle.net/10270/3336": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://help.loilonote.app/--6274bee7e3a71f001f9ad2ed": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://help.loilonote.app/--69b8b5095b975940997d2735": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://hokkyodai.repo.nii.ac.jp/record/6805/files/70-1-kyoiku-07.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://home.hirosaki-u.ac.jp/fushou/wp-content/uploads/sites/46/%E9%81%93%E5%BE%B3%E3%81%BE%E3%81%A8%E3%82%81.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://hyogo-u.repo.nii.ac.jp/records/4454": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ikuei.repo.nii.ac.jp/records/373": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ikuei.repo.nii.ac.jp/records/399": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://j-niiza-c-niiza.edumap.jp/files/download/1967": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://jamme.sakura.ne.jp/journal/001_Moral%20Education%20Studies.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://jamme.sakura.ne.jp/journal/001_SAKAI_63-69.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://jamme.sakura.ne.jp/journal/001_SUGINAKA_43-52.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://jwu.repo.nii.ac.jp/records/2000232": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kfz.w3.kanazawa-u.ac.jp/fusho/research/jissen2019/detailsdoutoku/entry-7446.html": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kindai.repo.nii.ac.jp/records/21238": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kiu.repo.nii.ac.jp/records/581": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kobe-shinwa.repo.nii.ac.jp/records/2255": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/105778/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/112942/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/151537/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/224550/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/257957/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/433086/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/66990/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/80533/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://kyoiku.sho.jp/84907/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://learning-planning.github.io/research.html#reading-model-2021": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://meigaku.repo.nii.ac.jp/records/3280": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://minamisoma.fcs.ed.jp/wysiwyg/file/download/111/151074": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://mue.repo.nii.ac.jp/records/2000184": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://mukogawa.repo.nii.ac.jp/records/2496": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://mylib.meijo-u.ac.jp/iwjs0028opc/bdyview.do?bodyid=TC05327450&elmid=Body&fname=24-2-60.pdf&loginflg=on&once=true": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://nagasaki-u.repo.nii.ac.jp/records/1976": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://nara-wu.repo.nii.ac.jp/records/2001697": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://naragakuen.repo.nii.ac.jp/records/2863": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://naruto.repo.nii.ac.jp/records/25368": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://naruto.repo.nii.ac.jp/records/25406": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://nias.repo.nii.ac.jp/records/760": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://niigata-educ.nein.ed.jp/05study/11/04_21_es_mor_ota.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://niigata-educ.nein.ed.jp/05study/11/R6_01/06_16_es_mor_tsukano.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://osaka-kyoiku.repo.nii.ac.jp/records/2092708": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://reitaku.repo.nii.ac.jp/records/2000070": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://repository.dl.itc.u-tokyo.ac.jp/records/2002992": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://rikkyo.repo.nii.ac.jp/records/12141": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://rikkyo.repo.nii.ac.jp/records/12247": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://rose-ibadai.repo.nii.ac.jp/records/10212": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sakura-e.yatomi-schoolnet.jp/files/2014/02/%E5%B0%8F%EF%BC%94%E3%80%8C%E3%81%AA%E3%81%84%E3%81%9F%E8%B5%A4%E3%81%8A%E3%81%AB%E3%80%8D%EF%BC%92%EF%BD%B0%EF%BC%88%EF%BC%93%EF%BC%89%E4%BF%A1%E9%A0%BC%E3%83%BB%E5%8F%8B%E6%83%85%E6%84%9B%E7%9F%A5%E7%9C%8C%E6%95%99%E8%82%B2%E6%8C%AF%E8%88%88%E4%BC%9A%E3%80%8C%E6%98%8E%E3%82%8B%E3%81%84%E5%BF%83%E3%80%8D.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://senken.net/wp/wp-content/uploads/2020/04/00487b437112a4ccd3c43827272c93f4.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://shibuya.schoolweb.ne.jp/1320118/download/blog/attached/3374": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://shudo-u.repo.nii.ac.jp/records/2936": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sites.google.com/tokyo-shoseki.co.jp/doutokunowa/%E5%B0%8F%E5%AD%A6%E6%A0%A1/%E6%9D%BF%E6%9B%B8%E4%BE%8B/%E9%8A%80%E3%81%AE%E3%81%97%E3%82%87%E3%81%8F%E5%8F%B0": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sites.google.com/tokyo-shoseki.co.jp/doutokunowa/%E9%81%93%E5%BE%B3%E8%B3%87%E6%96%99%E5%AE%A4/%E3%81%A9%E3%81%86%E3%81%A8%E3%81%8Fqa/%E3%81%AF%E3%81%97%E3%81%AE%E3%81%86%E3%81%88%E3%81%AE%E3%81%8A%E3%81%8A%E3%81%8B%E3%81%BF": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sites.google.com/tokyo-shoseki.co.jp/doutokunowa/%E9%81%93%E5%BE%B3%E8%B3%87%E6%96%99%E5%AE%A4/%E3%81%A9%E3%81%86%E3%81%A8%E3%81%8Fqa/%E6%89%8B%E5%93%81%E5%B8%AB": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sites.google.com/tokyo-shoseki.co.jp/doutokunowa/%E9%81%93%E5%BE%B3%E8%B3%87%E6%96%99%E5%AE%A4/%E3%81%A9%E3%81%86%E3%81%A8%E3%81%8Fqa/%E9%9B%A8%E3%81%AE%E3%83%90%E3%82%B9%E3%81%A6%E3%81%84%E3%82%8A%E3%82%85%E3%81%86%E6%89%80%E3%81%A7": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sites.google.com/tokyo-shoseki.co.jp/doutokunowa/%E9%81%93%E5%BE%B3%E8%B3%87%E6%96%99%E5%AE%A4/%E5%B1%B1%E7%94%B0%E8%B2%9E%E4%BA%8C%E5%85%88%E7%94%9F%E3%81%AE%E5%AD%A6%E7%BF%92%E4%BC%9A%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88/%E7%AC%AC50%E5%9B%9E%E5%AD%A6%E7%BF%92%E4%BC%9A%E3%81%AE%E5%A0%B1%E5%91%8A": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://soka.repo.nii.ac.jp/records/37919": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://sucra.repo.nii.ac.jp/records/2001481": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://swa.city-osaka.ed.jp/eskenkyukai/weblog/117246485": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://ten.tokyo-shoseki.co.jp/detail/112810/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://ten.tokyo-shoseki.co.jp/detail/114917/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://ten.tokyo-shoseki.co.jp/detail/117150/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://ten.tokyo-shoseki.co.jp/detail/44565/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://ten.tokyo-shoseki.co.jp/tangenl/shou/10676/20896/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://tm2.tcn.ed.jp/kyouken/wysiwyg/file/download/1/40": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://tokushima-u.repo.nii.ac.jp/records/2010894": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://tosen-sho.koto.ed.jp/modules/hp_jmenu/attachfile/file61f3a52d53416.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://twcu.repo.nii.ac.jp/records/25092": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://u-gakugei.repo.nii.ac.jp/records/26510": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://u-gakugei.repo.nii.ac.jp/records/49920": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://u-ryukyu.repo.nii.ac.jp/records/2007838": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://u-ryukyu.repo.nii.ac.jp/records/2009731": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://uuair.repo.nii.ac.jp/records/11933": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://uuair.repo.nii.ac.jp/records/2001829": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://video.u-gakugei.ac.jp/PDCoBaL/docs/id11101.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error timed out>"
+},
+"https://www.aes.akita-u.ac.jp/kenkyu/r5/leaflet/kk/r5_doutoku_k.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.aes.akita-u.ac.jp/koukai/h31_koukai/r1shidouan/6b_doutoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.aes.akita-u.ac.jp/koukai/r3/siryou/doutoku/sidouan.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.aes.akita-u.ac.jp/open/r5/r5_doutoku_si.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.bunkyo-tky.ed.jp/sekidai-ps/index.cfm/1,4053,c,html/4053/6_2.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "ページの題が「市立小中学校・幼保園ホームページの公開停止について」"
+},
+"https://www.center.edu.city.hiroshima.jp/assets/hce-center/shidou_shidouan_chuu2_26dou_h19.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error timed out>"
+},
+"https://www.center.ibk.ed.jp/wysiwyg/file/download/1/1345": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.center.ibk.ed.jp/wysiwyg/file/download/1/1379": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.center.ibk.ed.jp/wysiwyg/file/download/1/2754": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.city.asahikawa.hokkaido.jp/kurashi/218/251/257/d058485_d/fil/07monndaikaiketu_sho.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.city.chiba.jp/school/es/084/gakkokeiei/kenkyukiyou/documents/401.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.city.kusatsu.shiga.jp/kosodate/hoikukyoiku/shochugakkou/gakkouseikatsu/gakkyo0405.files/6.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.city.nankoku.lg.jp/oko-e/R3/4nen.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.city.sapporo.jp/kyoiku/sidou/documents/01_h27yamanoteminamisho1.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.city.sapporo.jp/kyoiku/sidou/documents/01_h28mikahosho.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.city.sapporo.jp/kyoiku/sidou/documents/10_h30inazumichu.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.city.takikawa.lg.jp/uploaded/attachment/7829.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.city.tatebayashi.gunma.jp/school/sho.daiichi/200/2021119.chuki.3no3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.city.tatebayashi.gunma.jp/school/sho.daiichi/200/22907_teachers_training_61.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.daigo.ed.jp/jobb4tdoc-518/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "202"
+},
+"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/2/7/9/0/8/3/8/_/%E6%A1%88-1%20%E9%81%93%E5%BE%B3%E7%A7%91%E5%AD%A6%E7%BF%92%E6%8C%87%E5%B0%8E%E6%A1%88(%E5%B0%8F%E5%AD%A6%E6%A0%A1)z.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.doutoku.info/plan/view/318": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.doutoku.info/plan/view/404": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.doutoku.info/plan/view/467": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.doutoku.info/plan/view/590": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.ed.kagawa-u.ac.jp/~sakasho/takarabakotop/100doutoku1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.ed.kagawa-u.ac.jp/~sakasho/takarabakotop/101sidouan/5doutoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu-c.pref.miyagi.jp/midori/doutoku/hattatu/img/%E4%B8%AD%EF%BC%91%E3%80%8C%E9%81%B5%E6%B3%95%E7%B2%BE%E7%A5%9E%EF%BC%8C%E5%85%AC%E5%BE%B3%E5%BF%83%E3%80%8D%E6%8C%87%E5%B0%8E%E6%A1%88.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu-c.pref.miyagi.jp/midori/doutoku/hattatu/img/%E5%B0%8F%EF%BC%96%E3%80%8C%E6%AD%A3%E7%9B%B4%EF%BC%8C%E8%AA%A0%E5%AE%9F%E3%80%8D%E6%8C%87%E5%B0%8E%E6%A1%88.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu-c.pref.miyagi.jp/midori/doutoku/sbook/img/sho1_kabocha_S2.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu-c.pref.miyagi.jp/midori/doutoku/sbook/img/syo4_amebasu_S1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu-c.pref.miyagi.jp/mnavidata/19B0004.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu.city.fukuyama.hiroshima.jp/shou-nonohama/practice/program/pro_4nen_03.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu.city.iwakuni.yamaguchi.jp/uploaded/attachment/1974.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu.hirosaki-u.ac.jp/wp-content/uploads/2021/11/c_doutoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.edu.iwate-u.ac.jp/fuchu/manage/wp-content/uploads/2025/05/ec8c0f091eef826fbacda3522523e7e1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.educ.kumamoto-u.ac.jp/elem/wp-content/uploads/sites/2/b45f63458cbb4929be885fc7754eacc7.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.hiroshima-c.ed.jp/center/wp-content/uploads/shido_an/h24/honcho/63406.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.hokkyodai.ac.jp/files/00004800/00004843/20190731121829.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error timed out>"
+},
+"https://www.hosei.ac.jp/application/files/4115/9219/1084/2019_09.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.hyogo-u.ac.jp/element/kenkyutaikai/dotoku_shidoan_1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/333/0/333_81/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/335/0/335_3/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/335/0/335_53/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/335/0/335_63/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/335/0/335_93/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_107/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_107/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_119/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_119/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_131/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_29/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_89/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/336/0/336_89/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/337/0/337_121/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/337/0/337_121/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/337/0/337_51/_article/-char/ja/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/338/0/338_53/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/338/0/338_89/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/338/0/338_99/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/339/0/339_15/_article/-char/ja/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "RemoteDisconnected Remote end closed connection without response"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/341/0/341_127/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/341/0/341_23/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/341/0/341_39/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/343/0/343_15/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/343/0/343_27/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/343/0/343_53/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/doutokutokyouiku/343/0/343_65/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/hcs/2018/28/2018_731/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jaemsstudy/60/0/60_327/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jammermme/2023/28/2023_1/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jjace/26/0/26_26-17/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jjahee/63/4/63_191/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jjet/41/4/41_41054/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jraps/39/2/39_22/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jraps/39/2/39_22/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jraps/39/2/39_9/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jsep/26/2/26_59/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jsr/74/2/74_280/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jsspf/34/0/34_30/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jsssce/11/1/11_3/_article/-char/ja": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "RemoteDisconnected Remote end closed connection without response"
+},
+"https://www.jstage.jst.go.jp/article/jsssce/11/1/11_3/_article/-char/ja/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 502"
+},
+"https://www.jstage.jst.go.jp/article/jtsjs/122/0/122_27/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jtsjs/147/0/147_235/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jtsjs/147/0/147_419/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jtsjs/149/0/149_399/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/jtsjs/150/0/150_349/_article/-char/ja/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "RemoteDisconnected Remote end closed connection without response"
+},
+"https://www.jstage.jst.go.jp/article/kaichi/19/0/19_87/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kenkyukiyou/25/1/25_22/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kenkyukiyou/25/1/25_90/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kenkyukiyou/25/1/25_94/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kenkyukiyou/26/1/26_38/_pdf/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyoiku/89/2/89_195/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyoikujissen/20/0/20_47/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyouikutetsugaku/111/0/111_26/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyozai/22/0/22_215/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyozai/27/0/27_179/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyozai/29/0/29_15/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyozai/29/0/29_15/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyukyo/46/0/46_3/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyukyo/47/0/47_17/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/kyukyo/47/0/47_25/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/nihondaigakukyouikugakkai/50/0/50_KJ00009780912/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/nihondaigakukyouikugakkai/55/0/55_71/_article/-char/ja/": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "RemoteDisconnected Remote end closed connection without response"
+},
+"https://www.jstage.jst.go.jp/article/pacjpa/81/0/81_2A-084/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/pamjaep/52/0/52_380/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/pamjaep/56/0/56_842/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/seec/8/0/8_79/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/sor/59/3/59_149/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/sor/59/3/59_149/_article/-char/ja/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/tokkatsu/24/0/24_69/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/tpe/14/0/14_12/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.jstage.jst.go.jp/article/uekusad/8/0/8_KJ00010185939/_article/-char/ja": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kasai.ed.jp/izumi-jhs/wp-content/uploads/sites/16/2020/10/14080db1c8d5741cd33cf7366d93d3e3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kumamoto-kmm.ed.jp/sch/e/higashimachies/files/items/984/File/%E3%83%81%E3%83%BC%E3%83%A0%E7%A0%94%E4%BE%BF%E3%82%8A%EF%BC%88%E5%90%89%E5%B7%9D%EF%BC%89.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "URLError <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegot"
+},
+"https://www.kure-city.ed.jp/~hirms/reiwa6/kenkyuunoasiato/061030gakusyuusidouan4nen.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyoiku-kensyu.metro.tokyo.lg.jp/08ojt/helpdesk/plans/sho/files/dou_h29_sho03_2.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.kyoiku-kensyu.metro.tokyo.lg.jp/09seika/reports/files/bulletin/h27/materials/h27_doutoku_12.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.kyoiku-kensyu.metro.tokyo.lg.jp/09seika/reports/files/bulletin/h29/materials/h29_jissen_03.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.kyoiku-kensyu.metro.tokyo.lg.jp/09seika/reports/files/kenkyuin/chu/dou/h26chu-dou.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.kyoiku-shuppan.co.jp/r3chuu/dotoku/files/r3chudo1_nenkeihyouka.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyoiku-shuppan.co.jp/r6shou/files/9_R6TG_dotoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyoiku-shuppan.co.jp/textbook/chuu/dotoku/files/ict-apply2023.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/shinayakani_1_3": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyoiku.metro.tokyo.lg.jp/documents/d/kyoiku/shinayakani_1_6": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyokyo-u.ac.jp/Cece/3-19.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.kyoto-be.ne.jp/ed-center/cms/wp-content/uploads/2026/12/doc_dotoku_2018_22.pdf": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 403"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07499_090": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07504_056": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07533_112": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07543_016": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07556_066": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07566_084": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07570_032": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07570_038": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07571_004": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07571_008": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07571_022": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07571_028": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07571_034": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07576_047": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07616_026": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07624_074": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07631_008": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07649_056": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07649_060": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07659_024": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07660_026": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07660_040": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07660_046": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07660_048": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07661_007": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07666_032": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07667_062": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07674_016": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07680_066": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07685_022": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07685_040": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07685_044": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07685_076": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07686_028": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07690_064": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07690_078": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07691_040": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07691_044": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07696_046": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07697_064": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07698_026": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07700_028": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07701_032": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07707_028": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07710_014": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07710_018": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07718_058": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07718_066": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07722_050": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07728_014": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07728_042": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07730_001": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07730_033": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07739_006": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07746_068": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07747_038": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07747_053": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07747_065": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07751_030": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07758_062": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07759_057": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07760_023": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07760_043": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07760_047": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07760_078": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07764_054": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07767_036": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07779_058": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07781_030": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07781_032": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07784_060": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07784_064": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07787_042": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07787_046": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07787_050": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07787_056": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07787_058": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07787_060": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07792_024": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07792_034": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07792_056": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07796_059": {
+"s": "unsure",
+"since": "2027-01-02",
+"why": "HTTP 503"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07800_078": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07803_017": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07803_037": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07803_053": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07809_044": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=07816_062": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=09617_049": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=13226_040": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=13290_037": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/edudb/detail.asp?code=21120_108": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/eduzine/q4um/?id=20180926": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/sp/eduzine/q4um/?id=20181005": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.meijitosho.co.jp/sp/eduzine/q4um/?id=20190023": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mext.go.jp/StuDXStyle/20250620-mxt_kyoiku01-000015517_1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mext.go.jp/StuDXStyle/20250620-mxt_kyoiku01-000015517_4.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2011/01/12/1300872_1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mext.go.jp/content/20260227-mxt_kyoiku01-000047714_3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mitsumura-tosho.co.jp/webmaga/jugyou/c-dotoku-jissen-report/c-dotoku01": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mitsumura-tosho.co.jp/webmaga/jugyou/c-dotoku-jissen-report/c-dotoku07": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.mitsumura-tosho.co.jp/webmaga/jugyou/c-dotoku-jissen-report/c-dotoku14": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.miyazaki-u.ac.jp/fes/wp-content/uploads/2022/01/%E6%8C%87%E5%B0%8E%E6%A1%88%EF%BC%88%E7%B4%99%E9%9D%A2%E7%99%BA%E8%A1%A8%EF%BC%89%E9%81%93%E5%BE%B3%E7%A7%91%E3%80%80%E6%9D%BE%E6%B5%A6.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/case-study/cs_c-doutoku/cs_c-doutoku006/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/case-study/cs_s-doutoku/cs_s-doutoku015/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/case-study/cs_s-doutoku/cs_s-doutoku050/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/case-study/cs_s-doutoku/cs_s-doutoku054/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/case-study/cs_s-doutoku/pdf/cs_dotoku_040_04.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/case-study/cs_s-doutoku/pdf/cs_dotoku_040_05.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/data/web-magazine/manabito/doutoku/doutoku003/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/textbooks/c-doutoku/ok-labo/": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nichibun-g.co.jp/textbooks/s-doutoku/download/r6/r6_s-doutoku_shidousho.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.nits.go.jp/jisedai/achievement/jirei/jirei27.html": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.osaka-c.ed.jp/kate/gakusui/doutokuhyouka/jissenkiroku/13buraddoreenoseikyuusyo.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.akita.lg.jp/uploads/public/archive_0000048804_00/R2_%E5%8C%97%E3%81%AE%E6%95%99%E8%82%B2%E8%A6%81%E8%A6%A7_14.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.akita.lg.jp/uploads/public/archive_0000095041_00/R8_%E5%8D%97%E3%81%AE%E8%A6%81%E8%A6%A7%E7%B5%B1%E5%90%88%E7%89%88%EF%BC%88Web%E7%94%A8_%EF%BC%89.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.chiba.lg.jp/kyouiku/shidou/doutoku/documents/10yaeharasho.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.chiba.lg.jp/kyouiku/shidou/doutoku/documents/11tateyama1tyu.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.chiba.lg.jp/kyouiku/shidou/doutoku/documents/8kujuukurisho.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.fukushima.lg.jp/uploaded/attachment/437299.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.gifu.lg.jp/uploaded/attachment/391941.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.gunma.jp/uploaded/attachment/651096.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/103560.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/183132.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/232322.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/260082.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/261058.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/261066.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/31746.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/330550.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/344226.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/377781.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.hiroshima.lg.jp/uploaded/attachment/611213.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.kochi.lg.jp/doc/2021080200126/file_contents/file_20223174175742_1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.kochi.lg.jp/doc/2022050200160/file_contents/file_20231025311224_1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.kochi.lg.jp/doc/2023070400073/file_contents/file_20241125114944_1.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.kumamoto.jp/uploaded/attachment/125973.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.mie.lg.jp/common/content/000877195.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.mie.lg.jp/common/content/000877200.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.mie.lg.jp/common/content/000877201.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.mie.lg.jp/common/content/000877206.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.mie.lg.jp/common/content/000877212.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.mie.lg.jp/common/content/000919321.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.nagano.lg.jp/kyoiku/kokoro/jinken/gakko/documents/12watasino.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.nagano.lg.jp/kyoiku/kyogaku/kyoshokuin/shiryo/documents/05ict1-1shutai13-doutoku.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.niigata.lg.jp/uploaded/attachment/201201.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.oita.jp/uploaded/attachment/2241252.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.osaka.lg.jp/documents/35569/tyugaku2-2.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.osaka.lg.jp/documents/35569/tyugaku2-3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/126093/h29sidouansyu.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/147474/15_syo1_do.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/148441/08syou.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/151827/shido-mae2.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.saitama.lg.jp/documents/151827/shido-nishi3.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/ginnnoshokudai.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/hasinouenoookami.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/niwanokotori.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/okaasannnoseikyuusho.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/ookinaehagaki.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/tabinokisetu.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/tejinasi.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/tejinasi2.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/tejinasi3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/173691/uraniwadenodekigoto.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/232237/akaoni4-30-seki.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/232237/tejina5nen-30shinwa.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/266591/r7_sho_1_1_niwanokotori.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/266591/r8_4_1_okaasannoseikyuusyo.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/26969/615504.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.saitama.lg.jp/documents/50412/h31shido-mae3.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.yamaguchi.lg.jp/uploaded/attachment/144990.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.yamaguchi.lg.jp/uploaded/attachment/79091.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.yamaguchi.lg.jp/uploaded/attachment/79092.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.yamaguchi.lg.jp/uploaded/attachment/79096.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.yamanashi.jp/documents/124557/r4-11doutoku-jirei03.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.yamanashi.jp/documents/124560/r3-11doutoku-jirei01.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.pref.yamanashi.jp/documents/96391/r3-11doutoku-jirei04.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.pref.yamanashi.jp/documents/96391/r4-11doutoku-jirei01.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.sankyouken.jp/articles/download/208": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.sayama-stm.ed.jp/e_kasi/index/doutokuken/06siryou/2nenme_6nen_sidouan.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www.school.miyoshi.hiroshima.jp/user/filer_public/1c/94/1c949ff2-d5a8-4162-916a-7f039e2623f6/h31_1nenndoutoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.school.miyoshi.hiroshima.jp/user/filer_public/63/71/6371a263-d2b7-445c-979a-97aa0933331b/3nenndoutoku.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.school.miyoshi.hiroshima.jp/user/filer_public/ca/a0/caa0b1be-c47d-407d-9611-0a07ee96d6d8/dao-de-zhi-dao-an-1nian-kabochiyanotsuru.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-24-h200609.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.shobara-shobara-e.hiroshima-c.ed.jp/doutokusidouann.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.sing.co.jp/assets/pdf/of/OFvol14-JD.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.spec.shiga-ec.ed.jp/cmsfiles/contents/0000000/110/05.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.spec.shiga-ec.ed.jp/cmsfiles/contents/0000000/110/11.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.tamagawa.jp/correspondence/about/column/detail_17911.html": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.tcu.ac.jp/tcucms/wp-content/uploads/2019/10/tcu_2019_01_inoue.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.tochigi-edu.ed.jp/center/cyosa/cyosakenkyu/r01_dotoku/R01_dotoku_all.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.tohoku-gakuin.ac.jp/research/journal/bk2016/pdf/no07_05.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www.u-gakugei.ac.jp/graduate/professional/upload/a_report_2017_09.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www1.iwate-ed.jp/04kenkyu/01kyouka/111dou/h16_10c06.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www1.iwate-ed.jp/04kenkyu/01kyouka/111dou/h28_1104_2.pdf": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://www1.iwate-ed.jp/05sien/db/db2/sid_data/es/doutoku/e06do008.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://www1.iwate-ed.jp/05sien/db/db2/sid_data/es/doutoku/r04/esdo2022101.pdf": {
+"s": "dead",
+"since": "2027-01-02",
+"why": "HTTP 404"
+},
+"https://yamagata.repo.nii.ac.jp/records/4153": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://yamanashi.repo.nii.ac.jp/records/465": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ypir.lib.yamaguchi-u.ac.jp/yg/139/files/143361": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ypir.lib.yamaguchi-u.ac.jp/yg/222": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ypir.lib.yamaguchi-u.ac.jp/yg/246": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+},
+"https://ypir.lib.yamaguchi-u.ac.jp/yg/283": {
+"s": "ok",
+"since": "2027-01-02",
+"why": "200"
+}
+}
