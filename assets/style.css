@@ -1303,6 +1303,7 @@ body.home .cta-band .wrap{background:var(--c1);color:#fff;border-radius:28px;pad
 .rmap-fs[hidden]{display:none}
 .rmap-fs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .rmap.fs,.rmap:fullscreen{height:100vh;height:100dvh;border-radius:0}
+.rmap.fs{position:fixed;inset:0;z-index:999;width:100%}
 .rk.u{--k:#FFE08A;border-style:dashed}
 .rp-head i.kw.u{--k:#FFE08A;border-style:dashed}
 .rp-chips .rk small{font-weight:600;opacity:.8;margin-left:3px;font-size:11.5px}
@@ -1501,7 +1502,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-years select{font:600 14px/1.2 var(--maru);padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .rmap-years .yr-go{background:var(--c3,#37790A);border-color:var(--c3,#37790A);color:#fff}
 .rmap-years .yr-st{flex-basis:100%;color:var(--muted);font-size:13px}
-@media (orientation:landscape) and (max-height:540px){.rmap-years{display:none}}
+@media (orientation:landscape) and (max-height:540px){.rmap-years{display:none}.rmap-fcd .rmap-years{display:flex}}
 
 /* 道徳教材マップ：次にマップにしてほしい教材のリクエスト（2026年12月27日）。
    無記名の Google フォームを埋め込む。締め切り（data-until）を過ぎると .closed（main.js）で、フォームを隠して「締め切りました」を出す */
@@ -1579,7 +1580,29 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-pubs .pf-res .q{color:var(--ink)}
 .rmap-pubs .pf-more{margin:8px 0 0;font-size:13px;color:var(--muted)}
 @media (max-width:800px){.rmap-pubs .pf-res ol{grid-template-columns:1fr}}
-@media (orientation:landscape) and (max-height:540px){.rmap-pubs,.rmap-fch{display:none}}
+@media (orientation:landscape) and (max-height:540px){.rmap-pubs,.rmap-fch{display:none}.rmap-fcd .rmap-pubs{display:block}.rmap-fcd .rmap-fch{display:flex}}
+/* 全画面・スマホの横向きの「条件をえらぶ」（2027/1/2 ご依頼）：マップの中の引き出し。広い画面では左に並べ、せまい画面ではマップの上に重ねる */
+.rmap-fcb{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;vertical-align:top;margin:0 0 7px;padding:9px 15px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:700 12.5px/1.2 var(--maru);cursor:pointer;white-space:nowrap}
+.rmap-fcb[hidden],.rmap-fcd[hidden]{display:none}
+.rmap-modes:has(+.rmap-fcb:not([hidden])){margin-right:8px}
+.rmap-fcb small{min-width:18px;padding:2px 5px;border-radius:999px;background:var(--c3,#37790A);color:#fff;font-size:11px;text-align:center}
+.rmap-fcb:focus-visible{outline:3px solid #7FDFFF;outline-offset:2px}
+.rmap-fcd{position:absolute;left:0;top:0;bottom:0;width:clamp(320px,29vw,420px);z-index:6;overflow:auto;overscroll-behavior:contain;padding:18px 16px 0;background:var(--bg,#fff7f0);color:var(--ink)}
+.rmap-fcd .rmap-fch{display:block}
+.rmap-fcd .rmap-fch span{display:block;font-size:13px}
+.rmap-fcd .rmap-pubs{padding:12px}
+.rmap-fcd .rmap-pubs .lab{flex-basis:100%}
+.rmap-fcd .rmap-pubs .pf-all{margin-left:0}
+.rmap-fcd .rmap-pubs button{text-align:left}
+.rmap-fcd .rmap-pubs .pf-res ol{grid-template-columns:minmax(0,1fr)}
+.rmap-fcx{display:none;position:sticky;bottom:0;width:100%;margin:0;padding:13px;border:0;border-radius:14px 14px 0 0;background:var(--ink);color:#fff;font:700 15px/1.3 var(--maru);cursor:pointer}
+.rmap.fcopen .rmap-stage{left:clamp(320px,29vw,420px)}
+@media (max-width:999px),(max-height:540px){
+ .rmap-fcd{width:100%;padding:14px 14px 0}
+ .rmap-fcx{display:block}
+ .rmap.fcopen .rmap-stage{left:0}
+}
+@media (max-width:760px) and (orientation:portrait){.rmap.fs{overflow-y:auto}.rmap.fs .rmap-stage{height:100vh;height:100dvh}.rmap.fs.open .rmap-stage{height:62vh;height:62dvh}}
 
 /* YouTube チャンネルの紹介（/videos.html。2026年12月28日）。サムネイルを押すとその場で再生（main.js の [data-yt]） */
 .yt{position:relative}  /* 使い方のページの埋め込み（上の .yt）と共通。動画のカードだけ角丸を小さく */

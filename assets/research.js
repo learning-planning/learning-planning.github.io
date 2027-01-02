@@ -13,7 +13,7 @@
      PF = { pub: 発行元の種類の id の配列（null＝すべて）, kg: "lesson"／"study"（null＝すべて） } */
   /* 条件を重ねてさがす（2027/1/2 ご依頼）：data.opts.facets のとき、PF に ks（キーワードの code の配列。全部あてはまる資料だけ）と mx（文部科学省だけ）が加わる。
      ?has=yakuwari,sheet&org=mext&from=2018 でも開ける */
-  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null, FGOPEN = null, FKEY = null;
+  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null, FGOPEN = null, FKEY = null, FDOPEN = null, FDTOP = 0;
   if (map) bootMap(map);
   function bootMap(m) {
     var d0 = {};
@@ -52,6 +52,8 @@
   function remap(yr, pf) {  // pf を渡さないときは、いまの「資料をしぼる」のまま
     if (arguments.length > 1) PF = pf;
     YR = yr; MAPGEN++;
+    var d0 = MAPHOST.querySelector(".rmap-fcd");
+    FDTOP = d0 ? d0.scrollTop : 0;
     var y = window.scrollY || 0;
     MAPHOST.innerHTML = MAPPRISTINE;
     try {
@@ -69,6 +71,8 @@
       FKEY = null;
       if (fb) fb.focus({ preventScroll: true });
     }
+    var dr = MAPHOST.querySelector(".rmap-fcd");
+    if (dr) dr.scrollTop = FDTOP;
   }
 
   /* ---------------------------------------------------------------- 並べ方 */
@@ -1679,6 +1683,40 @@
     });
 
     /* ---------- 全画面・横向き ---------- */
+    /* 全画面・スマホの横向きでも「条件を重ねてさがす」を使えるように（2027/1/2 ご依頼）：マップの中の引き出し（.rmap-fcd）に、同じボタンをそのまま移す。
+       条件を変えるとページの中身を作りなおすので、全画面にするのは作りなおしても残る外側（MAPHOST）。マップは .fs で画面いっぱいに広げる */
+    var fsEl = (O.yearFilter || O.pubFilter) && MAPHOST && MAPHOST !== document.body ? MAPHOST : root;
+    var fcBars = [].filter.call(root.parentNode.children, function (e) { return /\brmap-(fch|years|pubs)\b/.test(e.className); });
+    var fcSync = function () {};
+    if (fcBars.length) {
+      var drawer = document.createElement("div"), fcb = document.createElement("button"), fcx = document.createElement("button");
+      var mqS = window.matchMedia("(orientation:landscape) and (max-height:540px)"), mqW = window.matchMedia("(min-width:1000px) and (min-height:541px)");
+      var nsel = (YR ? 1 : 0) + (PF ? (PF.kg ? 1 : 0) + (PF.pub || PF.mx ? 1 : 0) + (PF.ks ? PF.ks.length : 0) : 0);
+      drawer.className = "rmap-fcd"; drawer.id = "rmap-fcd"; drawer.hidden = true;
+      fcb.type = fcx.type = "button"; fcb.className = "rmap-fcb"; fcx.className = "rmap-fcx"; fcb.hidden = true;
+      fcb.setAttribute("aria-controls", "rmap-fcd");
+      fcx.textContent = T.fc_back.replace("{n}", papers.length);
+      root.appendChild(drawer);
+      var modesEl = root.querySelector(".rmap-modes");
+      modesEl.parentNode.insertBefore(fcb, modesEl.nextSibling);
+      fcSync = function () {
+        if (GEN !== MAPGEN) return;
+        var inside = root.classList.contains("fs") || mqS.matches;
+        if (inside && FDOPEN === null) FDOPEN = mqW.matches;  // 広い画面では、はじめから左に出しておく
+        if (!inside) FDOPEN = null;
+        var was = drawer.contains(fcBars[0]);
+        if (inside && !was) { fcBars.forEach(function (e) { drawer.appendChild(e); }); drawer.appendChild(fcx); }
+        if (!inside && was) fcBars.forEach(function (e) { root.parentNode.insertBefore(e, root); });
+        var on = inside && !!FDOPEN;
+        drawer.hidden = !on; fcb.hidden = !inside;
+        root.classList.toggle("fcopen", on);
+        fcb.setAttribute("aria-expanded", String(on));
+        fcb.innerHTML = esc(on ? T.fc_hide : T.fc_open) + (nsel ? " <small>" + nsel + "</small>" : "");
+      };
+      fcb.addEventListener("click", function () { FDOPEN = !FDOPEN; fcSync(); });
+      fcx.addEventListener("click", function () { FDOPEN = false; fcSync(); fcb.focus(); });
+      [mqS, mqW].forEach(function (q) { if (q.addEventListener) q.addEventListener("change", fcSync); });
+    }
     var fsOK = !!(root.requestFullscreen || root.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
     if (fsBtn && fsOK) {
       fsBtn.hidden = false;
@@ -1686,16 +1724,22 @@
         var on = document.fullscreenElement || document.webkitFullscreenElement;
         try {
           if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-          else { var p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root); if (p && p.catch) p.catch(function () {}); }
+          else { var p = (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl); if (p && p.catch) p.catch(function () {}); }
         } catch (e) { /* 使えない環境 */ }
       });
       var fsSync = function () {
-        var on = (document.fullscreenElement || document.webkitFullscreenElement) === root;
+        var on = (document.fullscreenElement || document.webkitFullscreenElement) === fsEl;
+        if (GEN !== MAPGEN) return;
+        var wasFs = root.classList.contains("fs");
         root.classList.toggle("fs", on); fsBtn.setAttribute("aria-pressed", String(on));
         fsBtn.setAttribute("aria-label", on ? T.fs_exit : T.fs); fsBtn.title = on ? T.fs_exit : T.fs;
+        fcSync();
+        if (wasFs && !on) setTimeout(function () { root.scrollIntoView({ block: "center", behavior: "instant" }); }, 120);
       };
       document.addEventListener("fullscreenchange", fsSync); document.addEventListener("webkitfullscreenchange", fsSync);
+      fsSync();  // 全画面のまま条件を変えたとき
     }
+    fcSync();
     if (window.matchMedia) {  // スマホを横向きにしたら、マップが画面いっぱいに入るように
       var land = matchMedia("(orientation: landscape) and (max-height: 540px)");
       var onLand = function () {
