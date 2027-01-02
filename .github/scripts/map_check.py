@@ -106,6 +106,7 @@ def _open(url, timeout=40, limit=60000, strict=True):
     ctx = ssl.create_default_context()
     if not strict:  # 古い暗号の設定のサイト（証明書は確かめる）
         ctx.set_ciphers("DEFAULT@SECLEVEL=1")
+        ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
     q = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "ja,en;q=0.5"})
     with urllib.request.urlopen(q, timeout=timeout, context=ctx) as r:
         return r.status, r.headers.get("Content-Type", ""), r.read(limit), r.geturl()
@@ -149,7 +150,7 @@ def probe_all(urls):
         out = {}
         for u in us:
             out[u] = probe(u)
-            time.sleep(1.5)
+            time.sleep(4 if "jst.go.jp" in u or "doi.org" in u or "meijitosho" in u else 1.5)
         return out
     res = {}
     with cf.ThreadPoolExecutor(16) as ex:
@@ -230,6 +231,8 @@ def run():
     urls, titles = documents()
     hold = holds()
     res = probe_all(list(dict.fromkeys([*urls, *hold, *WATCH])))
+    time.sleep(90)  # 混みあって断られただけのことがあるので、間をあけてもう一度
+    res.update(probe_all([u for u, (s, _) in res.items() if s == "unsure"]))
     links = {}
     for u, (s, why) in res.items():
         old = d["links"].get(u, {})
