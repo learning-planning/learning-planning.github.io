@@ -168,19 +168,6 @@ def main():
                  [("How lesson plans and studies on each story in Japanese moral education connect", font(SANS, 28), "#B8F08F"),
                   ("Documents published by boards of education, schools and universities across Japan, linked by keywords", font(SANS_M, 22), "#d9e8d0")])
 
-    import nitsuu_map as N
-    for lang in ("ja", "en"):
-        c = N.card(lang)
-        if lang == "ja":
-            make(lang, "moral-maps-nitsuu.png", c["ring"], c["kws"], "道徳教材マップ・中学校", "「二通の手紙」", font(SERIF, 66),
-                 [("指導案・発問・研究", font(SANS, 38), "#ffffff"), (f"{c['n']}件のつながり", font(SANS, 38), "#F4F04A"),
-                  (f"教育委員会・学校・大学などの公開資料を\nキーワードでつないだ地図（{c['y0']}年〜）", font(SANS_M, 22), "#C8D2E6")], "jhs")
-        else:
-            make(lang, "moral-maps-nitsuu-en.png", c["ring"], c["kws"], MM.NAME["en"], "“Two Letters”", font(SERIF, 64),
-                 [("(Nitsū no Tegami, junior high)", font(SANS_M, 26), "#C8D2E6"), (f"{c['n']} lesson plans & studies, mapped", font(SANS, 30), "#F4F04A"),
-                  ("Japanese moral education documents linked by shared keywords about questions, activities and values", font(SANS_M, 22), "#C8D2E6")], "jhs")
-
-
     import kabocha_map as K
     import uraniwa_map as U
     for mod, slug, ja_h, size, en_h, en_s, sub, lv, hi, lo in (

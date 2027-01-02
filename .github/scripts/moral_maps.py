@@ -59,7 +59,7 @@ def _req_dates(lang):
 REQ_TX = {
     "ja": dict(
         en="Request", h="次にマップにしてほしい教材のリクエスト",
-        lead="「手品師」「かぼちゃのつる」「二通の手紙」「裏庭でのできごと」の次に、どの教材のつながりマップを見たいですか？　下のフォームから、教材名を教えてください。",
+        lead="「手品師」「かぼちゃのつる」「裏庭でのできごと」の次に、どの教材のつながりマップを見たいですか？　下のフォームから、教材名を教えてください。",
         items=["無記名です。お名前やメールアドレスはうかがいません。",
                "募集期間：{a}〜{b}（2週間）",
                "期間が終わったら集計し、多く寄せられた教材から順に、研究所がマップのページを作ります。集計の結果は、このページでお知らせします。",
@@ -70,7 +70,7 @@ REQ_TX = {
         chip="次にマップにしてほしい教材を募集中（{c}まで・無記名）", chip_go="リクエストする →"),
     "en": dict(
         en="Request", h="Request the next story map",
-        lead="Which moral education story would you like to see mapped next, after “The Magician,” “The Pumpkin Vine,” “Two Letters” and “What Happened in the Backyard”? Tell us with the form below.",
+        lead="Which moral education story would you like to see mapped next, after “The Magician,” “The Pumpkin Vine” and “What Happened in the Backyard”? Tell us with the form below.",
         items=["The form is anonymous: we do not ask for your name or email address.",
                "Requests are open from {a} to {b} (two weeks, Japan time).",
                "When the period ends, we will count the requests and build maps for the most requested stories first. We will post the results on this page.",
@@ -166,10 +166,9 @@ def level_of(mod):
 
 def _materials():
     import kabocha_map
-    import nitsuu_map
     import tejina_map
     import uraniwa_map
-    return [tejina_map, kabocha_map, nitsuu_map, uraniwa_map]
+    return [tejina_map, kabocha_map, uraniwa_map]
 
 
 TX = {
