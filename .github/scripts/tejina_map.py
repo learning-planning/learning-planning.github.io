@@ -21,6 +21,7 @@ OG = {"ja": "/assets/img/og/moral-maps-tejina.png", "en": "/assets/img/og/moral-
 # 公開日と最終更新日。資料を足したり外したりしたら UPDATED を変える（ページの「最終更新」・引用のしかた・サイトマップの lastmod・構造化データに出る）
 PUBLISHED, UPDATED = "2026-12-27", "2027-01-02"
 GRADES = (5, 6)  # 学年（入口のページの学年のタブ。中学校の教材は中1＝1）
+ITEMS = ("正直、誠実",)  # 内容項目（入口の「内容項目から選ぶ」。名前は moral_maps.VIEWS）
 W2 = {2: 3, 1: 1}
 
 # どの教材にも当てはまる5つの観点（キーワードの選び方の一般論）

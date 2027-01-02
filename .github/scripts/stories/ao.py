@@ -5,7 +5,7 @@ from ._base import D, SAITAMA, mj, papers
 S = dict(
     slug="ao", level="es", grades=(6,), ja="青の洞門", en="The Ao Tunnel", ro="Ao no Dōmon", papers=True,
     school="小学校6年生", school_en="Grade 6", names="（「青の洞門」）", author=("Person", "菊池寛『恩讐の彼方に』から", "from Kan Kikuchi’s “Beyond the Pale of Vengeance”"),
-    item_ja="感動、畏敬の念", item_en="being moved and awe", item_eg="kokorogawari",
+    item_ja="感動、畏敬の念", items_more=("よりよく生きる喜び",), item_en="being moved and awe", item_eg="kokorogawari",
     plot="了海・実之助、山国川の岩壁、仇討ち", plot_en="Ryokai, Jitsunosuke, the cliff above the river and the vendetta",
     intro_en="comes from a story by Kan Kikuchi and is read in Grade 6. To atone for killing his master, the monk Ryokai digs a tunnel, year after year, through a cliff where many travelers have fallen to their deaths. Jitsunosuke, the son of the man he killed, arrives to take revenge, ends up digging beside him, and on the night the tunnel opens can only take his hand and weep.",
     card="つみをつぐなおうと岩をほり続ける了海と、父の仇をうちに来た実之助が、ともに槌をふるう話",

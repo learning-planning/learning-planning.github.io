@@ -19,6 +19,7 @@ OG = {"ja": "/assets/img/og/moral-maps-uraniwa.png", "en": "/assets/img/og/moral
 # 公開日と最終更新日。資料を足したり外したりしたら UPDATED を変える（ページの「最終更新」・引用のしかた・サイトマップの lastmod・構造化データに出る）
 PUBLISHED, UPDATED = "2027-01-02", "2027-01-02"
 GRADES = (1,)  # 学年（入口のページの学年のタブ。中学校の教材は中1＝1）
+ITEMS = ("自主、自律、自由と責任",)  # 内容項目（入口の「内容項目から選ぶ」。名前は moral_maps.VIEWS）
 LEVEL = "jhs"  # 中学校の教材（moral_maps.LEVELS）
 W2 = {2: 3, 1: 1}
 

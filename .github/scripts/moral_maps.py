@@ -6,6 +6,8 @@
 - 1つ目の教材「手品師」は、はじめ /tejina-map.html（研究業績の下）に置いていた。旧URLは新しいページへ転送する（REDIRECTS）。
 - 見出しのロゴの中央の形は緑の円。同日のご依頼でメニュー（ヘッダー・トップのページ案内）にも入れた（content.py の UI の nav）。
 """
+from collections import Counter
+
 
 HUB = {"ja": "/moral-maps/", "en": "/en/moral-maps/"}
 MARK = ("c", "var(--c3)", "#37790A")
@@ -180,7 +182,9 @@ TX = {
         title="道徳教材つながりマップ｜道徳の読み物教材ごとの指導案・研究資料のつながり｜一般社団法人ラーニング・プランニング研究所",
         desc="道徳の読み物教材ごとに、全国の教育委員会・学校・大学などが公開している指導案・実践報告・研究資料を集め、発問・活動・価値のとらえ方などのことばのつながりを地図にしています。",
         lead="道徳の読み物教材ごとに、全国の教育委員会・教育センター・学校・大学などがインターネットで公開している指導案・実践報告・研究資料を集め、そのつながりを地図にしました。教材は順に増やしていきます。",
-        pick_h="教材から選ぶ", grade_l="学年で選ぶ", grade_n="学年を押すと、その学年の教材だけになります。うすい色の学年は、これから教材を足していきます。", btn="マップを見る", stats=["件の資料", "のキーワード", "年から"],
+        pick_h="マップを選ぶ", by_story="教材から選ぶ", by_item="内容項目から選ぶ", item_l="内容項目", item_all="すべて", item_none="この内容項目のマップは、まだありません。",
+        item_n="内容項目を押すと、その内容項目の教材だけになります。小学校と中学校で名前のちがう内容項目もあります。教科書によって、同じ教材でも内容項目がちがうことがあります。",
+        grade_l="学年で選ぶ", grade_n="学年を押すと、その学年の教材だけになります。うすい色の学年は、これから教材を足していきます。", btn="マップを見る", stats=["件の資料", "のキーワード", "年から"],
         how_h="マップの見方",
         how=["点は資料です。小学校の教材と中学校の教材で、点の色と並べ方を分けています。点の中の数字は資料の番号。点を押すたびに、その資料とほかの資料をつなぐキーワードがひとつ見つかります。",
              "キーワードを押すと、そのことばでつながる資料と、そのことばの「中心文献」（★）が出ます。",
@@ -204,7 +208,9 @@ TX = {
         title="Moral Story Maps: how lesson plans on Japanese moral education stories connect | Learning Planning Institute",
         desc="For each reading used in Japanese moral education, we gather lesson plans, practice reports and studies published online across Japan and map how they connect through shared words about questions, activities and ways of reading the value.",
         lead="Japanese moral education is taught with short stories. For each story, we gather the lesson plans, practice reports and studies that boards of education, schools and universities across Japan have put online, and map how they connect. More stories will be added over time.",
-        pick_h="Choose a story", grade_l="Choose a grade", grade_n="Tap a grade to see only its stories. Stories for the pale grades will be added over time.", btn="Open the map", stats=["documents", "keywords", "from"],
+        pick_h="Choose a map", by_story="By story", by_item="By content item", item_l="Content items", item_all="All", item_none="There are no maps for this content item yet.",
+        item_n="Japan’s Course of Study sets “content items,” the values lessons deal with. Tap one to see only its stories. Some items have different names in elementary and junior high school, and textbooks sometimes place the same story under different items.",
+        grade_l="Choose a grade", grade_n="Tap a grade to see only its stories. Stories for the pale grades will be added over time.", btn="Open the map", stats=["documents", "keywords", "from"],
         how_h="How to read a map",
         how=["Each dot is a document. Elementary and junior high school stories use different dot colors and layouts. The number in a dot is the document’s number. Each time you tap a dot, one keyword that links it to other documents is found.",
              "Tap a keyword to see the documents it links and its own key document (★).",
@@ -289,6 +295,27 @@ def _grades_text(lv, gs, lang):
     return f"Grade {n[0]}" if len(n) == 1 else f"Grades {n[0]}–{n[-1]}"
 
 
+# 内容項目（学習指導要領の名前。入口の「内容項目から選ぶ」、2027/1/2 ご依頼）。4つの視点ごとに、学習指導要領の順。教材を足して新しい内容項目になったら、ここに足す
+VIEWS = [
+    ("A", "自分自身", "Oneself", [("正直、誠実", "Honesty and sincerity"), ("節度、節制", "Moderation and self-control"),
+                              ("自主、自律、自由と責任", "Independence, self-discipline, freedom and responsibility")]),
+    ("B", "人との関わり", "Relationships with others", [("親切、思いやり", "Kindness and consideration"), ("思いやり、感謝", "Consideration and gratitude"),
+                                                 ("友情、信頼", "Friendship and trust"), ("相互理解、寛容", "Mutual understanding and tolerance")]),
+    ("C", "集団や社会との関わり", "Relationships with groups and society", [("規則の尊重", "Respect for rules"), ("遵法精神、公徳心", "Respect for law and public morality"),
+                                                                ("公正、公平、社会正義", "Fairness and social justice"), ("家族愛、家庭生活の充実", "Love of family and a full home life")]),
+    ("D", "生命や自然、崇高なものとの関わり", "Relationships with life, nature and the sublime", [("感動、畏敬の念", "Being moved and awe"), ("よりよく生きる喜び", "The joy of living a better life")]),
+]
+ITEM_KEY = {ja: f"{v[0]}{i + 1}" for v in VIEWS for i, (ja, _en) in enumerate(v[3])}
+
+
+def items_of(mod):
+    """教材の内容項目（1つ目が主なもの）。教材のファイルの ITEMS か、stories の S["item_ja"]（ほかの教科書でちがうときは S["items_more"]）"""
+    xs = getattr(mod, "ITEMS", None) or (mod.S.item_ja, *getattr(mod.S, "items_more", ()))
+    for x in xs:
+        assert x in ITEM_KEY, f"moral_maps.VIEWS に内容項目がない：{x}"
+    return xs
+
+
 def _ccard(lang, H, mod, t):
     """入口のページの小さなカード（2027/1/2 ご依頼：枠を小さくして、スクロールを減らす）。"""
     ja = lang == "ja"
@@ -298,9 +325,12 @@ def _ccard(lang, H, mod, t):
     st = t["stats"]
     short = (c["p"].split("。")[0].split("（")[0] if ja else c["p"].split(". ")[0].split(" (")[0])  # 学年と作者のかっこは省く
     stats = f'<b>{c["n"]}</b>{st[0]} ・ <b>{c["y0"]}</b>{st[2]}' if ja else f'<b>{c["n"]}</b> {st[0]} · {st[2]} <b>{c["y0"]}</b>'
-    return (f'<li data-g="{" ".join(str(g) for g in mod.GRADES)}"><a class="mm-cc lv-{lv}" href="{c["path"]}">{_mini(c)}<span class="mm-cc-t">'
+    its = items_of(mod)
+    names = {a: b for v in VIEWS for a, b in v[3]}
+    item = "／".join(its) if ja else " / ".join(names[x] for x in its)
+    return (f'<li data-g="{" ".join(str(g) for g in mod.GRADES)}" data-i="{" ".join(ITEM_KEY[x] for x in its)}"><a class="mm-cc lv-{lv}" href="{c["path"]}">{_mini(c)}<span class="mm-cc-t">'
             f'<span class="mm-cc-h"><b>{j(c["h"])}</b><i>{H.esc(_grades_text(lv, mod.GRADES, lang))}</i></span>'
-            f'<span class="mm-cc-p">{j(short)}</span><span class="mm-st">{stats}</span></span><span class="mm-cc-go" aria-hidden="true">→</span></a></li>')
+            f'<span class="mm-cc-i">{j(item)}</span><span class="mm-cc-p">{j(short)}</span><span class="mm-st">{stats}</span></span><span class="mm-cc-go" aria-hidden="true">→</span></a></li>')
 
 
 def _pick(lang, H, t):
@@ -319,8 +349,19 @@ def _pick(lang, H, t):
                      f'<button type="button" disabled aria-label="{full}{"（準備中）" if ja else " (coming later)"}">{lab}</button>')
         cols += (f'<div class="mm-col lv-{lv}" data-mm-tabs="{lv}"><h3 class="mm-lv" id="{lv}"><i class="lv-{lv}"></i>{j(v[lang])}</h3>'
                  f'<div class="mm-tabs" role="group" aria-label="{H.esc(t["grade_l"])}">{"" if ja else "<span>Grade</span>"}{tabs}</div>'
-                 f'<ul class="mm-ccs">{"".join(_ccard(lang, H, m, t) for m in ms)}</ul></div>')
-    return f'<div class="mm-cols">{cols}</div>'
+                 f'<ul class="mm-ccs">{"".join(_ccard(lang, H, m, t) for m in ms)}</ul><p class="mm-none" hidden>{j(t["item_none"])}</p></div>')
+    cnt = Counter(ITEM_KEY[x] for m in _materials() for x in items_of(m))
+    its = f'<button type="button" aria-pressed="true" data-i="">{H.esc(t["item_all"])}</button>'
+    rows = ""
+    for k, vja, ven, xs in VIEWS:
+        bs = "".join(f'<button type="button" aria-pressed="false" data-i="{ITEM_KEY[a]}">{j(a if ja else b)}<small>{cnt[ITEM_KEY[a]]}</small></button>' for a, b in xs if cnt[ITEM_KEY[a]])
+        if bs:
+            rows += f'<div class="mm-vw" role="group" aria-label="{k} {H.esc(vja if ja else ven)}"><b><i>{k}</i>{j(vja if ja else ven)}</b><div>{bs}</div></div>'
+    return (f'<div class="mm-pick" data-mm-pick><div class="mm-mode" role="group" aria-label="{H.esc(t["pick_h"])}">'
+            f'<button type="button" aria-pressed="true" data-mode="grade">{H.esc(t["by_story"])}</button><button type="button" aria-pressed="false" data-mode="item">{H.esc(t["by_item"])}</button></div>'
+            f'<p class="mm-pick-n" data-for="grade">{j(t["grade_n"])}</p>'
+            f'<div class="mm-items" data-for="item" hidden><p class="mm-pick-n">{j(t["item_n"])}</p><div class="mm-vw all">{its}</div>{rows}</div>'
+            f'<div class="mm-cols">{cols}</div></div>')
 
 
 def _hub(lang, H, C):
@@ -331,7 +372,7 @@ def _hub(lang, H, C):
     body = H.phero(lang, t["en"], j(t["h1"]), j(t["lead"]), *MARK, crumbs)
     lis = lambda xs: "".join(f"<li>{j(x)}</li>" for x in xs)
     body += f'''<section class="band"><div class="wrap">
-<h2 class="mm-h">{j(t["pick_h"])}</h2><p class="mm-pick-n">{j(t["grade_n"])}</p>
+<h2 class="mm-h">{j(t["pick_h"])}</h2>
 {_pick(lang, H, t)}
 </div></section>
 {request_band(lang, H)}

@@ -1982,6 +1982,27 @@ html[lang=ja] .mm-cc-h b{margin-left:-.4em}
 .mm-cc .mm-st b{font-size:15.5px}
 .mm-cc.lv-jhs .mm-st b{color:#F4F04A}
 .mm-cc-go{font-size:20px;font-weight:700}
+.mm-mode{display:inline-flex;max-width:100%;gap:4px;margin:0 0 14px;padding:4px;border-radius:999px;background:#EADFD1}
+.mm-mode button{min-height:46px;padding:8px 22px;border:0;border-radius:999px;background:transparent;color:#3a3029;font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer}
+.mm-mode button:hover{background:rgba(255,255,255,.55)}
+.mm-mode button[aria-pressed=true]{background:#2a221c;color:#fff}
+.mm-mode+.mm-pick-n{margin-top:0}
+.mm-items{margin:0 0 22px}
+.mm-items[hidden],.mm-tabs[hidden],.mm-none[hidden]{display:none}
+.mm-items .mm-pick-n{margin:0 0 12px;max-width:60em}
+.mm-vw{display:grid;grid-template-columns:15.5em minmax(0,1fr);align-items:center;gap:6px 14px;padding:9px 0;border-top:1px solid #E5D8C8}
+.mm-vw.all{display:block;border-top:0;padding-top:0}
+.mm-vw>b{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4}
+.mm-vw>b i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#2a221c;color:#fff;font-style:normal;font-size:13px}
+.mm-vw>div{display:flex;flex-wrap:wrap;gap:6px}
+.mm-vw button{min-height:42px;padding:6px 14px;border:1.5px solid #2a221c;border-radius:999px;background:#fff;color:#2a221c;font:inherit;font-size:14.5px;font-weight:700;line-height:1.3;cursor:pointer;text-align:left}
+.mm-vw button small{margin-left:7px;font-size:12.5px;font-weight:500;opacity:.75}
+.mm-vw button:hover{background:#F6ECDF}
+.mm-vw button[aria-pressed=true]{background:#2a221c;color:#fff}
+.mm-none{margin:0;padding:18px;border:1.5px dashed #cfc0ad;border-radius:16px;font-size:14.5px;color:#6b5d52}
+.mm-cc-i{display:none;font-size:13px;font-weight:700;line-height:1.5}
+.by-item .mm-cc-i{display:block}
+@media (max-width:760px){.mm-mode{display:flex}.mm-mode button{flex:1;padding:8px 6px;font-size:15px}.mm-vw{grid-template-columns:1fr}}
 @media (max-width:760px){.mm-cols{grid-template-columns:1fr;gap:22px}.mm-tabs{gap:5px}.mm-tabs button{min-width:40px;padding:6px 5px}.mm-tabs button:first-of-type{padding:6px 10px}.mm-cc{grid-template-columns:84px minmax(0,1fr) auto;gap:10px}}
 @media (prefers-reduced-motion:reduce){.mm-cc{transition:none}}
 /* メニューの「道徳教材つながりマップ」が1行に収まるように、字間を少しつめる（2027/1/2） */

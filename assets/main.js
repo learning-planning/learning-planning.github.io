@@ -15,21 +15,46 @@
     window.addEventListener('resize', () => { if (window.innerWidth > 1320) close(); });
   }
 
-  // 道徳教材つながりマップの入口：学年のタブ（小学校・中学校それぞれ）。?g=es5 のようにアドレスにも残し、送ったり戻ったりしても同じ学年が開く
-  document.querySelectorAll('[data-mm-tabs]').forEach(col => {
-    const lv = col.dataset.mmTabs, bs = [...col.querySelectorAll('.mm-tabs button:not(:disabled)')];
-    const pick = (g, save) => {
-      bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g)));
-      col.querySelectorAll('.mm-ccs li').forEach(li => { li.hidden = !!g && !li.dataset.g.split(' ').includes(g); });
+  // 道徳教材つながりマップの入口：「教材から選ぶ」（学年のタブ。小学校・中学校それぞれ）と「内容項目から選ぶ」を切りかえる。
+  // ?g=es5 や ?item=B3（?item=all）のようにアドレスにも残し、送ったり戻ったりしても同じ教材が開く
+  document.querySelectorAll('[data-mm-pick]').forEach(box => {
+    const cols = [...box.querySelectorAll('[data-mm-tabs]')], modes = [...box.querySelectorAll('.mm-mode button')];
+    const items = [...box.querySelectorAll('.mm-items button')], sp = new URLSearchParams(location.search), g = {};
+    let mode = 'grade', item = '';
+    const show = save => {
+      const im = mode === 'item';
+      box.classList.toggle('by-item', im);
+      modes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      box.querySelectorAll('[data-for]').forEach(e => { e.hidden = e.dataset.for !== mode; });
+      items.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i === item)));
+      cols.forEach(col => {
+        const v = g[col.dataset.mmTabs] || '';
+        col.querySelector('.mm-tabs').hidden = im;
+        col.querySelectorAll('.mm-tabs button').forEach(b => { if (!b.disabled) b.setAttribute('aria-pressed', String(b.dataset.g === v)); });
+        let n = 0;
+        col.querySelectorAll('.mm-ccs li').forEach(li => {
+          const ok = im ? !item || li.dataset.i.split(' ').includes(item) : !v || li.dataset.g.split(' ').includes(v);
+          li.hidden = !ok; n += ok;
+        });
+        col.querySelector('.mm-none').hidden = n > 0;
+      });
       if (!save) return;
-      const u = new URL(location.href), v = (u.searchParams.get('g') || '').split(',').filter(x => x && !x.startsWith(lv));
-      if (g) v.push(lv + g);
-      if (v.length) u.searchParams.set('g', v.join(',')); else u.searchParams.delete('g');
+      const u = new URL(location.href), gs = Object.entries(g).filter(x => x[1]).map(x => x.join('')).join(',');
+      u.searchParams.delete('g'); u.searchParams.delete('item');
+      if (im) u.searchParams.set('item', item || 'all'); else if (gs) u.searchParams.set('g', gs);
       try { history.replaceState(null, '', u.pathname + u.search.replace(/%2C/g, ',') + u.hash); } catch (e) { /* 使えないときは、しぼるだけ */ }
     };
-    bs.forEach(b => b.addEventListener('click', () => pick(b.dataset.g, true)));
-    const q = (new URLSearchParams(location.search).get('g') || '').split(',').find(x => x.startsWith(lv));
-    if (q && bs.some(b => b.dataset.g === q.slice(lv.length))) pick(q.slice(lv.length), false);
+    modes.forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; show(true); }));
+    items.forEach(b => b.addEventListener('click', () => { item = b.dataset.i; show(true); }));
+    cols.forEach(col => {
+      const lv = col.dataset.mmTabs, bs = [...col.querySelectorAll('.mm-tabs button:not(:disabled)')];
+      bs.forEach(b => b.addEventListener('click', () => { g[lv] = b.dataset.g; show(true); }));
+      const q = (sp.get('g') || '').split(',').find(x => x.startsWith(lv));
+      if (q && bs.some(b => b.dataset.g === q.slice(lv.length))) g[lv] = q.slice(lv.length);
+    });
+    const qi = sp.get('item');
+    if (qi) { mode = 'item'; if (items.some(b => b.dataset.i === qi)) item = qi; }
+    show(false);
   });
   // 期限のあるお知らせ（data-until＝締め切りの日時）。過ぎていたら .closed を付ける
   // （道徳教材つながりマップの「次にマップにしてほしい教材」の募集：フォームを隠して「締め切りました」を出し、お知らせは消す）
