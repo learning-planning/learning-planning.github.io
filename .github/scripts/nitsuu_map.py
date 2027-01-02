@@ -185,7 +185,7 @@ def build(lang):
                 "題名": ("CiNii Research の論文情報（題名など）から読み取りました。本文は読んでいません。", "Read from the CiNii Research record (title and so on) only; the full text was not read.")}[d["src"]][0 if ja else 1]
         if d.get("hit") == "text":  # J-STAGE の本文検索で見つかった論文
             note = ("J-STAGE の本文検索で、本文に「二通の手紙」が出てくる論文として見つかりました。題名などの論文情報だけから読み取っており、どのくらい「二通の手紙」を扱っているかは確かめていません。" if ja else
-                    "Found by J-STAGE’s full-text search as a paper whose text mentions “The Magician.” Read from its record only; how much it discusses the story has not been checked.")
+                    "Found by J-STAGE’s full-text search as a paper whose text mentions “Two Letters.” Read from its record only; how much it discusses the story has not been checked.")
         elif d.get("bulk"):
             note = (f'{d.get("via", "CiNii Research")} の論文情報（題名・キーワード{"・抄録" if d["src"] == "抜粋" else ""}）から読み取りました。本文は読んでいません。' if ja else
                     f'Read from the {d.get("via", "CiNii Research")} record (title, keywords{", abstract" if d["src"] == "抜粋" else ""}) only; the full text was not read.')

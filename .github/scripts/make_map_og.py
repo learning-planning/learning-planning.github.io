@@ -128,7 +128,7 @@ def make(lang, name, colors, kws, chip_s, title, title_f, lines, level="es"):
     if chip_s:
         chip(d, x, y, chip_s, font(SANS, 22), *(("#F4F04A", "#05070b") if level == "jhs" else ()))
         y += 72
-    for ln in wrap(d, title, title_f, 560):
+    for ln in [w for part in title.split("\n") for w in wrap(d, part, title_f, 560)]:
         dx = -title_f.size / S * 0.45 if ln.startswith("「") else 0  # 全角のかぎかっこの左の余白をつめる
         text(d, (x + dx, y), ln, title_f, hexrgb("#ffffff"))
         y += title_f.size / S * 1.25
@@ -180,6 +180,21 @@ def main():
                  [("(Nitsū no Tegami, junior high)", font(SANS_M, 26), "#C8D2E6"), (f"{c['n']} lesson plans & studies, mapped", font(SANS, 30), "#F4F04A"),
                   ("Japanese moral education documents linked by shared keywords about questions, activities and values", font(SANS_M, 22), "#C8D2E6")], "jhs")
 
+
+    import kabocha_map as K
+    import uraniwa_map as U
+    for mod, slug, ja_h, size, en_h, en_s, sub, lv, hi, lo in (
+            (K, "kabocha", "「かぼちゃのつる」", 52, "“The Pumpkin Vine”", 48, "(Kabocha no Tsuru, Grade 1)", "es", "#B8F08F", "#d9e8d0"),
+            (U, "uraniwa", "「裏庭での\nできごと」", 60, "“What Happened\nin the Backyard”", 48, "(Uraniwa de no Dekigoto, junior high)", "jhs", "#F4F04A", "#C8D2E6")):
+        ext = ("jhs",) if lv == "jhs" else ()
+        c = mod.card("ja")
+        make("ja", f"moral-maps-{slug}.png", c["ring"], c["kws"], "道徳教材マップ・" + ("中学校" if lv == "jhs" else "小学校"), ja_h, font(SERIF, size),
+             [("指導案・発問・研究", font(SANS, 38), "#ffffff"), (f"{c['n']}件のつながり", font(SANS, 38), hi),
+              (f"教育委員会・学校・大学などの公開資料を\nキーワードでつないだ地図（{c['y0']}年〜）", font(SANS_M, 22), lo)], *ext)
+        c = mod.card("en")
+        make("en", f"moral-maps-{slug}-en.png", c["ring"], c["kws"], MM.NAME["en"], en_h, font(SERIF, en_s),
+             [(sub, font(SANS_M, 26), lo), (f"{c['n']} lesson plans & studies, mapped", font(SANS, 30), hi),
+              ("Japanese moral education documents linked by shared keywords about questions, activities and values", font(SANS_M, 22), lo)], *ext)
 
 if __name__ == "__main__":
     main()
