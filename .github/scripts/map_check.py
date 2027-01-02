@@ -118,6 +118,8 @@ def probe(url):
     for n in range(2):
         try:
             code, ctype, body, final = _open(url, strict=n == 0)
+            if code != 200:  # 202 などは、機械からの接続に確認を求めているだけで、中身は開けていない
+                return "unsure", f"HTTP {code}（中身を確かめられない）"
             if "html" in ctype.lower():
                 enc = re.search(rb"charset=[\"']?([\w-]+)", body[:3000])
                 try:
