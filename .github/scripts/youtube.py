@@ -31,7 +31,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 # 分野（12/28 ご依頼で2つに：道徳科の授業づくりは「色と形」を使った授業なので、「色と形」の紹介にまとめた）
 THEMES = {
     "iro": dict(ja="「色と形」の紹介", en="Color & Shape", color="#EB5F0A",
-                p_ja="頭の中のイメージを色と形で描き、ことばにしていく学び「色と形」を、授業の様子や子どもの作品、道徳科の授業づくりで紹介します。教材ごとの指導案・研究のつながりは「道徳教材マップ」で。",
+                p_ja="頭の中のイメージを色と形で描き、ことばにしていく学び「色と形」を、授業の様子や子どもの作品、道徳科の授業づくりで紹介します。教材ごとの指導案・研究のつながりは「道徳教材つながりマップ」で。",
                 p_en="See Color & Shape in action: classroom footage, student work and moral education lessons, showing how images become words. For lesson plans and studies on each story, see Moral Story Maps."),
     "note": dict(ja="note の記事の解説", en="Essays from note", color="#16807A",
                  p_ja="理事の宮本浩紀が note に書いた、教育・哲学・AI・仕事・生きることについての記事を、動画で解説します。",

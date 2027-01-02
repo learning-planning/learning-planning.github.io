@@ -6,6 +6,7 @@ f: 読み取った特徴（2=中心的に扱う、1=触れている）。src: �
 
 外した資料・まだ入れていない資料：
 - 東京書籍「東書Eネット」の指導案（4件以上）、愛知県教育委員会「モラルBOX」の実践（長久手市立北小）：年末年始の休止中で確かめられない。再開したら足す。
+- 2027/1/2 に外したもの：埼玉県西部教育事務所の指導案・岩手県の指導案データベース（ページがなくなった）、文溪堂の雑誌記事2件・「子どもと読書」429（ウェブに題名しかなく、本文を読めない。ご依頼で、だれでもウェブから取れるものに限る）。
 - 宮城県総合教育センターの略案（sho1_kabocha_R1.pdf など）：同じ授業の指導案を入れたので、重ねて数えない。
 - 調布市立多摩川小の研究紀要：内容項目の例として教材名が出るだけ。
 - 昭島市立武蔵野小（2015）の指導案：個人のサイトに載っているもの。
@@ -54,14 +55,14 @@ D("mext", "board", "文科省 言語活動事例", "言語活動の充実に関�
   "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2011/01/12/1300872_1.pdf", 2011, "1年", "文部省資料", kind="指導資料集",
   q="つるを切られて涙をこぼすかぼちゃの気持ちを3つに整理し、みんなはどの考えかを話し合う（主題「どこでやめるか」）",
   f="shinjou2 chuui2 namida2 dokode2 yusaburi1 furikaeri2 setsuwa1 yarisugi2 meiwaku1 jibunmo1 chuukoku1 negai1 koukai1 kimochi1")
-D("saitama-w", "board", "埼玉 西部教育事務所", "第1学年 道徳科学習指導案「わがままな行い」", "埼玉県 西部教育事務所",
-  "https://www.pref.saitama.lg.jp/documents/173691/kabochanoturu.pdf", None, "1年", "東京書籍",
-  q="朝顔のつるがぐんぐん伸びたとき、どんな気持ちだったか。わがままをせず気持ちよく生活するには、どうしたらよいか",
-  f="shinjou2 giron1 jiga2 nobasu2 chuui2 namida2 yakuwari2 kamishibai2 asagao2 sheet2 bansho1 furikaeri2 setsuwa2 hyouka2 kanren2 meiwaku1 jibunmo1 chuukoku2 kimochi1 koukai1 negai2")
 D("saitama-k", "board", "埼玉県 指導方法の工夫", "道徳の時間に生かす指導方法の工夫（役割演技）", "埼玉県",
   "https://www.pref.saitama.lg.jp/documents/26969/615504.pdf", None, "1年", "文部省資料", kind="指導資料集",
   q="泣いているかぼちゃを演じた人には「どんな気持ちで演じたか」、見ていた人には「どんなことを考えたか」をたずねる",
   f="yakuwari2 namida2 mawari2 kotoba1 giron1 shinjou1")
+D("chiba", "board", "千葉県教委（九十九里小）", "道徳の授業の実践事例「わがままな行い」（平成29年、九十九里町立九十九里小学校）", "千葉県教育委員会",
+  "https://www.pref.chiba.lg.jp/kyouiku/shidou/doutoku/documents/8kujuukurisho.pdf", 2017, "1年", "東京書籍",
+  q="泣いているかぼちゃは、どうしたらよかったのか。場面を一つ選んで書き、ペアで演じて考える",
+  f="shinjou2 namida2 dokode2 chuui1 yakuwari2 kamishibai2 asagao2 hanashiai2 sheet2 bansho2 furikaeri2 kanren1 meiwaku1")
 D("gunma", "board", "群馬県教委", "道徳科学習指導案「わがままばかりしていると」（小学校1年生）", "群馬県教育委員会",
   "https://gunma-boe.gsn.ed.jp/wysiwyg/file/download/506/1905", None, "1年", "日本文教出版",
   q="車につるを切られたかぼちゃは、ぽろぽろ涙をこぼしながら、どんなことを思ったか",
@@ -86,10 +87,6 @@ D("hiroshima", "board", "広島（安芸高田 可愛小）", "問題解決的�
   "https://www.pref.hiroshima.lg.jp/uploaded/attachment/183132.pdf", 2015, "1年", kind="実践報告", author="児玉克恵",
   q="わがままは、どうしていけないのか。自分がかぼちゃだったら、この後どうするか",
   f="mondai2 jiga2 nobasu2 dou2 warui2 boku2 yusaburi2 furikaeri2 chuukoku2 meiwaku1 kimochi1 giron1")
-D("iwate", "board", "岩手県 指導案DB 2023", "第1学年 道徳科指導案「かぼちゃのつる」（令和5年）", "岩手県立総合教育センター（学習指導案データベース）",
-  "https://www1.iwate-ed.jp/05sien/db/db2/sid_data/es/doutoku/r05/esdo2023101.pdf", 2023, "1年", "学研", author="渕向大輝",
-  q="かぼちゃは、どんな気持ちで涙を流しているのか。痛いから泣いているのか",
-  f="shinjou2 jiga2 nobasu2 dou2 chuui2 naze1 namida2 warui2 yusaburi2 yakuwari2 asagao2 kamishibai1 bansho2 furikaeri2 setsuwa2 hyouka2 kanren2 meiwaku2 jibunmo1 chuukoku2 kimochi2 koukai1 negai1 dokode1")
 # ---------------- 公立学校
 D("koganei", "school", "小金井市 第一小", "1年 道徳科学習指導案「かぼちゃの つる」（令和4年1月）", "小金井市立小金井第一小学校",
   "https://dai1-es.koganei.ed.jp/wp-content/uploads/2022/09/1nen_r03.pdf", 2022, "1年", "東京書籍", author="渡部順子・宮坂真緒・鈴木優・永山愛実",
@@ -113,10 +110,6 @@ D("kyoiku", "company", "教育出版 2024", "学習者用デジタル教材を�
   "https://www.kyoiku-shuppan.co.jp/r6shou/files/9_R6TG_dotoku.pdf", 2024, "1年", "教育出版", kind="指導資料集",
   q="注意を聞かずに、かぼちゃがつるをのばし続けたのはなぜか。どうすればよかったか、かぼちゃに教えてあげよう",
   f="jiga1 naze2 dokode2 kotoba2 ict2 sheet2 hanashiai2 bansho1 furikaeri2 meiwaku1 chuukoku1 jibunmo1")
-D("asami2022", "company", "文溪堂 浅見 2022", "よさを生かし共に学ぶ道徳教材活用術（第4回）かぼちゃのつる 小学校低学年", "道徳と特別活動（文溪堂）",
-  "https://cir.nii.ac.jp/crid/1520856583427168768", 2022, "低学年", kind="雑誌記事", author="浅見哲也", src="題名")
-D("kaya2017", "company", "文溪堂 萱 2017", "「かぼちゃのつる」を活用した日々の暮らしと価値をつなぐ授業：役割演技の効果的な導入", "道徳と特別活動（文溪堂）",
-  "https://cir.nii.ac.jp/crid/1520010380978876416", 2017, "1年", kind="雑誌記事", author="萱信子", f="yakuwari2 furikaeri1", src="題名")
 # ---------------- 大学・研究者・学会
 D("niizuma2026", "univ", "新妻・戸田 2026 埼玉大", "道徳の教材研究における価値討議の必要性に関する一考察：道徳教材「かぼちゃのつる」・国語科教材「ごんぎつね」に共通する価値観の理解的解明を手がかりに", "埼玉大学紀要 教育学部 75(2)",
   "https://sucra.repo.nii.ac.jp/records/2001481", 2026, "", kind="研究論文", author="新妻千紘・戸田功",
@@ -148,10 +141,6 @@ D("sugai2019", "univ", "須貝 2019 法政大", "小学校1年生、〈困った
   "https://www.hosei.ac.jp/application/files/4115/9219/1084/2019_09.pdf", 2019, "", kind="研究論文", author="須貝千里",
   q="「かぼちゃさんがかわいそう」という声を、授業はどう受けとめるか。原作と教科書の語り方を比べる",
   f="bungaku2 hihan2 gensaku1 kakikae2 negai2")
-D("hiura2018", "univ", "樋浦 2018 子どもと読書", "「かぼちゃのつる」の謎", "子どもと読書 429（親子読書地域文庫全国連絡会）",
-  "https://cir.nii.ac.jp/crid/1523388080544697856", 2018, "", kind="解説・コラム", author="樋浦敬子", src="抜粋",
-  q="原作が書かれた時代や挿絵に目を向け、この童話の意味と、教科書に載ったときの結末への疑問を紹介する",
-  f="gensaku2 hihan2")
 # ---------------- 研究会・研究所
 D("jinken", "group", "人権の道徳研究会", "小学校 道徳教科書の教材「かぼちゃのつる」の検討（日本文教出版 ほか）", "人権を大切にする道徳教育研究会",
   "https://www.doutoku.info/plan/view/467", 2018, "1年", "日本文教出版", kind="解説・コラム",

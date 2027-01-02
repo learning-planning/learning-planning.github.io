@@ -15,8 +15,24 @@
     window.addEventListener('resize', () => { if (window.innerWidth > 1320) close(); });
   }
 
+  // 道徳教材つながりマップの入口：学年のタブ（小学校・中学校それぞれ）。?g=es5 のようにアドレスにも残し、送ったり戻ったりしても同じ学年が開く
+  document.querySelectorAll('[data-mm-tabs]').forEach(col => {
+    const lv = col.dataset.mmTabs, bs = [...col.querySelectorAll('.mm-tabs button:not(:disabled)')];
+    const pick = (g, save) => {
+      bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g)));
+      col.querySelectorAll('.mm-ccs li').forEach(li => { li.hidden = !!g && !li.dataset.g.split(' ').includes(g); });
+      if (!save) return;
+      const u = new URL(location.href), v = (u.searchParams.get('g') || '').split(',').filter(x => x && !x.startsWith(lv));
+      if (g) v.push(lv + g);
+      if (v.length) u.searchParams.set('g', v.join(',')); else u.searchParams.delete('g');
+      try { history.replaceState(null, '', u.pathname + u.search.replace(/%2C/g, ',') + u.hash); } catch (e) { /* 使えないときは、しぼるだけ */ }
+    };
+    bs.forEach(b => b.addEventListener('click', () => pick(b.dataset.g, true)));
+    const q = (new URLSearchParams(location.search).get('g') || '').split(',').find(x => x.startsWith(lv));
+    if (q && bs.some(b => b.dataset.g === q.slice(lv.length))) pick(q.slice(lv.length), false);
+  });
   // 期限のあるお知らせ（data-until＝締め切りの日時）。過ぎていたら .closed を付ける
-  // （道徳教材マップの「次にマップにしてほしい教材」の募集：フォームを隠して「締め切りました」を出し、お知らせは消す）
+  // （道徳教材つながりマップの「次にマップにしてほしい教材」の募集：フォームを隠して「締め切りました」を出し、お知らせは消す）
   document.querySelectorAll('[data-until]').forEach(el => {
     const t = Date.parse(el.dataset.until);
     if (!isNaN(t) && Date.now() > t) {

@@ -1,6 +1,6 @@
 """教材「手品師」つながりマップ（/moral-maps/tejina.html・/en/moral-maps/tejina.html）。2026年12月27日、ご依頼によりサイトに載せた。
 
-同日、ご依頼で「研究業績」の下から、別のコンテンツ「道徳教材マップ」（moral_maps.py）の1つ目の教材に移した（旧URL /tejina-map.html は転送）。
+同日、ご依頼で「研究業績」の下から、別のコンテンツ「道徳教材つながりマップ」（moral_maps.py）の1つ目の教材に移した（旧URL /tejina-map.html は転送）。
 
 それまでは Claude のアーティファクト（非公開の試作）だった。マップの仕組みは研究業績の論文のつながりマップと同じ assets/research.js。
 - データは tejina_data.py（資料の題名・発行元・URL・研究所が読み取った特徴と要点。資料の本文は入れていない）。英語は tejina_en.py。
@@ -19,7 +19,8 @@ PATHS = {"ja": "/moral-maps/tejina.html", "en": "/en/moral-maps/tejina.html"}
 CSV = {"ja": "/moral-maps/tejina-documents.csv", "en": "/en/moral-maps/tejina-documents.csv"}  # 集めた資料の一覧（題名・発行元・年・リンクなど。本文や要点は入れない）
 OG = {"ja": "/assets/img/og/moral-maps-tejina.png", "en": "/assets/img/og/moral-maps-tejina-en.png"}  # SNS で共有されたときの画像（make_map_og.py）
 # 公開日と最終更新日。資料を足したり外したりしたら UPDATED を変える（ページの「最終更新」・引用のしかた・サイトマップの lastmod・構造化データに出る）
-PUBLISHED, UPDATED = "2026-12-27", "2026-12-27"
+PUBLISHED, UPDATED = "2026-12-27", "2027-01-02"
+GRADES = (5, 6)  # 学年（入口のページの学年のタブ。中学校の教材は中1＝1）
 W2 = {2: 3, 1: 1}
 
 # どの教材にも当てはまる5つの観点（キーワードの選び方の一般論）
@@ -54,8 +55,8 @@ LINK = {c for c in GOF if c not in PREMISE}
 
 TX = {
     "ja": dict(
-        h1="教材「手品師」つながりマップ", en="Moral Story Map", crumbs=[("ホーム", "/"), ("道徳教材マップ", MM.HUB["ja"]), ("「手品師」", PATHS["ja"])],
-        title="「手品師」の指導案・発問・研究{n}件をつなぐマップ｜道徳教材マップ｜一般社団法人ラーニング・プランニング研究所",
+        h1="教材「手品師」つながりマップ", en="Moral Story Map", crumbs=[("ホーム", "/"), ("道徳教材つながりマップ", MM.HUB["ja"]), ("「手品師」", PATHS["ja"])],
+        title="「手品師」の指導案・発問・研究{n}件をつなぐマップ｜道徳教材つながりマップ｜一般社団法人ラーニング・プランニング研究所",
         desc=("道徳の教材「手品師」の指導案・発問・板書・役割演技から研究論文まで、全国の教育委員会・学校・大学・教科書会社などが公開する{n}件を集め、"
               "授業の考え方・発問・活動・価値のとらえ方などのキーワードでつないだマップ（{y0}年〜）。"),
         lead=["全国の教育委員会・教育センター・学校・大学・教科書会社などがインターネットで公開している、道徳の教材「手品師」の指導案・実践報告・研究資料を集めて、そのつながりを描きました。",
@@ -73,7 +74,7 @@ TX = {
         ext_lead="入れたことばと「手品師」で CiNii Research を検索して見つけた、このマップにまだ入っていない論文と図書です（J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。中身は読み取っていないので、つながりは引いていません。",
         kw_h="キーワードから探す", kw_note="押すと、そのキーワードでつながる資料がマップに出ます。数字は、そのキーワードが読み取れた資料の数です。",
         log_h="見つけたつながり", log_empty="まだありません。マップで資料の点を押すか、ことばを入れてください。",
-        find_h="読み取りから見えること", method_h="作り方と注意", back="道徳教材マップへ", rotate="スマホを横向きにすると、マップを大きく見られます。",
+        find_h="読み取りから見えること", method_h="作り方と注意", back="道徳教材つながりマップへ", rotate="スマホを横向きにすると、マップを大きく見られます。",
         noscript="このマップを見るには JavaScript を有効にしてください。資料の一覧は下にあります。", modes="マップの使い方"),
     "en": dict(
         h1="“The Magician” lesson-plan map", en="Moral Story Map", crumbs=[("Home", "/en/"), ("Moral Story Maps", MM.HUB["en"]), ("“The Magician”", PATHS["en"])],
@@ -308,7 +309,8 @@ def _methods(lang, n_codes, n_link, n_ex, n_ti):
     if ja:
         items = [
             "<b>集め方</b>：2026年12月26日にウェブ検索で探し、27日に、47都道府県それぞれの教育委員会・教育センターのサイトと、学校のサイト（ed.jp）、大学（ac.jp）を絞り込んで検索しなおしました。あわせて CiNii Research（国立情報学研究所の論文検索）で「手品師」の論文・記事を探しました。教育委員会・教育センター・学校・大学（附属学校を含む）・教科書会社や教育出版社・研究会が公開しているものに絞り、Wikipedia、note、個人のブログやSNS、教材共有サイトは入れていません。",
-            "<b>論文の網羅（12/27）</b>：道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research（論文・紀要など）と J-STAGE（題名・抄録・キーワード・本文）を「手品師」で検索しました。題名・抄録・キーワードに「手品師」がある論文と、本文で「手品師」に触れている論文のうち題名・掲載誌から道徳教育の論文とわかるものを入れ、同じ名前の小説や手品の研究などは外しています（図書は入れていません）。それまでの資料と重なるものを除いて 22件を足しました。いちばん古いのは1991年です（教材「手品師」の初出は1976年の文部省資料）。これらは題名などの論文情報だけから読み取っているので、前提のことばの割合と「読み取りから見えること」の集計には入れていません。",
+            "<b>論文の網羅（12/27）</b>：道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research（論文・紀要など）と J-STAGE（題名・抄録・キーワード・本文）を「手品師」で検索しました。題名・抄録・キーワードに「手品師」がある論文と、本文で「手品師」に触れている論文のうち題名・掲載誌から道徳教育の論文とわかるものを入れ、同じ名前の小説や手品の研究などは外しています（図書は入れていません）。それまでの資料と重なるものを除いて足しました。いちばん古いのは1991年です（教材「手品師」の初出は1976年の文部省資料）。これらは題名などの論文情報だけから読み取っているので、前提のことばの割合と「読み取りから見えること」の集計には入れていません。",
+            "<b>だれでも読める資料にしぼる</b>：教育委員会・大学・出版社などが自分で公開し、だれでもウェブで読める資料だけを入れています。無断で転載されたものは入れません。2027年1月2日に「資料を開く」を1件ずつ確かめ、ページがなくなった資料と、ウェブに題名しかない論文・雑誌記事を外しました。1958年以降の古い資料は、国立国会図書館デジタルコレクションの全文検索（ログインなしで読めるもの）でもさがしました。「手品師」の授業の資料で、いまウェブで読めるいちばん古いものは1991年の論文です（初出の文部省資料（1976年）など、図書館の中や登録した人だけが読めるものは入れていません）。",
             f"<b>読み取り方</b>：それぞれの資料を AI が読み、あらかじめ決めた {n_codes} の特徴（5つの観点）があるかどうかを、「中心的に扱っている」「触れている」の2段階で記録しました。そのうち、前提のことば {n_codes - n_link} 語はつながりに使わず、{n_link} 語をつながりのキーワードにしています（「キーワードの選び方（一般論）」）。",
             f"<b>本文を読めなかった資料</b>：{n_ex}件は、サイトの設定や画像だけのPDFなどで本文を読めなかったため、要旨・抄録や紹介文、検索結果の抜粋から読み取りました（一覧に「抜粋」と表示）。CiNii Research で見つけた論文は、大学のリポジトリや J-STAGE で本文を開けたものは本文から読み取り、残りの論文・雑誌記事 {n_ti}件は、題名などの論文情報だけから読み取りました（「題名のみ」）。",
             "<b>ことばを入れる</b>：入れたことばを、資料の題名・発行元・要点と、読み取った特徴（キーワード）から探して、関わる資料とつなぎます。あわせて、入れたことばと「手品師」で CiNii Research を検索し、まだこのマップに入っていない研究を右どなりの「別の宇宙」に出します。",
@@ -317,7 +319,8 @@ def _methods(lang, n_codes, n_link, n_ex, n_ti):
     else:
         items = [
             "<b>How documents were gathered</b>: by web search on 26 December 2026, then on 27 December by searching the sites of boards of education and education centers in all 47 prefectures, school sites (ed.jp) and university sites (ac.jp), plus CiNii Research (Japan’s scholarly database) for papers and articles on “The Magician”. Only material published by boards of education, education centers, schools (including university-affiliated schools), universities, publishers and study groups is included; Wikipedia, note, personal blogs, social media and material-sharing sites are not.",
-            "<b>Covering the papers (27 December)</b>: we searched CiNii Research (papers and bulletins) and J-STAGE (titles, abstracts, keywords and full text) for “手品師” across every year since 1958, when moral education became a weekly lesson in Japanese schools. We included papers with the story in their title, abstract or keywords, and papers whose text mentions it if their title or journal shows they are about moral education; novels of the same name and studies of stage magic were left out, as were books. After removing overlaps, 22 papers were added. The oldest is from 1991 (the story first appeared in a Ministry of Education collection in 1976). These were read from their records only, so they are not counted in the premise-word shares or in “What the readings show.”",
+            "<b>Covering the papers (27 December)</b>: we searched CiNii Research (papers and bulletins) and J-STAGE (titles, abstracts, keywords and full text) for “手品師” across every year since 1958, when moral education became a weekly lesson in Japanese schools. We included papers with the story in their title, abstract or keywords, and papers whose text mentions it if their title or journal shows they are about moral education; novels of the same name and studies of stage magic were left out, as were books. Papers already on the map were not counted twice. The oldest is from 1991 (the story first appeared in a Ministry of Education collection in 1976). These were read from their records only, so they are not counted in the premise-word shares or in “What the readings show.”",
+            "<b>Only what anyone can read</b>: we include only documents that boards of education, universities, publishers and others have put online themselves and that anyone can read on the web. Unauthorized copies are not included. On 2 January 2027 we checked the links one by one and removed documents whose pages are gone, and papers and articles for which only the title is online. For older material since 1958 we also ran full-text searches of the National Diet Library Digital Collections (items open without login). The oldest item on “The Magician” that anyone can read online is a paper from 1991 (items readable only inside the library or by registered users, such as the 1976 Ministry collection, are not included).",
             f"<b>How they were read</b>: AI read each document and recorded, for {n_codes} preset features (the five viewpoints), whether it treats each as a main topic or mentions it. Of these, {n_codes - n_link} premise words are not used for links, and {n_link} serve as linking keywords (see “How keywords are chosen”).",
             f"<b>Documents whose full text we could not read</b>: {n_ex} were read from a summary, introduction or search excerpt because of site settings or image-only PDFs (marked “excerpt”). Papers found on CiNii Research were read from the full text when it was open in a university repository or on J-STAGE; the other {n_ti} papers and articles were read from their records only (“title only”).",
             "<b>Type a word</b>: your word is searched in each document’s title, publisher, summary and recorded features, and linked to related documents. It is also searched together with “手品師” on CiNii Research, and studies not yet on this map appear in the parallel universe to the right.",
@@ -407,7 +410,7 @@ def _cite_text(lang, n):
     upd = MM.date_text(UPDATED, lang)
     y = PUBLISHED[:4]
     if lang == "ja":
-        return (f"一般社団法人ラーニング・プランニング研究所（{y}）「教材「手品師」つながりマップ」『道徳教材マップ』{upd}更新（資料{n}件）. "
+        return (f"一般社団法人ラーニング・プランニング研究所（{y}）「教材「手品師」つながりマップ」『道徳教材つながりマップ』{upd}更新（資料{n}件）. "
                 f"https://learning-planning.github.io{PATHS['ja']}"), "（閲覧日：{d}）"
     return (f"Learning Planning Institute. ({y}). The Magician (Tejinashi) lesson-plan map [Interactive map]. In Moral Story Maps. "
             f"Updated {upd} ({n} documents). https://learning-planning.github.io{PATHS['en']}"), " (accessed {d})"
@@ -484,7 +487,7 @@ _CARD = {}
 
 
 def card(lang):
-    """道徳教材マップの入口とトップページに出すカードの中身。"""
+    """道徳教材つながりマップの入口とトップページに出すカードの中身。"""
     if lang not in _CARD:
         data, _order = build(lang)
         docs = data["papers"]

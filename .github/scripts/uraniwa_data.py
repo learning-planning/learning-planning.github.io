@@ -49,6 +49,14 @@ D("mext-wg", "board", "文科省 道徳WG 2026", "「考え、議論する道徳
   "https://www.mext.go.jp/content/20260227-mxt_kyoiku01-000047714_3.pdf", 2026, kind="解説・コラム",
   q="なぜ健二は一人で職員室に行ったのか。友人関係と正直さの板ばさみを、問題解決的な学習で考える例",
   f="giron2 mondai2 jiga2 jibun2 shokuin2 seijitsu1 anketo2 hanashiai2 yuujou2 yowasa1 hokori1 tamen1")
+D("mext-watashi", "board", "文科省 私たちの道徳 2014", "「私たちの道徳」活用のための指導資料（中学校）：年間指導計画の例", "文部科学省",
+  "https://dl.ndl.go.jp/pid/11338795/1/6", 2014, "中学校", "文部省資料", kind="指導資料集", src="抜粋",
+  q="「私たちの道徳」のページを導入に使い、「裏庭での出来事」で責任ある行動を考える計画の例",
+  f="sekinin2 jiritsu2")
+D("saitama-h29", "board", "埼玉県 総合教育C 2017", "研究報告書（平成29年度）小・中学校道徳：「裏庭での出来事」の指導案と授業づくりシート", "埼玉県立総合教育センター",
+  "https://dl.ndl.go.jp/pid/15110577/1/3", 2017, "中学校", "文部省資料", src="抜粋",
+  q="健二が、正直に本当のことを言いに行こうと決心したのはなぜだろう",
+  f="giron1 sannin2 shokuin2 seijitsu2 keiken2 yusaburi2 hanashiai2 bansho1 hyouka1 sekinin2 jiritsu2 hare2")
 D("saitama", "board", "埼玉 西部教育事務所", "第1学年 道徳科学習指導案「誠実な生き方」", "埼玉県 西部教育事務所",
   "https://www.pref.saitama.lg.jp/documents/173691/uraniwadenodekigoto.pdf", None, tb="日本文教出版",
   q="この話を読んで、誠実だと感じられるのは誰か。あなたが健二なら、先生の所に言いに行けるか",

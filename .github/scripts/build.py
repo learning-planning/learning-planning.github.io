@@ -715,7 +715,7 @@ def header(lang, cur, alt):
     items = [f'<li class="only-sp"><a href="{L["home"]}"' + (' aria-current="page"' if cur == L["home"] else "") +
              f'><span class="mk c" style="--k:var(--ink)"></span>{L["home_label"]}</a></li>']
     for href, full, short, k, col in L["nav"]:
-        ac = ' aria-current="page"' if (cur == href or (href.endswith("/") and cur.startswith(href))  # ブログ・道徳教材マップの下の階層も
+        ac = ' aria-current="page"' if (cur == href or (href.endswith("/") and cur.startswith(href))  # ブログ・道徳教材つながりマップの下の階層も
                                          or (href.endswith(".html") and cur.startswith(href[:-5] + "-"))) else ""  # 下の階層（why-image-〇〇・research-map）も
         items.append(f'<li><a href="{href}"{ac}><span class="mk {k}" style="--k:{col}"></span>'
                      f'<span class="short">{esc(short)}</span><span class="full">{esc(full)}</span></a></li>')
@@ -1364,11 +1364,11 @@ def main():
                    f'<link rel="canonical" href="{url(target)}"><meta http-equiv="refresh" content="0; url={target}">'
                    f'<meta name="robots" content="noindex"></head><body><p><a href="{target}">新しいページへ移動します</a></p></body></html>')
 
-    # 旧URL（ページの移動）からの転送：「手品師」のマップは研究業績の下から道徳教材マップへ（2026年12月27日）
+    # 旧URL（ページの移動）からの転送：「手品師」のマップは研究業績の下から道徳教材つながりマップへ（2026年12月27日）
     import moral_maps as MM
     for old, new in MM.REDIRECTS.items():
         write(old, MM.redirect_html(old, new, url(new)))
-    # 道徳教材マップの資料の一覧（CSV。題名・発行元・年・リンクなどの情報だけ。2026年12月27日）
+    # 道徳教材つながりマップの資料の一覧（CSV。題名・発行元・年・リンクなどの情報だけ。2026年12月27日）
     for lang in ("ja", "en"):
         for path, text in MM.files(lang):
             write(path, text)

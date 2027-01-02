@@ -28,6 +28,7 @@ GROUP_EN = {
     "study": ("Studies of the story & research issues", "How “The Pumpkin Vine” came to be, how textbooks changed it, and what is debated about it."),
 }
 ORG_EN = {
+    "千葉県教育委員会": "Chiba Prefectural Board of Education",
     "文部科学省": "Ministry of Education", "埼玉県 西部教育事務所": "Saitama Prefecture, Western Education Office", "埼玉県": "Saitama Prefecture",
     "群馬県教育委員会": "Gunma Prefectural Board of Education", "宮城県総合教育センター": "Miyagi Prefectural Comprehensive Education Center",
     "三重県教育委員会": "Mie Prefectural Board of Education", "秋田県教育庁 北教育事務所": "Akita Prefectural Board of Education, Northern Office",
@@ -47,6 +48,7 @@ ORG_EN = {
 }
 DOC_EN = {
     "mext": ("Ministry: language activities", "Language activities across subjects: moral education 1 (Grade 1), sorting out thoughts by looking back on oneself", "The class sorts the crying pumpkin’s feelings into three and talks about which each child agrees with (theme: “Where do we stop?”)"),
+    "chiba": ("Chiba (Kujukuri ES)", "A moral lesson in practice: acting selfishly (Kujukuri Elementary School, 2017)", "What should the crying pumpkin have done? Children choose a scene, write, and act it out in pairs"),
     "saitama-w": ("Saitama, Western Office", "Grade 1 lesson plan: acting selfishly", "How did you feel when your morning glory grew and grew? How can we live pleasantly without being selfish?"),
     "saitama-k": ("Saitama: teaching methods", "Ways of teaching for moral lessons: role-play", "Asks the child who played the crying pumpkin how it felt, and those who watched what they thought"),
     "gunma": ("Gunma Board of Education", "Lesson plan: if we are always selfish (Grade 1)", "What did the pumpkin think as it cried after a car cut its vine?"),

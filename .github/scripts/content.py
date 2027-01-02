@@ -273,7 +273,7 @@ UI = {
              ("/projects.html", "プロジェクト・社会貢献活動", "プロジェクト", "t", "var(--c3)"),
              ("/publications.html", "出版情報", "出版情報", "h", "var(--c4)"),
              ("/research.html", "研究業績", "研究業績", "s", "var(--c4)"),  # 2026年12月25日追加（research.py）。紫の四角
-             ("/moral-maps/", "道徳教材マップ", "道徳教材マップ", "c", "var(--c3)"),  # 2026年12月27日追加（moral_maps.py）。緑の円
+             ("/moral-maps/", "道徳教材つながりマップ", "道徳教材つながりマップ", "c", "var(--c3)"),  # 2026年12月27日追加（moral_maps.py）。緑の円
              ("/blog/", "ブログ", "ブログ", "c", "#9A6B3F"),
              ("/videos.html", "YouTube チャンネル", "YouTube", "t", "var(--c1)")],  # 2026年12月28日追加（youtube.py）。オレンジの三角
         contact="/contact.html", contact_label="お問い合わせ", policy="/policy.html", policy_label="サイトポリシー・プライバシーポリシー",
@@ -754,7 +754,7 @@ def pages(lang, H):
     import research  # 研究業績・論文のつながりマップ（.github/scripts/research.py、2026年12月25日追加）
     base = PAGES_JA(H) if lang == "ja" else PAGES_EN(H)
     me = sys.modules[__name__]
-    import moral_maps  # 道徳教材マップ（入口と教材ごとのマップ。1つ目は「手品師」。2026年12月27日、研究業績とは別のコンテンツに）
+    import moral_maps  # 道徳教材つながりマップ（入口と教材ごとのマップ。1つ目は「手品師」。2026年12月27日、研究業績とは別のコンテンツに）
     import youtube  # YouTube チャンネルの紹介（/videos.html。2026年12月28日）
     import workshops  # ワークショップ／研修（/workshops.html。2026年12月30日）
     import history  # 本法人の歩み（/history.html。フッターから。2026年12月30日）
@@ -1092,7 +1092,7 @@ def _pickup(lang, H):
 
 
 def _xp_constellation():
-    """道徳教材マップのカードの絵：資料の点（発行元の6色）と、つながりの線。毎回同じ形。"""
+    """道徳教材つながりマップのカードの絵：資料の点（発行元の6色）と、つながりの線。毎回同じ形。"""
     import math
     import random
     rnd = random.Random(108)
@@ -1140,7 +1140,7 @@ def _xp_stars():
 
 def _explore(lang, H, cards):
     """トップページの「Explore」（2026年12月28日ご依頼）：
-    ブログ・note・X と称号のお知らせ以外の欄（なぜ、いまイメージか／ピックアップ／道徳教材マップ／子どもたちの作品／「色と形」とは など）を、
+    ブログ・note・X と称号のお知らせ以外の欄（なぜ、いまイメージか／ピックアップ／道徳教材つながりマップ／子どもたちの作品／「色と形」とは など）を、
     宇宙のような暗いタイルの上で、くるっと前に出てくる立体のカード（6枚）にまとめた。カードの「ひらく」で、もとの欄の中身が前に大きく出る（dialog）。
     中身はページの中にあるので、検索や AI の読み取りにもそのまま残る。JS がないときは、カードの下に中身がふつうに並ぶ。
     cards = [(id, 英字の小見出し, 見出し, 説明, 色, 絵のHTML, 中身のHTML または None, (ページのURL, ボタンの文字) または None)]"""
@@ -1175,7 +1175,7 @@ def _explore(lang, H, cards):
 
 
 def _maps_home(lang, H):
-    """トップページの「道徳教材マップ」の欄（ピックアップのあと。2026年12月27日）。
+    """トップページの「道徳教材つながりマップ」の欄（ピックアップのあと。2026年12月27日）。
     （12/28 に YouTube の欄も置いたが、同日ご依頼で外し、メニューに「YouTube」を足した）"""
     import moral_maps
     return moral_maps.home_band(lang, H)
@@ -1437,7 +1437,7 @@ def PAGES_JA(H):
          "#8B0000", f'<div class="ex-num"><b>{why_t[0][3]}</b><span>{j(why_t[0][4])}</span></div>', why.home_section("ja", H), ("/why-image.html", "くわしく")),
         ("works", "Student works", "子どもたちの「色と形」", "同じ問いでも、選ぶ色と形は一人ひとり違う。書籍に載った小・中学生の作品です。",
          "#1E9C8F", _xp_pencils(), _works_home("ja", H), ("/publications.html", "作品が載っている本")),
-        ("moral-maps", "Moral Story Maps", "道徳教材マップ", "道徳の教材（小学校「手品師」「かぼちゃのつる」、中学校「裏庭でのできごと」）の指導案・研究を、ことばでつなぐマップです。",
+        ("moral-maps", "Moral Story Maps", "道徳教材つながりマップ", "道徳の教材（小学校「手品師」「かぼちゃのつる」、中学校「裏庭でのできごと」）の指導案・研究を、ことばでつなぐマップです。",
          "#37790A", _xp_constellation(), _maps_home("ja", H), ("/moral-maps/", "マップを見る")),
         ("pickup", "Pick up", "ピックアップ", "大学やメディアでの紹介、受賞、研究論文。「色と形」のこれまでの歩みです。",
          "#660AAA", f'<div class="ex-icons">{"".join(H.icon(k, "#fff") for k in ("mic", "trophy", "news", "series", "cap"))}</div>', _pickup("ja", H), None),

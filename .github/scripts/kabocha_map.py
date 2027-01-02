@@ -1,4 +1,4 @@
-"""教材「かぼちゃのつる」つながりマップ（/moral-maps/kabocha.html・/en/moral-maps/kabocha.html）。2027年1月2日、ご依頼により試作として公開。
+"""教材「かぼちゃのつる」つながりマップ（/moral-maps/kabocha.html・/en/moral-maps/kabocha.html）。2027年1月2日、ご依頼により公開（同日、正式に公開）。
 
 小学校の教材の2つ目。集め方・読み取り方・キーワードの選び方・中心文献は「手品師」（tejina_map.py）と同じ方針で、ページの形も同じ（直すときは全部の教材を見る）。
 - データは kabocha_data.py、英語は kabocha_en.py。
@@ -18,6 +18,7 @@ CSV = {"ja": "/moral-maps/kabocha-documents.csv", "en": "/en/moral-maps/kabocha-
 OG = {"ja": "/assets/img/og/moral-maps-kabocha.png", "en": "/assets/img/og/moral-maps-kabocha-en.png"}  # SNS で共有されたときの画像（make_map_og.py）
 # 公開日と最終更新日。資料を足したり外したりしたら UPDATED を変える（ページの「最終更新」・引用のしかた・サイトマップの lastmod・構造化データに出る）
 PUBLISHED, UPDATED = "2027-01-02", "2027-01-02"
+GRADES = (1,)  # 学年（入口のページの学年のタブ。中学校の教材は中1＝1）
 LEVEL = "es"  # 小学校の教材（moral_maps.LEVELS）
 W2 = {2: 3, 1: 1}
 
@@ -50,8 +51,8 @@ LINK = {c for c in GOF if c not in PREMISE}
 
 TX = {
     "ja": dict(
-        h1="教材「かぼちゃのつる」つながりマップ", en="Moral Story Map", crumbs=[("ホーム", "/"), ("道徳教材マップ", MM.HUB["ja"]), ("「かぼちゃのつる」", PATHS["ja"])],
-        title="「かぼちゃのつる」の指導案・発問・研究{n}件をつなぐマップ｜道徳教材マップ｜一般社団法人ラーニング・プランニング研究所",
+        h1="教材「かぼちゃのつる」つながりマップ", en="Moral Story Map", crumbs=[("ホーム", "/"), ("道徳教材つながりマップ", MM.HUB["ja"]), ("「かぼちゃのつる」", PATHS["ja"])],
+        title="「かぼちゃのつる」の指導案・発問・研究{n}件をつなぐマップ｜道徳教材つながりマップ｜一般社団法人ラーニング・プランニング研究所",
         desc=("小学校1年生の道徳の教材「かぼちゃのつる」の指導案・発問・板書・役割演技から研究論文まで、全国の教育委員会・学校・大学・教科書会社などが公開する{n}件を集め、"
               "授業の考え方・発問・活動・価値のとらえ方などのキーワードでつないだマップ（{y0}年〜）。"),
         lead=["全国の教育委員会・教育センター・学校・大学・教科書会社などがインターネットで公開している、小学校1年生の道徳の教材「かぼちゃのつる」の指導案・実践報告・研究資料を集めて、そのつながりを描きました。",
@@ -69,7 +70,7 @@ TX = {
         ext_lead="入れたことばと「かぼちゃのつる」で CiNii Research を検索して見つけた、このマップにまだ入っていない論文と図書です（J-STAGE の学会誌、大学のリポジトリの紀要、国立国会図書館の雑誌記事索引などをまとめて探せます。Wikipedia・note・個人のブログなどは出しません）。中身は読み取っていないので、つながりは引いていません。",
         kw_h="キーワードから探す", kw_note="押すと、そのキーワードでつながる資料がマップに出ます。数字は、そのキーワードが読み取れた資料の数です。",
         log_h="見つけたつながり", log_empty="まだありません。マップで資料の点を押すか、ことばを入れてください。",
-        find_h="読み取りから見えること", method_h="作り方と注意", back="道徳教材マップへ", rotate="スマホを横向きにすると、マップを大きく見られます。",
+        find_h="読み取りから見えること", method_h="作り方と注意", back="道徳教材つながりマップへ", rotate="スマホを横向きにすると、マップを大きく見られます。",
         noscript="このマップを見るには JavaScript を有効にしてください。資料の一覧は下にあります。", modes="マップの使い方"),
     "en": dict(
         h1="“The Pumpkin Vine” lesson-plan map", en="Moral Story Map", crumbs=[("Home", "/en/"), ("Moral Story Maps", MM.HUB["en"]), ("“The Pumpkin Vine”", PATHS["en"])],
@@ -304,7 +305,8 @@ def _methods(lang, n_codes, n_link, n_ex, n_ti):
     if ja:
         items = [
             "<b>集め方</b>：2027年1月2日に、教材名に都道府県名・教育委員会・教育センター・附属学校・教科書会社・活動の名前などを組み合わせて、ウェブ検索で探しました。教育委員会・教育センター・学校・大学（附属学校を含む）・教科書会社や教育出版社・学会・研究会が公開しているものに絞り、Wikipedia、note、個人のブログやSNS、教材共有サイト、学校だより、動画だけのページ（解説文のないもの）は入れていません。年末年始で休止中のサイト（東京書籍「東書Eネット」、愛知県教育委員会「モラルBOX」など）の資料は、再開したあとに確かめて足します。",
-            "<b>論文の網羅</b>：道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research と J-STAGE（題名・抄録・キーワード・本文）を「かぼちゃのつる」で検索しました。CiNii Research の13件のうち道徳教育の論文・記事6件と、J-STAGE の本文検索11件のうち題名・掲載誌・抄録から道徳教育の論文とわかるもの6件（CiNii と重なるものを除く）を入れ、野菜の病気の研究や、同じことばが出てくる詩の授業などは外しています（図書は入れていません）。あわせて、見つけた論文の文献表からたどった論文・報告4件を足しました。いちばん古い資料は2011年です（原作は1954年の雑誌『母の友』、道徳の資料としては1966年の文部省の指導資料から）。J-STAGE の本文検索で足した論文は、題名などの論文情報だけから読み取っているので、前提のことばの割合と「読み取りから見えること」の集計には入れていません。",
+            "<b>論文の網羅</b>：道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research と J-STAGE（題名・抄録・キーワード・本文）を「かぼちゃのつる」で検索しました。CiNii Research の13件のうち、だれでもウェブで読める道徳教育の論文3件と、J-STAGE の本文検索11件のうち題名・掲載誌・抄録から道徳教育の論文とわかるもの6件（CiNii と重なるものを除く）を入れ、野菜の病気の研究や、同じことばが出てくる詩の授業などは外しています（図書は入れていません）。あわせて、見つけた論文の文献表からたどった論文・報告4件を足しました。いちばん古い資料は2011年です（原作は1954年の雑誌『母の友』、道徳の資料としては1966年の文部省の指導資料から）。J-STAGE の本文検索で足した論文は、題名などの論文情報だけから読み取っているので、前提のことばの割合と「読み取りから見えること」の集計には入れていません。",
+            "<b>だれでも読める資料にしぼる</b>：教育委員会・大学・出版社などが自分で公開し、だれでもウェブで読める資料だけを入れています。無断で転載されたものは入れません。2027年1月2日に「資料を開く」を1件ずつ確かめ、ページがなくなった資料と、ウェブに題名しかない論文・雑誌記事を外しました。1958年以降の古い資料は、国立国会図書館デジタルコレクションの全文検索（ログインなしで読めるもの）でもさがしました。「かぼちゃのつる」では、2011年より前の授業の資料は見つかっていません。",
             f"<b>読み取り方</b>：それぞれの資料を AI が読み、あらかじめ決めた {n_codes} の特徴（5つの観点）があるかどうかを、「中心的に扱っている」「触れている」の2段階で記録しました。そのうち、前提のことば {n_codes - n_link} 語はつながりに使わず、{n_link} 語をつながりのキーワードにしています（「キーワードの選び方（一般論）」）。",
             f"<b>本文を読めなかった資料</b>：{n_ex}件は、サイトの設定や画像だけのPDFなどで本文を読めなかったため、要旨・抄録や紹介文、検索結果の抜粋から読み取りました（一覧に「抜粋」と表示）。CiNii Research で見つけた論文は、大学のリポジトリや J-STAGE で本文を開けたものは本文から読み取り、残りの論文・雑誌記事 {n_ti}件は、題名などの論文情報だけから読み取りました（「題名のみ」）。",
             "<b>ことばを入れる</b>：入れたことばを、資料の題名・発行元・要点と、読み取った特徴（キーワード）から探して、関わる資料とつなぎます。あわせて、入れたことばと「かぼちゃのつる」で CiNii Research を検索し、まだこのマップに入っていない研究を右どなりの「別の宇宙」に出します。",
@@ -313,7 +315,8 @@ def _methods(lang, n_codes, n_link, n_ex, n_ti):
     else:
         items = [
             "<b>How documents were gathered</b>: on 2 January 2027, by web search, combining the story’s title with the names of prefectures, boards of education, education centers, affiliated schools, publishers and classroom activities. Only material published by boards of education, education centers, schools (including university-affiliated schools), universities, publishers, academic societies and study groups is included; Wikipedia, note, personal blogs, social media, material-sharing sites, school newsletters and video-only pages without commentary are not. Documents on sites closed over the New Year holidays (such as Tokyo Shoseki’s Tōsho E-net and Aichi Prefecture’s Moral BOX) will be checked and added once the sites reopen.",
-            "<b>Covering the papers</b>: we searched CiNii Research and J-STAGE (titles, abstracts, keywords and full text) for “かぼちゃのつる” across every year since 1958, when moral education became a weekly lesson in Japanese schools. Of 13 results on CiNii Research we included the 6 papers and articles on moral education; of 11 full-text results on J-STAGE, the 6 whose title, journal or abstract shows they are about moral education (leaving out one already found on CiNii). Studies of plant disease and lessons on a poem with similar words were left out, as were books. We also added 4 papers and reports traced from the references of the papers we found. The oldest document is from 2011 (the tale first appeared in the magazine Haha no Tomo in 1954, and in a Ministry of Education guide in 1966). The J-STAGE full-text results were read from their records only, so they are not counted in the premise-word shares or in “What the readings show.”",
+            "<b>Covering the papers</b>: we searched CiNii Research and J-STAGE (titles, abstracts, keywords and full text) for “かぼちゃのつる” across every year since 1958, when moral education became a weekly lesson in Japanese schools. Of 13 results on CiNii Research we included the 3 papers on moral education that anyone can read online; of 11 full-text results on J-STAGE, the 6 whose title, journal or abstract shows they are about moral education (leaving out one already found on CiNii). Studies of plant disease and lessons on a poem with similar words were left out, as were books. We also added 4 papers and reports traced from the references of the papers we found. The oldest document is from 2011 (the tale first appeared in the magazine Haha no Tomo in 1954, and in a Ministry of Education guide in 1966). The J-STAGE full-text results were read from their records only, so they are not counted in the premise-word shares or in “What the readings show.”",
+            "<b>Only what anyone can read</b>: we include only documents that boards of education, universities, publishers and others have put online themselves and that anyone can read on the web. Unauthorized copies are not included. On 2 January 2027 we checked the links one by one and removed documents whose pages are gone, and papers and articles for which only the title is online. For older material since 1958 we also ran full-text searches of the National Diet Library Digital Collections (items open without login). For “The Pumpkin Vine” we found no lesson materials older than 2011.",
             f"<b>How they were read</b>: AI read each document and recorded, for {n_codes} preset features (the five viewpoints), whether it treats each as a main topic or mentions it. Of these, {n_codes - n_link} premise words are not used for links, and {n_link} serve as linking keywords (see “How keywords are chosen”).",
             f"<b>Documents whose full text we could not read</b>: {n_ex} were read from a summary, introduction or search excerpt because of site settings or image-only PDFs (marked “excerpt”). Papers found on CiNii Research were read from the full text when it was open in a university repository or on J-STAGE; the other {n_ti} papers and articles were read from their records only (“title only”).",
             "<b>Type a word</b>: your word is searched in each document’s title, publisher, summary and recorded features, and linked to related documents. It is also searched together with “かぼちゃのつる” on CiNii Research, and studies not yet on this map appear in the parallel universe to the right.",
@@ -403,7 +406,7 @@ def _cite_text(lang, n):
     upd = MM.date_text(UPDATED, lang)
     y = PUBLISHED[:4]
     if lang == "ja":
-        return (f"一般社団法人ラーニング・プランニング研究所（{y}）「教材「かぼちゃのつる」つながりマップ」『道徳教材マップ』{upd}更新（資料{n}件）. "
+        return (f"一般社団法人ラーニング・プランニング研究所（{y}）「教材「かぼちゃのつる」つながりマップ」『道徳教材つながりマップ』{upd}更新（資料{n}件）. "
                 f"https://learning-planning.github.io{PATHS['ja']}"), "（閲覧日：{d}）"
     return (f"Learning Planning Institute. ({y}). The Pumpkin Vine (Kabocha no Tsuru) lesson-plan map [Interactive map]. In Moral Story Maps. "
             f"Updated {upd} ({n} documents). https://learning-planning.github.io{PATHS['en']}"), " (accessed {d})"
@@ -480,7 +483,7 @@ _CARD = {}
 
 
 def card(lang):
-    """道徳教材マップの入口とトップページに出すカードの中身。"""
+    """道徳教材つながりマップの入口とトップページに出すカードの中身。"""
     if lang not in _CARD:
         data, _order = build(lang)
         docs = data["papers"]
@@ -491,8 +494,8 @@ def card(lang):
         _CARD[lang] = dict(
             path=PATHS[lang], en="The Pumpkin Vine" if ja else "かぼちゃのつる (Kabocha no Tsuru)",
             h="「かぼちゃのつる」" if ja else "“The Pumpkin Vine”",
-            p=("まぶしい朝、かぼちゃが畑の外へつるをのばしていく話（小学校1年、作：大蔵宏之）。指導案・実践報告・研究資料を、発問・活動・価値のとらえ方などのキーワードでつないでいます（試作）。" if ja else
-               "On a bright morning, a pumpkin stretches its vine out of its field (Grade 1, by Hiroyuki Okura). Lesson plans, practice reports and studies are linked by keywords about questions, activities and ways of reading the value (trial version)."),
+            p=("まぶしい朝、かぼちゃが畑の外へつるをのばしていく話（小学校1年、作：大蔵宏之）。指導案・実践報告・研究資料を、発問・活動・価値のとらえ方などのキーワードでつないでいます。" if ja else
+               "On a bright morning, a pumpkin stretches its vine out of its field (Grade 1, by Hiroyuki Okura). Lesson plans, practice reports and studies are linked by keywords about questions, activities and ways of reading the value."),
             n=len(docs), kw=sum(1 for c in data["keywords"] if df[c] >= 2), y0=min(d["year"] for d in docs if d["year"]),
             ring=ring, level=LEVEL, kws=[g["color"] for g in GROUPS.values()])
     return _CARD[lang]

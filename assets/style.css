@@ -1465,7 +1465,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-extlist em.rp-ft.same{background:#FFF1CC;color:#7A5400}
 .rmap-extlist em.rp-ft.cross{background:#FFE3F1;color:#A3245F}
 
-/* 道徳教材マップ（12/27）：入口のページとトップページの欄。カードは研究業績のマップの入口（.rs-mapcard）と同じ形 */
+/* 道徳教材つながりマップ（12/27）：入口のページとトップページの欄。カードは研究業績のマップの入口（.rs-mapcard）と同じ形 */
 .mm-h{margin:0 0 14px}
 .mm-list{display:grid;gap:14px}
 .mm-card{grid-template-columns:minmax(0,300px) minmax(0,1fr) auto;background:radial-gradient(120% 140% at 20% 30%,#1f3324,#0b120d 70%)}
@@ -1491,7 +1491,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
  .head .gnav a.parent{background:var(--sand);font-weight:700}  /* 認定資格講座のページでは「ワークショップ／研修」を選ばれた表示に（12/30） */
 }
 
-/* 期間で選ぶ（12/27 ご依頼。道徳教材マップ）：マップの上の「すべての年／年代を区切る」 */
+/* 期間で選ぶ（12/27 ご依頼。道徳教材つながりマップ）：マップの上の「すべての年／年代を区切る」 */
 .rmap-years{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;font-size:14px}
 .rmap-years .lab{font-weight:700;color:var(--muted);margin-right:2px}
 .rmap-years button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:700 13px/1.2 var(--maru);color:var(--ink);cursor:pointer}
@@ -1504,7 +1504,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-years .yr-st{flex-basis:100%;color:var(--muted);font-size:13px}
 @media (orientation:landscape) and (max-height:540px){.rmap-years{display:none}.rmap-fcd .rmap-years{display:flex}}
 
-/* 道徳教材マップ：次にマップにしてほしい教材のリクエスト（2026年12月27日）。
+/* 道徳教材つながりマップ：次にマップにしてほしい教材のリクエスト（2026年12月27日）。
    無記名の Google フォームを埋め込む。締め切り（data-until）を過ぎると .closed（main.js）で、フォームを隠して「締め切りました」を出す */
 .mm-req-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,36px);align-items:start}
 .mm-req-list{margin:0;padding-left:1.2em;display:grid;gap:10px;line-height:1.85}
@@ -1524,7 +1524,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 @media (max-width:999px){.mm-req-in{grid-template-columns:1fr}.mm-form iframe{height:1520px}}
 @media (max-width:620px){.mm-form iframe{height:2150px}}
 
-/* 道徳教材マップ：最終更新・引用のしかた（2026年12月27日） */
+/* 道徳教材つながりマップ：最終更新・引用のしかた（2026年12月27日） */
 .tj-upd{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
 .tj-upd a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .mm-cite{margin:28px 0 0;padding:20px 22px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
@@ -1534,7 +1534,7 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .mm-cite-row{margin:10px 0 0}
 .mm-copy{cursor:pointer;font:inherit;font-weight:700;color:var(--ink)}
 
-/* 道徳教材マップ：資料をしぼる（資料の種類・発行元。2026年12月28日）。押すとすぐ、その資料だけでマップを作りなおす（research.js の pubBar） */
+/* 道徳教材つながりマップ：資料をしぼる（資料の種類・発行元。2026年12月28日）。押すとすぐ、その資料だけでマップを作りなおす（research.js の pubBar） */
 .rmap-pubs{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:14px}
 .rmap-pubs .pf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .rmap-pubs .pf-row+.pf-row{margin-top:10px}
@@ -1901,7 +1901,7 @@ html[lang=ja] .member .tl span,html[lang=ja] .member .edu li{word-break:keep-all
 /* 読みと英語名が2行に分かれるとき、行頭に「・」が残らないように（スマホは別々の行に） */
 @media (max-width:760px){.member .yomi span{display:block}.member .yomi span+span::before{content:none}}
 
-/* 道徳教材マップ：学校段階ごとのデザイン（2027/1/2 ご依頼）。中学校の教材（.lv-jhs）は黒い背景に、レモン・赤紫・紅・空色・群青・緑の塗りの点と「星座」。
+/* 道徳教材つながりマップ：学校段階ごとのデザイン（2027/1/2 ご依頼）。中学校の教材（.lv-jhs）は黒い背景に、レモン・赤紫・紅・空色・群青・緑の塗りの点と「星座」。
    小学校の教材（手品師）の色（橙・若草・青緑・青・藤・朱、金色の★）は使わない。色の値は moral_maps.py の LEVELS */
 .mm-lv{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:clamp(17px,1.9vw,20px)}
 .mm-h+.mm-lv{margin-top:4px}
@@ -1953,3 +1953,36 @@ html[lang=ja] .member .tl span,html[lang=ja] .member .edu li{word-break:keep-all
 .rmap-pubs .pf-view{margin-top:10px}
 .rmap-pubs [data-view][aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 @media (orientation:landscape) and (max-height:540px){.rmap-cond{font-size:11px;flex-wrap:nowrap;overflow:hidden}.rmap-cond .t{padding:2px 8px;white-space:nowrap}.rmap-cond b{font-size:12px;white-space:nowrap}}
+
+/* 道徳教材つながりマップの入口：左に小学校・右に中学校、学年のタブ、小さなカード（2027/1/2 ご依頼） */
+.mm-pick-n{margin:-6px 0 14px;font-size:14.5px;color:var(--mute,#6b5d52)}
+.mm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.mm-col .mm-lv{margin:0 0 10px}
+.mm-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.mm-tabs>span{font-size:14px;margin-right:2px}
+.mm-tabs button{min-width:44px;min-height:40px;padding:6px 12px;border:1.5px solid #37790A;border-radius:999px;background:#fff;color:#2C5F08;font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;cursor:pointer}
+.mm-tabs button:hover:not(:disabled){background:#E9F5DF}
+.mm-tabs button[aria-pressed=true]{background:#37790A;color:#fff}
+.mm-tabs button:disabled{border-color:#ddd5cc;color:#8d837a;background:transparent;cursor:default;font-weight:500}
+.mm-col.lv-jhs .mm-tabs button:not(:disabled){border-color:#14171f;color:#14171f}
+.mm-col.lv-jhs .mm-tabs button:hover:not(:disabled){background:#e9ecf3}
+.mm-col.lv-jhs .mm-tabs button[aria-pressed=true]{background:#14171f;color:#F4F04A}
+.mm-ccs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mm-ccs li[hidden]{display:none}
+.mm-cc{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:radial-gradient(120% 140% at 20% 30%,#1f3324,#0b120d 70%);color:#fff;text-decoration:none;transition:transform .2s}
+.mm-cc:hover{transform:translateY(-2px)}
+.mm-cc.lv-jhs{background:radial-gradient(120% 140% at 20% 30%,#12151d,#000 70%)}
+.mm-cc .rs-mini{max-height:none}
+.mm-cc-t{display:grid;gap:3px;min-width:0}
+.mm-cc-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.mm-cc-h b{font-family:var(--mincho);font-size:clamp(18px,1.7vw,21px);line-height:1.35}
+html[lang=ja] .mm-cc-h b{margin-left:-.4em}
+.mm-cc-h i{font-style:normal;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.5);white-space:nowrap}
+.mm-cc-p{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+.mm-cc .mm-st b{font-size:15.5px}
+.mm-cc.lv-jhs .mm-st b{color:#F4F04A}
+.mm-cc-go{font-size:20px;font-weight:700}
+@media (max-width:760px){.mm-cols{grid-template-columns:1fr;gap:22px}.mm-tabs{gap:5px}.mm-tabs button{min-width:40px;padding:6px 5px}.mm-tabs button:first-of-type{padding:6px 10px}.mm-cc{grid-template-columns:84px minmax(0,1fr) auto;gap:10px}}
+@media (prefers-reduced-motion:reduce){.mm-cc{transition:none}}
+/* メニューの「道徳教材つながりマップ」が1行に収まるように、字間を少しつめる（2027/1/2） */
+@media (min-width:1321px){html[lang=ja] .gnav a{padding:10px 5px;gap:5px;font-size:13px}}

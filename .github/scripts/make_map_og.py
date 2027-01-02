@@ -1,4 +1,4 @@
-"""道徳教材マップの SNS 共有画像（1200×630）を作る。2026年12月27日。
+"""道徳教材つながりマップの SNS 共有画像（1200×630）を作る。2026年12月27日。
 
     python3 .github/scripts/make_map_og.py
 
@@ -151,11 +151,11 @@ def main():
         c = T.card(lang)
         sfx = "" if lang == "ja" else "-en"
         if lang == "ja":
-            make(lang, f"moral-maps-tejina{sfx}.png", c["ring"], c["kws"], "道徳教材マップ", "「手品師」", font(SERIF, 76),
+            make(lang, f"moral-maps-tejina{sfx}.png", c["ring"], c["kws"], "道徳教材つながりマップ", "「手品師」", font(SERIF, 76),
                  [("指導案・発問・研究", font(SANS, 38), "#ffffff"),
                   (f"{c['n']}件のつながり", font(SANS, 38), "#B8F08F"),
                   (f"教育委員会・学校・大学などの公開資料を\nキーワードでつないだ地図（{c['y0']}年〜）", font(SANS_M, 22), "#d9e8d0")])
-            make(lang, f"moral-maps{sfx}.png", c["ring"], c["kws"], "", "道徳教材マップ", font(SERIF, 70),
+            make(lang, f"moral-maps{sfx}.png", c["ring"], c["kws"], "", "道徳教材つながりマップ", font(SERIF, 70),
                  [("道徳の読み物教材ごとに、", font(SANS, 34), "#ffffff"),
                   ("指導案・発問・研究の\nつながりを地図に", font(SANS, 34), "#B8F08F"),
                   ("全国の教育委員会・学校・大学などの公開資料を\n発問・活動・価値のとらえ方などでつなぎます", font(SANS_M, 22), "#d9e8d0")])
@@ -175,7 +175,7 @@ def main():
             (U, "uraniwa", "「裏庭での\nできごと」", 60, "“What Happened\nin the Backyard”", 48, "(Uraniwa de no Dekigoto, junior high)", "jhs", "#F4F04A", "#C8D2E6")):
         ext = ("jhs",) if lv == "jhs" else ()
         c = mod.card("ja")
-        make("ja", f"moral-maps-{slug}.png", c["ring"], c["kws"], "道徳教材マップ・" + ("中学校" if lv == "jhs" else "小学校"), ja_h, font(SERIF, size),
+        make("ja", f"moral-maps-{slug}.png", c["ring"], c["kws"], "道徳教材つながりマップ・" + ("中学校" if lv == "jhs" else "小学校"), ja_h, font(SERIF, size),
              [("指導案・発問・研究", font(SANS, 38), "#ffffff"), (f"{c['n']}件のつながり", font(SANS, 38), hi),
               (f"教育委員会・学校・大学などの公開資料を\nキーワードでつないだ地図（{c['y0']}年〜）", font(SANS_M, 22), lo)], *ext)
         c = mod.card("en")

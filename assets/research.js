@@ -6,9 +6,9 @@
   var list = document.querySelector(".rs-list");
   if (list) initList(list);
   var map = document.getElementById("rmap");
-  /* 期間で選ぶ（12/27 ご依頼。道徳教材マップ）：data.opts.yearFilter のとき、マップの上に「すべての年／年代を区切る」を出す。
+  /* 期間で選ぶ（12/27 ご依頼。道徳教材つながりマップ）：data.opts.yearFilter のとき、マップの上に「すべての年／年代を区切る」を出す。
      期間を変えると、ページの中身をはじめの状態にもどして、選んだ期間の資料だけでマップを作りなおす（?from=1990&to=2010 でも開ける） */
-  /* 資料をしぼる（12/28 ご依頼。道徳教材マップ）：data.opts.pubFilter のとき、マップの上に「資料の種類」（指導案・授業の資料／論文・研究・解説）と
+  /* 資料をしぼる（12/28 ご依頼。道徳教材つながりマップ）：data.opts.pubFilter のとき、マップの上に「資料の種類」（指導案・授業の資料／論文・研究・解説）と
      「発行元」（点の色：教育委員会・学校・大学など）の切りかえを出す。押すとすぐ、その資料だけでマップを作りなおす（?kind=lesson&pub=board,school でも開ける）。
      PF = { pub: 発行元の種類の id の配列（null＝すべて）, kg: "lesson"／"study"（null＝すべて） } */
   /* 条件を重ねてさがす（2027/1/2 ご依頼）：data.opts.facets のとき、PF に ks（キーワードの code の配列。全部あてはまる資料だけ）と mx（文部科学省だけ）が加わる。

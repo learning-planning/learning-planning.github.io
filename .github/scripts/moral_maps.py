@@ -1,4 +1,4 @@
-"""道徳教材マップ（/moral-maps/・/en/moral-maps/）。2026年12月27日、ご依頼で「研究業績」とは別のコンテンツにした。
+"""道徳教材つながりマップ（/moral-maps/・/en/moral-maps/。2027/1/2 に「道徳教材マップ」から改名）。2026年12月27日、ご依頼で「研究業績」とは別のコンテンツにした。
 
 道徳の読み物教材ごとに、ウェブで公開されている指導案・実践報告・研究資料を集め、ことばのつながりを地図にする。
 - 入口のページ（教材の一覧・マップの見方・どの教材にも共通のキーワードの選び方・資料の扱い）と、教材ごとのマップのページ。
@@ -9,7 +9,7 @@
 
 HUB = {"ja": "/moral-maps/", "en": "/en/moral-maps/"}
 MARK = ("c", "var(--c3)", "#37790A")
-NAME = {"ja": "道徳教材マップ", "en": "Moral Story Maps"}
+NAME = {"ja": "道徳教材つながりマップ", "en": "Moral Story Maps"}
 # 旧URL → 新URL（?p= などの続きもそのまま渡す）
 REDIRECTS = {"/tejina-map.html": "/moral-maps/tejina.html", "/en/tejina-map.html": "/en/moral-maps/tejina.html"}
 
@@ -150,9 +150,9 @@ def kind_groups_opt(lang):
 # 中学校の型では、小学校の型で使った色（資料の点・キーワード・中心文献・入れたことば・線・空）をひとつも使わない。確かめるのは check_level_colors()。
 # 教材のモジュールは LEVEL（"es"／"jhs"）を持つ（なければ小学校）。中学校の教材を足すときは nitsuu_map.py をもとにし、TYPES の色と opts の layout・theme をそろえる。
 LEVELS = {
-    "es": dict(ja="小学校の教材", en="Elementary school stories"),
+    "es": dict(ja="小学校の教材", en="Elementary school stories", grades=(1, 2, 3, 4, 5, 6), g_en=0),
     "jhs": dict(
-        ja="中学校の教材", en="Junior high school stories",
+        ja="中学校の教材", en="Junior high school stories", grades=(1, 2, 3), g_en=6,  # 英語では Grade 7〜9
         fields={"board": "#F4F04A", "school": "#FF3DC8", "fuzoku": "#FF2E63", "company": "#00C8FF", "univ": "#6A63FF", "group": "#00D68A"},
         groups={"view": "#E24BFF", "method": "#EFE000", "act": "#00C8FF", "value": "#00E58F", "study": "#C8D2E6"},
         theme=dict(star="#FFFFFF", user="#D5FF4A", same="#F4F04A", cross="#E24BFF", ext="#DDE3EE", warp="#00C8FF",
@@ -173,11 +173,11 @@ def _materials():
 
 TX = {
     "ja": dict(
-        en="Moral Story Maps", h1="道徳教材マップ",
-        title="道徳教材マップ｜道徳の読み物教材ごとの指導案・研究資料のつながり｜一般社団法人ラーニング・プランニング研究所",
+        en="Moral Story Maps", h1="道徳教材つながりマップ",
+        title="道徳教材つながりマップ｜道徳の読み物教材ごとの指導案・研究資料のつながり｜一般社団法人ラーニング・プランニング研究所",
         desc="道徳の読み物教材ごとに、全国の教育委員会・学校・大学などが公開している指導案・実践報告・研究資料を集め、発問・活動・価値のとらえ方などのことばのつながりを地図にしています。",
         lead="道徳の読み物教材ごとに、全国の教育委員会・教育センター・学校・大学などがインターネットで公開している指導案・実践報告・研究資料を集め、そのつながりを地図にしました。教材は順に増やしていきます。",
-        pick_h="教材から選ぶ", btn="マップを見る", stats=["件の資料", "のキーワード", "年から"],
+        pick_h="教材から選ぶ", grade_l="学年で選ぶ", grade_n="学年を押すと、その学年の教材だけになります。うすい色の学年は、これから教材を足していきます。", btn="マップを見る", stats=["件の資料", "のキーワード", "年から"],
         how_h="マップの見方",
         how=["点は資料です。小学校の教材と中学校の教材で、点の色と並べ方を分けています。点の中の数字は資料の番号。点を押すたびに、その資料とほかの資料をつなぐキーワードがひとつ見つかります。",
              "キーワードを押すと、そのことばでつながる資料と、そのことばの「中心文献」（★）が出ます。",
@@ -192,16 +192,16 @@ TX = {
               "中心文献は、引用の数や発行元の格ではなく、資料のことばから選びます。題名しか読めなかった資料は、中心文献にもおすすめにもしません。"],
         data_h="資料の扱いについて",
         data=["資料の本文は載せていません。題名・発行元・元の資料へのリンクと、研究所が読み取った特徴・要点だけを載せています。",
-              "集めるのは、教育委員会・教育センター・学校・大学・教科書会社・研究会などが公開している資料と、論文です。論文は、道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research と J-STAGE を教材名で検索して集めます（本文で教材に触れている論文は、道徳教育の論文とわかるものだけ）。Wikipedia・note・個人のブログ・SNS などは入れていません。",
+              "集めるのは、教育委員会・教育センター・学校・大学・教科書会社・研究会などが自分で公開していて、だれでもウェブで読める資料と、論文です（無断で転載されたものは入れません）。論文は、道徳の時間が特設された1958年以降のすべてを対象に、CiNii Research と J-STAGE を教材名で検索して集めます（本文で教材に触れている論文は、道徳教育の論文とわかるものだけ）。Wikipedia・note・個人のブログ・SNS などは入れていません。",
               "読み取りには AI を使っており、誤りがありえます。授業や研究に使うときは、元の資料で確かめてください。"],
         home_p="道徳の読み物教材ごとに、全国で公開されている指導案や研究資料を集め、ことばのつながりを地図にしています。",
-        home_btn="道徳教材マップへ"),
+        home_btn="道徳教材つながりマップへ"),
     "en": dict(
         en="Moral Story Maps", h1="Moral Story Maps",
         title="Moral Story Maps: how lesson plans on Japanese moral education stories connect | Learning Planning Institute",
         desc="For each reading used in Japanese moral education, we gather lesson plans, practice reports and studies published online across Japan and map how they connect through shared words about questions, activities and ways of reading the value.",
         lead="Japanese moral education is taught with short stories. For each story, we gather the lesson plans, practice reports and studies that boards of education, schools and universities across Japan have put online, and map how they connect. More stories will be added over time.",
-        pick_h="Choose a story", btn="Open the map", stats=["documents", "keywords", "from"],
+        pick_h="Choose a story", grade_l="Choose a grade", grade_n="Tap a grade to see only its stories. Stories for the pale grades will be added over time.", btn="Open the map", stats=["documents", "keywords", "from"],
         how_h="How to read a map",
         how=["Each dot is a document. Elementary and junior high school stories use different dot colors and layouts. The number in a dot is the document’s number. Each time you tap a dot, one keyword that links it to other documents is found.",
              "Tap a keyword to see the documents it links and its own key document (★).",
@@ -216,7 +216,7 @@ TX = {
               "Key documents are chosen from the words of the documents, not from citation counts or the publisher’s standing. Documents we could read only by title are never key documents or recommendations."],
         data_h="About the documents",
         data=["We do not reproduce any document. We show only its title, publisher and a link to the original, with the features and points we read from it.",
-              "We gather documents published by boards of education, education centers, schools, universities, textbook publishers and study groups, plus papers: for every year since 1958, when moral education became a weekly lesson, we search CiNii Research and J-STAGE for the story’s title (papers that only mention it in their text are included when they are clearly about moral education). Wikipedia, note, personal blogs and social media are left out.",
+              "We gather documents published by boards of education, education centers, schools, universities, textbook publishers and study groups have put online themselves and that anyone can read (no unauthorized copies), plus papers: for every year since 1958, when moral education became a weekly lesson, we search CiNii Research and J-STAGE for the story’s title (papers that only mention it in their text are included when they are clearly about moral education). Wikipedia, note, personal blogs and social media are left out.",
               "The readings were made with AI and may contain errors. Please check the original before using it in teaching or research. Documents are in Japanese; titles here are our translations."],
         home_p="For each story used in Japanese moral education, we map how the lesson plans and studies published online across Japan connect.",
         home_btn="Go to Moral Story Maps"),
@@ -278,19 +278,58 @@ def _card(lang, H, mod, t):
             f'<b>{j(c["h"])}</b><span>{j(c["p"])}</span>{stats}</span><span class="pill light">{H.esc(t["btn"])} →</span></a>')
 
 
+def _grades_text(lv, gs, lang):
+    """(5, 6) → 小5・6／Grades 5–6"""
+    if lang == "ja":
+        return ("小" if lv == "es" else "中") + "・".join(str(g) for g in gs)
+    n = [g + LEVELS[lv]["g_en"] for g in gs]
+    return f"Grade {n[0]}" if len(n) == 1 else f"Grades {n[0]}–{n[-1]}"
+
+
+def _ccard(lang, H, mod, t):
+    """入口のページの小さなカード（2027/1/2 ご依頼：枠を小さくして、スクロールを減らす）。"""
+    ja = lang == "ja"
+    j = H.jp if ja else H.esc
+    c = mod.card(lang)
+    lv = level_of(mod)
+    st = t["stats"]
+    short = (c["p"].split("。")[0].split("（")[0] if ja else c["p"].split(". ")[0].split(" (")[0])  # 学年と作者のかっこは省く
+    stats = f'<b>{c["n"]}</b>{st[0]} ・ <b>{c["y0"]}</b>{st[2]}' if ja else f'<b>{c["n"]}</b> {st[0]} · {st[2]} <b>{c["y0"]}</b>'
+    return (f'<li data-g="{" ".join(str(g) for g in mod.GRADES)}"><a class="mm-cc lv-{lv}" href="{c["path"]}">{_mini(c)}<span class="mm-cc-t">'
+            f'<span class="mm-cc-h"><b>{j(c["h"])}</b><i>{H.esc(_grades_text(lv, mod.GRADES, lang))}</i></span>'
+            f'<span class="mm-cc-p">{j(short)}</span><span class="mm-st">{stats}</span></span><span class="mm-cc-go" aria-hidden="true">→</span></a></li>')
+
+
+def _pick(lang, H, t):
+    """左に小学校、右に中学校。それぞれ学年のタブで教材をしぼる（2027/1/2 ご依頼。動きは assets/main.js の [data-mm-tabs]）。まだ教材のない学年は押せない。"""
+    ja = lang == "ja"
+    j = H.jp if ja else H.esc
+    cols = ""
+    for lv, v in LEVELS.items():
+        ms = [m for m in _materials() if level_of(m) == lv]
+        have = {g for m in ms for g in m.GRADES}
+        tabs = f'<button type="button" aria-pressed="true" data-g="">{"すべて" if ja else "All"}</button>'
+        for g in v["grades"]:
+            lab = f"{g}年" if ja else str(g + v["g_en"])
+            full = (v["ja"][:3] + f"{g}年") if ja else f'Grade {g + v["g_en"]}'
+            tabs += (f'<button type="button" aria-pressed="false" data-g="{g}" aria-label="{full}">{lab}</button>' if g in have else
+                     f'<button type="button" disabled aria-label="{full}{"（準備中）" if ja else " (coming later)"}">{lab}</button>')
+        cols += (f'<div class="mm-col lv-{lv}" data-mm-tabs="{lv}"><h3 class="mm-lv" id="{lv}"><i class="lv-{lv}"></i>{j(v[lang])}</h3>'
+                 f'<div class="mm-tabs" role="group" aria-label="{H.esc(t["grade_l"])}">{"" if ja else "<span>Grade</span>"}{tabs}</div>'
+                 f'<ul class="mm-ccs">{"".join(_ccard(lang, H, m, t) for m in ms)}</ul></div>')
+    return f'<div class="mm-cols">{cols}</div>'
+
+
 def _hub(lang, H, C):
     ja = lang == "ja"
     t = TX[lang]
     j = H.jp if ja else H.esc
     crumbs = [("ホーム", "/"), (t["h1"], HUB[lang])] if ja else [("Home", "/en/"), (t["h1"], HUB[lang])]
     body = H.phero(lang, t["en"], j(t["h1"]), j(t["lead"]), *MARK, crumbs)
-    cards = "".join(
-        f'<h3 class="mm-lv" id="{lv}"><i class="lv-{lv}"></i>{j(v[lang])}</h3><div class="mm-list">{"".join(_card(lang, H, m, t) for m in _materials() if level_of(m) == lv)}</div>'
-        for lv, v in LEVELS.items() if any(level_of(m) == lv for m in _materials()))
     lis = lambda xs: "".join(f"<li>{j(x)}</li>" for x in xs)
     body += f'''<section class="band"><div class="wrap">
-<h2 class="mm-h">{j(t["pick_h"])}</h2>
-{cards}
+<h2 class="mm-h">{j(t["pick_h"])}</h2><p class="mm-pick-n">{j(t["grade_n"])}</p>
+{_pick(lang, H, t)}
 </div></section>
 {request_band(lang, H)}
 <section class="band"><div class="wrap mm-info">

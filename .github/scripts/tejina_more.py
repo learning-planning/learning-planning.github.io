@@ -1,6 +1,6 @@
 """教材「手品師」：CiNii Research と J-STAGE を「手品師」で検索して足した論文（2026年12月27日、ご依頼）。
 
-道徳教材マップの資料の集め方（どの教材にも共通）：道徳の時間が特設された1958年以降のすべてを対象に、
+道徳教材つながりマップの資料の集め方（どの教材にも共通）：道徳の時間が特設された1958年以降のすべてを対象に、
 CiNii Research（論文・紀要・その他の成果）と J-STAGE（題名・抄録・キーワード・本文）を教材名で検索する。
 - 題名・抄録・キーワードに教材名があるもの（hit="meta"）と、本文で教材名に触れているもののうち、
   題名・掲載誌から道徳教育の論文とわかるもの（hit="text"）を入れる。
@@ -24,10 +24,10 @@ def M(id, type, short, title, org, url, year, kind="研究論文", author="", f=
 # 題名・抄録・キーワードに「手品師」（CiNii Research）
 M("kodera1991", "univ", "小寺・森川 1991 京都教育大", "小学校道徳授業の研究：「誠実」について", "京都教育大学教育実践研究年報 7",
   "http://hdl.handle.net/20.500.12176/5983", 1991, author="小寺正一・森川浩伸", hit="meta", via="CiNii Research")
-M("diot2016", "univ", "ディオ 2016 立教大", "学校道徳教育随想", "立教大学教育学科研究年報", C + "1390853649715851648", 2016,
+M("diot2016", "univ", "ディオ 2016 立教大", "学校道徳教育随想", "立教大学教育学科研究年報", "https://rikkyo.repo.nii.ac.jp/records/12141", 2016,
   author="ディオ ロドルフ", hit="meta", via="CiNii Research")
 M("itabashi2017", "univ", "板橋 2017 教育実践学研究", "道徳授業における道徳的判断力育成のための指導方法の開発", "教育実践学研究（教育実践学会）",
-  C + "1390006385656300288", 2017, author="板橋雅則", hit="meta", via="CiNii Research", src="抜粋",
+  "https://www.jstage.jst.go.jp/article/kyoikujissen/20/0/20_47/_article/-char/ja/", 2017, author="板橋雅則", hit="meta", via="CiNii Research", src="抜粋",
   q="道徳の時間の「手品師」の授業の発問を分析し、心情を問う中心発問が多いことを指摘。特別の教科道徳で、問題解決的な学習と行動・実践を問う発問を提案",
   f={"shinjou": 2, "mondai": 2, "kyoukaka": 2})
 M("bunkei2021", "company", "文溪堂 高学年 2021", "高学年 教材「手品師」", "道徳と特別活動（文溪堂）", C + "1523669555972182400", 2021,
@@ -72,7 +72,12 @@ M("nomura2018b", "univ", "野村 2018 道徳と教育", "主体的・対話的�
 M("kyukyo2019", "univ", "九州教育学会 2019", "「特別の教科 道徳」という不安/希望：「考え，議論する道徳」の行方", "九州教育学会研究紀要",
   J + "kyukyo/46/0/46_3/_article/-char/ja/", 2019, f={"giron": 2, "kyoukaka": 2})
 
+# 2027年1月2日に追加（大学のリポジトリ。本文で「手品師」に触れている）
+M("kuwashima2024", "univ", "桑嶋 2024 日本女子大", "戦後日本の道徳教育における「誠実・正直」の位置づけと変遷：学習指導要領および指導書・学習指導要領解説の検討", "人間研究（日本女子大学）60",
+  "https://jwu.repo.nii.ac.jp/records/2000232", 2024, author="桑嶋晋平", f={"matsushita": 1}, via="大学リポジトリ")
+
 DOC_EN_MORE = {
+    "kuwashima2024": ("Kuwashima 2024, Japan Women’s Univ.", "The place of “sincerity and honesty” in postwar Japanese moral education: the Courses of Study and their guides", ""),
     "kodera1991": ("Kodera & Morikawa 1991, Kyoto Univ. of Educ.", "A study of moral lessons in elementary school: on sincerity", ""),
     "diot2016": ("Diot 2016, Rikkyo Univ.", "Reflections on moral education in schools", ""),
     "itabashi2017": ("Itabashi 2017, Kyōiku Jissengaku Kenkyū", "Developing teaching methods for cultivating moral judgment in moral lessons",
@@ -99,6 +104,7 @@ DOC_EN_MORE = {
 }
 
 ORG_EN_MORE = {
+    "人間研究（日本女子大学）60": "Ningen Kenkyū 60 (Japan Women’s University)",
     "京都教育大学教育実践研究年報 7": "Annual Report of Educational Practice, Kyoto Univ. of Education, no. 7",
     "立教大学教育学科研究年報": "Annual Report, Dept. of Education, Rikkyo Univ.",
     "教育実践学研究（教育実践学会）": "Kyōiku Jissengaku Kenkyū (Society for Educational Practice)",
@@ -129,4 +135,11 @@ REMOVED = {
     "tokyo-ojt": "Not Found（東京都教職員研修センター。いまの指導案のページに手品師はない）",
     "kure": "Not Found（呉市立広南小。令和5年度のファイルがなくなった）",
     "okazaki": "開けない（岡崎市の教育サイト。外から接続できない）",
+    # 開けない（2027/1/2 確認。新しい場所もさがしたが見つからない）
+    "saitama-2016": "Not Found", "saitama-kokoro": "Not Found", "sho-video": "Not Found", "sayama": "Not Found",
+    "toyama-2023": "Not Found", "nagano-chushin": "Not Found",
+    # ウェブに題名などの書誌しかなく、本文を読めない（2027/1/2 ご依頼：だれでもウェブから取れるものに限る）
+    "obuchi2020": "書誌だけ", "kamiyama2020": "書誌だけ", "yamagishi2018": "書誌だけ", "isobe2020": "書誌だけ", "yamanashia2021": "書誌だけ",
+    "kubo2003": "書誌だけ", "kakuta2017": "書誌だけ", "kakuta2018": "書誌だけ", "nomura2018": "書誌だけ", "nakashio2021": "書誌だけ",
+    "asami2022": "書誌だけ", "bunkei2021": "書誌だけ",
 }

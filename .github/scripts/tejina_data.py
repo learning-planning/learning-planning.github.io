@@ -221,8 +221,8 @@ DOCS = [
     "山梨大学 教育実践学研究 21", "https://yamanashi.repo.nii.ac.jp/records/465", 2016, "6年", "", kind="実践報告",
     q="自分→他者→自分と対話を重ね、価値観を見つめ直す学習過程",
     f=dict(hanashiai=2, furikaeri=2, sheet=1, tamen=2, giron=2, kyoukaka=1, jibun=1, tasha=1), src="抜粋", author="中山裕之"),
-  D("tsutsumi2013", "univ", "堤 2013 育英短大", "道徳教育において物語の背景設定を漸次的に開示することのメリットについて―「誠実さ」を教えるための教材とされる「手品師」の話を例に―（前編・後編）",
-    "育英短期大学研究紀要 30・31", "https://ikuei.repo.nii.ac.jp/records/399", 2013, "", "", kind="研究論文",
+  D("tsutsumi2013", "univ", "堤 2013 育英短大（前編）", "道徳教育において物語の背景設定を漸次的に開示することのメリットについて―「誠実さ」を教えるための教材とされる「手品師」の話を例に―（前編）",
+    "育英短期大学研究紀要 30", "https://ikuei.repo.nii.ac.jp/records/373", 2013, "", "", kind="研究論文",
     q="物語の背景を少しずつ明かしながら読む方法の利点",
     f=dict(bunkatsu=2, tasha=1, kattou=1), src="抜粋", author="堤大輔"),
   D("yamaguchi", "univ", "山口 玉川大", "道徳教材『手品師』再考（玉川大学 通信教育課程 コラム）", "玉川大学",
@@ -365,7 +365,7 @@ N("ezoe2026", "univ", "江添ほか 2026 教育システム情報学会誌", "�
 N("uehara2026", "univ", "上原ほか 2026 宇都宮大", "感情移入を促す道徳科読み物教材から価値をめぐる討議をいかに導くか：読み物教材「手品師」をめぐって", "宇都宮大学共同教育学部研究紀要 76", "https://uuair.repo.nii.ac.jp/records/2001829", 2026, kind="研究論文", author="上原秀一・政二亮介・ソニア シルヴァ・グザヴィエ メレ・阿部弘・坂倉裕治",
   q="日本の大学生とフランスの高校生（リセ）の受けとめ方を比べ、感情移入を促す教材から価値をめぐる討議へ導く道を考える",
   f={"kattou":2, "yume":2, "giron":2, "tamen":2, "tasha":2, "nisha":2, "bansho":2, "sheet":2, "shinjou":2, "usami":2, "yokujitsu":2, "riyuu":1, "ebashi":1, "jiga":1, "kyoukaka":1, "jinken":1, "yakuwari":1, "koukai":1, "tegami":1}, src="本文")  # 12/27 リポジトリの本文から読み取り
-N("amada2015", "univ", "雨田 2015 東京女子大", "「特別の教科 道徳」導入をめぐる現今の問題", "東京女子大学紀要論集", C+"1050001337659442688", 2015, kind="研究論文", author="雨田英一", f={"kyoukaka":2}, src="題名")
+N("amada2015", "univ", "雨田 2015 東京女子大", "「特別の教科 道徳」導入をめぐる現今の問題", "東京女子大学紀要論集", "https://twcu.repo.nii.ac.jp/records/25092", 2015, kind="研究論文", author="雨田英一", f={"kyoukaka":2}, src="題名")
 N("fukuda", "univ", "福田 2013 兵庫教育大", "読み物資料を用いた道徳授業の一考察：資料「手品師」を通して", "兵庫教育大学 教職大学院の研究報告書（要旨）", "https://hyogo-u.repo.nii.ac.jp/records/4454", 2013, kind="研究報告書の要旨", author="福田知紘",
   q="「手品師」の指導案43編を分析し、共感的な発問が多いことを確かめたうえで、批判的な発問を入れた授業を試す",
   f={"shinjou":2, "riyuu":2, "nisha":1, "jibun":1}, src="抜粋")  # 12/27 リポジトリの要旨（画像のPDF・2ページ）を読んで読み取り
@@ -380,5 +380,25 @@ N("nakashio2021", "company", "文溪堂 中塩 2021", "自己を見つめ、生�
 N("asami2022", "company", "文溪堂 浅見 2022", "よさを生かし共に学ぶ道徳教材活用術(第3回) 手品師 小学校高学年", "道徳と特別活動（文溪堂）", C+"1520011563874418304", 2022, kind="雑誌記事", author="浅見哲也", src="題名")
 
 # 12/27：CiNii Research と J-STAGE を「手品師」で検索して足した論文（tejina_more.py）
+# 2027年1月2日に追加した資料（だれでもウェブで読めるものだけ。国立国会図書館デジタルコレクションの「ログインなしで閲覧可能」と、県・大学のサイト）
+N("saitama-h18", "board", "埼玉県 総合教育C 2006", "研究報告書（平成18年度）小・中・高の「誠実」についての指導法系統図：第5学年 道徳学習指導案「自分の中にある誠実な心」", "埼玉県立総合教育センター",
+  "https://dl.ndl.go.jp/pid/11040301/1/248", 2006, "5年", "学研", q="約束する・迷う・断る・一人の前で演じる、の4つの場面を話合いの視点にする",
+  f={"kattou":2,"hanashiai":2,"yokujitsu":2,"riyuu":1,"jibun":2,"tasha":1,"yume":1}, src="抜粋")
+N("saitama-h21", "board", "埼玉県 総合教育C 2009", "研究報告書（平成21年度）言語活動の充実を図る学習指導の在り方：小学校道徳 事例2「自分に誠実に」", "埼玉県立総合教育センター",
+  "https://dl.ndl.go.jp/pid/11040304/1/26", 2009, "5年", "文部省資料", kind="実践報告", q="「約束」と「大劇場」のどちらの気持ちが強いか。帽子の色で立場を分けて話し合う",
+  f={"nisha":2,"kattou":2,"hanashiai":2,"sheet":2,"furikaeri":2,"yokujitsu":1,"bansho":1,"jibun":2,"tasha":2,"yume":2,"koukai":1,"hyouka":1}, src="抜粋")
+N("kumamoto", "board", "熊本県教委 2020", "第6学年 道徳科 学習構想案「自分の中にある誠実な心」（令和2年）", "熊本県教育委員会",
+  "https://www.pref.kumamoto.jp/uploaded/attachment/125973.pdf", 2020, "6年", "", q="「男の子」と「大劇場」の両方に共通する、大切な心とは何か",
+  f={"nisha":2,"kattou":2,"riyuu":1,"monosashi":2,"hanashiai":1,"sheet":2,"bansho":1,"ict":1,"furikaeri":2,"anketo":2,"hyouka":2,"jibun":2,"tasha":2,"yume":2,"tamen":2,"shinjou":1})
+N("yamagishi2023b", "univ", "山岸 2023 福岡大", "処世術を学ぶ道徳授業に対する批判を再考する", "福岡大学研究部論集 B：社会科学編 14, 89-95", "https://fukuoka-u.repo.nii.ac.jp/records/2000112", 2023, kind="研究論文", author="山岸賢一郎",
+  q="「手品師はどうすればよかったか」と考える授業は、ほんとうに「処世術」にすぎないのかを問い直す",
+  f={"daisan":2,"usami":2,"matsushita":2,"mondai":1,"shinjou":2,"nisha":1}, src="抜粋")
+N("harimoto2019", "univ", "播本 2019 明治学院大", "新しい教科書から考える道徳教育", "人間の発達と教育（明治学院大学教職課程論叢）16, 109-122", "https://meigaku.repo.nii.ac.jp/records/3280", 2019, kind="研究論文", author="播本秀史",
+  q="新旧の教科書の「手品師」と発問を比べ、正解は一つとは限らないのではないかと問う",
+  f={"kyoukaka":2,"usami":2,"nisha":2,"shinjou":1,"daisan":1}, src="抜粋")
+N("shirota2016", "univ", "城田 2016 愛知教育大", "道徳教育の現状とオルタナティブの検討：ドイツの倫理科教育を参考にして", "探究（愛知教育大学社会科教育学会）27, 33-40", "https://aue.repo.nii.ac.jp/records/3843", 2016, kind="研究論文", author="城田純平",
+  q="「手品師」に向けられてきた批判を三つに整理し、ドイツの倫理科を手がかりに別のあり方をさぐる",
+  f={"tokumoku":2}, src="抜粋")
+
 from tejina_more import MORE, REMOVED  # REMOVED：12/27 ご依頼で外した資料（学校の授業紹介・開けないページ）
 ALL_DOCS = [d for d in DOCS + NEW + MORE if d["id"] not in REMOVED]

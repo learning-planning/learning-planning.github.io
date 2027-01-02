@@ -25,6 +25,7 @@ GROUP_EN = {
     "study": ("Studies of the story & research issues", "How the story was written, and which of the three boys lessons focus on."),
 }
 ORG_EN = {
+    "文部科学省": "Ministry of Education", "埼玉県立総合教育センター": "Saitama Prefectural Comprehensive Education Center",
     "文部科学省 中央教育審議会": "Ministry of Education, Central Council for Education", "埼玉県 西部教育事務所": "Saitama Prefecture, Western Education Office",
     "岩手県立総合教育センター": "Iwate Prefectural Comprehensive Education Center", "岩手県立総合教育センター（大迫町立大迫中学校）": "Iwate Prefectural Comprehensive Education Center (Ohasama Junior High School)",
     "東京都教職員研修センター": "Tokyo Metropolitan School Personnel In-Service Training Center", "渋谷区立広尾中学校": "Hiroo Junior High School, Shibuya (Tokyo)",
@@ -34,6 +35,8 @@ ORG_EN = {
     "名城大学 教職センター紀要 22": "Meijo University, Bulletin of the Teacher Education Center 22", "東京学芸大学 教職大学院 年報（小金井市立緑中学校）": "Tokyo Gakugei University, Graduate School of Teacher Education (Midori Junior High School, Koganei)",
 }
 DOC_EN = {
+    "mext-watashi": ("Ministry: Our Morality 2014", "Teaching guide for “Our Morality” (junior high): sample year plan", "A plan that opens with a page of “Our Morality” and uses the story to think about responsible action"),
+    "saitama-h29": ("Saitama Education Center 2017", "Research report FY2017, moral education: lesson plan and design sheet", "Why did Kenji decide to go and honestly tell the truth?"),
     "mext-wg": ("Ministry of Education working group 2026", "Ways of learning for putting “thinking and discussing” moral education into practice (2): Moral Education Working Group, document 1", "Why did Kenji go to the staff room alone? An example of problem-solving learning about being torn between friends and honesty"),
     "saitama": ("Saitama, Western Office", "Grade 7 lesson plan: a sincere way to live", "Who seems sincere to you in this story? If you were Kenji, could you go and tell the teacher?"),
     "iwate2016": ("Iwate Education Center 2016", "Moral lessons that think and discuss in junior high school: lesson plan and worksheet", "What do you think of Kenji, who wants to tell the teacher but cannot: not good, or understandable?"),
