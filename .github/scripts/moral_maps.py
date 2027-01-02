@@ -169,7 +169,9 @@ def _materials():
     import nitsuu_map
     import tejina_map
     import uraniwa_map
-    return [tejina_map, kabocha_map, uraniwa_map, nitsuu_map]
+    import story_map  # データと設定だけで作る教材（stories/）
+    ms = [tejina_map, kabocha_map, uraniwa_map, nitsuu_map] + story_map.modules()
+    return sorted(ms, key=lambda m: (list(LEVELS).index(level_of(m)), m.GRADES[0]))  # 小学校→中学校、学年の順
 
 
 TX = {

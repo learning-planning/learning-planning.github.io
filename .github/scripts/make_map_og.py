@@ -185,5 +185,23 @@ def main():
              [(sub, font(SANS_M, 26), lo), (f"{c['n']} lesson plans & studies, mapped", font(SANS, 30), hi),
               ("Japanese moral education documents linked by shared keywords about questions, activities and values", font(SANS_M, 22), lo)], *ext)
 
+    # 共通のしくみで作る教材（stories/）。題名の長さに合わせて文字の大きさを決める（長い題名は S["og"] で改行を入れられる）
+    import story_map
+    for mod in story_map.modules():
+        S = mod.S
+        jhs = S.level == "jhs"
+        hi, lo, ext = ("#F4F04A", "#C8D2E6", ("jhs",)) if jhs else ("#B8F08F", "#d9e8d0", ())
+        og_ja, og_en = getattr(S, "og", (f"「{S.ja}」", f"“{S.en}”"))
+        wj, we = max(len(x) for x in og_ja.split("\n")), max(len(x) for x in og_en.split("\n"))
+        c = mod.card("ja")
+        make("ja", f"moral-maps-{S.slug}.png", c["ring"], c["kws"], "道徳教材つながりマップ・" + ("中学校" if jhs else "小学校"), og_ja, font(SERIF, min(76, 470 // wj)),
+             [("指導案・発問・研究", font(SANS, 38), "#ffffff"), (f"{c['n']}件のつながり", font(SANS, 38), hi),
+              (f"教育委員会・学校・大学などの公開資料を\nキーワードでつないだ地図（{c['y0']}年〜）", font(SANS_M, 22), lo)], *ext)
+        c = mod.card("en")
+        make("en", f"moral-maps-{S.slug}-en.png", c["ring"], c["kws"], MM.NAME["en"], og_en, font(SERIF, min(64, 1000 // we)),
+             [(f"({S.ro}, {S.school_en})", font(SANS_M, 26), lo), (f"{c['n']} lesson plans & studies, mapped", font(SANS, 30), hi),
+              ("Japanese moral education documents linked by shared keywords about questions, activities and values", font(SANS_M, 22), lo)], *ext)
+
+
 if __name__ == "__main__":
     main()

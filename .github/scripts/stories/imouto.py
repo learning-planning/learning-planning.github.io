@@ -1,0 +1,60 @@
+"""「わたしのいもうと」（中1・公正、公平、社会正義／いじめ）。2027年1月2日に収集。
+外した資料：教材共有サイト（TOSSランド、EDUPEDIA）、絵本の感想サイト、学校だより・講話の記録、徳島県の指導計画（教材名だけ）、note・個人のブログ。絵本の本文をそのまま載せているページは入れない。
+雑誌の記事は、明治図書の教育記事データベースでだれでも本文の抜粋が読めるもの。"""
+from ._base import D, mj, ndl, papers
+
+S = dict(
+    slug="imouto", level="jhs", grades=(1,), ja="わたしのいもうと", en="My Little Sister", ro="Watashi no Imōto", papers=True,
+    school="中学校", school_en="junior high school", names="（「わたしのいもうと」）", author=("Person", "松谷みよ子 文・味戸ケイコ 絵", "Miyoko Matsutani, art by Keiko Ajito"),
+    item_ja="公正、公平、社会正義", item_en="fairness and social justice", item_eg="boukan",
+    plot="いもうと・姉・母・同級生、おりづる", plot_en="the little sister, the older sister, the mother, the classmates and the paper cranes",
+    intro_en="is a picture book by Miyoko Matsutani with art by Keiko Ajito, based on a letter from a reader. It is read in lessons on bullying from elementary to junior high school. A girl bullied at her new school can no longer go there, and shuts herself away folding paper cranes, while the classmates who hurt her grow up and forget.",
+    card="転校先でいじめにあい、学校に行けなくなった妹のことを、姉が語る話",
+    card_en="An older sister tells of her little sister, who was bullied at a new school and could no longer go",
+    ph="例：手紙、読み聞かせ、傍観者、命", ph_en="e.g. letter, reading aloud, bystander, life",
+    found="教材名で見つかった論文1件と、国立国会図書館の資料にあった研究2件、J-STAGE の本文検索から道徳教育・いじめ防止などの論文とわかるもの{js}件を入れました。あわせて、雑誌の記事のうち、明治図書のデータベースで本文の抜粋をだれでも読めるものを入れました。",
+    found_en="We included the 1 paper found by title, 2 studies found in the National Diet Library’s materials, and {js} papers from J-STAGE’s full-text search on moral education, bullying prevention and the like. We also added magazine articles whose excerpts anyone can read in the publisher’s database (Meiji Tosho).",
+    ndl="そこで見つけた3件（大阪府教育委員会、山形大学、関西教育学会）を足しました。", ndl_en="Three documents found there (Osaka Prefecture, Yamagata University and the Kansai Society for Educational Research) were added.")
+WORDS = {
+    "shinjou": ("view", "いもうとや家族の思いを想像する", "Imagining the feelings of the sister & her family", "気持ち"),
+    "yomikikase": ("method", "絵本をていねいに読み聞かせる", "Reading the picture book aloud with care", "読み聞かせ、絵本"),
+    "tochuu": ("method", "途中で止めて考える", "Pausing partway to think", "この後どうなる"),
+    "nazeda": ("method", "なぜ、こうなったのかを問う", "Why did it come to this?", "どうして"),
+    "wasureru": ("method", "いじめた側は忘れていく", "Those who bullied her forget", "忘れる、加害者"),
+    "jibuntachi": ("method", "自分たちの中にもあるかを問う", "Is it in us, too?", "わたしたちの問題"),
+    "tegami": ("act", "いもうとへ手紙を書く", "Writing a letter to her", "手紙"),
+    "ichimai": ("act", "一枚の絵・挿絵を使う", "Using a single picture", "挿絵、絵"),
+    "touron": ("act", "討論の授業", "Debate lessons", "討論"),
+    "boukan": ("value", "見て見ぬふりをしない", "Not looking away", "傍観者、無関心"),
+    "itami": ("value", "痛みへの共感", "Feeling another’s pain", "共感、つらさ"),
+    "inochi": ("value", "命の重さ", "The weight of life", "命、生命尊重"),
+    "seigi": ("value", "差別やいじめを許さない", "Standing against bullying & discrimination", "正義、差別"),
+    "kimari": ("value", "きまり・法で守る", "Protecting through rules & law", "規範意識、法律"),
+    "ikei": ("study", "畏敬の念・心が動く体験", "Awe & being moved", "畏敬"),
+    "hatsumon": ("study", "発問・板書の研究", "Studies of questions & board writing", "発問、板書"),
+}
+DOCS = [
+    D("nagano", "board", "長野県教委 人権教育", "道徳科の授業から：絵本『わたしのいもうと』を通して（中学校の実践）", "長野県教育委員会|Nagano Prefectural Board of Education", "https://www.pref.nagano.lg.jp/kyoiku/kokoro/jinken/gakko/documents/12watasino.pdf", None, "中学校", "絵本", "実践報告",
+      "いじめを、自分たちの問題としてどう受け止めるか", "jiga2 yomikikase2 jibuntachi2 tegami2 hanashiai1 anketo1 itami2 wasureru1 boukan1 seigi1 hatsuwa1",
+      en=("Nagano: human rights education", "From a moral lesson in junior high: through the picture book", "How do we take bullying as our own problem?")),
+    D("yamaguchi", "board", "山口県教委 松崎小", "「私たちの道徳」活用の実践事例：「今 自分にできることは何だろう」わたしのいもうと（小学校6年）", "山口県教育委員会（防府市立松崎小学校）|Yamaguchi Prefectural Board of Education (Matsuzaki Elementary School)", "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/79096.pdf", None, "小6", "絵本", "実践報告",
+      "いもうとが、命をなくすことになったのはどうしてだろう", "shinjou2 nazeda2 inochi2 seigi2 sheet1 setsuwa1 furikaeri1 hanashiai1", "本文", "吉松真理子",
+      en=("Yamaguchi: Matsuzaki ES", "Using “Our Morality”: what can I do now? (Grade 6)", "Why did she come to lose her life?")),
+    D("osaka2007", "board", "大阪府教委 2007", "いじめ対応プログラムⅡ：「いじめNO!」宣言 子ども・大人・地域みんなの力で", "大阪府教育委員会|Osaka Prefectural Board of Education", ndl(14125059), 2007, "小・中学校", "絵本", "指導資料集",
+      "絵本などの読み物から、いじめを身近な問題としてとらえる", "yomikikase2 tunagi2 boukan2 jibuntachi1", "抜粋",
+      en=("Osaka Board of Education 2007", "Program against bullying II: with the power of children, adults and the community", "Picture books help children see bullying as a problem close to them")),
+    mj("13226_040", "山口正仁", "M. Yamaguchi", "2003-11", "実践・「道徳」を活性化させた討論の授業：「わたしのいもうと」の授業", "Debate lessons that bring moral education to life", "理想とする、道徳の討論の授業", "An ideal of debate in moral lessons", "touron2 giron2", "小学校", "絵本", mag="心を育てる学級経営"),
+    mj("07543_016", "河部幸男", "Kawabe", "2003-12", "話し合いが活性化したこの一言・この資料提示：授業の展開に効果的な一枚の絵", "A single picture that brought the discussion to life", "一枚の絵が、話し合いをひらく", "One picture opens the discussion", "ichimai2 hanashiai2 itami1 hatsumon1", "中学校", "絵本"),
+    mj("07566_084", "園田雅春", "Sonoda", "2005-10", "教育つれづれ帖：「わたしのいもうと」は心の中に生きる", "“My Little Sister” lives on in the heart", "読んだ人の心に残り続ける話", "A story that stays with its readers", "itami2 yomikikase1", "", "絵本"),
+    mj("13290_037", "平松英史", "E. Hiramatsu", "2009-03", "道徳の授業で育てる規範意識：絵本『わたしのいもうと』で育てる規範意識", "Growing respect for rules with the picture book", "ルールや法律という面から、いじめを考える", "Thinking about bullying from the side of rules and law", "kimari2 yomikikase1 seigi1", "高学年", "絵本", mag="心を育てる学級経営"),
+    mj("07685_040", "河野恵子", "Kono", "2015-07", "超有名資料の板書モデルと新展開：わたしのいもうと／たったひとつのたからもの", "Board-writing models for famous stories", "このあと、いもうとはどうなったと思うか。予想と本当のちがいから考える", "What do you think happened next? Thinking from the gap", "tochuu2 wasureru2 bansho2 hatsumon1", "中学校", "絵本"),
+    D("yoshidam2014", "univ", "吉田・岩田・田中 2014 山形大", "道徳授業における感動資料の教材分析方法の検討：図式化と課題焦点化ルーブリックによる方法", "山形大学紀要（教育科学）|Yamagata University, Educational Science", ndl(10312409), 2014, "中学校", "絵本", "研究論文",
+      "いじめる側・見ている側に立ったとき、自分にも同じことがないか。教材を図にして読み解く", "bunseki2 jibuntachi2 boukan2 hyouka2 itami1 wasureru1", "抜粋", "吉田誠・岩田栄彦・田中美枝子",
+      en=("M. Yoshida et al. 2014, Yamagata Univ.", "How to analyze moving stories for moral lessons: diagrams and focused rubrics", "Standing on the side of those who bully or look on: is it in us, too?")),
+    D("kansai2020", "univ", "関西教育学会 2020", "関西教育学会年報44：いじめについて考え、自分事として議論する授業の実践", "関西教育学会年報|Kansai Society for Educational Research", ndl(13932214), 2020, "", "絵本", "研究論文",
+      "いじめについて考え、自分事として議論する", "giron2 jiga2 yomikikase1 jibuntachi1 seigi1", "抜粋",
+      en=("Kansai Society for Educational Research 2020", "Annual report 44: a lesson that thinks about bullying and discusses it as one’s own", "Thinking about bullying and discussing it as our own matter")),
+    D("ishikawak2023", "univ", "石川・百瀬 2023", "畏敬の念を引き起こす道徳教材の教育効果検証：傾向スコアを用いた統計的因果推論に基づいて", "大学教育研究ジャーナル（徳島大学）|Journal of University Education Research (Tokushima University)", "https://tokushima-u.repo.nii.ac.jp/records/2010894", 2023, "大学", "絵本", "研究論文",
+      "教職をめざす大学生が絵本を読んだとき、畏敬の念はどのくらい引き起こされるか", "ikei2 yomikikase1 hyouka1", "抜粋", "石川勝彦・百瀬光一",
+      en=("K. Ishikawa & Momose 2023", "Measuring the effect of a moral text that evokes awe", "How much awe does the picture book evoke in future teachers?")),
+] + papers("nakagawa2016 seigi1", "nitta2010 itami1", "tomioka2015 hyouka2")

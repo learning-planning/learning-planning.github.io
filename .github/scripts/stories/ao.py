@@ -1,0 +1,57 @@
+"""「青の洞門」（小6・感動、畏敬の念／よりよく生きる喜び）。2027年1月2日に収集。
+外した資料：東書Eネットの実践（休止中。宮古市立宮古小の実践など。再開したら足す）、note・個人のブログ、観光・土木の資料。雑誌の記事は、明治図書の教育記事データベースでだれでも本文の抜粋が読めるもの。"""
+from ._base import D, SAITAMA, mj, papers
+
+S = dict(
+    slug="ao", level="es", grades=(6,), ja="青の洞門", en="The Ao Tunnel", ro="Ao no Dōmon", papers=True,
+    school="小学校6年生", school_en="Grade 6", names="（「青の洞門」）", author=("Person", "菊池寛『恩讐の彼方に』から", "from Kan Kikuchi’s “Beyond the Pale of Vengeance”"),
+    item_ja="感動、畏敬の念", item_en="being moved and awe", item_eg="kokorogawari",
+    plot="了海・実之助、山国川の岩壁、仇討ち", plot_en="Ryokai, Jitsunosuke, the cliff above the river and the vendetta",
+    intro_en="comes from a story by Kan Kikuchi and is read in Grade 6. To atone for killing his master, the monk Ryokai digs a tunnel, year after year, through a cliff where many travelers have fallen to their deaths. Jitsunosuke, the son of the man he killed, arrives to take revenge, ends up digging beside him, and on the night the tunnel opens can only take his hand and weep.",
+    card="つみをつぐなおうと岩をほり続ける了海と、父の仇をうちに来た実之助が、ともに槌をふるう話",
+    card_en="A monk digs through a cliff to atone; the man who came to avenge his father ends up digging beside him",
+    ph="例：了海、実之助、槌、許せる", ph_en="e.g. Ryokai, Jitsunosuke, hammer, forgive",
+    found="教材名で見つかった論文のうち、だれでもウェブで読める研究1件と、J-STAGE の本文検索から道徳教育の論文とわかるもの{js}件を入れました。あわせて、雑誌『道徳教育』などの記事のうち、明治図書のデータベースで本文の抜粋をだれでも読めるものを入れました。",
+    found_en="Of the papers found by title we included the 1 study that anyone can read online, plus {js} papers from J-STAGE’s full-text search that are clearly about moral education. We also added magazine articles whose excerpts anyone can read in the publisher’s database (Meiji Tosho).",
+    ndl="「青の洞門」では、授業の中身がわかる資料は見つかっていません。", ndl_en="For this story we found none there that show how a lesson was taught.")
+WORDS = {
+    "shinjou": ("view", "実之助の心情を追う", "Following Jitsunosuke’s feelings", "気持ち"),
+    "horu": ("method", "了海が岩をほり続ける場面", "Ryokai digging on and on", "掘る、二十一年"),
+    "tomoni": ("method", "二人がともに槌をふるう場面", "The two digging side by side", "槌、一緒に"),
+    "okiri": ("method", "「お切りなされ」と言われた場面", "“Now strike me down”", "斬る、仇討ち"),
+    "te": ("method", "手を取り、涙を流す場面", "Taking his hand and weeping", "涙、貫通"),
+    "kawari": ("method", "実之助の心の変化", "How Jitsunosuke’s heart changes", "変容"),
+    "yuruseru": ("method", "許せるか、許せないか", "Can he be forgiven?", "許す、許せない"),
+    "shashin": ("act", "写真・槌やのみで実感する", "Photos, hammers & chisels", "写真、実物、石砕き"),
+    "kokorogawari": ("value", "うらみをこえる心", "A heart that goes beyond hatred", "恨み、復讐"),
+    "tsugunai": ("value", "つみをつぐなう", "Atoning for a crime", "償い"),
+    "hitonotame": ("value", "人のためにつくす", "Giving oneself for others", "人々のため"),
+    "kedaka": ("value", "気高さ・人間の強さ", "Nobility & human strength", "気高さ、よりよく生きる"),
+    "kandou": ("value", "心が動く・じーんとする", "Being deeply moved", "感動、畏敬"),
+    "jitsuwa": ("study", "実話・禅海和尚", "The true story & the monk Zenkai", "禅海、実話"),
+    "hatsumon": ("study", "発問・板書の研究", "Studies of questions & board writing", "発問、板書"),
+}
+DOCS = [
+    D("saitama", "board", "埼玉県教委 事例", "事例8 第6学年「気高い心」青の洞門［よりよく生きる喜び］", SAITAMA, "https://www.pref.saitama.lg.jp/documents/148441/08syou.pdf", None, "小6", "学研", "指導案",
+      "「お切りなされ」と言われた実之助は、何を考えたか", "jiga1 shinjou2 okiri2 suuchoku2 yakuwari2 shashin2 sheet1 hanashiai1 kedaka2 tamen2 kawari1",
+      en=("Saitama: case 8", "Grade 6: a noble heart [the joy of living a better life]", "What did Jitsunosuke think when he was told to strike?")),
+    D("harima", "school", "播磨高原東小", "6年生「自分事」として考え、対話的で深い学びのある授業を目指して：青の洞門", "播磨高原東小学校|Harima Kogen Higashi Elementary School (Hyogo)", "http://www.harima29.sakura.ne.jp/img/file20.pdf", None, "小6", "", "実践報告",
+      "了海に対する実之助の心の変容を考える", "jiga2 kawari2 shinjou1 shashin2 kandou2 hanashiai1 horu1", "抜粋",
+      en=("Harima Kogen Higashi ES", "Toward dialogic, deep learning that children see as their own (Grade 6)", "How does Jitsunosuke’s heart toward Ryokai change?")),
+    D("daigo", "school", "大子町 教育ポータル", "「青の洞門」の授業：許せるか、許せないかをみんなで考える", "大子町教育ポータル|Daigo Town Education Portal (Ibaraki)", "https://www.daigo.ed.jp/jobb4tdoc-518/", 2020, "小6", "", "実践報告",
+      "親の仇を「許せるか」「許せないか」。心情円盤で自分の心の割合を表す", "jiga1 yuruseru2 suuchoku2 shashin2 jitsuwa1 hanashiai1 okiri1", "抜粋",
+      en=("Daigo Town Education Portal", "A lesson: can he be forgiven?", "Forgive or not? Children show the balance of their hearts on a disc")),
+    D("nichibun2023", "company", "日本文教出版 酒井 2023", "「青の洞門」（第6学年）心が心を動かす［感動、畏敬の念］my実践事例", "日本文教出版|Nihon Bunkyo Shuppan", "https://www.nichibun-g.co.jp/data/case-study/cs_s-doutoku/cs_s-doutoku050/", 2023, "小6", "日本文教出版", "実践報告",
+      "了海の手をにぎったとき、実之助は何を考えたか", "shinjou1 te2 tsugunai1 horu1 shashin2 eizou2 yakuwari1 sheet1 furikaeri2 kandou2 kokorogawari2 bunseki1", "本文", "酒井ちふみ",
+      en=("Nihon Bunkyo Shuppan: Sakai 2023", "A heart that moves a heart (Grade 6)", "What did he think as he took Ryokai’s hand?")),
+    mj("09617_049", "吉田高志", "T. Yoshida", "2008-03", "道徳教育の効果を高める資料を検討する：事実に基づいた力のある資料を開発する", "Finding strong, fact-based materials", "読む人の胸をうつ、事実に基づいた資料の力", "The power of a story based on fact", "jitsuwa2 kandou2", "小学校", mag="授業研究21"),
+    mj("07700_028", "福留忠洋", "Fukudome", "2016-10", "新内容項目で「考え、議論する」道徳授業をつくる！「よりよく生きる喜び」青の洞門 導入が肝！課題意識を明確に！", "Building lessons that think and discuss: the opening is the key", "内容項目「よりよく生きる喜び」で、この教材を使う", "Using the story for “the joy of living a better life”", "giron2 kedaka2 tsugunai1", "高学年", "学研"),
+    mj("07730_001", "丸岡慎弥", "Maruoka", "2019-04", "ノンフィクション教材探訪記：禅海和尚（了海）銅像の真実", "Visiting the places behind the stories: the statue of the monk Zenkai", "洞門をほった禅海和尚の銅像をたずねる", "A visit to the statue of the monk who dug the tunnel", "jitsuwa2 shashin1 horu1", "小6", "日本文教出版"),
+    mj("21120_108", "野村宏行", "H. Nomura", "2020-03", "教科書教材でつくる楽しい道徳授業：教材を吟味するⅡ 教材を開発する「青の洞門」", "Enjoyable lessons with textbook stories: examining the story", "教材をよく読み、授業と評価をつくる", "Reading the story closely, then planning lesson and assessment", "bunseki2 hyouka1", "高学年", mag="授業力＆学級経営力"),
+    mj("07760_047", "古市剛太", "Furuichi", "2021-10", "定番教材の板書モデル2021：青の洞門", "Board-writing models 2021", "了海の気高い心にふれて、復讐心を忘れる実之助を板書に", "On the board: a heart that forgets revenge when it meets nobility", "bansho2 kawari2 kokorogawari2 horu1 hatsumon1", "高学年"),
+    mj("07767_036", "溝口哲志", "Mizoguchi", "2022-05", "１人１台端末を活用し全員参加を目指す授業づくり「青の洞門」", "Using one device per child", "実在する洞門の写真を一人一人の端末に送り、全員参加をめざす", "Photos of the real tunnel on every device, so that all take part", "ict2 shashin2 jitsuwa1", "小6", "学研"),
+    mj("07803_053", "前田良子", "R. Maeda", "2025-05", "最強中心発問 高学年：青の洞門 子どもの引っ掛かりを基に", "Central questions for upper grades", "子どもが引っかかったところから、問いをつくる", "Building the question from what puzzles the children", "hatsumon2 toi1 tsugunai1", "高学年"),
+    D("masui2018", "univ", "増井 2018 奈良学園大", "主体的・対話的で深い学びが期待できる「考える道徳」：新内容項目「よりよく生きる喜び」の実践", "人間教育（奈良学園大学）|Naragakuen University, Human Education", "https://naragakuen.repo.nii.ac.jp/records/2863", 2018, "高学年", "", "研究論文",
+      "「よりよく生きる喜び」を、子どものことばで表してみる", "giron2 kedaka2 teema1 hanashiai1 bunseki1", "抜粋", "増井眞樹",
+      en=("Masui 2018, Naragakuen Univ.", "Moral education that thinks: practice for the new item “the joy of living a better life”", "Putting “the joy of living a better life” into children’s own words")),
+] + papers("tofu2011 kandou1", "kawakami2022 tunagi2", "fujioka2018 hyouka1", "ishikawah2024 hihan1", "akahori2018")

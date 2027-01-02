@@ -1,0 +1,60 @@
+"""J-STAGE の本文検索で、教材名が本文に出てくる論文として見つかったもの（道徳教育の論文とわかるものだけ。2027年1月2日）。
+題名などの論文情報だけから読み取っているので、教材ごとの資料では src="題名"・hit="text" になる。story ファイルからは papers("key f", …) で使う。"""
+_DK = "道徳と教育（日本道徳教育学会）|Dōtoku to Kyōiku (Japanese Society for Moral Education)"
+# key: (短い名, 英語の短い名, 題名, 題名の訳, 発行元|英語, 年, J-STAGE の番号, 著者)
+P = {
+    "kamiji2015": ("上地 2015", "Kamiji 2015", "道徳教育の「現場」に教育哲学をつなぐ：ハーバーマスの討議倫理学に基づく道徳授業づくりの試みを通して", "Connecting philosophy of education with moral education in schools: designing lessons on Habermas’s discourse ethics", "教育哲学研究（教育哲学会）|Studies in the Philosophy of Education", 2015, "kyouikutetsugaku/111/0/111_26", "上地完治"),
+    "kubo2016": ("久保ほか 2016", "Kubo et al. 2016", "ロール・プレイングを活かした物語作りの意味2：自分の力で事態を変革する教員（保育者）の育成を目指して", "Making stories through role-playing (2): toward teachers who can change a situation themselves", "植草学園大学研究紀要|Bulletin of Uekusa Gakuen University", 2016, "uekusad/8/0/8_KJ00010185939", "久保隼人・植草一世・安藤則夫・馬場彩果"),
+    "yoshidak2014": ("吉田和樹 2014", "K. Yoshida 2014", "道徳授業を利用した社会的スキル教育の実践：小学1年生を対象として", "Teaching social skills through moral lessons: a practice with Grade 1", "日本教育心理学会総会発表論文集|Japanese Association of Educational Psychology, annual meeting", 2014, "pamjaep/56/0/56_842", "吉田和樹"),
+    "sakanishi2018": ("坂西 2018", "Sakanishi 2018", "道徳の教科化が孕む問題と授業実践に伴う困難", "Problems in making moral education a subject, and difficulties in teaching it", "心理科学（心理科学研究会）|Japanese Journal of Psychological Science", 2018, "jraps/39/2/39_9", "坂西友秀"),
+    "hayashi2025": ("林泰成 2025", "Y. Hayashi 2025", "道徳科における教科内容についての再検討", "Rethinking the subject content of moral education", "日本教科内容学会誌|Journal of the Japan Society for School Subject Content Education", 2025, "jsssce/11/1/11_3", "林泰成"),
+    "nakajima2022": ("中島 2022", "Nakajima 2022", "幼小連携・接続におけるカリキュラム研究：道徳性を培うためのカリキュラム実践を中心として", "Curriculum research linking kindergarten and elementary school: practice for nurturing morality", "人間教育の探究（日本ペスタロッチー・フレーベル学会）|Japan Society for Pestalozzi-Froebel Studies", 2022, "jsspf/34/0/34_30", "中島朋紀"),
+    "moriya2019": ("守屋 2019", "Moriya 2019", "これからの道徳の授業のために：「考え、議論する道徳」の視点から", "For moral lessons to come: from the viewpoint of “thinking and discussing”", "教育学の研究と実践（北海道教育学会）|Hokkaido Society for the Study of Education", 2019, "tpe/14/0/14_12", "守屋淳"),
+    "kimuramiki2018": ("木村美紀 2018", "Miki Kimura 2018", "道徳科における教材の効果的な活用：読み物教材の活用の視点を通して", "Using materials effectively in moral education: the case of reading materials", _DK, 2018, "doutokutokyouiku/336/0/336_131", "木村美紀"),
+    "asabe2024": ("浅部・鈴木 2024", "Asabe & Suzuki 2024", "児童は道徳科での学びや成長をどのように捉えているか：KJ法とテキストマイニングを用いた学期末の振り返りの分析", "How children see their learning and growth in moral education: analysis of end-of-term reflections", _DK, 2024, "doutokutokyouiku/343/0/343_27", "浅部航太・鈴木賢一"),
+    "taniguchi2020": ("谷口 2020", "Taniguchi 2020", "道徳授業に関する校内研修の在り方についての一考察：OPPシートによる自己評価の機会の創造", "In-school training on moral lessons: creating chances for self-assessment with one-page portfolios", _DK, 2020, "doutokutokyouiku/338/0/338_53", "谷口雄一"),
+    "yaginuma2019": ("柳沼 2019", "Yaginuma 2019", "道徳科で「主体的・対話的で深い学び」をどう実現するか：問題解決的な学習を通した「深い学び」を中心に", "Achieving active, interactive and deep learning in moral education: deep learning through problem solving", _DK, 2019, "doutokutokyouiku/337/0/337_121", "柳沼良太"),
+    "shoji2012": ("昌子 2012", "Shoji 2012", "浜田廣介「泣いた赤おに」の教材化をめぐって", "How Hirosuke Hamada’s “The Red Ogre Who Cried” became a teaching material", "全国大学国語教育学会 大会研究発表要旨集|Japan Teaching Society of Japanese Language Education, meeting abstracts", 2012, "jtsjs/122/0/122_27", "昌子佳広"),
+    "miyasato2020": ("宮里ほか 2020", "Miyasato et al. 2020", "「特別の教科 道徳」の今とこれから", "Moral education as a special subject: now and next", "初等教育カリキュラム研究（広島大学）|Elementary Education and Curriculum Studies (Hiroshima University)", 2020, "seec/8/0/8_79", "宮里智恵・中野敦夫・岡田了祐・岡田博元・山内規嗣"),
+    "miwa2017": ("三輪 2017", "Miwa 2017", "児童による登場人物の動機の把握が道徳の時間における物語解釈に与える影響：口頭での物語伝達と話し合い活動に着目して", "How children’s grasp of characters’ motives shapes story interpretation in moral lessons: oral retelling and discussion", "読書科学（日本読書学会）|The Science of Reading (Japan Reading Association)", 2017, "sor/59/3/59_149", "三輪聡子"),
+    "hayashi2017": ("林泰成 2017", "Y. Hayashi 2017", "「考え、議論する道徳」の可能性と課題：「アクティブ・ラーニング」の視点から", "Possibilities and issues of “thinking and discussing” moral education, from the viewpoint of active learning", _DK, 2017, "doutokutokyouiku/335/0/335_93", "林泰成"),
+    "sunami2026": ("角南ほか 2026", "Sunami et al. 2026", "小学校4年生の振り返りを活用した生成AIによる道徳科所見文作成支援ツールの効果検証", "Testing a generative-AI tool that helps write moral education comments from Grade 4 reflections", "日本教育メディア学会研究会論集|Japan Association for Educational Media Study, research reports", 2026, "jaemsstudy/60/0/60_327", "角南卓也・泉谷量平・永田智子"),
+    "suzukit2024": ("鈴木孝典 2024", "T. Suzuki 2024", "国語科と道徳教育の関係に関する史的考察", "A historical study of the relation between Japanese language classes and moral education", "全国大学国語教育学会 大会研究発表要旨集|Japan Teaching Society of Japanese Language Education, meeting abstracts", 2024, "jtsjs/147/0/147_419", "鈴木孝典"),
+    "nomura2018": ("野村 2018", "Nomura 2018", "主体的・対話的で深い学びの実現を志向した2年間の実践", "Two years of practice toward active, interactive and deep learning", _DK, 2018, "doutokutokyouiku/336/0/336_89", "野村宏行"),
+    "akahori2018": ("赤堀 2018", "Akahori 2018", "道徳授業における教材活用に関わる一考察", "On the use of materials in moral lessons", _DK, 2018, "doutokutokyouiku/336/0/336_107", "赤堀博行"),
+    "anzai2022": ("安西 2022", "Anzai 2022", "自己の生き方についての考えを深める道徳科（第4学年）：35時間の授業の積み重ねと評価", "Moral education that deepens thinking about one’s own way of living (Grade 4): 35 lessons and their assessment", "教育セミナー研究紀要|Education Seminar Research Bulletin", 2022, "kenkyukiyou/25/1/25_94", "安西優也"),
+    "iijima2022": ("飯島 2022", "Iijima 2022", "深い学びを実現する道徳科の授業づくりと評価の工夫：個別最適な学習による深い学びの実現", "Designing and assessing moral lessons for deep learning through individualized learning", "教育セミナー研究紀要|Education Seminar Research Bulletin", 2022, "kenkyukiyou/25/1/25_90", "飯島英世"),
+    "imamura2006": ("今村 2006", "Imamura 2006", "絵本による幼児期の消費者教育の可能性を求めて：消費者教育的な視点からみた『花さき山』分析の試み", "Consumer education in early childhood through picture books: reading “Hanasaki-yama” from that viewpoint", "消費者教育（日本消費者教育学会）|Japan Academy of Consumer Education", 2006, "jjace/26/0/26_26-17", "今村光章"),
+    "kawakami2022": ("川上 2022", "Kawakami 2022", "道徳教育の現状と課題：道徳科と他教科等との連携と読み物教材の再検討へ向けて", "Moral education now: links with other subjects and a second look at reading materials", _DK, 2022, "doutokutokyouiku/341/0/341_39", "川上若菜"),
+    "ibaraki2017": ("荊木 2017", "S. Ibaraki 2017", "「価値認識」・「自己認識」・「自己展望」の視座を活かした授業構想", "Designing lessons around understanding values, understanding oneself and one’s future", _DK, 2017, "doutokutokyouiku/335/0/335_53", "荊木聡"),
+    "maruhashi2020": ("丸橋 2020", "Maruhashi 2020", "多様な「考え，議論する道徳」と教科書活用：「合意」志向と「差異」志向の二つの方向から考える", "Many kinds of “thinking and discussing” and the use of textbooks: toward agreement, or toward difference", "九州教育学会研究紀要|Kyushu Educational Research Association", 2020, "kyukyo/47/0/47_17", "丸橋静香"),
+    "araki2018": ("荒木 2018", "Araki 2018", "これからの道徳教材の方向性：資質・能力を育成するための道徳教材開発", "Where moral materials should go: developing materials that build competencies", _DK, 2018, "doutokutokyouiku/336/0/336_119", "荒木寿友"),
+    "muramatsu2016": ("村松 2016", "Muramatsu 2016", "情報モラル教育の基礎となる読み物資料の理論的分析", "A theoretical analysis of reading materials that underlie information ethics education", "教材学研究（日本教材学会）|Japan Society of Educational Materials", 2016, "kyozai/27/0/27_179", "村松遼太"),
+    "doi2020": ("土井 2020", "Doi 2020", "対話を重視した道徳科の授業をイメージする", "Picturing moral lessons that value dialogue", "開智国際大学紀要|Bulletin of Kaichi International University", 2020, "kaichi/19/0/19_87", "土井雅弘"),
+    "hagino2017": ("萩野 2017", "Hagino 2017", "道徳科に係る記述による個人内評価の在り方と課題：学習状況の把握に着目しながら", "Written, individual assessment in moral education: grasping how children learn", _DK, 2017, "doutokutokyouiku/335/0/335_3", "萩野奈幹"),
+    "suzukia2023": ("鈴木篤 2023", "A. Suzuki 2023", "社会構成主義から捉えた道徳教育における「権利」の学習における注意点", "Learning about rights in moral education: cautions from social constructionism", "道徳教育方法研究（日本道徳教育方法学会）|Japan Association for Moral Education Methods", 2023, "jammermme/2023/28/2023_1", "鈴木篤"),
+    "sato2021": ("佐藤裕紀子 2021", "Y. Sato 2021", "「特別の教科 道徳」と連携した小学校家庭科の指導上の留意点：「家族愛，家庭生活の充実」の教材分析を通して", "Teaching home economics together with moral education: an analysis of materials on family love", "日本家庭科教育学会誌|Journal of the Japan Association of Home Economics Education", 2021, "jjahee/63/4/63_191", "佐藤裕紀子"),
+    "nakamuras2018": ("中村・浅田 2018", "Nakamura & Asada 2018", "オン・ゴーイング法による授業認知に基づく授業者の行為の中の省察に関する事例研究", "A case study of a teacher’s reflection in action, using the on-going method", "日本教育工学会論文誌|Japan Journal of Educational Technology", 2018, "jjet/41/4/41_41054", "中村駿・浅田匡"),
+    "suzukik2022": ("鈴木賢一 2022", "K. Suzuki 2022", "一人1台端末を活用した道徳授業実践上の課題：主体的・対話的で深い学びの実現に向けた有効な活用となるために", "Issues in moral lessons with one device per child", _DK, 2022, "doutokutokyouiku/341/0/341_127", "鈴木賢一"),
+    "yahagi2018": ("矢作 2018", "Yahagi 2018", "多様な思考形態を取り入れた、創造的な道徳授業の探究", "Creative moral lessons with many forms of thinking", "教材学研究（日本教材学会）|Japan Society of Educational Materials", 2018, "kyozai/29/0/29_15", "矢作信行"),
+    "ozaki2017": ("尾崎 2017", "Ozaki 2017", "子供が自己を見つめながら考えを深めていく道徳科の授業づくり：小学校高学年における実践的研究", "Moral lessons where children look at themselves as they think more deeply: a study in Grades 5–6", _DK, 2017, "doutokutokyouiku/335/0/335_63", "尾崎正美"),
+    "kataoka2024": ("片岡 2024", "Kataoka 2024", "「銀の燭台」教材史研究：採録形式の変更に着目して", "A history of “The Silver Candlesticks” as a teaching material: changes in how it was adapted", "全国大学国語教育学会 大会研究発表要旨集|Japan Teaching Society of Japanese Language Education, meeting abstracts", 2024, "jtsjs/147/0/147_235", "片岡悠理"),
+    "kataoka2025": ("片岡 2025", "Kataoka 2025", "国語科における翻訳文学教材の価値づけの変遷：「銀の燭台」「ヴェニスの商人」「少年の日の思い出」の比較分析を通して", "How translated literature was valued in Japanese classes: “The Silver Candlesticks,” “The Merchant of Venice” and others", "全国大学国語教育学会 大会研究発表要旨集|Japan Teaching Society of Japanese Language Education, meeting abstracts", 2025, "jtsjs/149/0/149_399", "片岡悠理"),
+    "tofu2011": ("東風 2011", "Tofu 2011", "心に残る道徳資料と指導との関連", "Moral materials that stay in the heart, and how they were taught", "教材学研究（日本教材学会）|Japan Society of Educational Materials", 2011, "kyozai/22/0/22_215", "東風安生"),
+    "fujioka2018": ("藤岡 2018", "Fujioka 2018", "特別の教科「道徳」：教材論・指導論・評価論に焦点を当てて", "Moral education as a special subject: materials, teaching and assessment", "心理科学（心理科学研究会）|Japanese Journal of Psychological Science", 2018, "jraps/39/2/39_22", "藤岡秀樹"),
+    "ishikawah2024": ("石川寛 2024", "H. Ishikawa 2024", "宇佐美の「批判」が示唆した道徳授業の道程：「内容項目間の関連を十分に考慮し」た学習とは？", "What Usami’s criticism suggested for moral lessons: learning that links the value items", _DK, 2024, "doutokutokyouiku/343/0/343_53", "石川寛"),
+    "nakagawa2016": ("中川 2016", "Nakagawa 2016", "いじめ防止に向けた学校経営の実際", "School management for preventing bullying", "日本特別活動学会紀要|Japanese Association for the Study of Extraclass Activities", 2016, "tokkatsu/24/0/24_69", "中川英貴"),
+    "nitta2010": ("新田・宮本 2010", "Nitta & Miyamoto 2010", "読書が状態共感に及ぼす影響：小学生を対象に", "How reading affects children’s state empathy", "日本教育心理学会総会発表論文集|Japanese Association of Educational Psychology, annual meeting", 2010, "pamjaep/52/0/52_380", "新田円佳・宮本友弘"),
+    "tomioka2015": ("富岡 2015", "Tomioka 2015", "道徳の時間の評価に関する実践的研究：教科化に向けての取り組み", "Assessment in the moral lesson: practice toward becoming a subject", _DK, 2015, "doutokutokyouiku/333/0/333_81", "富岡栄"),
+}
+
+
+def papers(*xs):
+    """papers("hayashi2025 study語…", …) → 資料のリスト。キーのあとに特徴（"ict2 giron1" など）を書く"""
+    out = []
+    for x in xs:
+        k, _, f = x.partition(" ")
+        s, sen, t, ten, org, y, path, au = P[k]
+        out.append(dict(id=k, type="univ", short=s, title=t, org=org, url=f"https://www.jstage.jst.go.jp/article/{path}/_article/-char/ja", year=y, grade="", tb="", kind="研究論文",
+                        q="", f=f, src="題名", author=au, bulk=True, hit="text", en=(sen, ten, "")))
+    return out
