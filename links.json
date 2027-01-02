@@ -180,9 +180,9 @@
 "why": "200"
 },
 "https://cir.nii.ac.jp/crid/1050282813269814784": {
-"s": "ok",
-"since": "2027-01-02",
-"why": "202"
+"s": "unsure",
+"since": "2027-01-03",
+"why": "HTTP 202（中身を確かめられない）"
 },
 "https://cms.miyazaki-c.ed.jp/ssc083/wysiwyg/file/download/1/43": {
 "s": "unsure",
@@ -915,9 +915,9 @@
 "why": "200"
 },
 "https://www.daigo.ed.jp/jobb4tdoc-518/": {
-"s": "ok",
-"since": "2027-01-02",
-"why": "202"
+"s": "unsure",
+"since": "2027-01-03",
+"why": "HTTP 202（中身を確かめられない）"
 },
 "https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/2/7/9/0/8/3/8/_/%E6%A1%88-1%20%E9%81%93%E5%BE%B3%E7%A7%91%E5%AD%A6%E7%BF%92%E6%8C%87%E5%B0%8E%E6%A1%88(%E5%B0%8F%E5%AD%A6%E6%A0%A1)z.pdf": {
 "s": "ok",
