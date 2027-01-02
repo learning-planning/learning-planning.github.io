@@ -16,7 +16,7 @@ JA = [
     ("2026年12月25日", "「研究業績」と、論文のつながりマップを公開", "/research.html", "研究業績"),
     ("2026年12月27日", "「道徳教材マップ」（いまの「道徳教材つながりマップ」）を公開。1つ目の教材は「手品師」", "/moral-maps/", "道徳教材つながりマップ"),
     ("2026年12月30日", "ワークショップ／研修と、認定資格講座の案内を掲載", "/workshops.html", "ワークショップ／研修"),
-    ("2027年1月2日", "道徳教材つながりマップに「かぼちゃのつる」と「裏庭でのできごと」を公開", "/moral-maps/", "道徳教材つながりマップ"),
+    ("2027年1月2日", "道徳教材つながりマップに「かぼちゃのつる」「裏庭でのできごと」「二通の手紙」を公開", "/moral-maps/", "道徳教材つながりマップ"),
 ]
 EN = [
     ("September 28, 2022", "First Color &amp; Shape book published in Japan", "/en/publications.html", "Books"),
@@ -32,7 +32,7 @@ EN = [
     ("December 25, 2026", "Research page and map of connected papers published", "/en/research.html", "Research"),
     ("December 27, 2026", "Moral Story Maps open, starting with “The Magician”", "/en/moral-maps/", "Story maps"),
     ("December 30, 2026", "Workshops, training and certification pages added", "/en/workshops.html", "Workshops"),
-    ("January 2, 2027", "Moral Story Maps add “The Pumpkin Vine” and “What Happened in the Backyard”", "/en/moral-maps/", "Story maps"),
+    ("January 2, 2027", "Moral Story Maps add “The Pumpkin Vine,” “What Happened in the Backyard” and “Two Letters”", "/en/moral-maps/", "Story maps"),
 ]
 
 CSS = """<style>

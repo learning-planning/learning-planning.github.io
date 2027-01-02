@@ -169,10 +169,12 @@ def main():
                   ("Documents published by boards of education, schools and universities across Japan, linked by keywords", font(SANS_M, 22), "#d9e8d0")])
 
     import kabocha_map as K
+    import nitsuu_map as N
     import uraniwa_map as U
     for mod, slug, ja_h, size, en_h, en_s, sub, lv, hi, lo in (
             (K, "kabocha", "「かぼちゃのつる」", 52, "“The Pumpkin Vine”", 48, "(Kabocha no Tsuru, Grade 1)", "es", "#B8F08F", "#d9e8d0"),
-            (U, "uraniwa", "「裏庭での\nできごと」", 60, "“What Happened\nin the Backyard”", 48, "(Uraniwa de no Dekigoto, junior high)", "jhs", "#F4F04A", "#C8D2E6")):
+            (U, "uraniwa", "「裏庭での\nできごと」", 60, "“What Happened\nin the Backyard”", 48, "(Uraniwa de no Dekigoto, junior high)", "jhs", "#F4F04A", "#C8D2E6"),
+            (N, "nitsuu", "「二通の手紙」", 66, "“Two Letters”", 64, "(Nitsū no Tegami, junior high)", "jhs", "#F4F04A", "#C8D2E6")):
         ext = ("jhs",) if lv == "jhs" else ()
         c = mod.card("ja")
         make("ja", f"moral-maps-{slug}.png", c["ring"], c["kws"], "道徳教材つながりマップ・" + ("中学校" if lv == "jhs" else "小学校"), ja_h, font(SERIF, size),
