@@ -60,6 +60,22 @@ def ring(im, cx, cy, rx, ry, colors, kws):
         d.ellipse([((x - r) * S, (y - r) * S), ((x + r) * S, (y + r) * S)], fill=hexrgb("#1d1714"), outline=hexrgb(c), width=int(3.4 * S))
 
 
+def stars(im, colors, kws):
+    """中学校の教材：黒い背景に、発行元ごとの「星座」（moral_maps.constellation と同じ並び）。"""
+    import moral_maps as MM
+    d = ImageDraw.Draw(im, "RGBA")
+    pts = [((40 + x * 520), (70 + y * 430), c) for (x, y), c in zip(MM.constellation(colors), colors)]
+    for a, b in zip(pts, pts[1:]):
+        if a[2] == b[2]:
+            d.line([(a[0] * S, a[1] * S), (b[0] * S, b[1] * S)], fill=hexrgb(a[2], 150), width=int(2.4 * S))
+    for i, c in enumerate(kws):
+        x, y = 300 + (i - (len(kws) - 1) / 2) * 52, 285 + (16 if i % 2 else -16)
+        d.rounded_rectangle([((x - 21) * S, (y - 8) * S), ((x + 21) * S, (y + 8) * S)], radius=3 * S, outline=hexrgb(c), width=int(2.4 * S))
+    for i, (x, y, c) in enumerate(pts):
+        r = 13 if i % 4 == 0 else 9
+        d.ellipse([((x - r) * S, (y - r) * S), ((x + r) * S, (y + r) * S)], fill=hexrgb(c))
+
+
 def text(d, xy, s, f, fill, anchor="la"):
     d.text((xy[0] * S, xy[1] * S), s, font=f, fill=fill, anchor=anchor)
 
@@ -99,14 +115,18 @@ def chip(d, x, y, s, f, fill="#37790A", color="#ffffff"):
     text(d, (x + 18, y + 22), s, f, hexrgb(color), "lm")
 
 
-def make(lang, name, colors, kws, chip_s, title, title_f, lines):
+def make(lang, name, colors, kws, chip_s, title, title_f, lines, level="es"):
     """lines: [(文字, フォント, 色)]"""
-    im = background()
-    ring(im, 300, 285, 230, 175, colors, kws)
+    if level == "jhs":
+        im = Image.new("RGBA", (W * S, H * S), hexrgb("#05070b"))
+        stars(im, colors, kws)
+    else:
+        im = background()
+        ring(im, 300, 285, 230, 175, colors, kws)
     d = ImageDraw.Draw(im, "RGBA")
     x, y = 590, 70
     if chip_s:
-        chip(d, x, y, chip_s, font(SANS, 22))
+        chip(d, x, y, chip_s, font(SANS, 22), *(("#F4F04A", "#05070b") if level == "jhs" else ()))
         y += 72
     for ln in wrap(d, title, title_f, 560):
         dx = -title_f.size / S * 0.45 if ln.startswith("「") else 0  # 全角のかぎかっこの左の余白をつめる
@@ -147,6 +167,18 @@ def main():
             make(lang, f"moral-maps{sfx}.png", c["ring"], c["kws"], "", MM.NAME["en"], font(SERIF, 64),
                  [("How lesson plans and studies on each story in Japanese moral education connect", font(SANS, 28), "#B8F08F"),
                   ("Documents published by boards of education, schools and universities across Japan, linked by keywords", font(SANS_M, 22), "#d9e8d0")])
+
+    import nitsuu_map as N
+    for lang in ("ja", "en"):
+        c = N.card(lang)
+        if lang == "ja":
+            make(lang, "moral-maps-nitsuu.png", c["ring"], c["kws"], "道徳教材マップ・中学校", "「二通の手紙」", font(SERIF, 66),
+                 [("指導案・発問・研究", font(SANS, 38), "#ffffff"), (f"{c['n']}件のつながり", font(SANS, 38), "#F4F04A"),
+                  (f"教育委員会・学校・大学などの公開資料を\nキーワードでつないだ地図（{c['y0']}年〜）", font(SANS_M, 22), "#C8D2E6")], "jhs")
+        else:
+            make(lang, "moral-maps-nitsuu-en.png", c["ring"], c["kws"], MM.NAME["en"], "“Two Letters”", font(SERIF, 64),
+                 [("(Nitsū no Tegami, junior high)", font(SANS_M, 26), "#C8D2E6"), (f"{c['n']} lesson plans & studies, mapped", font(SANS, 30), "#F4F04A"),
+                  ("Japanese moral education documents linked by shared keywords about questions, activities and values", font(SANS_M, 22), "#C8D2E6")], "jhs")
 
 
 if __name__ == "__main__":

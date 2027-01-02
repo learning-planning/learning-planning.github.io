@@ -144,7 +144,9 @@
     var W = 0, H = 0, dpr = 1, S = 1, cx = 0, cy = 0, side = false, sideW = 0, phone = false;
     var Z = {};  // 文字・点の大きさ（スマホは読める大きさを保つ）
     var now = performance.now();
-    var USERC = "#FFE08A";  // 入れたことばの色
+    /* 見た目の型（2027/1/2 ご依頼）：中学校の教材は data.opts.theme（moral_maps.LEVELS）で、色・空・点の描き方を小学校の教材と分ける */
+    var TH = O.theme || {};
+    var USERC = TH.user || "#FFE08A";  // 入れたことばの色
     var mode = "auto";
 
     /* 論文・資料（点） */
@@ -165,6 +167,19 @@
       ring.forEach(function (p, k) {
         var a = -Math.PI / 2 + (k + 0.5) * (Math.PI * 2 / ring.length), rr = k % 2 ? 0.80 : 0.97;
         p.ux = Math.cos(a) * rr; p.uy = Math.sin(a) * rr;
+      });
+    } else if (O.layout === "constellation") {  // 中学校の教材：発行元ごとの「星座」。まとまりのあいだをあけ、半径を大・小・中とずらして、年の順に線で結ぶ
+      var cGroups = fieldIds.map(function (f) {
+        return papers.filter(function (p) { return p.field === f; }).sort(function (a, b) { return (a.year || 9999) - (b.year || 9999) || a.no - b.no; });
+      }).filter(function (g) { return g.length; });
+      var cGap = 0.9, cTot = papers.length + cGap * cGroups.length, cPos = 0, cR = [1, 0.66, 0.86, 0.6];
+      cGroups.forEach(function (g) {
+        g.forEach(function (p, k) {
+          var a = -Math.PI * 0.75 + (cPos + k + 0.5 + cGap / 2) * 2 * Math.PI / cTot;
+          p.ux = Math.cos(a) * cR[k % 4]; p.uy = Math.sin(a) * cR[k % 4];
+          if (k) p.cPrev = g[k - 1];
+        });
+        cPos += g.length + cGap;
       });
     } else {  // 分野ごとにまとまるように、はじめの位置（楕円の上）を決める
       var perField = {};
@@ -414,7 +429,7 @@
       }).filter(function (r) { return r.m > 0; });
       return mmrPick(rs, function (r) { return r.m; }, dense ? 5 : 3, 0.7);
     }
-    var STARC = "#FFD36E", BRIDGEC = "#8EDBFF";
+    var STARC = TH.star || "#FFD36E", BRIDGEC = TH.bridge || "#8EDBFF";
     function starC(p) { return p.starKind === "bridge" ? BRIDGEC : STARC; }
     var kwNodes = [], kwById = {}, edges = [], linked = {}, revealed = 0, autoCount = 0;
     var KEEP = 10;  // キーワードが多いときは、新しい10個と、選んでいる論文・キーワードに関わるものだけ名前を出し、ほかは小さな点にする
@@ -727,7 +742,7 @@
         j += j0;
         var fc = node.star && it.fcat ? it.fcat : null;
         var x = { type: "x", id: "x:" + node.id + ":" + j, it: it, gate: g, short: it.title, fcat: fc, fother: it.fother || [],
-          color: fc ? FCOL[fc] : node.star ? "#FFD9A0" : (O.ext === "claude" ? "#8FE3B0" : "#8CC4FF"),
+          color: fc ? FCOL[fc] : node.star ? (TH.star || "#FFD9A0") : (TH.ext || (O.ext === "claude" ? "#8FE3B0" : "#8CC4FF")),
           x: g.x + Math.cos(j) * 40, y: g.y + Math.sin(j) * 40, vx: 0, vy: 0, r: Z.r * 0.72, phase: Math.random() * 6, j: j, m: j0 + items.length,
           go: { kind: "ext", url: it.url, chip: O.ext === "claude" ? T.ext_chip_web : T.ext_chip, label: (O.ext === "claude" ? T.ext_chip_web : T.ext_chip) } };
         exts.push(x); node.ext.items.push(x);
@@ -740,7 +755,7 @@
     /* ---------- 「さらに読む文献」の分野（12/27 ご依頼）----------
        題名・掲載誌・キーワードのことばから、だいたいの分野を見分ける（目安）。もとの論文の分野のことばだけ → 同じ分野、
        ほかの分野のことばが出てくる・もとの分野のことばが出てこない → 分野をまたぐ。線の色と形（実線／点線）で分け、選んで見られる */
-    var FCOL = { same: "#FFD27A", cross: "#FF9ECF" };
+    var FCOL = { same: TH.same || "#FFD27A", cross: TH.cross || "#FF9ECF" };
     var DISC = [
       ["edu", "教育学", "Education", /教育|学校|授業|教師|教員|教職|学習|指導|児童|生徒|学級|教科|教材|カリキュラム|保育|幼児|幼稚園|小学|中学|高校|高等学校|特別支援|educat|school|teach|pedagog|curricul|classroom|pupil|student|learning/i],
       ["moral", "道徳教育", "Moral education", /道徳|徳育|徳目|人格教育|品性|価値教育|モラル|規範意識|思いやり|moral|character educ|virtue/i],
@@ -1791,6 +1806,17 @@
       }
       ctx.restore();
     }
+    function onColor(hex) {  // 塗りの点の上の数字：明るい色には黒、暗い色には白
+      var n = parseInt(hex.slice(1), 16);
+      return (n >> 16 & 255) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114 > 125 ? "#0a0c12" : "#fff";
+    }
+    function drawConstellation(faint) {  // 中学校の教材：同じ発行元の資料を結ぶ「星座」の線
+      papers.forEach(function (p) {
+        if (!p.cPrev) return;
+        ctx.strokeStyle = rgba(p.color, faint ? 0.16 : 0.5); ctx.lineWidth = 1.3 * S;
+        ctx.beginPath(); ctx.moveTo(p.cPrev.x, p.cPrev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+    }
     var kstP = null;
     function drawDot(p, dim, label, yearTxt) {
       var st = p.star || (p === kstP ? 7 : 0);
@@ -1816,13 +1842,15 @@
         ctx.strokeStyle = rgba("#ffffff", 0.55 + 0.25 * Math.sin(now * 0.005)); ctx.lineWidth = 1.5 * S;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 7 * S, 0, 6.283); ctx.stroke();
       }
-      ctx.fillStyle = p.type === "x" ? "#121428" : "#1c1612"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      var solid = TH.solid && p.type !== "x";  // 中学校の教材：塗りの点
+      if (solid) { ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+      ctx.fillStyle = solid ? rgba(p.color, dim ? 0.35 : 1) : p.type === "x" ? (TH.sky2 ? TH.sky2[1] : "#121428") : "#1c1612"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
       ctx.strokeStyle = rgba(p.color, dim ? 0.45 : 1); ctx.lineWidth = (p.type === "x" ? 2.4 : 3.2) * S;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r - 1.6 * S, 0, 6.283); ctx.stroke();
       if (st) { ctx.strokeStyle = rgba(starC(p), dim ? 0.4 : 1); ctx.lineWidth = 2 * S; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3 * S, 0, 6.283); ctx.stroke(); }
       if (yearTxt) {
         setFont(Z.yr * (p.type === "x" ? 0.85 : 1) * (yearTxt.length >= 3 && yearTxt.length < 4 ? 0.8 : 1), 700);
-        ctx.fillStyle = dim ? "rgba(255,255,255,.45)" : "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = dim ? "rgba(255,255,255,.45)" : solid ? onColor(p.color) : "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(yearTxt, p.x, p.y + 0.5);
       }
       var lab = Z.lab;
@@ -1863,18 +1891,20 @@
     function draw() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.translate(-cam, 0);
-      drawSky(0, "#2a201a", "#110d0b", stars, "rgba(255,236,214,");
-      if (gates.length || cam > 0) drawSky(W, "#1d1b45", "#090a19", stars2, "rgba(214,226,255,");
+      drawSky(0, TH.sky ? TH.sky[0] : "#2a201a", TH.sky ? TH.sky[1] : "#110d0b", stars, TH.tint || "rgba(255,236,214,");
+      if (gates.length || cam > 0) drawSky(W, TH.sky2 ? TH.sky2[0] : "#1d1b45", TH.sky2 ? TH.sky2[1] : "#090a19", stars2, TH.tint || "rgba(214,226,255,");
       if (gates.length || cam > 0) {  // 宇宙のさかいめ（光の幕）
         var gw = 60 * S, gg = ctx.createLinearGradient(W - gw, 0, W + gw, 0);
         var pulse = 0.22 + 0.1 * Math.sin(now * 0.003);
-        gg.addColorStop(0, "rgba(160,140,255,0)"); gg.addColorStop(0.5, "rgba(190,170,255," + pulse + ")"); gg.addColorStop(1, "rgba(160,140,255,0)");
+        var wc = TH.warp;
+        gg.addColorStop(0, wc ? rgba(wc, 0) : "rgba(160,140,255,0)"); gg.addColorStop(0.5, wc ? rgba(wc, pulse) : "rgba(190,170,255," + pulse + ")"); gg.addColorStop(1, wc ? rgba(wc, 0) : "rgba(160,140,255,0)");
         ctx.fillStyle = gg; ctx.fillRect(W - gw, 0, gw * 2, H);
       }
       var focus = selected || hover, inB = cam > W / 2, f0grp = focus && (focus.type === "grp" || focus.type === "cmp");
       var cmpOn = selected && selected.type === "cmp", cmpAnd = cmpOn ? cmpSets().and : null;
       /* もとの宇宙 */
       if (cam < W) {
+        if (O.layout === "constellation") drawConstellation(!!focus);
         edges.forEach(function (e) { drawEdge(e, inB || f0grp ? null : focus, dense); });
         var kf = !inB && focus && focus.type === "k" ? kwStarFor(focus.id) : null;
         kstP = kf ? kf.p : null;
@@ -1900,7 +1930,7 @@
           drawPill(n, (n.user ? "✦ " : "") + n.label, n.user ? USERC : n.color, hot || inL === true, (f && !hot) || inL === false, b, n.user);
           if (n.user && n.ext && n.ext.state === "loading" && !reduce) {  // 別の宇宙を探しているあいだ、まわりを回る光
             var a = now * 0.004;
-            ctx.fillStyle = rgba("#C9B8FF", 0.9);
+            ctx.fillStyle = rgba(TH.warp || "#C9B8FF", 0.9);
             ctx.beginPath(); ctx.arc(n.x + Math.cos(a) * (n.w / 2 + 8 * S), n.y + Math.sin(a) * (n.h / 2 + 8 * S), 2.6 * S, 0, 6.283); ctx.fill();
           }
         });
@@ -1920,7 +1950,7 @@
           var r0 = 26 * S, rot = now * 0.0012;  // 入口：回る光の輪
           ctx.save(); ctx.translate(g.x, g.y); ctx.globalAlpha = b;
           for (var i = 0; i < 3; i++) {
-            ctx.strokeStyle = rgba(i === 1 ? "#C9B8FF" : g.color, 0.5 - i * 0.12); ctx.lineWidth = 2 * S;
+            ctx.strokeStyle = rgba(i === 1 ? (TH.warp || "#C9B8FF") : g.color, 0.5 - i * 0.12); ctx.lineWidth = 2 * S;
             ctx.setLineDash([10 * S, 7 * S]); ctx.lineDashOffset = -rot * 40 * (i % 2 ? -1 : 1);
             ctx.beginPath(); ctx.ellipse(0, 0, (r0 + i * 12 * S) * 1.9, r0 + i * 12 * S, 0, 0, 6.283); ctx.stroke();
           }

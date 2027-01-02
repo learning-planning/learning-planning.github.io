@@ -59,7 +59,7 @@ def _req_dates(lang):
 REQ_TX = {
     "ja": dict(
         en="Request", h="次にマップにしてほしい教材のリクエスト",
-        lead="「手品師」の次に、どの教材のつながりマップを見たいですか？　下のフォームから、教材名を教えてください。",
+        lead="「手品師」「二通の手紙」の次に、どの教材のつながりマップを見たいですか？　下のフォームから、教材名を教えてください。",
         items=["無記名です。お名前やメールアドレスはうかがいません。",
                "募集期間：{a}〜{b}（2週間）",
                "期間が終わったら集計し、多く寄せられた教材から順に、研究所がマップのページを作ります。集計の結果は、このページでお知らせします。",
@@ -70,7 +70,7 @@ REQ_TX = {
         chip="次にマップにしてほしい教材を募集中（{c}まで・無記名）", chip_go="リクエストする →"),
     "en": dict(
         en="Request", h="Request the next story map",
-        lead="Which moral education story would you like to see mapped after “The Magician”? Tell us with the form below.",
+        lead="Which moral education story would you like to see mapped after “The Magician” and “Two Letters”? Tell us with the form below.",
         items=["The form is anonymous: we do not ask for your name or email address.",
                "Requests are open from {a} to {b} (two weeks, Japan time).",
                "When the period ends, we will count the requests and build maps for the most requested stories first. We will post the results on this page.",
@@ -133,9 +133,28 @@ def kind_groups_opt(lang):
     return {g: dict(label=v[lang]) for g, v in KIND_GROUPS.items()}
 
 
+# 学校段階ごとのデザイン（2027年1月2日、ご依頼）：小学校の教材は「手品師」の色と輪の並び、中学校の教材は「二通の手紙」の色と星座の並び。
+# 中学校の型では、小学校の型で使った色（資料の点・キーワード・中心文献・入れたことば・線・空）をひとつも使わない。確かめるのは check_level_colors()。
+# 教材のモジュールは LEVEL（"es"／"jhs"）を持つ（なければ小学校）。中学校の教材を足すときは nitsuu_map.py をもとにし、TYPES の色と opts の layout・theme をそろえる。
+LEVELS = {
+    "es": dict(ja="小学校の教材", en="Elementary school stories"),
+    "jhs": dict(
+        ja="中学校の教材", en="Junior high school stories",
+        fields={"board": "#F4F04A", "school": "#FF3DC8", "fuzoku": "#FF2E63", "company": "#00C8FF", "univ": "#6A63FF", "group": "#00D68A"},
+        groups={"view": "#E24BFF", "method": "#EFE000", "act": "#00C8FF", "value": "#00E58F", "study": "#C8D2E6"},
+        theme=dict(star="#FFFFFF", user="#D5FF4A", same="#F4F04A", cross="#E24BFF", ext="#DDE3EE", warp="#00C8FF",
+                   sky=["#0d1017", "#000000"], sky2=["#06222b", "#000507"], tint="rgba(226,236,255,", solid=True)),
+}
+
+
+def level_of(mod):
+    return getattr(mod, "LEVEL", "es")
+
+
 def _materials():
+    import nitsuu_map
     import tejina_map
-    return [tejina_map]
+    return [tejina_map, nitsuu_map]
 
 
 TX = {
@@ -146,7 +165,7 @@ TX = {
         lead="道徳の読み物教材ごとに、全国の教育委員会・教育センター・学校・大学などがインターネットで公開している指導案・実践報告・研究資料を集め、そのつながりを地図にしました。教材は順に増やしていきます。",
         pick_h="教材から選ぶ", btn="マップを見る", stats=["件の資料", "のキーワード", "年から"],
         how_h="マップの見方",
-        how=["点は資料です。点の中の数字は資料の番号。点を押すたびに、その資料とほかの資料をつなぐキーワードがひとつ見つかります。",
+        how=["点は資料です。小学校の教材と中学校の教材で、点の色と並べ方を分けています。点の中の数字は資料の番号。点を押すたびに、その資料とほかの資料をつなぐキーワードがひとつ見つかります。",
              "キーワードを押すと、そのことばでつながる資料と、そのことばの「中心文献」（★）が出ます。",
              "「ことばを入れる」で好きなことばを入れると、そのことばが出てくる資料とつながり、CiNii Research で見つけた研究が右どなりの「別の宇宙」に出ます。",
              "資料を選んで「さらに読む文献」を押すと、その資料を中心にした宇宙で、関連する研究を「同じ分野」と「分野をまたぐ」に分けて見られます。",
@@ -169,7 +188,7 @@ TX = {
         lead="Japanese moral education is taught with short stories. For each story, we gather the lesson plans, practice reports and studies that boards of education, schools and universities across Japan have put online, and map how they connect. More stories will be added over time.",
         pick_h="Choose a story", btn="Open the map", stats=["documents", "keywords", "from"],
         how_h="How to read a map",
-        how=["Each dot is a document; the number in it is the document’s number. Each time you tap a dot, one keyword that links it to other documents is found.",
+        how=["Each dot is a document. Elementary and junior high school stories use different dot colors and layouts. The number in a dot is the document’s number. Each time you tap a dot, one keyword that links it to other documents is found.",
              "Tap a keyword to see the documents it links and its own key document (★).",
              "With “Type a word”, any word you enter links to the documents that use it, and studies found on CiNii Research appear in the parallel universe to the right.",
              "Select a document and tap “More to read” to move to a universe centered on it, where related studies are split into “same field” and “across fields.”",
@@ -188,11 +207,40 @@ TX = {
 }
 
 
+def constellation(ring):
+    """中学校の教材のカード・共有画像の点の位置（0〜1）。同じ色（発行元）のまとまりごとに弧をとり、半径を大・小・中とずらす（research.js の layout="constellation" と同じ考え方）。"""
+    import math
+    runs = []
+    for c in ring:
+        if runs and runs[-1][0] == c:
+            runs[-1][1] += 1
+        else:
+            runs.append([c, 1])
+    gap = 0.9
+    total = sum(m + gap for _c, m in runs)
+    out, pos = [], 0.0
+    for _c, m in runs:
+        for k in range(m):
+            a = -math.pi * 0.75 + (pos + k + 0.5 + gap / 2) * 2 * math.pi / total
+            r = (1.0, 0.66, 0.86, 0.6)[k % 4]
+            out.append((0.5 + 0.44 * r * math.cos(a), 0.5 + 0.42 * r * math.sin(a)))
+        pos += m + gap
+    return out
+
+
 def _mini(card):
     """教材のカードに描く小さな図（飾り）：輪に並んだ資料の点と、まん中のキーワード。"""
     import math
     ring, kws = card["ring"], card["kws"]
     n = len(ring)
+    if card.get("level") == "jhs":  # 中学校：発行元ごとの「星座」（塗りの点と、点どうしを結ぶ線）
+        pts = [(x * 340, y * 190, c) for (x, y), c in zip(constellation(ring), ring)]
+        ls = "".join(f'<line x1="{a[0]:.0f}" y1="{a[1]:.0f}" x2="{b[0]:.0f}" y2="{b[1]:.0f}" stroke="{a[2]}" stroke-opacity=".6" stroke-width="1.4"/>'
+                     for a, b in zip(pts, pts[1:]) if a[2] == b[2])
+        ns = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{6.4 if i % 4 == 0 else 4.4}" fill="{c}"/>' for i, (x, y, c) in enumerate(pts))
+        ks = "".join(f'<rect x="{170 + (i - (len(kws) - 1) / 2) * 34 - 13:.0f}" y="{90 + (10 if i % 2 else -10):.0f}" width="26" height="9" rx="2" fill="none" stroke="{c}" stroke-width="1.5"/>'
+                     for i, c in enumerate(kws))
+        return f'<svg class="rs-mini" viewBox="0 0 340 190" aria-hidden="true">{ls}{ks}{ns}</svg>'
     cx, cy, rx, ry = 170, 95, 140, 72
     pts = [(cx + rx * math.cos(-math.pi / 2 + i * 2 * math.pi / n), cy + ry * math.sin(-math.pi / 2 + i * 2 * math.pi / n), c) for i, c in enumerate(ring)]
     kp = [(cx + (i - (len(kws) - 1) / 2) * 44, cy + (12 if i % 2 else -12), c) for i, c in enumerate(kws)]
@@ -210,7 +258,7 @@ def _card(lang, H, mod, t):
     st = t["stats"]
     stats = (f'<span class="mm-st"><b>{c["n"]}</b>{st[0]} ・ <b>{c["kw"]}</b>{st[1]} ・ <b>{c["y0"]}</b>{st[2]}</span>' if ja else
              f'<span class="mm-st"><b>{c["n"]}</b> {st[0]} · <b>{c["kw"]}</b> {st[1]} · {st[2]} <b>{c["y0"]}</b></span>')
-    return (f'<a class="rs-mapcard mm-card" href="{c["path"]}">{_mini(c)}<span class="rs-mc-t"><span class="en">{H.esc(c["en"])}</span>'
+    return (f'<a class="rs-mapcard mm-card lv-{c.get("level", "es")}" href="{c["path"]}">{_mini(c)}<span class="rs-mc-t"><span class="en">{H.esc(c["en"])}</span>'
             f'<b>{j(c["h"])}</b><span>{j(c["p"])}</span>{stats}</span><span class="pill light">{H.esc(t["btn"])} →</span></a>')
 
 
@@ -220,11 +268,13 @@ def _hub(lang, H, C):
     j = H.jp if ja else H.esc
     crumbs = [("ホーム", "/"), (t["h1"], HUB[lang])] if ja else [("Home", "/en/"), (t["h1"], HUB[lang])]
     body = H.phero(lang, t["en"], j(t["h1"]), j(t["lead"]), *MARK, crumbs)
-    cards = "".join(_card(lang, H, m, t) for m in _materials())
+    cards = "".join(
+        f'<h3 class="mm-lv" id="{lv}"><i class="lv-{lv}"></i>{j(v[lang])}</h3><div class="mm-list">{"".join(_card(lang, H, m, t) for m in _materials() if level_of(m) == lv)}</div>'
+        for lv, v in LEVELS.items() if any(level_of(m) == lv for m in _materials()))
     lis = lambda xs: "".join(f"<li>{j(x)}</li>" for x in xs)
     body += f'''<section class="band"><div class="wrap">
 <h2 class="mm-h">{j(t["pick_h"])}</h2>
-<div class="mm-list">{cards}</div>
+{cards}
 </div></section>
 {request_band(lang, H)}
 <section class="band"><div class="wrap mm-info">
@@ -277,3 +327,23 @@ def pages(lang, H, C):
     for m in _materials():
         out += m.pages(lang, H, C)
     return out
+
+
+def check_level_colors():
+    """中学校の教材の色が、小学校の教材（手品師）の色と重ならないか（色の差 CIE76 の最小値）を返す。python3 -c "import moral_maps as M; print(M.check_level_colors())"。"""
+    import re
+
+    import tejina_data as TD
+    import tejina_map as TM
+
+    def lab(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        m = ((0.4124, 0.3576, 0.1805), (0.2126, 0.7152, 0.0722), (0.0193, 0.1192, 0.9505))
+        x, y, z = (sum(a * b for a, b in zip(r, c)) / w for r, w in zip(m, (0.9505, 1, 1.089)))
+        f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+        return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+    es = [v[1] for v in TD.TYPES.values()] + [v["color"] for v in TM.GROUPS.values()] + ["#FFD36E", "#FFE08A", "#FFD27A", "#FF9ECF", "#8CC4FF", "#C9B8FF"]
+    j = LEVELS["jhs"]
+    jh = list(j["fields"].values()) + list(j["groups"].values()) + [v for v in j["theme"].values() if isinstance(v, str) and re.fullmatch("#[0-9A-Fa-f]{6}", v)]
+    return sorted((round(sum((p - q) ** 2 for p, q in zip(lab(a), lab(b))) ** 0.5, 1), a, b) for a in jh for b in es)[:8]
