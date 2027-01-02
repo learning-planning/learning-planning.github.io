@@ -11,7 +11,9 @@
   /* 資料をしぼる（12/28 ご依頼。道徳教材マップ）：data.opts.pubFilter のとき、マップの上に「資料の種類」（指導案・授業の資料／論文・研究・解説）と
      「発行元」（点の色：教育委員会・学校・大学など）の切りかえを出す。押すとすぐ、その資料だけでマップを作りなおす（?kind=lesson&pub=board,school でも開ける）。
      PF = { pub: 発行元の種類の id の配列（null＝すべて）, kg: "lesson"／"study"（null＝すべて） } */
-  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null;
+  /* 条件を重ねてさがす（2027/1/2 ご依頼）：data.opts.facets のとき、PF に ks（キーワードの code の配列。全部あてはまる資料だけ）と mx（文部科学省だけ）が加わる。
+     ?has=yakuwari,sheet&org=mext&from=2018 でも開ける */
+  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null, FGOPEN = null, FKEY = null;
   if (map) bootMap(map);
   function bootMap(m) {
     var d0 = {};
@@ -21,21 +23,25 @@
       MAPHOST = [document.querySelector("[data-rmap-host]"), m.closest("main")].filter(function (h) { return h && h.contains(m); })[0] || document.body;
       MAPPRISTINE = MAPHOST.innerHTML;
       if (o0.yearFilter) YR = yearsFromUrl();
-      if (o0.pubFilter) PF = pubsFromUrl(Object.keys(d0.fields || {}), o0.kindGroups || {});
+      if (o0.pubFilter) PF = pubsFromUrl(Object.keys(d0.fields || {}), o0.kindGroups || {}, o0.facets);
     }
     initMap(m);
   }
-  function pubsFromUrl(fids, kgs) {
+  function pubsFromUrl(fids, kgs, facets) {
     try {
       var q = new URLSearchParams(location.search), pub = q.get("pub"), kg = q.get("kind");
       var f = pub == null ? null : pub.split(",").filter(function (x) { return fids.indexOf(x) >= 0; });
-      return normPF({ pub: f, kg: kgs[kg] ? kg : null }, fids);
+      var codes = [].concat.apply([], (facets || []).map(function (g) { return g.items.map(function (x) { return x[0]; }); }));
+      var ks = (q.get("has") || "").split(",").filter(function (x, i, a) { return codes.indexOf(x) >= 0 && a.indexOf(x) === i; });
+      var mx = !!facets && q.get("org") === "mext";
+      return normPF({ pub: mx ? null : f, kg: kgs[kg] ? kg : null, ks: ks, mx: mx }, fids);
     } catch (e) { return null; }
   }
   function normPF(pf, fids) {  // 何もしぼっていないときは null
     if (!pf) return null;
     var pub = pf.pub && fids && pf.pub.length === fids.length ? null : pf.pub;
-    return !pub && !pf.kg ? null : { pub: pub, kg: pf.kg || null };
+    var ks = pf.ks && pf.ks.length ? pf.ks : null;
+    return !pub && !pf.kg && !ks && !pf.mx ? null : { pub: pub, kg: pf.kg || null, ks: ks, mx: !!pf.mx };
   }
   function yearsFromUrl() {
     try {
@@ -50,14 +56,19 @@
     MAPHOST.innerHTML = MAPPRISTINE;
     try {
       var u = new URL(location.href);
-      ["from", "to", "pub", "kind", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
+      ["from", "to", "pub", "kind", "has", "org", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
       if (yr) { if (yr.from) u.searchParams.set("from", yr.from); if (yr.to) u.searchParams.set("to", yr.to); }
-      if (PF) { if (PF.kg) u.searchParams.set("kind", PF.kg); if (PF.pub) u.searchParams.set("pub", PF.pub.join(",")); }
+      if (PF) { if (PF.kg) u.searchParams.set("kind", PF.kg); if (PF.pub) u.searchParams.set("pub", PF.pub.join(",")); if (PF.ks) u.searchParams.set("has", PF.ks.join(",")); if (PF.mx) u.searchParams.set("org", "mext"); }
       history.replaceState(null, "", u.pathname + u.search + u.hash);
     } catch (e) { /* アーティファクトの中などでは URL を変えない */ }
     var m = document.getElementById("rmap");
     if (m) initMap(m);
     window.scrollTo(0, y);
+    if (FKEY) {  // 作りなおしても、押したボタンにキーボードの位置を残す
+      var fb = MAPHOST.querySelector('.rmap-pubs [data-fk="' + FKEY + '"]');
+      FKEY = null;
+      if (fb) fb.focus({ preventScroll: true });
+    }
   }
 
   /* ---------------------------------------------------------------- 並べ方 */
@@ -121,8 +132,10 @@
       return y && (!YR.from || y >= YR.from) && (!YR.to || y <= YR.to);
     });
     var YRP = data.papers;  // 期間で絞ったあと・資料の種類と発行元で絞る前
-    function pfOk(p, pub, kg) { return (!pub || pub.indexOf(p.field) >= 0) && (!kg || p.kg === kg); }
-    if (O.pubFilter && PF) data.papers = data.papers.filter(function (p) { return pfOk(p, PF.pub, PF.kg); });
+    function pfOk(p, pub, kg, ks, mx) {
+      return (!pub || pub.indexOf(p.field) >= 0) && (!kg || p.kg === kg) && (!mx || !!p.mx) && (!ks || ks.every(function (k) { return p.fx && p.fx[k]; }));
+    }
+    if (O.pubFilter && PF) data.papers = data.papers.filter(function (p) { return pfOk(p, PF.pub, PF.kg, PF.ks, PF.mx); });
     var stage = root.querySelector(".rmap-stage");
     var canvas = root.querySelector("canvas");
     var ctx = canvas.getContext("2d");
@@ -201,6 +214,12 @@
       Object.keys(p.kw).forEach(function (k) { (kwPapers[k] = kwPapers[k] || []).push(p); });
     });
     var allKw = Object.keys(data.keywords).filter(function (k) { return (kwPapers[k] || []).length >= 2; });
+    if (O.facets) {
+      var fcH = document.createElement("div");
+      fcH.className = "rmap-fch";
+      fcH.innerHTML = "<b>" + esc(T.fc_h) + "</b><span>" + escT(T.fc_p) + "</span>";
+      root.parentNode.insertBefore(fcH, root);
+    }
     if (O.yearFilter) yearBar();
     if (O.pubFilter) pubBar();
     if (YR || PF) syncLists();
@@ -242,8 +261,11 @@
     }
     function pubBar() {  // 資料をしぼる：資料の種類（指導案・授業の資料／論文・研究・解説）と発行元（点の色）
       var KG = O.kindGroups || {}, kgIds = Object.keys(KG);
-      var pub = PF && PF.pub, kg = PF && PF.kg;
-      function count(f, g) { return YRP.filter(function (p) { return pfOk(p, f, g); }).length; }
+      var pub = PF && PF.pub, kg = PF && PF.kg, ks = (PF && PF.ks) || null, mx = !!(PF && PF.mx), FC = O.facets;
+      function count(f, g) {  // 発行元のボタンは、押したときの件数（「文部科学省だけ」は解ける）。種類のボタンは、いまの発行元のまま
+        return YRP.filter(function (p) { return pfOk(p, f, g, ks, mx && f === pub); }).length;
+      }
+      function countK(c) { return YRP.filter(function (p) { return pfOk(p, pub, kg, (ks || []).concat(c), mx); }).length; }
       var h = '<div class="pf-row"><span class="lab">' + esc(T.pf_kind) + "</span>" +
         '<button type="button" data-kg="" aria-pressed="' + !kg + '">' + esc(T.pf_all) + " <small>" + count(pub, null) + "</small></button>";
       kgIds.forEach(function (g) {
@@ -251,27 +273,86 @@
       });
       h += '</div><div class="pf-row"><span class="lab">' + esc(T.pf_pub) + "</span>";
       fieldIds.forEach(function (f) {
-        var on = !pub || pub.indexOf(f) >= 0, n = count([f], kg);
+        var on = !mx && (!pub || pub.indexOf(f) >= 0), n = count([f], kg);
         h += '<button type="button" class="pf-f' + (n ? "" : " zero") + '" data-f="' + f + '" aria-pressed="' + on + '" style="--k:' + data.fields[f].color + '"><i></i>' +
           esc(data.fields[f].label) + " <small>" + n + "</small></button>";
       });
       h += '<span class="pf-all"><button type="button" class="pf-mini" data-pf="on">' + esc(T.pf_on) + '</button><button type="button" class="pf-mini" data-pf="off">' + esc(T.pf_off) + "</button></span></div>";
+      if (FC) {
+        if (ALLP.some(function (p) { return p.mx; })) {  // 発行元の段の最後に「文部科学省だけ」
+          var nm = YRP.filter(function (p) { return pfOk(p, null, kg, ks, true); }).length;
+          h = h.replace('<span class="pf-all">', '<button type="button" class="pf-mx" data-mx data-fk="mx" aria-pressed="' + mx + '"' + (nm || mx ? "" : " disabled") + ">" + esc(T.fc_mx) + " <small>" + nm + '</small></button><span class="pf-all">');
+        }
+        var LAB = {};
+        FC.forEach(function (g) { g.items.forEach(function (x) { LAB[x[0]] = { l: x[1], c: g.color }; }); });
+        h += '<div class="pf-row pf-kw"><span class="lab">' + esc(T.fc_kw) + "</span>";
+        FC.forEach(function (g) {
+          if (!g.items.length) return;
+          var ns = g.items.filter(function (x) { return ks && ks.indexOf(x[0]) >= 0; }).length;
+          h += '<button type="button" class="pf-g" data-g="' + g.id + '" data-fk="g-' + g.id + '" aria-expanded="' + (FGOPEN === g.id) + '" style="--k:' + g.color + '"><i></i>' + esc(g.label) + (ns ? " <small>✓" + ns + "</small>" : "") + "</button>";
+        });
+        h += "</div>";
+        FC.forEach(function (g) {
+          h += '<div class="pf-ks" data-gbox="' + g.id + '" style="--k:' + g.color + '"' + (FGOPEN === g.id ? "" : " hidden") + ">";
+          g.items.map(function (x) { return { c: x[0], l: x[1], on: !!ks && ks.indexOf(x[0]) >= 0, n: countK(x[0]) }; })
+            .forEach(function (x) {
+              h += '<button type="button" class="pf-k" data-fkw="' + x.c + '" data-fk="k-' + x.c + '" aria-pressed="' + x.on + '"' + (x.n || x.on ? "" : " disabled") + ">" + esc(x.l) + " <small>" + x.n + "</small></button>";
+            });
+          h += "</div>";
+        });
+        if (ks) h += '<div class="pf-row pf-sel"><span class="lab">' + esc(T.fc_sel) + "</span>" + ks.map(function (c, i) {
+          return (i ? '<span class="x" aria-hidden="true">×</span>' : "") + '<button type="button" class="pf-s" data-fkw="' + c + '" style="--k:' + LAB[c].c + '" aria-label="' + esc(LAB[c].l + " " + T.fc_rm) + '">' + esc(LAB[c].l) + " <b>✕</b></button>";
+        }).join("") + "</div>";
+      }
       var st = PF ? T.pf_st.replace("{n}", data.papers.length).replace("{N}", YRP.length) : T.pf_st_all.replace("{n}", YRP.length);
-      h += '<p class="pf-st">' + esc(st) + (PF && !data.papers.length ? " " + esc(T.pf_none) : "") + " " + esc(T.pf_how) +
-        (PF ? ' <button type="button" class="pf-reset">' + esc(T.pf_reset) + "</button>" : "") + "</p>";
+      h += '<p class="pf-st">' + esc(st) + (PF && !data.papers.length ? " " + esc(ks || mx ? T.fc_none : T.pf_none) : "") + " " + esc(T.pf_how) +
+        (PF || (O.facets && YR) ? ' <button type="button" class="pf-reset">' + esc(T.pf_reset) + "</button>" : "") + "</p>";
+      if (ks || mx) {  // あてはまる資料を、マップの前にすぐ読める形で出す（ことばを中心に扱う資料から、新しい順）
+        var hit = data.papers.slice().sort(function (a, b) {
+          var s = function (p) { return (ks || []).reduce(function (t, k) { return t + p.fx[k]; }, 0); };
+          return s(b) - s(a) || (+b.year || 0) - (+a.year || 0);
+        }), CAP = 8;
+        h += '<div class="pf-res" role="status"><p class="pf-rh">' + esc(T.fc_res.replace("{n}", hit.length)) + "</p>";
+        if (hit.length) h += "<ol>" + hit.slice(0, CAP).map(function (p) {
+          return '<li style="--k:' + p.color + '"><a href="' + esc(p.url) + '" target="_blank" rel="noopener"><b class="tj-no">' + p.no + "</b>" + esc(p.title) + '<span class="ar" aria-hidden="true">↗</span></a><small>' +
+            [p.org, p.year || "", p.kind].filter(Boolean).map(esc).join(" ・ ") + "</small>" + (p.q ? '<span class="q">' + esc(p.q) + "</span>" : "") +
+            (ks ? '<span class="lv">' + ks.map(function (k) { return esc(LAB[k].l) + esc(T.fc_sep) + esc(p.fx[k] >= 2 ? T.fc_center : T.fc_touch); }).join(" ／ ") + "</span>" : "") + "</li>";
+        }).join("") + "</ol>";
+        if (hit.length > CAP) h += '<p class="pf-more">' + esc(T.fc_more.replace("{n}", hit.length - CAP)) + "</p>";
+        h += "</div>";
+      }
       var bar = document.createElement("div");
       bar.className = "rmap-pubs";
       bar.setAttribute("role", "group");
       bar.setAttribute("aria-label", T.pf_label);
       bar.innerHTML = h;
       root.parentNode.insertBefore(bar, root);
-      function go(p, g) { remap(YR, normPF({ pub: p, kg: g }, fieldIds)); }
+      function go(p, g, k, m) { remap(YR, normPF({ pub: p, kg: g, ks: k === undefined ? ks : k, mx: m === undefined ? false : m }, fieldIds)); }
+      if (FC) {
+        [].forEach.call(bar.querySelectorAll("[data-g]"), function (b) {
+          b.addEventListener("click", function () {
+            FGOPEN = FGOPEN === b.dataset.g ? null : b.dataset.g;
+            [].forEach.call(bar.querySelectorAll("[data-g]"), function (x) { x.setAttribute("aria-expanded", String(x.dataset.g === FGOPEN)); });
+            [].forEach.call(bar.querySelectorAll("[data-gbox]"), function (x) { x.hidden = x.dataset.gbox !== FGOPEN; });
+          });
+        });
+        [].forEach.call(bar.querySelectorAll("[data-fkw]"), function (b) {
+          b.addEventListener("click", function () {
+            var cur = (ks || []).slice(), i = cur.indexOf(b.dataset.fkw);
+            if (i >= 0) cur.splice(i, 1); else cur.push(b.dataset.fkw);
+            FKEY = b.dataset.fk || null;
+            go(pub, kg, cur, mx);
+          });
+        });
+        var mb = bar.querySelector("[data-mx]");
+        if (mb) mb.addEventListener("click", function () { FKEY = "mx"; go(null, kg, ks, !mx); });
+      }
       [].forEach.call(bar.querySelectorAll("[data-kg]"), function (b) {
-        b.addEventListener("click", function () { go(pub, b.dataset.kg || null); });
+        b.addEventListener("click", function () { go(pub, b.dataset.kg || null, ks, mx); });
       });
       [].forEach.call(bar.querySelectorAll("[data-f]"), function (b) {
         b.addEventListener("click", function () {
-          var cur = pub ? pub.slice() : fieldIds.slice(), f = b.dataset.f, i = cur.indexOf(f);
+          var cur = mx ? [] : pub ? pub.slice() : fieldIds.slice(), f = b.dataset.f, i = cur.indexOf(f);
           if (i >= 0) cur.splice(i, 1); else cur.push(f);
           go(fieldIds.filter(function (x) { return cur.indexOf(x) >= 0; }), kg);  // 発行元の並びはいつも同じ順に
         });
@@ -279,7 +360,7 @@
       bar.querySelector('[data-pf="on"]').addEventListener("click", function () { go(null, kg); });
       bar.querySelector('[data-pf="off"]').addEventListener("click", function () { go([], kg); });
       var rs = bar.querySelector(".pf-reset");
-      if (rs) rs.addEventListener("click", function () { remap(YR, null); });
+      if (rs) rs.addEventListener("click", function () { remap(FC ? null : YR, null); });
     }
     function syncLists() {  // ページの下の一覧も、選んだ期間・資料だけにする
       [].forEach.call(document.querySelectorAll(".tj-links li, .rmap-papers li"), function (li) {

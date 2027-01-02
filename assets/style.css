@@ -1551,7 +1551,35 @@ em.rp-ft.cross{background:rgba(255,158,207,.18);color:#FF9ECF}
 .rmap-pubs .pf-st{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
 .rmap-pubs .pf-reset{margin-left:6px;padding:4px 10px;font-size:12px;background:var(--c3,#37790A);border-color:var(--c3,#37790A);color:#fff}
 @media (max-width:620px){.rmap-pubs .lab{min-width:0;flex-basis:100%}.rmap-pubs .pf-all{margin-left:0}}
-@media (orientation:landscape) and (max-height:540px){.rmap-pubs{display:none}}
+.rmap-fch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px}
+.rmap-fch b{font:700 18px/1.5 var(--maru);color:var(--ink)}
+.rmap-fch span{color:var(--muted);font-size:14px;line-height:1.7}
+.rmap-pubs button:disabled{opacity:.4;cursor:default}
+.rmap-pubs .pf-mx[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rmap-pubs .pf-g{display:inline-flex;align-items:center;gap:7px}
+.rmap-pubs .pf-g i{width:14px;height:10px;border-radius:3px;background:var(--k);box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
+.rmap-pubs .pf-g::after{content:"＋";font-weight:700;color:var(--muted)}
+.rmap-pubs .pf-g[aria-expanded="true"]{background:#f6f2ee;border-color:var(--ink)}
+.rmap-pubs .pf-g[aria-expanded="true"]::after{content:"−"}
+.rmap-pubs .pf-ks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:12px;border-radius:12px;background:#f6f2ee;border-left:5px solid var(--k)}
+.rmap-pubs .pf-ks[hidden]{display:none}
+.rmap-pubs .pf-ks+.pf-row{margin-top:10px}
+.rmap-pubs .pf-k[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rmap-pubs .pf-k[aria-pressed="true"]::before{content:"✓ "}
+.rmap-pubs .pf-s{background:var(--ink);border-color:var(--ink);color:#fff}
+.rmap-pubs .pf-s b{margin-left:4px;opacity:.75}
+.rmap-pubs .pf-sel .x{font-weight:700;color:var(--muted)}
+.rmap-pubs .pf-res{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.rmap-pubs .pf-rh{margin:0 0 8px;font-weight:700;font-size:15px;color:var(--ink)}
+.rmap-pubs .pf-res ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rmap-pubs .pf-res li{margin:0;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;line-height:1.6}
+.rmap-pubs .pf-res li a{font-weight:700;color:var(--ink);text-decoration:none}
+.rmap-pubs .pf-res li a:hover{text-decoration:underline}
+.rmap-pubs .pf-res small,.rmap-pubs .pf-res .q,.rmap-pubs .pf-res .lv{display:block;font-size:13px;color:var(--muted)}
+.rmap-pubs .pf-res .q{color:var(--ink)}
+.rmap-pubs .pf-more{margin:8px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:800px){.rmap-pubs .pf-res ol{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:540px){.rmap-pubs,.rmap-fch{display:none}}
 
 /* YouTube チャンネルの紹介（/videos.html。2026年12月28日）。サムネイルを押すとその場で再生（main.js の [data-yt]） */
 .yt{position:relative}  /* 使い方のページの埋め込み（上の .yt）と共通。動画のカードだけ角丸を小さく */
