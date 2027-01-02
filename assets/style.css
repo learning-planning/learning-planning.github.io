@@ -1942,3 +1942,14 @@ html[lang=ja] .member .tl span,html[lang=ja] .member .edu li{word-break:keep-all
 .lv-jhs .rp-warp{background:#00C8FF;color:#00131a}
 .lv-jhs-below .rmap-extlist em.rp-ft.same{background:#F7F6C2;color:#4d4b00}
 .lv-jhs-below .rmap-extlist em.rp-ft.cross{background:#F6DDFB;color:#7a1590}
+
+/* 選んだ条件をマップの上に出す（2027/1/2 ご依頼） */
+.rmap-cond{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 0 6px;font:700 12.5px/1.3 var(--maru);color:#fff}
+.rmap-cond .t{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid var(--k,#fff)}
+.rmap-cond i{width:12px;height:9px;border-radius:3px;background:var(--k);flex:none}
+.rmap-cond .d i{width:10px;height:10px;border-radius:50%}
+.rmap-cond b{margin-left:4px;font-size:14px}
+.rmap-legend li.off{opacity:.35}
+.rmap-pubs .pf-view{margin-top:10px}
+.rmap-pubs [data-view][aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (orientation:landscape) and (max-height:540px){.rmap-cond{font-size:11px;flex-wrap:nowrap;overflow:hidden}.rmap-cond .t{padding:2px 8px;white-space:nowrap}.rmap-cond b{font-size:12px;white-space:nowrap}}

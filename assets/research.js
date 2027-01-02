@@ -13,7 +13,7 @@
      PF = { pub: 発行元の種類の id の配列（null＝すべて）, kg: "lesson"／"study"（null＝すべて） } */
   /* 条件を重ねてさがす（2027/1/2 ご依頼）：data.opts.facets のとき、PF に ks（キーワードの code の配列。全部あてはまる資料だけ）と mx（文部科学省だけ）が加わる。
      ?has=yakuwari,sheet&org=mext&from=2018 でも開ける */
-  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null, FGOPEN = null, FKEY = null, FDOPEN = null, FDTOP = 0;
+  var MAPGEN = 0, MAPHOST = null, MAPPRISTINE = null, YR = null, PF = null, FGOPEN = null, FKEY = null, FDOPEN = null, FDTOP = 0, SHOWONLY = false;
   if (map) bootMap(map);
   function bootMap(m) {
     var d0 = {};
@@ -23,6 +23,7 @@
       MAPHOST = [document.querySelector("[data-rmap-host]"), m.closest("main")].filter(function (h) { return h && h.contains(m); })[0] || document.body;
       MAPPRISTINE = MAPHOST.innerHTML;
       if (o0.yearFilter) YR = yearsFromUrl();
+      try { SHOWONLY = new URLSearchParams(location.search).get("show") === "only"; } catch (e) { SHOWONLY = false; }
       if (o0.pubFilter) PF = pubsFromUrl(Object.keys(d0.fields || {}), o0.kindGroups || {}, o0.facets);
     }
     initMap(m);
@@ -58,9 +59,10 @@
     MAPHOST.innerHTML = MAPPRISTINE;
     try {
       var u = new URL(location.href);
-      ["from", "to", "pub", "kind", "has", "org", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
+      ["from", "to", "pub", "kind", "has", "org", "show", "p", "kw", "q", "stars"].forEach(function (k) { u.searchParams.delete(k); });
       if (yr) { if (yr.from) u.searchParams.set("from", yr.from); if (yr.to) u.searchParams.set("to", yr.to); }
       if (PF) { if (PF.kg) u.searchParams.set("kind", PF.kg); if (PF.pub) u.searchParams.set("pub", PF.pub.join(",")); if (PF.ks) u.searchParams.set("has", PF.ks.join(",")); if (PF.mx) u.searchParams.set("org", "mext"); }
+      if (SHOWONLY && (yr || PF)) u.searchParams.set("show", "only");
       history.replaceState(null, "", u.pathname + u.search + u.hash);
     } catch (e) { /* アーティファクトの中などでは URL を変えない */ }
     var m = document.getElementById("rmap");
@@ -137,9 +139,18 @@
     });
     var YRP = data.papers;  // 期間で絞ったあと・資料の種類と発行元で絞る前
     function pfOk(p, pub, kg, ks, mx) {
-      return (!pub || pub.indexOf(p.field) >= 0) && (!kg || p.kg === kg) && (!mx || !!p.mx) && (!ks || ks.every(function (k) { return p.fx && p.fx[k]; }));
+      return (!pub || pub.indexOf(p.field) >= 0) && (!kg || p.kg === kg) && (!mx || !!p.mx) && (!ks || ks.every(function (k) { return p.fq && p.fq[k]; }));
     }
     if (O.pubFilter && PF) data.papers = data.papers.filter(function (p) { return pfOk(p, PF.pub, PF.kg, PF.ks, PF.mx); });
+    /* 全体の中で光らせる（2027/1/2 ご依頼）：条件を選んでも全体のマップはそのままにして、あてはまる資料を光らせ、ほかを薄くする。選んだキーワードは、マップにも札で出す。
+       「あてはまる資料だけ」（?show=only）に切りかえると、その資料だけでマップを作る */
+    var FIL = data.papers, HITS = null;
+    if (O.facets && (PF || YR)) {
+      HITS = {};
+      FIL.forEach(function (p) { HITS[p.id] = 1; });
+      if (!SHOWONLY) data.papers = ALLP;
+    }
+    var LIT = HITS && !SHOWONLY ? HITS : null;
     var stage = root.querySelector(".rmap-stage");
     var canvas = root.querySelector("canvas");
     var ctx = canvas.getContext("2d");
@@ -308,19 +319,21 @@
           return (i ? '<span class="x" aria-hidden="true">×</span>' : "") + '<button type="button" class="pf-s" data-fkw="' + c + '" style="--k:' + LAB[c].c + '" aria-label="' + esc(LAB[c].l + " " + T.fc_rm) + '">' + esc(LAB[c].l) + " <b>✕</b></button>";
         }).join("") + "</div>";
       }
-      var st = PF ? T.pf_st.replace("{n}", data.papers.length).replace("{N}", YRP.length) : T.pf_st_all.replace("{n}", YRP.length);
-      h += '<p class="pf-st">' + esc(st) + (PF && !data.papers.length ? " " + esc(ks || mx ? T.fc_none : T.pf_none) : "") + " " + esc(T.pf_how) +
+      var st = PF ? T.pf_st.replace("{n}", FIL.length).replace("{N}", YRP.length) : T.pf_st_all.replace("{n}", YRP.length);
+      h += '<p class="pf-st">' + esc(st) + (PF && !FIL.length ? " " + esc(ks || mx ? T.fc_none : T.pf_none) : "") + " " + esc(T.pf_how) +
         (PF || (O.facets && YR) ? ' <button type="button" class="pf-reset">' + esc(T.pf_reset) + "</button>" : "") + "</p>";
+      if (FC && (PF || YR)) h += '<div class="pf-row pf-view" role="group" aria-label="' + esc(T.fc_view) + '"><span class="lab">' + esc(T.fc_view) + '</span><button type="button" data-view="0" data-fk="v0" aria-pressed="' + !SHOWONLY + '">' + esc(T.fc_light) +
+        '</button><button type="button" data-view="1" data-fk="v1" aria-pressed="' + SHOWONLY + '">' + esc(T.fc_only) + "</button></div>";
       if (ks || mx) {  // あてはまる資料を、マップの前にすぐ読める形で出す（ことばを中心に扱う資料から、新しい順）
-        var hit = data.papers.slice().sort(function (a, b) {
-          var s = function (p) { return (ks || []).reduce(function (t, k) { return t + p.fx[k]; }, 0); };
+        var hit = FIL.slice().sort(function (a, b) {
+          var s = function (p) { return (ks || []).reduce(function (t, k) { return t + p.fq[k]; }, 0); };
           return s(b) - s(a) || (+b.year || 0) - (+a.year || 0);
         }), CAP = 8;
         h += '<div class="pf-res" role="status"><p class="pf-rh">' + esc(T.fc_res.replace("{n}", hit.length)) + "</p>";
         if (hit.length) h += "<ol>" + hit.slice(0, CAP).map(function (p) {
           return '<li style="--k:' + p.color + '"><a href="' + esc(p.url) + '" target="_blank" rel="noopener"><b class="tj-no">' + p.no + "</b>" + esc(p.title) + '<span class="ar" aria-hidden="true">↗</span></a><small>' +
             [p.org, p.year || "", p.kind].filter(Boolean).map(esc).join(" ・ ") + "</small>" + (p.q ? '<span class="q">' + esc(p.q) + "</span>" : "") +
-            (ks ? '<span class="lv">' + ks.map(function (k) { return esc(LAB[k].l) + esc(T.fc_sep) + esc(p.fx[k] >= 2 ? T.fc_center : T.fc_touch); }).join(" ／ ") + "</span>" : "") + "</li>";
+            (ks ? '<span class="lv">' + ks.map(function (k) { return esc(LAB[k].l) + esc(T.fc_sep) + esc(p.fq[k] >= 2 ? T.fc_center : T.fc_touch); }).join(" ／ ") + "</span>" : "") + "</li>";
         }).join("") + "</ol>";
         if (hit.length > CAP) h += '<p class="pf-more">' + esc(T.fc_more.replace("{n}", hit.length - CAP)) + "</p>";
         h += "</div>";
@@ -348,6 +361,9 @@
             go(pub, kg, cur, mx);
           });
         });
+        [].forEach.call(bar.querySelectorAll("[data-view]"), function (b) {
+          b.addEventListener("click", function () { SHOWONLY = b.dataset.view === "1"; FKEY = b.dataset.fk; remap(YR, PF); });
+        });
         var mb = bar.querySelector("[data-mx]");
         if (mb) mb.addEventListener("click", function () { FKEY = "mx"; go(null, kg, ks, !mx); });
       }
@@ -369,7 +385,7 @@
     function syncLists() {  // ページの下の一覧も、選んだ期間・資料だけにする
       [].forEach.call(document.querySelectorAll(".tj-links li, .rmap-papers li"), function (li) {
         var b = li.querySelector("[data-p]");
-        if (b) li.hidden = !byId[b.dataset.p];
+        if (b) li.hidden = !(HITS || byId)[b.dataset.p];
       });
       [].forEach.call(document.querySelectorAll(".tj-g"), function (g) {
         var n = [].filter.call(g.querySelectorAll(".tj-links li"), function (li) { return !li.hidden; }).length, sm = g.querySelector("h3 small");
@@ -377,9 +393,9 @@
         g.hidden = !n;
       });
       [].forEach.call(document.querySelectorAll(".rmap-kwlist [data-k]"), function (b) {
-        var n = (kwPapers[b.dataset.k] || []).length, sm = b.querySelector("small");
+        var n = (kwPapers[b.dataset.k] || []).filter(function (p) { return !HITS || HITS[p.id]; }).length, sm = b.querySelector("small");
         if (sm) sm.textContent = n;
-        b.disabled = n < 2;
+        b.disabled = LIT ? (kwPapers[b.dataset.k] || []).length < 2 : n < 2;
       });
     }
     function pairKey(a, b) { return a.i < b.i ? a.id + "|" + b.id : b.id + "|" + a.id; }
@@ -553,7 +569,7 @@
       if (topEl && topEl.offsetHeight) Z.top = Math.max(Z.top, topEl.offsetTop + topEl.offsetHeight + (dense ? 14 : 18) + Z.r * (dense ? 0.5 : 0));
       cx = (W - sideW) / 2 + (side ? 8 : 0);
       cy = dense || short ? Z.top + (H - Z.top - Z.botP) / 2 : H / 2 + 12 * S;
-      papers.forEach(function (p) { p.r = p.star ? Z.r * 1.45 : Z.r; });
+      papers.forEach(function (p) { p.r = (p.star ? Z.r * 1.45 : Z.r) * (LIT ? (LIT[p.id] ? 1.25 : 0.85) : 1); });
       exts.forEach(function (x) { x.r = Z.r * 0.72; });
       if (oldW && oldW !== W) {  // 別の宇宙の点は、幅が変わった分だけ動かす
         gates.concat(exts).forEach(function (n) { n.x += W - oldW; });
@@ -630,7 +646,7 @@
       var node = { type: "k", id: k, label: info.label, color: info.color, user: !!info.user, born: now, order: ++revealed, sz: 1,
         x: ox + Math.cos(a) * 30 * S, y: oy + Math.sin(a) * 30 * S, vx: 0, vy: 0, phase: Math.random() * 6.3 };
       kwNodes.push(node); kwById[k] = node;
-      if (!node.user) autoCount++;
+      if (!node.user && !info.prem) autoCount++;
       var ps = (kwPapers[k] || []).slice().sort(function (x, y) { return (x === origin ? -1 : 0) - (y === origin ? -1 : 0); });
       ps.forEach(function (q, idx) {
         var dl = q === origin ? 0 : 260 + idx * (dense ? 60 : 130);
@@ -1620,10 +1636,11 @@
     }
     function autoStep() {
       if (GEN !== MAPGEN) { clearInterval(autoTimer); return; }
-      for (var t = 0; t < papers.length; t++) {
-        var p = papers[(autoIdx + t) % papers.length];
+      var pool = LIT && FIL.length ? papers.filter(function (p) { return LIT[p.id]; }) : papers;  // 光っている資料から順に見つける
+      for (var t = 0; t < pool.length; t++) {
+        var p = pool[(autoIdx + t) % pool.length];
         if (candidates(p).length) {
-          autoIdx = (autoIdx + t + 1) % papers.length;
+          autoIdx = (autoIdx + t + 1) % pool.length;
           selected = p; discover(p); renderPanel();
           return;
         }
@@ -1657,6 +1674,7 @@
       gates = []; exts = []; xEdges = []; camT = 0;
       papers.forEach(function (p) { delete p.starNode; });
       if (lens) setLens(null);
+      setTimeout(showConds, 0);
       picks = []; renderPicks();
       papers.forEach(function (p) { p.found = []; p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; });
       if (logEl) logEl.innerHTML = '<li class="empty">' + (logEl.dataset.empty || "") + "</li>";
@@ -1695,7 +1713,7 @@
       drawer.className = "rmap-fcd"; drawer.id = "rmap-fcd"; drawer.hidden = true;
       fcb.type = fcx.type = "button"; fcb.className = "rmap-fcb"; fcx.className = "rmap-fcx"; fcb.hidden = true;
       fcb.setAttribute("aria-controls", "rmap-fcd");
-      fcx.textContent = T.fc_back.replace("{n}", papers.length);
+      fcx.textContent = T.fc_back.replace("{n}", FIL.length);
       root.appendChild(drawer);
       var modesEl = root.querySelector(".rmap-modes");
       modesEl.parentNode.insertBefore(fcb, modesEl.nextSibling);
@@ -1999,6 +2017,8 @@
       var base = many ? (focus ? 0.06 : (edges.length > 160 ? 0.13 : 0.28)) : (focus ? 0.18 : 0.42);
       var outL = lens && e.k.type === "k" && !e.k.user && data.keywords[e.k.id] && data.keywords[e.k.id].group !== lens;
       if (lens && !focus) base = outL ? 0.035 : base * 1.7;
+      if (LIT && e.p.type === "p" && !LIT[e.p.id]) { base *= 0.45; if (!focus) outL = true; }
+      else if (e.k.cond && !focus) base = 0.75;  // 選んだことばと、あてはまる資料をつなぐ線
       ctx.strokeStyle = rgba(col, hot ? 0.95 : (user ? base + 0.15 : base));
       var w = user && e.p.kw && e.p.kw[e.k.id] ? Math.min(3, 0.8 + Math.log2(1 + e.p.kw[e.k.id]) * 0.45) : 1;
       ctx.lineWidth = (hot ? (many ? 2 : 2.4) : (many ? 1 : 1.4) * w) * S;
@@ -2029,7 +2049,7 @@
       var cmpOn = selected && selected.type === "cmp", cmpAnd = cmpOn ? cmpSets().and : null;
       /* もとの宇宙 */
       if (cam < W) {
-        if (O.layout === "constellation") drawConstellation(!!focus);
+        if (O.layout === "constellation") drawConstellation(!!focus || !!LIT);
         edges.forEach(function (e) { drawEdge(e, inB || f0grp ? null : focus, dense); });
         var kf = !inB && focus && focus.type === "k" ? kwStarFor(focus.id) : null;
         kstP = kf ? kf.p : null;
@@ -2038,8 +2058,19 @@
           var dim = f && f !== p && !(f.type === "k" ? (kwPapers[f.id] || []).indexOf(p) >= 0 : sharesFound(f, p));
           if (lens && !f) dim = !p.found.some(function (k) { return data.keywords[k] && data.keywords[k].group === lens; });
           if (cmpOn) dim = cmpAnd.indexOf(p) < 0;
-          var showLab = p.star || p === kstP || !(dense && (phone || papers.length > 40)) || selected === p || hover === p || (f && !dim);
+          var off = LIT && !LIT[p.id] && !(selected === p || hover === p), lit = LIT && LIT[p.id];
+          if (off) dim = true;
+          var showLab = off ? false : lit ? (FIL.length <= (phone ? 8 : 26) || p.star || selected === p || hover === p || (f && !dim)) : p.star || p === kstP || !(dense && (phone || papers.length > 40)) || selected === p || hover === p || (f && !dim);
+          ctx.globalAlpha = off ? 0.42 : 1;
+          if (lit && !dim) {  // あてはまる資料：白い輪と、ゆっくり明るくなる光
+            var lw = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.003 + p.phase), lg = ctx.createRadialGradient(p.x, p.y, p.r, p.x, p.y, p.r * 3.2);
+            lg.addColorStop(0, "rgba(255,255,255," + (0.3 + 0.2 * lw) + ")"); lg.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.283); ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 2.2 * S;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 4.5 * S, 0, 6.283); ctx.stroke();
+          }
           drawDot(p, dim, showLab ? p.short : "", NUM ? String(p.no) : dense ? (p.year ? String(p.year).slice(2) : "–") : String(p.year));
+          ctx.globalAlpha = 1;
         });
         kwNodes.forEach(function (n) {
           var b = ease((now - n.born) / 500), f = inB || (f0grp) ? null : focus;
@@ -2052,7 +2083,8 @@
           n.bg = (n.bg || 1) + (big - (n.bg || 1)) * 0.12;
           if (inL === false && !n.user) { hot = false; }
           if (cmpOn) { hot = picks.indexOf(n.id) >= 0; if (hot) full = true; }
-          drawPill(n, (n.user ? "✦ " : "") + n.label, n.user ? USERC : n.color, hot || inL === true, (f && !hot) || inL === false, b, n.user);
+          if (n.cond) { full = true; if (!f && !cmpOn) hot = true; }  // 条件で選んだことばは、いつも札で出す
+          drawPill(n, (n.user ? "✦ " : n.cond ? "✓ " : "") + n.label, n.user ? USERC : n.color, hot || inL === true, (f && !hot) || inL === false, b, n.user);
           if (n.user && n.ext && n.ext.state === "loading" && !reduce) {  // 別の宇宙を探しているあいだ、まわりを回る光
             var a = now * 0.004;
             ctx.fillStyle = rgba(TH.warp || "#C9B8FF", 0.9);
@@ -2093,6 +2125,38 @@
       ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
 
+    /* ---------- 選んだ条件をマップの上に出す（2027/1/2 ご依頼） ---------- */
+    function showConds() {
+      if (GEN !== MAPGEN || !HITS) return;
+      var LB = {}, tags = [];
+      O.facets.forEach(function (g) { g.items.forEach(function (x) { LB[x[0]] = { label: x[1], color: g.color, group: g.id }; }); });
+      ((PF && PF.ks) || []).forEach(function (c) {  // キーワードの札（前提のことばなど、つながりに使わないことばも、選んだときだけ出す）
+        tags.push({ c: LB[c].color, l: LB[c].label });
+        if (!data.keywords[c]) data.keywords[c] = Object.assign({ prem: true }, LB[c]);
+        if (!kwPapers[c] || kwPapers[c].length < 2) data.keywords[c].prem = true;
+        kwPapers[c] = papers.filter(function (p) { return p.fq && p.fq[c]; });
+        kwPapers[c].forEach(function (p) { if (!p.kw[c]) p.kw[c] = p.fq[c] >= 2 ? 3 : 1; });
+        if (kwPapers[c].length) reveal(c, null, true).cond = true;
+      });
+      if (PF && PF.mx) tags.push({ c: data.fields.board ? data.fields.board.color : "#fff", l: T.fc_mx });
+      if (PF && PF.pub) PF.pub.forEach(function (f) { tags.push({ c: data.fields[f].color, l: data.fields[f].label, dot: 1 }); });
+      if (PF && PF.kg) tags.push({ l: O.kindGroups[PF.kg].label });
+      if (YR) tags.push({ l: (T.fc_from.replace("{a}", YR.from || "") + (YR.to ? T.fc_to.replace("{b}", YR.to) : "")) });
+      var old = root.querySelector(".rmap-cond");
+      if (old) old.remove();
+      var el = document.createElement("p");
+      el.className = "rmap-cond";
+      el.innerHTML = tags.map(function (t) { return '<span class="t' + (t.dot ? " d" : "") + '"' + (t.c ? ' style="--k:' + t.c + '"' : "") + ">" + (t.c ? "<i></i>" : "") + esc(t.l) + "</span>"; }).join(" ") +
+        ' <b>' + esc(T.fc_res.replace("{n}", FIL.length)) + "</b>";
+      var cnt = root.querySelector(".rmap-count");
+      cnt.parentNode.insertBefore(el, cnt);
+      [].forEach.call(root.querySelectorAll(".rmap-legend li"), function (li, i) {  // 選んだ発行元だけ、下の色の見出しも明るく
+        var f = fieldIds[i];
+        li.classList.toggle("off", !!(PF && PF.pub && PF.pub.indexOf(f) < 0) || !!(PF && PF.mx && f !== "board"));
+      });
+      resize();
+    }
+
     /* ---------- くり返し ---------- */
     var visible = true, last = performance.now(), raf = 0;
     function frame(ts) {
@@ -2112,6 +2176,7 @@
     resize(); placeAll();
     for (var w = 0; w < 120; w++) step(1);  // はじめに形を整えておく
     setMode("auto");
+    showConds();
     kick();
 
     /* ---------- 一覧からの行き先（?kw= / ?p= / ?q=） ---------- */
